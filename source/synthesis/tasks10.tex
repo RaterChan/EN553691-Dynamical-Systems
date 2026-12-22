@@ -1,0 +1,62 @@
+\begin{exercise}[从标量记录反演平面映射]\label{ex:synth-delaymap}
+Hénon 映射为 $(x_{n+1},y_{n+1})=(1-ax_n^2+y_n,bx_n)$, 一段标量记录为 $(x_0,x_1,x_2,x_3)=(0,1,0,5/4)$.
+\begin{enumerate}
+\item[(a)] 导出 $x_n,x_{n-1}$ 的递推关系, 由记录识别 $a,b$.
+\item[(b)] 取延迟状态 $(u,v)=(x_{n-1},x_n)$, $n\ge1$. 求其更新映射及它与 $(x_n,y_n)$ 的可逆坐标变换.
+\item[(c)] 求延迟平面中任意有限面积区域经三次迭代后的面积倍率和定向变化.
+\end{enumerate}
+\end{exercise}
+
+\Needspace{15\baselineskip}
+\begin{exercise}[用延迟样本分离双频成分]\label{ex:synth-harmonics}
+设
+\[
+ h(t)=a\cos t+b\sin t+c\cos 2t+d\sin 2t .
+\]
+以间隔 $\tau$ 记录 $h(j\tau)$, $j=0,1,\ldots$.
+
+\begin{enumerate}
+\item[(a)] 取 $\tau=2\pi/3$, 求记录确定的两个系数组合及保持整条记录的全部系数扰动.
+\item[(b)] 取 $\tau=2\pi/5$, 用前五个样本 $h_j=h(j\tau)$ ($0\le j\le4$) 重构全部系数. 对记录 $(2,-1/2,-1/2,-1/2,-1/2)$ 计算系数并代回验证.
+\item[(c)] 若每个样本的绝对误差至多为 $\epsilon$, 证明系数向量的重构误差的欧氏范数至多为 $\sqrt{2}\,\epsilon$, 并说明采样相位满足的性质.
+\end{enumerate}
+\end{exercise}
+
+\Needspace{15\baselineskip}
+\begin{exercise}[半周期对称与频闪鞍点]\label{ex:synth-duff}
+设 $\ddot x+\delta\dot x-x+x^3=F\cos t$, $F>0$, $T=2\pi$, $\delta=(\log2)/(2\pi)$. 取 $z=(x,\dot x)$, 用 $U(t,s)$ 表示从 $s$ 到 $t$ 的状态演化, 并记
+\[
+ Rz=-z,\qquad B=R\circ U(T/2,0),\qquad P=U(T,0).
+\]
+\begin{enumerate}
+\item[(a)] 以 $U(T/2,0)$ 和 $R$ 表示 $U(T,T/2)$, 证明 $P=B^2$. 对 $P$ 的不动点 $z_0$, 说明 $Bz_0$ 对应哪条解, 并给出 $Bz_0=z_0$ 时的时间对称性.
+\item[(b)] 求 $|DP|$ 和 $|DB|$. 在 $B$ 的不动点处, 用 $DB$ 的特征多项式给出 $\operatorname{tr}DP$ 的下界.
+\item[(c)] 某频闪不动点满足 $\left.\operatorname{tr}DP\right|_{z_0}=-8/5$. 求乘子并判稳. 从该点反复施行 $B$, 得到几个不同的 $P$ 不动点? 说明它们的局部相图如何对应.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[三个壳层之间的能量输运]\label{ex:synth-flux}
+波数 $1,2,4$ 对应的实振幅 $a,b,c$ 满足
+\[
+ \dot a=-2bc-\nu a,\qquad \dot b=ac-4\nu b,\qquad
+ \dot c=ab-16\nu c,\qquad \nu>0.
+\]
+\begin{enumerate}
+\item[(a)] 写出 $E=(a^2+b^2+c^2)/2$ 的收支方程, 用 $E(0)$ 给出对 $t\ge0$ 成立的指数上界.
+\item[(b)] 分别写出前两壳总能量和第三壳能量的收支方程. 规定流入第三壳为正, 求状态 $(1,2,-1)$ 处的通量及流向.
+\item[(c)] 求历时 $t$ 后的相体积倍率.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[倍频程中的能量与耗散]\label{ex:synth-shell}
+三维周期流在波数区间 $[k_0,k_d]$ 上的单位质量能谱为 $E(k)=C\varepsilon^{2/3}k^{-5/3}$, 耗散谱为 $2\nu k^2E(k)$, 其中 $C,\varepsilon,\nu,k_0>0$. 第 (a)、(b) 问取 $k_d=64k_0$.
+\begin{enumerate}
+\item[(a)] 在任意子频带上对两谱积分. 分别求 $[8k_0,64k_0]$ 占全段能量与耗散的份额. 对各谱求高倍频程 $[2k,4k]$ 与低倍频程 $[k,2k]$ 积分之比.
+\item[(b)] 截断到 $[k_0,K]$, 求保留至少 $90\%$ 耗散所需的最小 $K/k_0$. 若只允许 $K=2^j k_0$, 应选哪个端点?
+\item[(c)] 令 $k_0=1/L$, $k_d=(\varepsilon/\nu^3)^{1/4}$, $\mathrm{Re}=UL/\nu$, $\varepsilon=U^3/L$. 求 $k_d/k_0$ 与三维尺度单元数关于 $\mathrm{Re}$ 的幂次. 固定 $L$, 自基准把 $\mathrm{Re}$ 增至原来的 $16$ 倍, 波数范围、倍频程数和尺度单元数各怎样变化?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[分层过程中的竖直间隙]\label{ex:10gaps}
+取 $0<a<1/2$, 以 $K_n=\overline{B_a^n(Q)}$ 表示第 $n$ 次像的闭包. 求 $K_2,K_3$ 中最大与最小内部竖直间隙的长度, 再按相邻两带地址的公共前缀长度, 列出 $K_n$ 中全部内部间隙的长度和重数. 固定前缀, 求相应间隙长度的极限.
+\end{exercise}

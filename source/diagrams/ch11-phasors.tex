@@ -1,0 +1,34 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \foreach \shift/\n in {0/2,4.55/3,9.6/4}{
+  \begin{scope}[xshift=\shift cm]
+   \draw[gray!75] (0,0)circle(1.31);
+   \node at (0,-1.68){$N=\n$};
+   \fill[ink](0,0)circle(1.5pt);
+  \end{scope}}
+ \foreach \angle in {22,202}{
+   \draw[bookblue,thick,->](0,0)--(\angle:1.26);
+   \fill[bookblue](\angle:1.31)circle(2pt);}
+ \begin{scope}[xshift=4.55cm]
+  \draw[bookteal,thick](90:1.31)--(210:1.31)--(330:1.31)--cycle;
+  \foreach \angle in {90,210,330}{
+   \draw[bookblue,thick,->](0,0)--(\angle:1.26);
+   \fill[bookblue](\angle:1.31)circle(2pt);}
+  \draw[ink](90:.42)arc(90:210:.42);
+  \draw[ink,thin] (151:.40)--(-1.48,.97)node[above,inner sep=1pt]{$120^\circ$};
+ \end{scope}
+ \begin{scope}[xshift=9.6cm]
+  \draw[bookblue,thick](40:1.31)--(140:1.31)--(220:1.31)--(320:1.31)--cycle;
+  \draw[gray,dashed](40:1.31)--(220:1.31) (140:1.31)--(320:1.31);
+  \draw[orange!85!black,very thick](40:1.31)--(320:1.31);
+  \draw[orange!85!black,thick,->](0,0)--({1.31*cos(40)},0);
+  \draw[orange!85!black,thin](.84,0)--(.84,.16)--(1.0035,.16);
+  \foreach \angle/\j/\place in {40/1/right,320/2/right,220/3/left,140/4/left}
+   \fill[bookblue](\angle:1.31)circle(2pt)node[\place,ink]{$w_{\j}$};
+  \node[orange!85!black,right,fill=white,inner sep=1pt] at (1.34,0){$s/2$};
+  \draw[orange!85!black](1.01,0)--(1.34,0);
+ \end{scope}
+\end{tikzpicture}
+\caption{零和相量的三种构型. 右图取 $s=w_1+w_2\ne0$, 橙色弦的中点是 $s/2$. 另一对的中点在 $-s/2$, 两条弦关于圆心对称.}\label{fig:11phasors}
+\end{figure}
+\FloatBarrier

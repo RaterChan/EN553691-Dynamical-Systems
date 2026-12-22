@@ -1,0 +1,30 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=stealth,thick]
+\begin{scope}[x=1.36cm,y=1.72cm]
+\draw[gray!62!black,->](-1.72,0)--(1.78,0) node[right] {$x$};
+\draw[gray!62!black,->](0,-.44)--(0,1.27) node[above] {$V$};
+\foreach \r/\b/\clr/\sty in {-1/1.17/bookblue/densely dashed,0/1.45/booknavy/dotted,1/1.66/bookteal/solid}{
+ \draw[\clr,\sty,very thick,domain=-\b:\b,samples=75] plot (\x,{(\x)^4/4-(\r)*(\x)^2/2});}
+\foreach \u in {-1,1} {\fill[bookteal] (\u,-.25) circle(1.6pt) node[black,below] {$\u$};}
+\node at (0,-.86) {$x^4/4-rx^2/2$};
+\end{scope}
+\begin{scope}[xshift=6cm,yshift=1.55cm,x=.97cm,y=.68cm]
+\draw[gray!62!black,->](-1.73,0)--(1.4,0) node[right] {$x$};
+\draw[gray!62!black,->](0,-3.75)--(0,.95) node[above] {$V$};
+\draw[bookteal,very thick,domain=-1.6:1.24,samples=44] plot (\x,{-exp(\x)});
+\fill (0,-1) circle(1.5pt) node[above right] {$-1$};
+\node at (0,-4.45) {$-e^x$};
+\end{scope}
+\begin{scope}[xshift=10.6cm,yshift=.6cm,x=1.18cm,y=1.22cm]
+\draw[gray!62!black,->](-1.57,0)--(1.56,0) node[right] {$x$};
+\draw[gray!62!black,->](0,-1.28)--(0,1.25) node[above] {$V$};
+\draw[bookteal,very thick,domain=-1.52:1.52,samples=65] plot (\x,{(\x)^3/3});
+\draw[bookblue,->](-.58,0)--(-1.14,0);
+\draw[bookblue,->](1.14,0)--(.58,0);
+\draw[fill=white](0,0) circle(2pt);\fill (0,0)--(0,2pt) arc(90:-90:2pt)--cycle;
+\node at (0,-1.70) {$x^3/3$};
+\end{scope}
+\end{tikzpicture}
+\caption{左图的虚线、点线、实线分别取 $r=-1,0,1$, 原点依次为非退化极小点、平坦极小点和极大点. 中图的斜率始终为负. 右图在原点的斜率为零, 两侧的运动都沿负向, 半实心点的右侧吸引.}\label{fig:early-wells}
+\end{figure}
+

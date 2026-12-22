@@ -1,0 +1,32 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=1cm,y=8cm]
+ \draw[->,gray] (0,0)--(6.3,0)node[right,ink] {$a$};
+ \draw[->,gray] (0,0)--(0,.59)node[above,ink] {$H(a)$};
+ \draw[gray,densely dotted] (0,.5)node[left,ink] {$1/2$}--(6,.5);
+ \draw[ink,thick,dashed] (0,.33333)node[left] {$1/3$}--(6,.33333)node[pos=.78,above] {$1/K,\ K=3$};
+ \draw[bookteal,very thick] plot[domain=0:6,samples=81](\x,{1/(1+sqrt(1+\x*\x))});
+ \draw[gray,densely dotted] (1.73205,.33333)--(1.73205,0)node[below,ink] {$\sqrt3$};
+ \fill[bookteal] (1.73205,.33333)circle(2.5pt);
+ \node[below] at (0,0) {$0$};
+ \node[below] at (6,0) {$6$};
+\end{scope}
+\begin{scope}[xshift=8.21cm,x=.76cm,y=4.3cm]
+ \draw[->,gray] (0,0)--(8.6,0)node[right,ink] {$K$};
+ \draw[->,gray] (0,0)--(0,1.12)node[above,ink] {$r,\ p$};
+ \draw[densely dotted,gray] (0,1)node[left,ink] {$1$}--(8,1);
+ \draw[gray,densely dotted] (3,.66667)--(3,0)node[below,ink] {$3$};
+ \draw[bookteal,very thick] (0,0)--(8,0);
+ \draw[bookteal,very thick] plot[domain=0:6.9282,samples=90] ({1+sqrt(1+\x*\x)},{\x/(1+sqrt(1+\x*\x))});
+ \draw[ink,dashed,thick] plot[domain=0:6.9282,samples=90] ({1+sqrt(1+\x*\x)},{atan(\x)/90});
+ \fill[bookteal] (3,.57735)circle(2.1pt);
+ \draw[ink,fill=white] (3,.66667)circle(2.1pt);
+ \node[below] at (0,0) {$0$};\node[below]at (2,0) {$2$};\node[below]at (8,0) {$8$};
+ \node[ink] at (2.28,.83) {$p$};
+ \draw[ink,->] (2.48,.83)--(3.45,.746);
+ \node[bookteal] at (5,.48) {$r$};
+ \draw[bookteal,->] (5,.54)--(4.6,.735);
+\end{scope}
+\end{tikzpicture}
+\caption{Cauchy 频差, $\gamma=1$. 左图由 $H(a)=1/K$ 求正根, 当 $K=3$ 时得 $a=\sqrt3$. 右图同一耦合强度下, 实心点为相干度 $1/\sqrt3$, 空心点为锁定比例 $2/3$. 水平实线表示非相干态.}\label{fig:kura-branch}
+\end{figure}

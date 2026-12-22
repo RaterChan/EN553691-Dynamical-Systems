@@ -1,0 +1,32 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,ax/.style={thin,gray,->}]
+\begin{scope}[x=2.28cm,y=2.28cm]
+ \draw[ax] (-.14,0)--(2.34,0) node[right,text=black] {$x$};
+ \draw[ax] (0,-.16)--(0,1.72) node[above,text=black] {$y$};
+ \draw[gray,dashed] (0,0)--(1.6,1.6) node[right,text=black] {$y=x$};
+ \draw[bookblue,very thick] (1,1)--(.5,.5);
+ \draw[orange!85!black,thick] (.5,.5)--(2,0);
+ \draw[bookteal,very thick] (2,0)--(1,1);
+ \draw[bookteal,very thick,->] (1.66,.34)--(1.38,.62);
+ \draw[booknavy,thin] (.925,.925)--(1,.85)--(1.075,.925);
+ \fill[orange!85!black] (.5,.5) circle (1.9pt) node[left,text=black] {$p$};
+ \fill[bookteal] (1,1) circle (1.9pt) node[left,text=black] {$q$};
+ \fill[booknavy] (2,0) circle (1.9pt) node[below] {$(2,0)$};
+ \node[bookteal] at (1.94,.59) {$x+y=2$};
+\end{scope}
+\begin{scope}[xshift=7.5cm,x=2.03cm,y=2.28cm]
+ \draw[ax] (-.06,0)--(2.98,0) node[right,text=black] {$t$};
+ \draw[ax] (0,-.04)--(0,1.74) node[above,text=black] {距离};
+ \foreach \j in {1,2} \draw (\j,0)--(\j,-.035) node[below] {$\j$};
+ \draw[gray,densely dotted] (0,.707107) node[left,text=black] {$1/\sqrt2$}--(2.59,.707107);
+ \node[left] at (0,1.41421) {$\sqrt2$};
+ \draw[orange!85!black,very thick,domain=0:2.58,samples=62,variable=\s] plot (\s,{sqrt(.5+2*exp(-4*\s))});
+ \draw[bookteal,very thick,domain=0:2.58,samples=62,variable=\s] plot (\s,{sqrt(2)*exp(-2*\s)});
+ \draw[bookblue,thick,dashed,domain=0:2.58,samples=62,variable=\s] plot (\s,{sqrt(2)*exp(-\s)});
+ \node[orange!85!black] at (1.9,.93) {(i) 到 $p$};
+ \node[bookteal] at (.57,.18) {(i) 到 $q$};
+ \node[bookblue] at (2.02,.43) {(ii) 到原点};
+\end{scope}
+\end{tikzpicture}
+\caption{平衡线上的两个目标与旋入原点的比较. 左图中 $\bm z_0=(2,0)$ 沿绿线趋于 $q=(1,1)$, 到 $p=(1/2,1/2)$ 的距离趋于蓝边长. 右图两实线记录这两个距离, 虚线取系统 (ii) 的初值 $(1,1)$.}\label{fig:4distances}
+\end{figure}

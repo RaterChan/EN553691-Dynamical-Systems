@@ -1,0 +1,21 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small]
+\foreach \x/\titletext in {0/全连接,5/开链,10/最近邻环}{
+  \begin{scope}[xshift=\x cm]
+   \node[ink]at(0,1.6){\titletext};
+   \foreach \j in {0,...,5}{\coordinate (k\j) at ({60*\j}:1.35);}
+   \ifnum\x=0
+    \foreach \j in {0,...,4}{\foreach \k in {1,...,5}{\ifnum\k>\j\draw[ink!55] (k\j)--(k\k);\fi}}
+   \else
+    \draw[ink!75,thick](k0)--(k1)--(k2)--(k3)--(k4)--(k5);
+    \ifnum\x=10\draw[ink!75,thick](k5)--(k0);\fi
+   \fi
+   \foreach \j in {0,...,5}{
+    \fill[white,draw=bookteal,thick](k\j) circle(.24);
+    \draw[bookteal,very thick,->,>=Stealth] (k\j)--++({60*\j}:.215);
+   }
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{相同的六个相位 $0,\pi/3,\ldots,5\pi/3$ 放在三张图上. 小箭头表示相位方向, 连线表示边. 各边等权、各点同频时, 中图两个端点各缺一个抵消项, 两侧图中的每点所受合力均为零.}\label{fig:kura-net}
+\end{figure}

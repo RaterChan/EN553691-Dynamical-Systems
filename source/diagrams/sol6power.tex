@@ -1,0 +1,28 @@
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=1.31cm,y=1.26cm]
+\draw[gray,->](-2.25,0)--(2.24,0)node[right]{$u$};
+\draw[gray,->](0,-1.24)--(0,1.36);
+\draw[gray!20,fill=gray!9](-1,-1.12)rectangle(1,1.15);
+\draw[gray](-1,0)--(1,0)(0,-1.12)--(0,1.15);
+\foreach \x in {-1,1}\draw[gray,densely dashed](\x,-1.12)--(\x,1.15);
+\draw[teal,very thick,domain=-2.09:2.09,samples=80]plot(\x,{\x*\x*\x/3-\x});
+\foreach \x/\y in {-1/.6667,1/-.6667}\fill[teal](\x,\y)circle(1.6pt);
+\node[above left,inner sep=2.5pt]at(-1,.6667){$-1$};
+\node[below right,inner sep=2.5pt]at(1,-.6667){$1$};
+\node at(0,1.72){$u^3/3-u$};
+\end{scope}
+\begin{scope}[xshift=7.8cm,x=1.31cm,y=1.26cm]
+\fill[teal!7](-1.7321,-1.12)rectangle(1.7321,1.15);
+\draw[gray,->](-2.25,0)--(2.24,0)node[right]{$u$};
+\draw[gray,->](0,-1.24)--(0,1.36);
+\foreach \x in {-1.7321,1.7321}\draw[gray,densely dashed](\x,-1.12)--(\x,1.15);
+\draw[orange!85!black,very thick,domain=-1.96:1.96,samples=100]plot(\x,{\x*\x*(\x*\x/3-1)});
+\foreach \x in {-1.7321,1.7321}\fill[orange!85!black](\x,0)circle(1.6pt);
+\node[below left,inner sep=1.5pt]at(-1.7321,0){$-\sqrt3$};
+\node[below right,inner sep=1.5pt]at(1.7321,0){$\sqrt3$};
+\node at(0,1.72){$u^2(u^2/3-1)$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左图为归一化的伏安特性, 灰带内斜率为负. 右图把左图的函数乘以 $u$ 得到归一化功率, 绿色带内除 $u=0$ 外功率为负. 两图均以虚线标出各自的变号位置.}\label{fig:sol6power}
+\end{minipage}\par\smallskip

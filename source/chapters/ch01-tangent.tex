@@ -1,0 +1,25 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \dx in {0,8.1}{
+\begin{scope}[xshift=\dx cm,x=2.2cm,y=2.2cm]
+ \draw[gray,->] (-1.17,0)--(1.63,0) node[right,text=black] {$x$};
+ \draw[gray,->] (0,-.77)--(0,.79) node[above,text=black] {$y$};
+ \draw[bookblue,thick,samples=101,variable=\u,domain=0:360] plot ({cos(\u)},{sin(\u)/2});
+\end{scope}}
+\begin{scope}[x=2.2cm,y=2.2cm]
+ \draw[bookblue,->,thick] (.6,.4)--(1.32,.13) node[above right] {$F$};
+ \draw[orange!85!black,->,thick] (.6,.4)--(.78,.88) node[above] {$\nabla H$};
+ \fill[booknavy] (.6,.4) circle(1.7pt) node[above left] {$p$};
+ \node[bookblue] at (-.45,-.70) {$H=1$};
+\end{scope}
+\begin{scope}[xshift=8.1cm,x=2.2cm,y=2.2cm]
+ \draw[orange!85!black,ultra thick] (.48,0)--(1.43,0) node[above] {$\Sigma$};
+ \draw[bookblue,->,thick] (1,0)--(1,-.67) node[right] {$F$};
+ \fill[booknavy] (1,0) circle(1.7pt) node[above right] {$q$};
+ \draw[bookblue,thick,->,domain=71:45,samples=21,variable=\u] plot ({cos(\u)},{sin(\u)/2});
+ \node at (-.46,-.70) {$\dot y(q)=-1$};
+\end{scope}
+\end{tikzpicture}
+\caption{同一场 $F=(4y,-x)$ 在 $p=(3/5,2/5)$ 处与能量椭圆相切, 速度和法向量 $\nabla H$ 垂直. 在 $q=(1,0)$ 处, 它向下穿过截面 $\Sigma=\{(x,0):x>0\}$ 的橙色标示段. 箭头长度按图面缩放.}
+\label{fig:ch01tangent}
+\end{figure}

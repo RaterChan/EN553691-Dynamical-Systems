@@ -1,0 +1,13 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1.48cm,y=.34cm,font=\small,>=stealth]
+ \foreach \j in {-12,-10,-8,-6}{\draw[gray!30](-2.12,\j)--(2.22,\j); \node[left] at (-2.12,\j){$\j$};}
+ \draw[->](-2.16,-14)--(2.48,-14) node[right]{$\log_2\epsilon$};
+ \draw[->](-2.16,-14)--(-2.16,-3.7) node[above]{$\log_2\widehat C_w$};
+ \foreach \i in {-2,-1,0,1,2}{\draw(\i,-13.85)--(\i,-14.15) node[below]{$\i$};}
+ \draw[teal,thick] plot coordinates {(-2,-13.032380) (-1,-10.897115) (0,-8.828965) (1,-6.759760) (2,-4.728625)};
+ \foreach \point in {(-2,-13.032380),(-1,-10.897115),(0,-8.828965),(1,-6.759760),(2,-4.728625)}{\fill[teal] \point circle[radius=2pt];}
+ \draw[orange!80!black,dashed] (-1,-10.897115)--(0,-10.897115)--(0,-8.828965);
+ \node[above right,font=\scriptsize] at (0,-10.45){$\Delta y\simeq2.07$};
+\end{tikzpicture}
+\caption{以二进对数画出表~\ref{tab:09corrsample} 的五个相关和, 相邻横坐标相差 $1$. 虚线三角形连接 $\epsilon=1/2$ 与 $1$ 的两点, 其纵向差给该段斜率.}\label{diag:09corr}
+\end{figure}

@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,x=1.02cm,y=1.02cm,>=Stealth,
+ s/.style={bookteal,very thick},u/.style={orange!85!black,dashed,very thick}]
+\foreach \d/\h in {0/{-1/4},5.22/{0},10.44/{1/4}}{
+\begin{scope}[shift={(\d,0)}]
+ \draw[gray,->] (-2,0)--(2.18,0) node[right] {$r$};
+ \draw[gray,->] (0,-2.22)--(0,2.25) node[above] {$x$};
+ \foreach \a in {-1,1}{\draw[gray] (\a,-.055)--(\a,.055);}
+ \node[booknavy] at (0,-2.53) {$h=\h$};
+\end{scope}}
+\foreach \k in {-1,1}{
+ \draw[s,domain=0:.85,samples=52,variable=\t] plot ({\k*(1+\t*\t)},{.5*(\k*(1+\t*\t)+\t*sqrt(2+\t*\t))});
+ \draw[u,domain=0:.85,samples=52,variable=\t] plot ({\k*(1+\t*\t)},{.5*(\k*(1+\t*\t)-\t*sqrt(2+\t*\t))});
+ \fill[booknavy] (\k,{.5*\k}) circle(1.8pt);
+ \draw[dotted,booknavy] (\k,0)--(\k,{.5*\k});}
+\node[below] at (1,-.06) {$1$};\node[above] at (-1,.06) {$-1$};
+\begin{scope}[shift={(5.22,0)}]
+\draw[s] (-1.8,0)--(0,0)--(1.8,1.8);
+\draw[u] (-1.8,-1.8)--(0,0)--(1.8,0);
+\fill[booknavy] (0,0) circle(1.8pt);
+\end{scope}
+\begin{scope}[shift={(10.44,0)}]
+\draw[s,domain=-1.79:1.79,samples=60] plot (\x,{.5*(\x+sqrt(\x*\x+1))});
+\draw[u,domain=-1.79:1.79,samples=60] plot (\x,{.5*(\x-sqrt(\x*\x+1))});
+\node[above left] at (0,.5){$\tfrac12$};\node[below right] at (0,-.5){$-\tfrac12$};
+\end{scope}
+\end{tikzpicture}
+\caption{常值偏置怎样改变 $h+rx-x^2$ 的平衡支. 左图的两个折点位于 $(\pm1,\pm1/2)$, 中图在原点交换稳定性, 右图在 $r=0$ 处两支相距 $1$. 实线吸引, 虚线排斥.}\label{fig:scalar-tilt}
+\end{figure}

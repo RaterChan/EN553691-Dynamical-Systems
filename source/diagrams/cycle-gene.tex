@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \dx/\a/\name in {0/.39/三个平衡,4.0/.50/相切,8.0/.65/一个平衡}{
+\begin{scope}[xshift=\dx cm,x=1.0cm,y=2.0cm]
+\draw[->,gray] (-.12,0)--(2.65,0) node[right] {$x$};
+\draw[->,gray] (0,-.10)--(0,1.17) node[above] {$y$};
+\draw[teal!65!black,very thick,domain=0:2.55,samples=75] plot (\x,{\x*\x/(1+\x*\x)});
+\draw[thick,dashed] (0,0)--({min(2.55,1.15/\a)},{min(2.55*\a,1.15)});
+\fill (0,0) circle (1.4pt);
+\ifdim\a pt<.5pt
+  \foreach \s in {-1,1}{\pgfmathsetmacro{\xp}{(1+\s*sqrt(1-4*\a*\a))/(2*\a)}
+    \fill (\xp,{\a*\xp}) circle (1.5pt);}
+\else\ifdim\a pt=.5pt \fill (1,.5) circle(1.5pt);\fi\fi
+\node at (1.16,-.25) {\name};
+\end{scope}}
+\end{tikzpicture}

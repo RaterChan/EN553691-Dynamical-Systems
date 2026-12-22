@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=.91cm,y=.91cm]
+ \draw[teal!65!black,very thick] (0,0) circle(1.25);
+ \draw[black,dashed,thick] (0,0) circle(.73);
+ \draw[->] (15:.37)--(15:.16);\draw[->] (15:.82)--(15:1.12);
+ \draw[->] (15:1.57)--(15:1.37);
+ \draw[teal!65!black,thick,->] (74:1.25) arc[start angle=74,end angle=95,radius=1.25];
+ \node at (0,-1.65) {两条周期轨合并};
+\end{scope}
+\begin{scope}[xshift=4.1cm,x=.91cm,y=.91cm]
+ \draw[teal!65!black,very thick] (0,0) circle(1.25);
+ \draw[black,thick,->] (180:1.25) arc[start angle=180,end angle=211,radius=1.25];
+ \draw[black,thick,->] (22:1.25) arc[start angle=22,end angle=47,radius=1.25];
+ \fill (0,1.25) circle(2pt) node[above] {瓶颈};
+ \node at (0,-1.65) {圆上的鞍结};
+\end{scope}
+\begin{scope}[xshift=7.1cm,x=1.33cm,y=1.33cm]
+ \draw[gray,->] (-.18,0)--(1.64,0) node[right] {$x$};
+ \draw[gray,->] (0,-.78)--(0,.81) node[above] {$y$};
+ \draw[teal!65!black,very thick,domain=0:180,samples=80,variable=\u] plot ({sqrt(2)*sin(\u)},{sqrt(2)*sin(\u)*cos(\u)});
+ \draw[teal!65!black,thick,->,domain=32:47,samples=10,variable=\u] plot ({sqrt(2)*sin(\u)},{sqrt(2)*sin(\u)*cos(\u)});
+ \fill (0,0) circle(1.6pt) node[below left] {鞍};
+ \node at (.72,-1.12) {同宿连接};
+\end{scope}
+\end{tikzpicture}

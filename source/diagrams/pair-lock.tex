@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1.8cm,y=1.8cm]
+\draw[->,gray](-1.2,0)--(1.32,0)node[right]{$\operatorname{Re}$};
+\draw[->,gray](0,-1.16)--(0,1.2)node[above]{$\operatorname{Im}$};
+\draw[booknavy] (0,0) circle[radius=1];
+\draw[bookblue,thick,->](0,0)--(30:1)node[above right]{$e^{\mathrm i\alpha}$};
+\draw[bookteal,thick,->](0,0)--(-30:1)node[below right]{$e^{\mathrm i\beta}$};
+\draw[dashed](30:1)--(-30:1);
+\draw[thick,->]( -30:.39) arc (-30:30:.39);
+\node at (.51,.15) {$\delta$};
+\draw[orange!80!black,very thick,->](0,0)--(.866025,0)node[midway,below=4pt]{$r$};
+\fill[orange!80!black](.866025,0)circle[radius=1.8pt];
+\end{scope}
+\begin{scope}[xshift=4.5cm,x=1.04cm,y=1.42cm]
+\draw[->,gray](-.33,0)--(6.65,0)node[right]{$\delta$};
+\draw[->,gray](0,-.41)--(0,2.46)node[above]{$\dot\delta/(2\nu)$};
+\draw[booknavy,domain=0:6.28318,samples=101,very thick]plot(\x,{1-2*sin(deg(\x))/sqrt(3)});
+\draw[densely dashed,gray](0,1)--(6.28318,1);
+\node[left] at (0,1){$1$};
+\fill[bookteal] (1.0472,0) circle[radius=2pt]node[below=5pt]{$\pi/3$};
+\draw[orange!80!black,fill=white,thick] (2.0944,0) circle[radius=2pt]node[below=5pt]{$2\pi/3$};
+\foreach \x/\v in {.35/.35,1.78/-.37,2.5/.38,4.5/.38,5.6/.38}{\draw[->,thick](\x,0)--++(\v,0);}
+\node[below]at(3.14159,0){$\pi$};
+\node[below]at(6.28318,0){$2\pi$};
+\end{scope}
+\end{tikzpicture}
+\caption{两组人数相等, $K=4\nu/\sqrt3$. 左图取 $\chi=0$, 稳定相差 $\delta_s=\pi/3$, 弦中点到原点的距离为 $\sqrt3/2$. 右图中实心点吸引, 空心点排斥.}\label{fig:pair-lock}
+\end{figure}

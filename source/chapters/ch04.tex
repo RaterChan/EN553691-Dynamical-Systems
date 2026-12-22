@@ -1,0 +1,438 @@
+\chapter{二维线性流与谱分类}\label{ch:04}
+二维线性系统的解算子同时控制初值演化, 特征方向和稳定性. 从矩阵 $A$ 中减去半迹乘以单位矩阵, 所得矩阵的平方就是标量矩阵. 这个恒等式把整个平面的运动化成两个实标量函数, 也给出原坐标中绘制相图的依据.
+
+\section{二维矩阵指数的实公式}
+设 $A=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$, $\dot{\bm z}=A\bm z$, $\bm z(0)=\bm z_0$. 平衡点构成 $\ker A$. 时间 $t$ 的状态是 $e^{tA}\bm z_0$, 其中\term{矩阵指数}{matrix exponential} $e^{tA}=\sum_{k\ge0}t^kA^k/k!$. 级数在紧时间区间上一致可微, 满足初值方程, 且唯一性给出 $e^{(t+s)A}=e^{tA}e^{sA}$. 以下在原坐标求出这个矩阵.
+
+\begin{theorem}[二维实传播公式]\label{thm:propagator}
+记迹、行列式和判别式为
+\[
+ \tau=\tr A=a+d,\qquad \Delta=|A|=ad-bc,\qquad D=\tau^2-4\Delta.
+\]
+令 $q=\tau/2$, $B=A-qI$, $k=D/4$. 则
+\begin{equation}\label{eq:4prop}
+ \boxed{e^{tA}\bm z_0=e^{qt}\bigl(C_k(t)\bm z_0+S_k(t)B\bm z_0\bigr).}
+\end{equation}
+这里的两个实函数按 $k$ 的符号选取,
+\[
+(C_k,S_k)=
+\begin{cases}
+(\cosh st,\sinh(st)/s), & k=s^2>0,\\
+(1,t), & k=0,\\
+(\cos wt,\sin(wt)/w), & k=-w^2<0,
+\end{cases}
+\]
+其中 $s,w>0$.
+\end{theorem}
+\begin{proof}
+由\term{Cayley--Hamilton 定理}{Cayley--Hamilton theorem}, 矩阵满足自身的特征方程. 代入 $A=B+(\tau/2)I$ 后, 特征方程化为
+\[
+ A^2-\tau A+\Delta I=0,\qquad B^2=A^2-\tau A+q^2I=(q^2-\Delta)I=k I .
+\]
+因此 $B^{2j}=k^j I$, $B^{2j+1}=k^jB$. 指数级数的偶、奇两组分别为
+\[
+ e^{tB}=
+ I\sum_{j\ge0}\frac{k^jt^{2j}}{(2j)!}
+ +B\sum_{j\ge0}\frac{k^jt^{2j+1}}{(2j+1)!}.
+\]
+对 $k$ 的三个符号求和, 再用 $qI$ 与 $B$ 交换即得式~\eqref{eq:4prop}.
+\end{proof}
+
+\subsection{面积伸缩与外力响应}
+齐次解算子同时描述一批初值的形变和外加速度的累积. 若 $M(t)=e^{tA}$ 的两列为 $u(t),v(t)$, 则有向面积满足
+\[
+ \frac{\dd}{\dd t}\det(u,v)
+ =\det(Au,v)+\det(u,Av)=\tau\det(u,v),\qquad
+ \det M(t)=e^{\tau t}.
+\]
+因此时间 $t$ 的流按 $e^{\tau t}$ 倍改变面积. 若 $\dot{\bm z}=A\bm z+g(t)$, 其中外力 $g$ 连续, 求 $e^{-tA}\bm z(t)$ 的导数再从 $t_0$ 积分, 得到
+\begin{equation}\label{eq:4forced}
+ \bm z(t)=e^{(t-t_0)A}\bm z(t_0)+\int_{t_0}^{t}e^{(t-s)A}g(s)\,\dd s .
+\end{equation}
+时刻 $s$ 的外力贡献按剩余时间 $t-s$ 传播至 $t$.
+
+\subsection{由特征方向构造实坐标系}\label{sec:4basis}
+换基的目标是让两条坐标轴上的运动尽可能简单. 若两列 $\bm v_1,\bm v_2$ 线性无关, 以它们为新基, 令
+\begin{equation}\label{eq:4basis}
+ P=[\bm v_1,\bm v_2],\qquad
+ \bm z=P\bm\xi,\qquad \bm\xi_0=P^{-1}\bm z_0,\qquad
+ \dot{\bm\xi}=\underbrace{P^{-1}AP}_{J}\bm\xi .
+\end{equation}
+因此 $AP=PJ$. 矩阵 $J$ 的第 $j$ 列正是 $A\bm v_j$ 在新基中的坐标. 若 $A\bm v_j=\lambda_j\bm v_j$, 则该列只有第 $j$ 个位置可能非零. 此外,
+\[
+ |\lambda I-J|=|P^{-1}(\lambda I-A)P|=|\lambda I-A|,
+ \qquad \bm z(t)=P e^{tJ}\bm\xi_0 .
+\]
+这就说明迹、行列式与判别式在换基下保持, 而轨道的斜率与旋向要结合基向量在原平面中的位置读取.
+
+\begin{enumerate}
+\item 对每个实特征值 $\lambda$, 选 $A-\lambda I$ 的非零行 $(m,n)$, 则 $(n,-m)^{\mathsf T}$ 张成核. 矩阵各行全为零时, 任意两条独立方向均可取为基.
+\item 两个相异实根对应的两列必独立. 此时 $J=\diag(\lambda_1,\lambda_2)$, 新坐标 $(u,v)$ 各自按指数演化. 原平面中两个系数还可由有向面积读出,
+\begin{equation}\label{eq:4cramer}
+ u_0=\frac{\det(\bm z_0,\bm v_2)}{\det(\bm v_1,\bm v_2)},\qquad
+ v_0=\frac{\det(\bm v_1,\bm z_0)}{\det(\bm v_1,\bm v_2)} .
+\end{equation}
+例如将 $\bm z_0=u_0\bm v_1+v_0\bm v_2$ 代入第一个分子, 第二项的两列平行, 恰好留下 $u_0\det(\bm v_1,\bm v_2)$.
+\item 对复根与只有一条特征直线的重根, 第二个实方向分别取自旋转后的向量与广义特征向量. 下面给出构造.
+\end{enumerate}
+
+\subsection{实特征线、椭圆与剪切}
+从式~\eqref{eq:4prop} 可以直接读出三类几何运动. 实际代入只需求 $\bm z_0$ 和 $(A-qI)\bm z_0$ 这两列. $e^{qt}$ 给出公共增长因子, 两个标量函数决定它们的相对权重. 当 $D>0$, 取 $\lambda_\pm=q\pm s$, \term{谱投影}{spectral projection}
+\[
+P_\pm=\tfrac12(I\pm B/s),\qquad
+e^{tA}=e^{\lambda_+t}P_++e^{\lambda_-t}P_- .
+\]
+由 $B^2=s^2 I$ 可验 $P_++P_-=I$, $P_+P_-=0$, $AP_\pm=\lambda_\pm P_\pm$. 因而两投影把初值分解到实际特征直线. 当 $D<0$, $(B/w)^2=-I$, 选取任一 $\bm v\ne0$ 和 $B\bm v/w$ 为基, $e^{-qt}e^{tA}$ 在此基中旋转 $wt$. 回到原坐标, 圆变为椭圆. 
+这两个方向线性无关, 因为 $B\bm v/w=\alpha\bm v$ 若有实数解 $\alpha$, 再作用一次 $B/w$ 就得到 $\alpha^2=-1$.
+
+若采用复特征向量, 取 $\lambda=q+iw$ ($w>0$), $v=u_1+i u_2$. 由 $Av=\lambda v$ 比较实部、虚部, 得
+\[
+ A u_1=q u_1-wu_2,\qquad A u_2=w u_1+q u_2 .
+\]
+于是 $e^{\lambda t}v$ 的实部和虚部分别是两个线性无关的实解,
+\begin{equation}\label{eq:4complexmodes}
+ e^{qt}(u_1\cos wt-u_2\sin wt),\qquad
+ e^{qt}(u_1\sin wt+u_2\cos wt).
+\end{equation}
+它们的实线性组合给出全部实初值解. $\det(u_1,u_2)$ 的符号记录了该基相对于原坐标的定向.
+
+取 $P=[u_1,-u_2]$, 便使标准坐标中的转动为逆时针. 初值、矩阵与解沿同一条坐标变换链传递,
+\[
+ \bm\xi_0=P^{-1}\bm z_0,\qquad
+ A_{\mathrm{new}}=P^{-1}AP=\begin{pmatrix}q&-w\\ w&q\end{pmatrix},
+ \qquad \bm z(t)=P\,e^{tA_{\mathrm{new}}}P^{-1}\bm z_0 .
+\]
+在新坐标中 $\|\bm\xi(t)\|^2=e^{2qt}\|\bm\xi_0\|^2$. 将其拉回原平面, 对称正定矩阵 $G=(P^{-1})^{\mathsf T}P^{-1}$ 给出 $\bm z(t)^{\mathsf T}G\bm z(t)=e^{2qt}\bm z_0^{\mathsf T}G\bm z_0$. $G$ 的两条正交特征方向是能级椭圆的主轴.
+
+当 $D=0$ 时, 写 $N=A-qI$, 则 $N^2=0$. $N=0$ 给出纯伸缩. 当 $N\ne0$ 时, 取 $v_2$ 使 $v_1=Nv_2\ne0$. 因 $Nv_1=0$, 向量 $(v_1,v_2)$ 组成二阶\term{Jordan 链}{Jordan chain}, $v_2$ 称为\term{广义特征向量}{generalized eigenvector}. 实际计算可从单位矩阵中选一列 $v_2$, 使 $N$ 对应的列非零. 记 $P=[v_1,v_2]$, 在此基中初值为 $(u_0,v_0)$ 时,
+\begin{equation}\label{eq:4jordanlaw}
+ P^{-1}AP=\begin{pmatrix}q&1\\0&q\end{pmatrix},\qquad
+ \binom{u(t)}{v(t)}=e^{qt}\binom{u_0+t v_0}{v_0}.
+\end{equation}
+这是因为 $\dot v=qv$, 而 $\frac{\dd}{\dd t}(e^{-qt}u)=e^{-qt}v=v_0$. 当 $q<0$ 且 $v_0\ne0$ 时, 两个坐标都趋于零, 且 $v(t)/u(t)=v_0/(u_0+t v_0)\to0$. 这给出唯一特征线上的切向入射. 当 $q=0$ 时, 整条 $v=0$ 由平衡点组成, $v_0\ne0$ 的点以速度 $v_0$ 沿水平方向漂移. 图~\ref{diag:4nodeforms} 比较相同矩阵维数下的三种重根情形.
+\input{diagrams/plane-nodeforms}
+
+\subsection{振动与耦合}
+一个二阶标量方程用位移和速度作坐标, 两个一阶耦合方程则常按同向与反向响应分解. 这两类模型各有可直接观测的量.
+\begin{example}[简谐振子与对称耦合模态]\label{exm:4osc}
+简谐振子 $m\ddot x+k_0x=0$ 的质量和刚度均为正. 写 $v=\dot x$, $\omega=\sqrt{k_0/m}$, 则 $A^2=-\omega^2I$. 式~\eqref{eq:4prop} 给出传播和守恒关系
+\[
+ \begin{aligned}
+ x(t)&=x_0\cos\omega t+\frac{v_0}{\omega}\sin\omega t,\\
+ v(t)&=-\omega x_0\sin\omega t+v_0\cos\omega t,\\
+ E(x,v)&=\tfrac12mv^2+\tfrac12 k_0x^2,\qquad
+ \dot E=mv(-\omega^2x)+k_0xv=0 .
+ \end{aligned}
+\]
+消去时间也能求出轨道. 沿运动有 $v\,\dd v=-\omega^2 x\,\dd x$, 故
+\[
+ \omega^2x^2+v^2=C,\qquad C=\omega^2x_0^2+v_0^2=\frac{2E}{m}.
+\]
+反过来, 当 $C>0$ 时, 写 $(\omega x_0,v_0)=\sqrt C(\cos\alpha,-\sin\alpha)$, 解只需将 $\alpha$ 换成 $\alpha+\omega t$. 因而每个正能级恰好是一条完整轨道.
+
+能量 $E=0$ 对应静止平衡, $E>0$ 对应顺时针运行的椭圆, 周期为 $2\pi/\omega$. 更一般地, $\dot x=py,\ \dot y=-qx$ ($p,q>0$) 保持 $qx^2+py^2$, 角频率为 $\sqrt{pq}$.
+
+图~\ref{diag:4oscphase} 将一个整周期的椭圆运动与两个时间分量对应起来.
+\input{diagrams/plane-oscillator}
+
+对称耦合矩阵 $\left(\begin{smallmatrix}a&b\\ b&a\end{smallmatrix}\right)$ 保持同向与反向两条直线. 取 $S=x+y,\ U=x-y$, 得
+\[
+ \dot S=(a+b)S,\quad \dot U=(a-b)U,\qquad
+ \binom{x(t)}{y(t)}
+ =\tfrac12 S_0 e^{(a+b)t}\binom{1}{1}+
+  \tfrac12 U_0 e^{(a-b)t}\binom{1}{-1}.
+\]
+两个指数的符号分别决定同向与反向模态的长期变化.
+在双人响应模型中, $x,y$ 可取为两人带符号的情感强度. 系数 $a$ 描述各自对当前状态的反馈, $b$ 描述对另一人状态的响应. 当 $a<0<b$ 时, 分歧模态 $U$ 总是衰减, 同向模态 $S$ 的指数 $a+b$ 决定三种结局. $a+b<0$ 时两人均回到零状态. $a+b=0$ 时各自趋于初始平均值 $S_0/2$, 整条 $x=y$ 为平衡直线. $a+b>0$ 时原点为鞍点, 互相抵消的初值 $S_0=0$ 仍沿稳定直线趋近原点.
+\end{example}
+
+\section{迹、行列式与原坐标相图}
+若 $\bm v\ne0$, 直线解 $e^{\lambda t}\bm v$ 代入方程得到 $A\bm v=\lambda\bm v$. 存在非零解的条件是
+\begin{equation}\label{eq:4characteristic}
+ \begin{vmatrix}\lambda-a&-b\\-c&\lambda-d\end{vmatrix}
+ =\lambda^2-\tau\lambda+\Delta=0,\qquad
+ \lambda_\pm=\frac{\tau\pm\sqrt D}{2}.
+\end{equation}
+两根的和等于 $\tau$, 积等于 $\Delta$, 差的平方等于 $D$. 绘制图~\ref{fig:spectrum} 的实根曲面时, 直接在 $(\Delta,\tau,\lambda)$ 空间用
+\[
+  \Delta=\lambda(\tau-\lambda)
+  =\frac{\tau^2}{4}-\left(\lambda-\frac{\tau}{2}\right)^2
+\]
+作图. 固定 $\tau$ 所得的截线是一条向 $\Delta$ 减小方向开口的抛物线. 顶点的投影沿 $\Delta=\tau^2/4$ 移动, 此处两根合为重根. 零高度处的交线投影为 $\Delta=0$. 当 $\Delta<0$, 两个高度分别位于零平面的两侧. 当 $\Delta>0$ 且 $D\ge0$, 两根同号, 符号由 $\tau$ 决定. 跨过 $D=0$ 后两实部合在 $\tau/2$, 虚部的绝对值为 $\sqrt{-D}/2$.
+\BookFig{spectrum}
+
+\subsection{从参数平面到特征方向}
+在参数平面先画 $\Delta=0$、$\tau=0$ 和重根抛物线, 再在各区域取一点确定类型. 图~\ref{diag:4map} 给出落笔顺序, 各区域的轨道性质列在图后.
+\input{diagrams/plane_new_map}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+系数条件 & 轨道的几何与时间方向\\ \midrule
+$\Delta<0$ & \term{鞍点}{saddle}. 两条特征直线对应负根的入支与正根的出支. 一般轨道以稳定特征线为负时间渐近线, 以不稳定特征线为正时间渐近线. \\
+$\Delta>0,\ D>0$ & \term{结点}{node}. $\tau<0$ 为汇, $\tau>0$ 为源. 在趋近原点的时间方向上, 一般轨道切于绝对值较小的特征值对应的特征线, 快特征线单独画出. \\
+$D<0,\ \tau\ne0$ & \term{焦点}{focus}或螺旋点 (spiral point). $\tau<0$ 向内, $\tau>0$ 向外. 正 $x$ 轴上 $\dot y=cx$, $c>0$ 逆时针, $c<0$ 顺时针. \\
+$\tau=0,\ \Delta>0$ & \term{中心}{center}. 每条非零轨道为闭椭圆, 周期 $2\pi/\sqrt{\Delta}$. \\
+$D=0,\ q\ne0$ & $B=0$ 是\term{星形结点}{star node}, 每条开射线为轨道. $B\ne0$ 是\term{退化结点}{improper node}, 唯一特征线为 $\ker B$, 一般轨道与之相切. 两类结点的时间方向都由 $q$ 决定. \\
+$\Delta=0,\ \tau\ne0$ & $\ker A$ 是一条平衡线. 另一特征方向上的位移按 $e^{\tau t}$ 缩放. 负迹时各点沿平行直线趋向该初值的零模投影. \\
+$\tau=\Delta=0$ & $A=0$ 时全平面静止. $A\ne0$ 时 $A^2=0$, 轨道 $\bm z_0+tA\bm z_0$ 沿与 $\ker A$ 平行的直线运动, 平衡线为 $\ker A$. \\ \bottomrule
+\end{tabularx}
+\end{center}
+复根情形下, 从一个轴上的箭头可以判定整幅图的旋向. 在 $\bm z=(x,y)^{\mathsf T}\ne0$ 处,
+\[
+ \dot\theta=\frac{x\dot y-y\dot x}{x^2+y^2}
+ =\frac{cx^2+(d-a)xy-by^2}{x^2+y^2}.
+\]
+分子为零等价于 $A\bm z$ 平行于 $\bm z$, 此时 $\bm z$ 是实特征向量. 因而当 $D<0$ 时, $\dot\theta$ 在去心平面处处同号, 其符号由 $(1,0)$ 处的值 $c$ 给出.
+
+\subsection{从速度场作出原坐标相图}\label{sec:4draw}
+先求平衡集 $\ker A$ 和谱类型, 标出实特征线. 再解 $ax+by=0$ 与 $cx+dy=0$. 在第一式成立的非平衡点速度竖直, 在第二式成立的非平衡点速度水平. 若矩阵某行全为零, 对应分量在全平面恒为零. 在每个剩余区域取一点, 用两个分量的符号确定象限方向. 线性场满足 $A(\rho\bm z)=\rho A\bm z$, 故同一条射线上的箭长与离原点的距离成正比, 中心对称的两点速度互为相反数.
+
+对实特征值, 先将 $\ker(A-\lambda I)$ 画在原坐标中, 再用 $A(u\bm v)=\lambda u\bm v$ 定向. 例如 $A=\operatorname{diag}(a,-1)$ 的通解是 $(x_0e^{at},y_0e^{-t})$. 当 $a<-1$ 时一般轨道入原点切于 $y$ 轴, $a=-1$ 时轨道沿射线, $-1<a<0$ 时一般轨道切于 $x$ 轴, $a=0$ 时竖直趋向 $(x_0,0)$, $a>0$ 时横出竖入. 具体形状由消去时间给出. 当 $y_0\ne0$ 时, $x|y|^a=x_0|y_0|^a$. 当 $x_0y_0a\ne0$ 时,
+\[
+ \frac{\dd y}{\dd x}=-\frac{y}{ax}
+ =-\frac{y_0}{ax_0}e^{-(1+a)t}.
+\]
+比较 $1+a$ 与零就能读出正、负时间端的切向. 坐标轴上的不变轨道单独画出.
+
+图~\ref{diag:4diagfamily} 取五个 $a$ 值, 轴上的流向和曲线均直接由 $(x_0e^{at},y_0e^{-t})$ 确定.
+\input{diagrams/plane-diagfamily}
+
+若两个实根相异且 $\lambda_1\ne0$, 沿 $u_0\ne0$ 的轨道有 $u/u_0=e^{\lambda_1t}>0$. 消去时间后再换回原坐标, 得
+\begin{equation}\label{eq:4realcurve}
+ v=v_0\left(\frac{u}{u_0}\right)^{\lambda_2/\lambda_1},
+ \qquad \bm z=u\bm v_1+v\bm v_2 .
+\end{equation}
+两系数的符号确定轨道所在的扇区. $u_0=0$ 的轨道沿第二特征线. 将 $A$ 换成 $-A$ 相当于将 $t$ 换成 $-t$, 全部几何曲线保留, 箭头反向.
+
+\begin{example}[一组斜基中的鞍点与结点]\label{exm:4oblique}
+取 $A=\left(\begin{smallmatrix}1&1\\4&-2\end{smallmatrix}\right)$, $\bm z_0=(2,-3)^{\mathsf T}$. 由 $\lambda^2+\lambda-6=0$ 得 $2,-3$. 第一行给 $y=(\lambda-1)x$, 所以
+\[
+ P=\begin{pmatrix}1&1\\1&-4\end{pmatrix},\qquad
+ P^{-1}=\tfrac15\begin{pmatrix}4&1\\1&-1\end{pmatrix},\qquad
+ P^{-1}\bm z_0=\binom11 .
+\]
+由式~\eqref{eq:4basis}, $\bm z(t)=e^{2t}(1,1)^{\mathsf T}+e^{-3t}(1,-4)^{\mathsf T}$. 在斜坐标中 $v=u^{-3/2}$, 轨道从远处沿稳定直线 $y=-4x$ 的方向进入, 再沿 $y=x$ 的方向离开. 初速度 $(-1,14)^{\mathsf T}$ 指向左上方.
+
+把 $A$ 换成 $A-3I$, 两个特征值随之变为 $-1,-6$, 特征方向保持. 同一初值的轨道变为 $v=u^6$, $0<u\le1$ 给出其正向部分. 当 $u\downarrow0$ 时 $v/u=u^5\to0$, 故入射切线是 $y=x$. 图~\ref{diag:4oblique} 在相同的原坐标中画出两种流向.
+\end{example}
+\input{diagrams/ch04-oblique}
+
+\subsection{从矩阵元素直接求椭圆}\label{sec:4quad}
+共轭复根情形还有一种构造能级的方法. 取状态与速度张成的有向面积
+\[
+ W(\bm z)=\det(\bm z,A\bm z)=cx^2+(d-a)xy-by^2.
+\]
+沿解有 $A\bm z(t)=e^{tA}A\bm z_0$, 故两列由同一个矩阵传播. 由面积伸缩公式,
+\begin{equation}\label{eq:4areaellipse}
+ W(\bm z(t))=e^{\tau t}W(\bm z_0),\qquad
+ Q(\bm z)=\operatorname{sgn}(c)\,W(\bm z)\quad(D<0).
+\end{equation}
+二次型 $W$ 的判别式 $(d-a)^2+4bc=D<0$, 它在去心平面处处与 $c$ 同号. 所以 $Q$ 正定. 设其对称矩阵的两个特征值是 $0<m\le M$, 则 $Q=h$ 的半轴沿对应的单位特征向量, 长度分别为 $\sqrt{h/m},\sqrt{h/M}$. 每经过 $2\pi/w$ 轨道回到同一射线, 与原点的距离乘以 $e^{2\pi q/w}$. 取 $\tau=0$ 就得到闭合的能量椭圆. 习题~\ref{ex:4ivp} 可同时用初速度、椭圆和转一周的缩放倍数确定曲线形状.
+
+\Needspace{10\baselineskip}
+\subsection{有界性、衰减与吸引}
+对线性方程, 稳定性控制所有初始扰动的最大放大倍数, 吸引性控制无限时间的极限. 二者都能逐块判断.
+\begin{proposition}[线性流的稳定性]\label{prop:4stable}
+任意有限维常系数线性系统的零解满足定义~\ref{def:stability} 的 Lyapunov 稳定性, 当且仅当所有特征值实部非正, 且每个实部为零的特征值均为\term{半单}{semisimple}, 即其几何重数等于代数重数. 零解渐近稳定当且仅当所有特征值实部严格为负, 此时吸引域为全空间.
+\end{proposition}
+\begin{proof}
+先设零解稳定. 在定义~\ref{def:stability} 中取 $\varepsilon=1$ 得 $\delta$. 对每个单位向量 $u$ 代入初值 $(\delta/2)u$, 由齐次性得
+\[
+ \sup_{t\ge0}\|e^{tA}\|\le 2/\delta .
+\]
+反过来, 若左端为 $M<\infty$, 则 $\delta=\varepsilon/M$ 可用. 同理, 邻域内初值都趋于零时, 将任一初值缩放进邻域再还原, 得全局收敛.
+
+一个 $m$ 阶 Jordan 块产生 $e^{\lambda t}$ 乘以次数至多 $m-1$ 的多项式矩阵, 最高次系数非零. 逐块有界的条件正是所述谱条件. 逐块衰减至零则等价于所有 $\operatorname{Re}\lambda<0$. 线性变换的有限维范数等价性将结果带回原坐标.
+\end{proof}
+平移平衡 $p\in\ker A$ 后 $\bm u=\bm z-p$ 仍满足 $\dot{\bm u}=A\bm u$. 因而 $\Delta=0$ 时的每个平衡点也适用命题~\ref{prop:4stable}. 在线性中心附近, 传播算子一致有界, 每个正能级各自闭合. 圆周上还可出现全局吸引且 Lyapunov 不稳定的平衡. 对 $\dot\theta=1-\cos\theta$, 在 $0<\theta<2\pi$ 上 $\frac{\dd}{\dd t}\cot(\theta/2)=-1$. 每个非平衡初值最终趋于 $2\pi\equiv0$, 从 $0$ 右侧任意近处出发却会经过 $\pi$.
+
+\begin{example}[稳定系统的暂态放大]\label{exm:4transient}
+取 $A=\left(\begin{smallmatrix}-1&M\\0&-1\end{smallmatrix}\right)$, $M>2$. 由式~\eqref{eq:4jordanlaw} 的剪切关系, 从 $(0,1)$ 出发有
+\[
+ \bm z(t)=e^{-t}(Mt,1)^{\mathsf T},\qquad
+ \|\bm z(1)\|=e^{-1}\sqrt{1+M^2}.
+\]
+两根始终为 $-1$. 一单位时间后的长度随 $M$ 增大而趋于无穷. 对固定的 $M$, 式~\eqref{eq:4prop} 给出统一上界
+\[
+ \|e^{tA}\|\le (1+Mt)e^{-t}\le 1+M/e,\qquad t\ge0.
+\]
+取 $\delta=\varepsilon/(1+M/e)$ 就同时控制了放大阶段和随后的衰减阶段. 对任意实矩阵, 欧氏长度处处单调不增的充要条件是对称部分 $(A+A^{\mathsf T})/2$ 半负定, 因为 $\dd\|\bm z\|^2/\dd t=\bm z^{\mathsf T}(A+A^{\mathsf T})\bm z$, 且初值可任取. 例如取 $\bm z_0=(1,1)^{\mathsf T}/\sqrt2$, 在本例中有 $\left.\frac{\dd}{\dd t}\|\bm z(t)\|^2\right|_{t=0}=M-2>0$.
+\end{example}
+
+若要找出给定时刻放大最多的单位初值, 记 $M_t=e^{tA}$. 对称矩阵 $M_t^{\mathsf T}M_t$ 的最大特征值及相应单位特征向量分别给出最大长度平方与初始方向. 对例~\ref{exm:4transient}, 令 $a=Mt\ge0$, 则
+\[
+ e^{2t}M_t^{\mathsf T}M_t=\begin{pmatrix}1&a\\a&1+a^2\end{pmatrix},
+ \qquad
+ \max_{\|\bm z_0\|=1}\|M_t\bm z_0\|
+ =e^{-t}\frac{\sqrt{4+a^2}+a}{2}.
+\]
+右端对数的导数为 $-1+M/\sqrt{4+M^2t^2}$. 由 $M>2$ 得到最大放大时刻 $t_*=\sqrt{1-4/M^2}$. 当初始方向在单位圆上均匀分布, 两个坐标平方的平均值均为 $1/2$, 乘积平均为零, 所以平均平方长度为 $e^{-2t}(1+a^2/2)$.
+
+\subsection{从衰减构造二次型}\label{sec:4lyap}
+例~\ref{exm:4transient} 中某些初值的欧氏长度先增后减. 对实部全负的谱, 可将未来的总平方长度作为当前的能量,
+\begin{equation}\label{eq:4lyap}
+ V(\bm z)=\int_0^\infty\|e^{sA}\bm z\|^2\,\dd s=\bm z^{\mathsf T}G\bm z,
+ \qquad G=\int_0^\infty e^{sA^{\mathsf T}}e^{sA}\,\dd s .
+\end{equation}
+由命题~\ref{prop:4stable} 证明中的指数多项式展开, 积分收敛. 非零初值在 $s=0$ 附近的积分为正, 所以 $G$ 正定. 将下限平移至 $t$ 再求导得
+\[
+ \frac{\dd}{\dd t}V(e^{tA}\bm z)=-\|e^{tA}\bm z\|^2,\qquad
+ \boxed{A^{\mathsf T}G+GA=-I}.
+\]
+最后一个等式称为\term{Lyapunov 方程}{Lyapunov equation}. 取 $G=\left(\begin{smallmatrix}u&v\\v&w\end{smallmatrix}\right)$, 对例~\ref{exm:4transient} 只需逐项解
+\[
+ -2u=-1,\quad Mu-2v=0,\quad 2Mv-2w=-1,
+ \qquad G=\frac14\begin{pmatrix}2&M\\M&2+M^2\end{pmatrix}.
+\]
+其行列式为 $(4+M^2)/16>0$. 每个非零点都向椭圆 $V=\text{常数}$ 的内侧穿过. 反过来, 若求得正定解, 则 $\dot V=-\|\bm z\|^2\le -V/\lambda_{\max}(G)$, 直接得到指数衰减.
+
+图~\ref{fig:4growth} 取 $M=4$, $\bm z_0=(1,1)^{\mathsf T}/\sqrt2$. 代入式~\eqref{eq:4jordanlaw} 与式~\eqref{eq:4lyap}, 写 $a=1+4t$, 得
+\[
+ \bm z(t)=\frac{e^{-t}}{\sqrt2}\binom{a}{1},\qquad
+ \|\bm z(t)\|^2=\frac{a^2+1}{2}e^{-2t},\qquad
+ V(\bm z(t))=\frac{(a+2)^2+5}{4}e^{-2t}.
+\]
+长度取极大值时 $4a=a^2+1$, 由 $a\ge1$ 得 $a=2+\sqrt3$. 这个初值在 $t=(1+\sqrt3)/4$ 时离原点最远, 而上文的 $t_*$ 是在所有单位初值中一同优化所得.
+\input{diagrams/ch04-growth}
+
+\section{三类矩阵与初值演化}
+谱判据用于初值问题时, 平衡集, 轨道方向与给定点的吸引性可依次从矩阵的核, 特征空间和指数衰减率读取. 下面的三个矩阵把这三步放在同一组原坐标中.
+\begin{example}[一条平衡线、一个焦点与一个重根]\label{exm:4three}
+对 $\dot{\bm z}=A\bm z$ 求全部平衡, 判定每一点的类型、Lyapunov 稳定性与吸引性. 依次取
+\[
+ A_1=\begin{pmatrix}-1&2\\2&-4\end{pmatrix},\qquad
+ A_2=\begin{pmatrix}-8&5\\-5&0\end{pmatrix},\qquad
+ A_3=\begin{pmatrix}0&1\\-1&2\end{pmatrix}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item
+$A_1$ 的 $(\tau,\Delta,D)=(-5,0,25)$, 正交特征向量 $v=(2,1)^{\mathsf T},\ w=(1,-2)^{\mathsf T}$ 分别对应 $0,-5$. 平衡集为 $\ker A_1=\R v$, 即直线 $x=2y$. 分解初值得
+\[
+ \bm z_0=\alpha v+\beta w
+ \quad\Longrightarrow\quad
+ \bm z(t)=\alpha v+e^{-5t}\beta w\longrightarrow \alpha v .
+\]
+由式~\eqref{eq:4cramer} 得 $\alpha=(2x_0+y_0)/5,\ \beta=(x_0-2y_0)/5$. 图~\ref{fig:linear} 中每条轨道沿与平衡线垂直的方向趋于其投影. 左图的橙色轨道从 $(-1.4,0.9)$ 出发, 右图的橙、蓝两线分别给出 $x(t),y(t)$, 极限为 $(-0.76,-0.38)$. 对线上任一点 $p$, 正交性给 $\|\bm z(t)-p\|\le\|\bm z_0-p\|$, 取 $\delta=\varepsilon$ 即证 Lyapunov 稳定. 恰在 $p+\mathbb Rw$ 上的初值趋向 $p$, 故 $p$ 的吸引域是这条内部为空的直线 (定义~\ref{def:basin}). 因此线上每一点都仅具 Lyapunov 稳定性.
+\BookFig{linear}
+\FloatBarrier
+
+\item
+$A_2$ 的 $(\tau,\Delta,D)=(-8,25,-36)$, 唯一平衡为原点, 两根 $-4\pm3i$ 给出稳定焦点. 对 $-4+3i$ 取特征向量 $(5,4+3i)^{\mathsf T}$. 按式~\eqref{eq:4complexmodes} 取实部与负虚部为基, 则
+\[
+ P=\begin{pmatrix}5&0\\4&-3\end{pmatrix},\qquad
+ P^{-1}\bm z=\tfrac1{15}\binom{3x}{4x-5y},\qquad
+ P^{-1}A_2P=\begin{pmatrix}-4&-3\\3&-4\end{pmatrix}.
+\]
+因 $c=-5$, 式~\eqref{eq:4areaellipse} 给出
+\[
+ Q=-W=5x^2-8xy+5y^2=45\|P^{-1}\bm z\|^2
+ =\tfrac12(x+y)^2+\tfrac92(x-y)^2.
+\]
+两条主轴分别沿 $y=x$ 与 $y=-x$, 因而
+\[
+ \dot Q=-8Q,\qquad Q(\bm z(t))=e^{-8t}Q(\bm z_0),\qquad
+ \|\bm z\|^2\le Q(\bm z)\le9\|\bm z\|^2.
+\]
+从而 $Q=2$ 的椭圆在时刻 $t$ 变为 $Q=2e^{-8t}$ 的椭圆, 并有 $\|\bm z(t)\|\le3e^{-4t}\|\bm z_0\|$. 取 $\delta=\varepsilon/3$ 即得 Lyapunov 稳定性, 令 $t\to\infty$ 得所有初值都趋于原点, 故原点全局渐近稳定. 正 $x$ 轴上 $\dot y=-5x<0$ 给出顺时针旋向. 在 $x=0$ 上速度水平, 在 $5y=8x$ 上速度竖直.
+
+\item
+$A_3$ 的 $(\tau,\Delta,D)=(2,1,0)$, 唯一平衡为原点, 重根为 $1$. $N=A_3-I$ 的核由 $(1,1)^{\mathsf T}$ 张成. 取第二分量比第一分量大 $1$ 的广义特征向量构造 Jordan 链,
+\[
+ N=A_3-I=\begin{pmatrix}-1&1\\-1&1\end{pmatrix},\quad
+ v_2=\binom12,\quad v_1=Nv_2=\binom11,\quad Nv_1=0 .
+\]
+故 $y=x$ 是唯一特征直线. 由式~\eqref{eq:4jordanlaw} 得
+\[
+ \bm z(t)=e^t[(\alpha+t\beta)v_1+\beta v_2],\qquad
+ \alpha=2x_0-y_0,\quad\beta=y_0-x_0 .
+\]
+为画出弯曲轨道, 令 $d=y-x$, 则 $\dot d=d,\ \dot x=x+d$. 特征直线上的箭头向外. 在任一侧 $d\ne0$,
+\[
+ \frac{\dd}{\dd t}\frac{x}{d}
+ =1=\frac{\dd}{\dd t}\log|d|
+ \quad\Longrightarrow\quad
+ x=d(\log|d|+C),\qquad y=x+d .
+\]
+轨道在正时间沿 $|d|$ 增加的方向行进. 在负时间趋于原点时, $d/x\to0$, 因此弯曲轨道也切于 $y=x$. 经过 $(0,1)$ 的轨道取 $C=0$, 初速度为 $(1,2)$. 原点是退化源结点, 它的吸引域为单点集 $\{0\}$. 直线 $y=x$ 上任意小的非零扰动都按 $e^t$ 增长, 故原点也失去 Lyapunov 稳定性. 图~\ref{diag:4focusnode} 标出两种原坐标轨道的方向.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1.44cm,y=1.44cm,font=\small]
+\begin{scope}
+ \draw[gray,->] (-1.58,0)--(1.65,0) node[right] {$x$}; \draw[gray,->] (0,-1.5)--(0,1.6) node[above] {$y$};
+ \begin{scope}\clip(-1.47,-1.45) rectangle (1.47,1.45);
+ \draw[orange!80!black,dashed,domain=0:360,samples=120,variable=\u] plot ({cos(\u)+sin(\u)/3},{cos(\u)-sin(\u)/3});
+ \foreach \m in {-1,1}{
+ \draw[teal,thick,domain=-.12:1.8,samples=100,variable=\u] plot ({\m*exp(-4*\u)*(cos(deg(3*\u))-4*sin(deg(3*\u))/3)},{-\m*5*exp(-4*\u)*sin(deg(3*\u))/3});
+ \foreach \a/\b in {.02/.045,.31/.34}{\draw[teal,thick,->] ({\m*exp(-4*\a)*(cos(deg(3*\a))-4*sin(deg(3*\a))/3)},{-\m*5*exp(-4*\a)*sin(deg(3*\a))/3})--({\m*exp(-4*\b)*(cos(deg(3*\b))-4*sin(deg(3*\b))/3)},{-\m*5*exp(-4*\b)*sin(deg(3*\b))/3});}
+ \fill (\m,0) circle (1pt);}
+ \end{scope}\fill (0,0) circle (1.2pt);
+ \node at (0,-1.74) {稳定焦点};
+\end{scope}
+\begin{scope}[xshift=7cm]
+ \draw[gray,->] (-1.58,0)--(1.65,0) node[right] {$x$}; \draw[gray,->] (0,-1.5)--(0,1.6) node[above] {$y$};
+ \begin{scope}\clip(-1.47,-1.45) rectangle (1.47,1.45);
+ \draw[orange!80!black,dashed] (-1.45,-1.45)--(1.45,1.45);
+ \foreach \m in {-1,1}{
+ \draw[orange!80!black,thick,->] ({.81*\m},{.81*\m})--({1.04*\m},{1.04*\m});
+ \draw[teal,thick,domain=-7:.42,samples=115,variable=\u] plot ({\m*exp(\u)*\u},{\m*exp(\u)*(1+\u)});
+ \foreach \a/\b in {-1.9/-1.73,-.28/-.21}{\draw[teal,thick,->] ({\m*exp(\a)*\a},{\m*exp(\a)*(1+\a)})--({\m*exp(\b)*\b},{\m*exp(\b)*(1+\b)});}
+ \fill (0,\m) circle (1pt);}
+ \end{scope}\fill (0,0) circle (1.2pt);
+ \node at (0,-1.74) {退化源结点};
+\end{scope}
+\end{tikzpicture}
+\caption{例~\ref{exm:4three} 中 $A_2$ 与 $A_3$ 的原坐标轨道. 左图实线经过 $(\pm1,0)$, 虚线为能级 $Q=2$. 右图实线经过 $(0,\pm1)$, 虚线为唯一特征直线 $y=x$. 箭头沿时间增加方向.}\label{diag:4focusnode}
+\end{figure}
+\Needspace{4\baselineskip}
+\begin{example}[串联电路的四种阻尼]\label{exm:4rlc}
+设电感 $L>0$, 电容 $C>0$, 电阻 $R\ge0$. 把电流及其变化率写成 $(I,v)=(I,\dot I)$, 则
+\[
+ L\ddot I+R\dot I+\frac{I}{C}=0
+ \quad\Longleftrightarrow\quad
+ \binom{\dot I}{\dot v}=
+ \begin{pmatrix}0&1\\-1/(LC)&-R/L\end{pmatrix}\binom{I}{v}.
+\]
+原点是唯一平衡. 导数矩阵的迹 $-R/L$ 和行列式 $1/(LC)$ 给出
+\begin{equation}\label{eq:4rlcroots}
+ \lambda_\pm=\frac{-R\pm\sqrt{R^2-4L/C}}{2L},\qquad
+ R_*=2\sqrt{\frac LC}.
+\end{equation}
+\begin{enumerate}
+\item $R=0$ 时两根为纯虚数. 无阻系统的能级是闭椭圆, 在正 $I$ 轴上速度向下.
+\item $0<R<R_*$ 时两根为负实部共轭根. 电流与变化率在顺时针旋转中衰减.
+\item $R=R_*$ 时只有一条特征直线 $v=-RI/(2L)$. 矩阵的右上元为 $1$, 从而重根的特征空间是一维. 弯曲轨道沿此直线入射临界阻尼结点.
+\item $R>R_*$ 时出现两条特征直线 $v=\lambda_\pm I$. 一般轨道沿较慢的 $\lambda_+$ 特征方向入射过阻尼结点.
+\end{enumerate}
+因而 $R>0$ 时两根的实部均为负, 由命题~\ref{prop:4stable} 知原点全局渐近稳定. $R=0$ 时各正能级自身闭合, 原点 Lyapunov 稳定, 吸引域为单点集 $\{0\}$. 在四种情形中都可用同一个二次型检查时间方向,
+\[
+ \frac{\dd}{\dd t}\!\left(v^2+\frac{I^2}{LC}\right)
+ =2v\!\left(-\frac{I}{LC}-\frac{R}{L}v\right)+\frac{2Iv}{LC}
+ =-\frac{2R}{L}v^2 .
+\]
+图~\ref{diag:4rlcmodes} 取 $L=C=1$. 每幅图从同一点出发, 可直接读出闭合、旋入以及两种沿特征线入射的差别.
+\end{example}
+\input{diagrams/plane-rlc}
+
+\FloatBarrier\Needspace{13\baselineskip}
+\section{习题}
+以下问题分别从初值, 几何不变量和稳定性决定整个相图.
+\begin{exercise}\label{ex:4ivp}
+对两个系统 $\dot{\bm z}=A\bm z$ 分别求特征值, 特征方向, 实通解及初值 $(3,4)^{\mathsf T}$ 的解. 在原坐标画出轨道, 标出旋向或进出方向.
+\[
+A=\begin{pmatrix}1&-3\\6&-5\end{pmatrix},\qquad
+A=\begin{pmatrix}-11&-7\\14&10\end{pmatrix}.
+\]
+\end{exercise}
+
+图~\ref{fig:linearapps} 将习题~\ref{ex:4ivp} 的同一初值放在两个原坐标平面中. 从速度的象限方向定位第一段轨道, 再按式~\eqref{eq:4realcurve} 或式~\eqref{eq:4areaellipse} 确定其余部分.
+\BookFig{linearapps}
+
+\begin{exercise}\label{ex:4decay}
+对以下两个系统分别求出全部平衡,
+\[
+ \text{(i)}\quad \dot x=-x+y,\quad\dot y=x-y,\qquad
+ \text{(ii)}\quad\dot x=-x+y,\quad\dot y=-x-y.
+\]
+ 按原坐标给出向量场的方向, 长度与代表轨道. 对每个平衡, 用距离估计判断 Lyapunov 稳定性, 用轨道极限求吸引域, 进而判定渐近稳定性.
+\end{exercise}

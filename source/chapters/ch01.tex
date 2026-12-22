@@ -1,0 +1,257 @@
+% edition1213
+\chapter{前置知识}\label{ch:01}
+从一张照片能读出摆角, 加上瞬时角速度就能辨认摆的运动方向. 把确定下一刻运动所需的量选作坐标, 就能在相应空间中画出轨线. 本章从状态的选取出发, 建立四种几何工具. 距离和紧性用于追踪长期归宿, 商空间用于处理角度, 水平集用于找出运动约束, 体积伸缩用于度量一束邻近轨线的变形.
+
+\section{距离、紧性与集合的极限}\label{sec:metric}
+研究一条轨线最终靠近哪个集合, 首先要选定记录状态的坐标, 再量出状态之间的距离.
+\subsection{状态、观测与相空间}\label{sec:ch01state}
+在确定性模型中, 从指定时刻起, 给定\term{状态}{state}和此后的外界输入即可确定演化. 各个允许状态组成\term{相空间}{phase space}. 记状态为 $z$, 一项\term{观测量}{observable}是状态的函数 $h(z)$. 例如, 对自由摆, $z=(\theta,v)$ 记录角度和角速度, 摆长为 $\ell$ 时, 水平位移是 $h(z)=\ell\sin\theta$. 在最低点经过的两个状态 $(0,v_0),(0,-v_0)$ 的观测值都为零, 相应的位移变化率分别为 $\ell v_0$ 和 $-\ell v_0$. 记这两个状态为 $p_+,p_-$, 其中 $v_0>0$.
+
+连续时间的演化可用\term{向量场}{vector field} $\dot z=F(z)$ 描述, 点表示时间导数. 它在每点给出速度. 离散时间的演化可用\term{迭代映射}{iterated map} $z_{n+1}=P(z_n)$ 描述, 每次指定下一步的状态. 同一运动按等时间隔采样就得到第二种描述, 见定义~\ref{def:flow} 后的圆周例子.
+
+\begin{example}[维数与叠加]\label{eg:ch01order}
+从标量方程 $q^{(n)}=G(q,\dot q,\ldots,q^{(n-1)})$ 出发, 逐次设置 $z_j=q^{(j-1)}$, 得到一阶系统
+\[
+ \dot z_j=z_{j+1}\quad(1\le j<n),\qquad \dot z_n=G(z_1,\ldots,z_n).
+\]
+这些坐标能独立取初值时, 相空间维数是 $n$. 例如种群的指数增长 $\dot q=rq$ 只用一个坐标. 自由摆取两个坐标, 满足 $\dot\theta=v,\ \dot v=-(g/\ell)\sin\theta$. 周期外力若为 $F_0\cos(\Omega t)$, 再添相位 $\phi$ 和方程 $\dot\phi=\Omega$, 就得到三维的描述. 对热方程 $u_t=u_{xx}$, 某时刻的状态是整条温度分布 $x\mapsto u(x,t)$, 它属于函数空间.
+
+在向量空间中, 若 $F(az+bw)=aF(z)+bF(w)$, 则任意两解 $z(t),w(t)$ 的线性组合满足
+\[
+ \frac{\dd}{\dd t}(az+bw)=aF(z)+bF(w)=F(az+bw).
+\]
+这给出\term{叠加原理}{superposition principle}. 摆的回复项含有 $\sin\theta$, 两个角相加时出现 $\sin\theta_1\cos\theta_2+\cos\theta_1\sin\theta_2$. 在小角度下 $\sin\theta=\theta+O(\theta^3)$, 取线性项便回到服从叠加原理的振子. 第~\ref{ch:02} 章将把状态选择同初值解的存在和唯一性联系起来.
+\end{example}
+
+图~\ref{fig:ch01-state} 把摆球的运动与状态平面相对照. 取 $g/\ell=1$, 方程给出
+\[
+ \frac{\dd}{\dd t}\left(\frac{v^2}{2}+1-\cos\theta\right)
+ =v(-\sin\theta)+\sin\theta\,v=0 .
+\]
+从 $p_+=(0,1)$ 出发, 括号内的量保持为 $1/2$. 转向时 $v=0$, 故 $\cos\theta=1/2$, 两个转向角为 $\pm\pi/3$. 在图示闭线上速度向量处处非零, 其模有正下界, 所以一周所需时间有限. 首次返回最低点时速度为负, 状态正是 $p_-=(0,-1)$.
+\input{diagrams/ch01-state}
+
+\subsection{从点到集合}
+单次测量可以给出两个位置的偏差. 若以整条轨道作参照, 就取观测点到轨道上各点距离的下确界.
+\begin{definition}\label{def:metric-early}
+设 $X$ 为非空集合. 函数 $d:X\times X\to[0,\infty)$ 若对任意 $x,y,z\in X$ 满足
+\[
+ d(x,y)=0\Longleftrightarrow x=y,\qquad
+ d(x,y)=d(y,x),\qquad d(x,z)\le d(x,y)+d(y,z),
+\]
+就称为 $X$ 上的\term{度量}{metric}, $(X,d)$ 称为\term{度量空间}{metric space}.
+\end{definition}
+在 $\R^n$ 中常用 $d(x,y)=\|x-y\|_2$, 其中 $\|v\|_2=(\sum_{i=1}^n v_i^2)^{1/2}$ 是\term{欧氏范数}{Euclidean norm}. 在一般度量空间中, 半径为 $\varepsilon>0$ 的开球 $B_\varepsilon(x)=\{y:d(x,y)<\varepsilon\}$ 描述允许的偏差. 若一个集合的每个点都带有整个落在集合中的开球, 就称它为开集. 点 $x$ 属于 $U$ 的闭包 $\overline U$ 当且仅当每个 $B_\varepsilon(x)$ 都与 $U$ 相交. 含有自身全部极限点的集合称为闭集, 即 $K=\overline K$. 集合 $U$ 中能作为内含开球球心的点组成其内部 $\operatorname{int}U$, 边界为 $\partial U=\overline U\setminus\operatorname{int}U$.
+
+点 $z$ 到非空集合 $K\subset X$ 的\term{点集距离}{distance to a set}为
+\begin{equation}\label{eq:distset}
+ d(z,K)=\inf_{p\in K}d(z,p).
+\end{equation}
+由 $d(z,p)\le d(z,w)+d(w,p)$, 对 $p\in K$ 取下确界, 再交换 $z,w$, 得
+\[
+ |d(z,K)-d(w,K)|\le d(z,w).
+\]
+因而点集距离随观测点连续变化. 对闭集 $K$, 有 $d(z,K)=0\Longleftrightarrow z\in K$. 例如在欧氏平面, 到单位圆的距离为 $\big|\|z\|_2-1\big|$. 事实上, 对任意单位向量 $p$, 反三角不等式给出
+\[
+ \|z-p\|_2\ge\big|\|z\|_2-\|p\|_2\big|=\big|\|z\|_2-1\big|.
+\]
+对 $z\ne0$ 取 $p=z/\|z\|_2$ 达到等号, 对 $z=0$ 则每个 $p$ 都达到等号. 该式把整周的角位置消去, 保留半径偏差.
+
+\subsection{紧性与尾段闭包}
+一条有界的平面轨线可以一直转动. 要找出它反复靠近的点, 可以让观测时刻趋向无穷, 从观测序列中选出收敛子序列.
+
+\begin{definition}\label{def:compact-set}
+度量空间的子集 $K$ 称为\term{紧集}{compact set}, 若 $K$ 中每一序列均有收敛到 $K$ 中某点的子序列.
+\end{definition}
+在 $\R^n$ 中, 这一条件等价于 $K$ 有界且闭. 一方面, 有界序列由 Bolzano--Weierstrass 定理有收敛子序列, 闭性保证极限属于 $K$. 另一方面, 紧集内每个收敛序列的极限都属于该集, 因为子序列极限仍是原极限. 若 $K$ 无界, 可选 $z_j\in K$ 使 $\|z_j\|_2>j$, 这与抽列性质矛盾.
+
+对非空紧集上的连续实函数 $h$, 在 $K$ 内选点使函数值沿序列趋向上确界 (允许 $+\infty$). 抽取子序列使自变量趋向 $p\in K$, 连续性就给出 $\sup_K h=h(p)$. 对 $-h$ 重复即可得到最小值.
+在式~\eqref{eq:distset} 中, 若 $K$ 紧, 可取一列逼近下确界的点, 再抽取收敛子序列. 极限点就给出一个最近点. 同样的抽列方法适用于不断收窄的集合.
+\begin{lemma}[\term{递降紧集定理}{nested compact sets theorem}]\label{lem:nestedcompact}
+设非空紧集 $K_1\supset K_2\supset\cdots$, 则 $K_\infty=\bigcap_{j=1}^\infty K_j$ 非空且紧. 对包含 $K_\infty$ 的任意开集 $U$, 存在 $N$ 使 $K_N\subset U$.
+\end{lemma}
+\begin{proof}
+逐个取 $z_j\in K_j$. 由 $K_1$ 的紧性抽取收敛子序列, 其极限属于每个闭集 $K_m$, 因为下标至少为 $m$ 时各项都在 $K_m$ 内. 交集是 $K_1$ 的闭子集, 因而紧. 若每个 $K_j$ 都有点 $w_j$ 落在 $X\setminus U$ 中, 同一抽列论证给出一个极限 $w\in K_\infty$. 由 $X\setminus U$ 闭, 同时有 $w\in X\setminus U$, 与 $K_\infty\subset U$ 矛盾. 故所求的 $N$ 存在.
+\end{proof}
+设 $K$ 为紧集. 对连续曲线 $\gamma:[0,\infty)\to K$, 尾段闭包 $\overline{\gamma([n,\infty))}$ 构成递降紧集. 其交集恰由所有 $\gamma(t_j)$ 在 $t_j\to\infty$ 时的子序列极限组成. 从交集中任取 $p$, 对每个 $j$ 可选 $t_j\ge j$ 使 $d(\gamma(t_j),p)<1/j$. 反向包含由每个尾段闭包的闭性给出. 记此交集为 $L$. 对任意 $\varepsilon>0$, 取开集 $U=\{z:d(z,L)<\varepsilon\}$. 引理~\ref{lem:nestedcompact} 的后半句保证某个完整尾段都落在 $U$ 中. 于是
+\[
+  L=\bigcap_{n\ge1}\overline{\gamma([n,\infty))}
+  \quad\Longrightarrow\quad
+  \lim_{t\to\infty}d(\gamma(t),L)=0 .
+\]
+这个构造把无限时间演化转为紧集交, 定理~\ref{thm:pb} 将用这类极限集刻画平面闭轨.
+
+\begin{example}[一条轨道的全部极限点]\label{eg:tail-spiral}
+在极坐标中取 $\dot r=-b(r-1)$, $\dot\theta=1$, $r(0)=1+a$, $\theta(0)=0$, $a,b>0$. 写 $\mathbb S^1$ 为单位圆, 则
+\[
+ z(t)=(1+ae^{-bt})(\cos t,\sin t),\qquad d(z(t),\mathbb S^1)=ae^{-bt}.
+\]
+任意收敛子序列 $z(t_j)$ 在 $t_j\to\infty$ 时的极限都在圆上. 反过来, 给定 $\alpha\in[0,2\pi)$, 取 $t_j=2\pi j+\alpha$, 即有 $z(t_j)\to(\cos\alpha,\sin\alpha)$. 故这条轨道的全部正向极限点组成整个圆, 记作 $\omega(z(0))=\mathbb S^1$. 图~\ref{fig:early-sets} 左侧给出各方向上的逼近, 右侧给出尾段与圆的距离.
+\end{example}
+\input{diagrams/early-sets}
+
+\section{商空间、角度与提升}\label{sec:quotient}
+角度加一整圈表示同一位置, 因而周期模型的状态空间由一条等价关系确定. 设 $L>0$, 对 $x,y\in\mathbb R$ 令 $x\sim y$ 当且仅当 $x-y\in L\mathbb Z$. 单个等价类为 $[x]=\{x+kL:k\in\Z\}$. 全体等价类构成\term{商空间}{quotient space} $\mathbb R/L\mathbb Z$. 自然投影 $\pi_L(x)=[x]$ 把直线卷成周长 $L$ 的圆. 当 $L=2\pi$ 时, $[x]\mapsto(\cos x,\sin x)$ 将这个商空间与单位圆一一对应, 圆上的距离可写为
+\begin{equation}\label{eq:circlemetric}
+ d_L([x],[y])=\min_{k\in\mathbb Z}|x-y+kL|.
+\end{equation}
+当 $|k|\to\infty$ 时, 候选距离趋于无穷, 故最小值可取到. 计算时取最接近 $(y-x)/L$ 的整数 $k$, 最短距离至多为 $L/2$. 代表元的更换使候选整数重新编号, 距离为零恰表示两点同类. 交换两点只把 $k$ 换为 $-k$. 对三个角 $[x],[y],[z]$, 若 $k,\ell$ 分别使前后两段距离最小, 则 $k+\ell$ 给出从 $[x]$ 到 $[z]$ 的一个候选位移. 对这个位移使用实线上的三角不等式即得 $d_L$ 的三角不等式. 例如 $L=2\pi$, $0<\eta<\pi/2$ 时两点 $[\pi-\eta]$ 与 $[-\pi+\eta]$ 相距 $2\eta$.
+
+\begin{proposition}[\term{路径提升}{path lifting}]\label{prop:lift}
+设 $I$ 为区间, $\gamma:I\to\mathbb R/L\mathbb Z$ 连续. 指定 $t_0\in I$ 及 $\pi_L(\theta_0)=\gamma(t_0)$, 则存在唯一连续的\term{提升}{lift} $\widetilde\gamma:I\to\mathbb R$, 满足 $\widetilde\gamma(t_0)=\theta_0$ 及 $\pi_L\circ\widetilde\gamma=\gamma$.
+\end{proposition}
+\begin{proof}
+圆上的每个点有一段长度小于 $L$ 的开弧作邻域, 该开弧的逆像由同一个开区间平移 $kL$, $k\in\Z$ 得到的互不相交开区间组成, 投影在每段上均可连续地反解. 在包含 $t_0$ 的任一紧子区间上, 将时间区间细分到每段像落在一条这样的弧内. 具体地, 由一致连续性取 $\delta>0$, 使 $|s-t|<\delta$ 时 $d_L(\gamma(s),\gamma(t))<L/4$. 将 $t_0$ 作分点并让各段时间长小于 $\delta$, 每段的像就落在以其端点像为中心、长度 $L/2$ 的开弧内. 从 $\theta_0$ 向左右逐段选与已有端值衔接的反解. 任意两个提升之差是连续的 $L\mathbb Z$ 值函数, 故为常数. 据此各紧子区间上的构造在交叠处相合.
+\end{proof}
+闭曲线 $\gamma:[a,b]\to\mathbb R/L\mathbb Z$ 的\term{绕数}{winding number}为 $(\widetilde\gamma(b)-\widetilde\gamma(a))/L$. 两端投影重合, 故绕数是整数. 改选起始代表时整个提升同加 $kL$, 因而端点差保持原值. 对取值于 $\mathbb R^2\setminus\{0\}$ 的闭向量路径 $v(t)$, 先用 $v/\|v\|$ 取方向, 再将其角度提升, 即可累计转数. 两个独立角变量给出\term{二维环面}{two-dimensional torus} $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$. 连续轨线可在平面展开, 各坐标的整圈位移分别记录两种绕行.
+
+图~\ref{fig:early-lift} 中的短弧跨过切口, 提升角仍沿原方向连续增加.
+
+\input{diagrams/early-lift}
+
+从离散角度记录恢复提升也可用这个构造. 设各次采样的代表为 $\theta_j$ 且两次采样间真实角位移绝对值小于 $L/2$. 逐步选取 $k_j\in\Z$ 使
+\[
+ -L/2<\delta_j=\theta_{j+1}-\theta_j+k_jL<L/2,\qquad
+ \widetilde\theta_n=\widetilde\theta_0+\sum_{j=0}^{n-1}\delta_j.
+\]
+每一步刚好有一个这样的整数. 例如按度数记录的 $350^\circ,5^\circ,30^\circ$ 对应连续提升在三个时刻的值 $350^\circ,365^\circ,390^\circ$. 若已知 $|\dot\theta|\le M$ 且采样时间间隔为 $h$, 条件 $Mh<L/2$ 足以保证恢复公式成立.
+
+\section{正则水平集与横截}\label{sec:level}
+用若干个标量方程描述曲线或曲面时, 它们的导数给出共同的切向条件. 对单个正则水平集, 一个方向导数就给出轨线的穿越方向.
+\subsection{从约束求切空间}
+在一组约束 $H(z)=c$ 上, 随着 $z$ 的小幅移动, 每个分量的一阶变化都为零. 计算这一条件只需要 $H$ 的线性部分.
+\begin{definition}\label{def:frechet-early}
+设 $U\subset\R^n$ 是开集, $H:U\to\R^m$, $p\in U$. 线性映射 $A_p:\R^n\to\R^m$ 称为 $H$ 在 $p$ 的\term{Fréchet 导数}{Fréchet derivative}, 若
+\[
+ H(p+h)=H(p)+A_p h+o(\|h\|)\qquad(h\to0).
+\]
+\end{definition}
+这里 $o(\|h\|)$ 表示余项的范数除以 $\|h\|$ 后趋于零. 取 $h=s e_j$, $e_j$ 是第 $j$ 个标准基向量, 作差商并令 $s\to0$, 得 $A_p e_j=(\partial H/\partial z_j)|_p$. 这就逐列确定了 $A_p$ 在标准坐标下的矩阵, 即\term{Jacobi 矩阵}{Jacobian matrix}
+\[
+ \left.\frac{\partial H}{\partial z}\right|_p
+ =\left(\left.\frac{\partial H_i}{\partial z_j}\right|_p\right)_
+ {1\le i\le m,\,1\le j\le n}.
+\]
+设 $H$ 为 $C^1$ 映射且 $m\le n$. 保持约束的曲线, 其切向量应使所有约束量的一阶变化同时为零.
+\begin{theorem}[\term{正则水平集定理}{regular level set theorem}]\label{thm:regularlevel}
+设 $H:U\subset\R^n\to\R^m$ 在开集 $U$ 上为 $C^1$ 映射, $M=\{z\in U:H(z)=c\}$, $p\in M$. 若导数矩阵在 $p$ 处的秩为 $m$, 则 $M$ 在 $p$ 的邻域中是 $n-m$ 维的 $C^1$ \term{子流形}{submanifold}, 过 $p$ 且位于 $M$ 内的 $C^1$ 曲线在 $p$ 的所有速度向量组成的\term{切空间}{tangent space}为
+\begin{equation}\label{eq:tangentkernel}
+ T_pM=\ker A_p.
+\end{equation}
+\end{theorem}
+\begin{proof}
+从 $A_p$ 中取 $m$ 列组成可逆矩阵 $B$. 重新排列坐标为 $(x,y)$, 使 $B$ 对应 $y$ 上的偏导数, 记余下列组成的矩阵为 $C$. 由\term{隐函数定理}{implicit function theorem}, 在 $p=(x_0,y_0)$ 附近, 方程 $H(x,y)=c$ 的解恰为 $y=g(x)$, 其中 $g$ 是 $C^1$ 函数且 $g(x_0)=y_0$. 由此得到以 $n-m$ 个自由坐标为参数的局部图像, 即一个 $n-m$ 维子流形. 对约束求导可得
+\[
+ Cu+Bv=0 \quad\Longleftrightarrow\quad v=-B^{-1}Cu.
+\]
+这里 $(u,v)$ 是任一经过 $p$ 且在 $M$ 内的曲线速度. 反过来, 任选 $u$, 轨迹 $s\mapsto(x_0+su,g(x_0+su))$ 在 $s=0$ 的第一组速度为 $u$, 第二组速度必为 $-B^{-1}Cu$. 这就实现了核中每个向量.
+\end{proof}
+\subsection{穿越方向与交点时间}
+当 $m=1$ 时, 梯度 $\left.\nabla H\right|_p\ne0$ 给出正则点 $p$ 处指向 $H$ 增大一侧的法向量. 沿曲线 $\dot z=F(z)$, 链式法则给出 $\dot H=\nabla H\cdot F$. 轨线在 $\dot H\ne0$ 处\term{横截}{transverse crossing}水平集 $H=c$. 正值表示轨线进入 $H>c$ 一侧, 负值表示进入 $H<c$ 一侧. 若该乘积在整个开域上为零, $H$ 沿每条解保持初值, 各条轨线留在相应的水平集上.
+
+横截条件还决定交点出现的时间. 设 $z(t,p)$ 是从 $p$ 出发的解, 随 $(t,p)$ 连续可微. 若在 $(t_0,p_0)$ 有 $H(z(t_0,p_0))=c$, 且该处 $\nabla H\cdot F\ne0$, 把 $t$ 作为待解坐标, 对 $H(z(t,p))-c=0$ 使用隐函数定理. 它给出 $p_0$ 附近唯一的局部交点时间 $t=T(p)$, $T(p_0)=t_0$. 这解释了为何在横截线上可连续跟踪邻近初值的交点.
+\begin{example}\label{eg:ellipsefirst}
+令 $H(x,y)=x^2+4y^2$, $F=(4y,-x)$. 对点 $p=(x,y)$, 当 $H(p)>0$ 时, 切空间由 $2x u+8y v=0$ 的向量 $(u,v)$ 构成. 场值 $(4y,-x)$ 恰满足此条件. 图~\ref{fig:ch01tangent} 取 $H=1$, 先在椭圆上作法向量和切向量, 再标出轨线穿越正横轴的位置. 在 $(1,0)$ 处, $\dot H=0$, $\dot y=-1$.
+\par
+\input{chapters/ch01-tangent}
+\par
+ 过 $(a,0)$, $a>0$ 的轨线沿椭圆 $x^2+4y^2=a^2$ 顺时针行进, 因为最右端速度为 $(0,-a)$. 将场改为 $F-\varepsilon(x,y)$ 后, $\dot H=-2\varepsilon H$. 任取 $\varepsilon>0$, 各正水平集上的速度均有向内的法向分量.
+令 $u=e^{\varepsilon t}x,\ v=2e^{\varepsilon t}y$, 方程成为
+\[
+ \dot u=2v,\ \dot v=-2u.
+\]
+由初值 $(a,0)$ 得
+\[
+ x(t)=ae^{-\varepsilon t}\cos(2t),\qquad
+ y(t)=-\tfrac a2e^{-\varepsilon t}\sin(2t),\qquad
+ H(x(t),y(t))=a^2e^{-2\varepsilon t}.
+\]
+经过时间 $\pi$, 轨线回到正 $x$ 半轴, 横坐标乘以 $e^{-\varepsilon\pi}$. 图~\ref{fig:levelgeometry} 将这一交点与一圈中的能量减少量对应起来.
+\end{example}
+\BookFig{levelgeometry}
+
+在零水平集, $H(x,y)=0$ 只给出原点, 留在这个集合中的曲线速度恒为零. 此时 $A_0$ 是零映射, 其核却是整个 $\R^2$. 这个计算说明定理~\ref{thm:regularlevel} 的秩条件在哪里起作用.
+
+\section{线性映射的长度、面积与体积}\label{sec:volume}
+光滑流在指定时刻与初值处的导数是线性映射, 它将切空间中的单位球映成椭球. 从一条切向量的长度推广到 $k$ 维体积, 可以用同一组数描述主伸缩方向和各阶最大增长率.
+\subsection{主伸缩方向}
+沿给定单位向量 $w$ 的伸长量满足 $\|Aw\|_2^2=w^{\mathsf T} A^{\mathsf T}Aw$. 右端的对称矩阵把寻求极值的问题化为求特征方向.
+\begin{definition}\label{def:singular-values}
+实矩阵 $A\in\mathbb R^{n\times n}$ 的\term{奇异值}{singular values}是 $A^{\mathsf T}A$ 的特征值的非负平方根, 按 $s_1\ge\cdots\ge s_n\ge0$ 排列.
+\end{definition}
+实对称矩阵 $A^{\mathsf T}A$ 的正交单位特征基记为 $w_1,\ldots,w_n$. 对 $s_i>0$ 令 $u_i=Aw_i/s_i$. 由
+\[
+ (Aw_i)\cdot(Aw_j)=w_i^{\mathsf T}(A^{\mathsf T}A)w_j
+ =s_j^2(w_i\cdot w_j)
+\]
+可知所得 $u_i$ 两两正交且长度为一. 对 $s_i=0$ 有 $Aw_i=0$, 将前面的 $u_i$ 补成正交单位基即可. 以 $u_i,w_i$ 分别为 $U,W$ 的列, 便得到\term{奇异值分解}{singular value decomposition}
+\begin{equation}\label{eq:ch01svd}
+ A=U\diag(s_1,\ldots,s_n)W^{\mathsf T}.
+\end{equation}
+写 $w=\sum_i c_i w_i$, $\sum_i c_i^2=1$, 则 $\|Aw\|_2^2=\sum_i s_i^2 c_i^2$. 因此单位向量的最大伸长量为 $s_1$, 这也是欧氏\term{算子范数}{operator norm} $\|A\|=\sup_{\|w\|_2=1}\|Aw\|_2$.
+
+\subsection{平行多面体的最大伸缩}
+取 $k$ 个单位向量时, 它们张成的体积还取决于夹角. 内积矩阵同时记录长度与夹角.
+\begin{definition}
+设 $1\le k\le n$. 将向量 $v_1,\ldots,v_k\in\R^n$ 排成列矩阵 $V$. 这些向量的\term{Gram 矩阵}{Gram matrix}及其张成的平行多面体的 $k$ 维体积分别为
+\[
+ G=V^{\mathsf T}V=(v_i\cdot v_j)_{i,j=1}^k,\qquad
+ \operatorname{vol}_k(V)=\sqrt{|G|}.
+\]
+\end{definition}
+例如, 两个向量 $u,v$ 确定的面积平方等于 $\|u\|^2\|v\|^2-(u\cdot v)^2$, 正是底长平方乘以高的平方. 现在固定 $A$, 让初始平行多面体的方向改变.
+\begin{proposition}\label{prop:volume}
+在线性映射 $A$ 下, 单位 $k$ 维体积的最大伸缩因子是 $\prod_{i=1}^k s_i$. 特别地, 全维体积的伸缩因子是行列式 $|A|$ 的绝对值, 行列式的符号记录可逆映射的定向.
+\end{proposition}
+\begin{proof}
+式~\eqref{eq:ch01svd} 两端的正交映射保持内积, 从而保持各阶体积. 任一单位体积标架均可写成 $VB$, 其中 $V^{\mathsf T}V=I_k$, $B$ 为 $k$ 阶矩阵且 $|B|=\pm1$, 这由正交化和 Gram 体积公式得到. 乘 $B$ 保持体积, 因而只需考察 $V$. 令 $Q=W^{\mathsf T}V$. 
+
+对任意 $n\times k$ 矩阵 $D$, 用 $D_I$ 表示按下标递增选取 $I$ 中各行得到的方阵. 由\term{Cauchy--Binet 公式}{Cauchy--Binet formula}, Gram 行列式为
+\begin{equation}\label{eq:ch01-cb}
+ |D^{\mathsf T}D|=\sum_{|I|=k}|D_I|^2 .
+\end{equation}
+事实上, 将 $D$ 的第 $i$ 行记作 $d_i^{\mathsf T}$, 则 $D^{\mathsf T}D$ 的第 $j$ 列为 $\sum_i D_{ij}d_i$. 按列多线性展开行列式, 重复选取同一个 $d_i$ 的项为零. 固定 $k$ 个行号的集合 $I$, 把各排列按符号合并, 向量行列式与系数行列式分别为 $|D_I^{\mathsf T}|$ 和 $|D_I|$, 得到式~\eqref{eq:ch01-cb}.
+
+分别取 $D=\diag(s_1,\ldots,s_n)Q$ 和 $D=Q$, 得到变换后的体积平方及权重之和
+\[
+ \sum_{|I|=k}\Big(\prod_{i\in I}s_i^2\Big)|Q_I|^2,\qquad
+ \sum_{|I|=k}|Q_I|^2=|Q^{\mathsf T}Q|=1.
+\]
+每个乘积均至多为 $s_1^2\cdots s_k^2$. 取 $V=(w_1,\ldots,w_k)$, 仅前 $k$ 行给出的权重为 $1$, 达到此上界. 开平方即得最大伸缩因子. 当 $k=n$ 时, $s_1^2\cdots s_n^2=|A^{\mathsf T}A|=|A|^2$, 故全维体积按行列式的绝对值缩放.
+\end{proof}
+
+\begin{example}[由三个平面投影求面积]\label{eg:ch01-proj}
+在 $\R^3$ 取 $u=(1,0,1)^{\mathsf T}$, $v=(0,1,1)^{\mathsf T}$, 置 $V=(u,v)$. 投影到某个坐标平面, 就是保留 $V$ 对应的两行. 图~\ref{fig:ch01-proj} 中三个投影的有向面积依次为
+\[
+ \begin{vmatrix}1&0\\0&1\end{vmatrix}=1,\qquad
+ \begin{vmatrix}1&0\\1&1\end{vmatrix}=1,\qquad
+ \begin{vmatrix}0&1\\1&1\end{vmatrix}=-1 .
+\]
+依式~\eqref{eq:ch01-cb}, 原面积为 $\sqrt{1^2+1^2+(-1)^2}=\sqrt3$. 直接用 $u\cdot v=1$ 和 $\|u\|^2=\|v\|^2=2$ 也得到面积平方为 $4-1=3$.
+\end{example}
+\input{diagrams/ch01-proj}
+
+\subsection{有向体积与增长率}
+在\term{外幂}{exterior power}空间中, 把 $v_1\wedge\cdots\wedge v_k$ 视作带定向的 $k$ 维体积元. 它对每个向量线性, 交换两个向量时变号. 从标准基按递增下标选 $k$ 个向量的外积构成正交单位基, 体积元的各坐标就是 $V$ 相应的 $k$ 阶子式. 因此它的长度等于 Gram 体积. 线性映射 $\bigwedge^k A$ 逐个作用于向量, 即
+\[
+ \big(\textstyle\bigwedge^k A\big)(v_1\wedge\cdots\wedge v_k)
+ =Av_1\wedge\cdots\wedge Av_k .
+\]
+在右、左奇异向量诱导的两组外积基下, 这一映射是对角的, 每个对角元是选出的 $k$ 个奇异值的乘积. 从而算子范数为 $\|\bigwedge^k A\|=s_1\cdots s_k$, 与命题~\ref{prop:volume} 一致. 例如 $A=\diag(e^{2t},e^{-t},e^{-3t})$, $t>0$ 时,
+\[
+ \|A\|=e^{2t},\qquad
+ \|\textstyle\bigwedge^2 A\|=e^t,\qquad
+ \textstyle\|\bigwedge^3 A\|=e^{-2t}.
+\]
+将三个量分别取对数再除以 $t$, 得增长率 $2,1,-2$. 相邻各阶累计增长率的差给出第二、三个方向的增长率 $1-2=-1$ 和 $-2-1=-3$. 第~\ref{ch:09} 章将在随初值和时间变化的线性映射上运用这一关系.
+
+图~\ref{fig:early-gram} 的 $A=\operatorname{diag}(2,1/4)$ 在两个正交方向上分别放大和压缩. 面积伸缩因子是两个奇异值的乘积.
+
+\input{diagrams/early-gram}
+
+
+\section{习题}
+下面的角坐标变换把耦合振子的共同转动与相对运动分开. 它也说明在平面展开计算后, 如何恢复环面上的全部状态.
+\begin{exercise}\label{ex:torusdegree}
+在 $\mathbb T^2$ 上取 $\Theta=\theta_1+\theta_2$, $\Delta=\theta_1-\theta_2$, 两个新角均模 $2\pi$. 求给定 $(\Theta,\Delta)$ 的全部原像, 并求 $(\theta_1,\theta_2)$ 的两个基本平移在 $(\Theta,\Delta)$ 平面内生成的周期格.
+\end{exercise}

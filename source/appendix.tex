@@ -1,0 +1,204 @@
+\chapter{体积演化与截面返回}\label{app:return}
+同一束轨道可以给出两种伸缩率. 在固定时刻比较相邻初值的像, 得到体积的变化. 在截面上比较相邻交点, 每条轨道到达的时刻也随初值变化. 下面从变分方程导出两种伸缩率的关系.
+
+\section{演化矩阵的行列式}\label{app:liouville}
+\begin{proposition}[Liouville 公式]\label{prop:liouville}
+设 $A(t)$ 为连续实方阵, $Y$ 满足 $\dot Y=A(t)Y$, $Y(0)=I$. 则
+\begin{equation}\label{eq:liouville}
+ \det Y(t)=\exp\!\left(\int_0^t\operatorname{tr}A(s)\,\dd s\right).
+\end{equation}
+对 $C^1$ 向量场 $F$ 的流 $\Phi_t$, 若 $Y(t)$ 为流在初值 $p$ 处的导数, 则被积函数等于 $\left.(\nabla\cdot F)\right|_{\Phi_s(p)}$.
+\end{proposition}
+\begin{proof}
+在短时间 $h$ 内, $Y(t+h)=(I+hA(t))Y(t)+o(h)$. 由行列式对各列的多线性,
+\[
+ \det(I+hA)=1+h\operatorname{tr}A+O(h^2).
+\]
+比较一阶项, $u(t)=\det Y(t)$ 满足 $\dot u=\operatorname{tr}(A)\,u$, 初值为 $1$. 标量方程的解即为式~\eqref{eq:liouville}. 对流方程关于初值微分, 变分方程的系数矩阵为轨道点处的 Jacobi 矩阵, 其迹等于散度.
+\end{proof}
+散度恒为 $-c$ 时, 体积比为 $e^{-ct}$. 沿周期 $T$ 的非常值轨道, $\det Y(T)$ 为全部 Floquet 乘子的积. 切向速度向量经过一周复原, 因此其中一个乘子为 $1$.
+
+\section{平面返回映射的导数}\label{app:sectionreturn}
+设 $\gamma(u)$ 是平面 $C^1$ 自治场 $F$ 的正则截线, 流向量在起点与终点均横截该曲线. 对同一支同向返回, 设飞行时间为 $\tau(u)>0$, 返回点的截面坐标为 $P(u)$, 即
+\begin{equation}\label{eq:app-hit}
+ \Phi_{\tau(u)}(\gamma(u))=\gamma(P(u)).
+\end{equation}
+在终点附近将截线写成正则方程 $h=0$. 横截性给出 $\nabla h\cdot F\ne0$, 由隐函数定理, $\tau$ 和 $P$ 在该分支上可微.
+
+\begin{proposition}[横截面积与返回导数]\label{prop:sectionfactor}
+令 $v(u)=\left.\dfrac{\dd\gamma}{\dd s}\right|_{s=u}$, $a(u)=\det[v(u),F(\gamma(u))]$. 则
+\begin{equation}\label{eq:poincarefactor}
+ \frac{\dd P}{\dd u}=
+ \frac{a(u)}{a(P(u))}
+ \exp\!\left(\int_0^{\tau(u)}
+ \left.(\nabla\cdot F)\right|_{\Phi_t(\gamma(u))}\,\dd t\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+记 $z_0=\gamma(u)$, $z_1=\gamma(P(u))$, $Y(t)$ 为 $\Phi_t$ 在 $z_0$ 处的导数. 对式~\eqref{eq:app-hit} 关于 $u$ 求导得
+\begin{equation}\label{eq:app-endpoint}
+ v(P(u))\frac{\dd P}{\dd u}
+   =Y(\tau(u))v(u)+F(z_1)\frac{\dd\tau}{\dd u}.
+\end{equation}
+第一项给固定时刻的位移, 第二项把终点沿流向校正到截线, 如图~\ref{fig:app-crossing} 所示. 在 $\Phi_t(\Phi_s(z_0))=\Phi_{t+s}(z_0)$ 中对 $s$ 在零处微分, 得 $Y(\tau(u))F(z_0)=F(z_1)$. 在式~\eqref{eq:app-endpoint} 两边以 $F(z_1)$ 为第二列取行列式. 平行于第二列的时间校正项消失, 于是
+\[
+ a(P(u))\frac{\dd P}{\dd u}
+ =\det[Y(\tau(u))v(u),Y(\tau(u))F(z_0)]
+ =\det Y(\tau(u))\,a(u).
+\]
+代入式~\eqref{eq:liouville} 即得.
+\end{proof}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.25cm,y=.94cm,>=stealth,font=\small]
+\draw[thick] (0,-.4)--(0,1.9) node[above] {$\Sigma_0$};
+\draw[thick] (2.1,-.45)--(3.9,1.8) node[above] {$\Sigma_1$};
+\draw[->] (0,0)--(2.46,0);
+\draw[->,dashed] (0,1)--(2.46,1);
+\draw[->,blue!65!black,very thick] (2.46,0)--(2.46,1) node[midway,left] {$Yv$};
+\draw[->,orange!75!black,very thick] (2.46,1)--(3.26,1) node[midway,above] {$F\,\tau'$};
+\draw[->,thick] (2.46,0)--(3.26,1);
+\fill (0,0) circle (1.6pt) (0,1) circle (1.6pt) (2.46,0) circle (1.6pt) (3.26,1) circle (1.6pt);
+\node[below right] at (2.46,0) {$z_1$};
+\node[right,xshift=3pt,yshift=-4pt] at (3.26,1) {$z_1+\Delta z_1$};
+\end{tikzpicture}
+\captionof{figure}{横截时刻的校正. 取水平匀速流, 用两条局部截线表示起点和终点. 虚线终点与 $z_1$ 对应相同飞行时间. 竖向位移再加沿流向的时间校正, 得到终点截线上的位移. 图中向量按相同的参数增量缩放.}\label{fig:app-crossing}
+\end{minipage}\par\smallskip
+在返回不动点 $P(u_*)=u_*$ 处, 两个截面因子相消. 横向乘子等于一周散度积分的指数. 积分为负时截面邻点收敛到 $u_*$, 为正时沿正向返回被推出其邻域.
+
+\begin{example}[固定时刻的位移与截面上的位移]\label{eg:app-clock}
+在 $1/2<r<3/2$ 上取 $\dot r=-(r-1),\ \dot\theta=r$. 从 $(1+s,0)$ 出发,
+\[
+ r(t)=1+se^{-t},\qquad \theta(t)=t+s(1-e^{-t}).
+\]
+参考解的周期为 $T=2\pi$. 以 $r-1$ 为截面坐标, 同向返回满足
+\[
+ \tau(s)+s(1-e^{-\tau(s)})=2\pi,\qquad P(s)=se^{-\tau(s)} .
+\]
+对 $s$ 求导, 得 $\tau'(0)=-(1-e^{-T})$, $P'(0)=e^{-T}$. 在原坐标中固定时间 $T$ 比较终点时, 角度也随 $s$ 变化. 式~\eqref{eq:app-endpoint} 在这里成为
+\[
+ \binom{P'(0)}0
+ =\underbrace{\binom{e^{-T}}{1-e^{-T}}}_{\text{同一时刻的位移}}
+ +\underbrace{\binom01\bigl[-(1-e^{-T})\bigr]}_{\text{沿流向的校正}} .
+\]
+起始半径稍大时, 邻近解到达截线更早, 校正恰好去掉切向分量.
+\end{example}
+
+\section{多维截面与横向稳定性}\label{app:manyreturn}
+设 $F$ 为 $\mathbb R^n$ 上的 $C^1$ 自治场, $p$ 在最小周期为 $T$ 的非常值周期轨上. 在 $p$ 附近以 $h=0$ 取正则截面 $\Sigma$, 记列向量 $n_0=\nabla h(p)$, 要求 $n_0^{\mathsf T}F(p)\ne0$. 对初值位移 $v\in T_p\Sigma$, 用隐函数方程 $h(\Phi_{\tau(z)}(z))=0$ 得
+\[
+ \begin{aligned}
+ \left.\frac{\dd}{\dd s}\tau(z(s))\right|_{s=0}
+ &=-\frac{n_0^{\mathsf T}Y(T)v}{n_0^{\mathsf T}F(p)},\\
+ \left.\frac{\dd}{\dd s}P(z(s))\right|_{s=0}
+ &=\left(I-\frac{F(p)n_0^{\mathsf T}}{n_0^{\mathsf T}F(p)}\right)Y(T)v ,
+ \end{aligned}
+\]
+其中 $z(0)=p,\ z'(0)=v$, 曲线 $z(s)$ 取在截面上. 右端的矩阵把固定时刻的位移沿 $F(p)$ 投影到截面切空间. 先取一组截面切向量, 末尾补上 $F(p)$ 作基, 则 $Y(T)$ 在此基下具有分块形式
+\[
+ \begin{pmatrix}M&0\\ *&1\end{pmatrix},
+\]
+其中 $M$ 是截面返回的导数矩阵. 因而 $M$ 的 $n-1$ 个特征值就是删去一个切向乘子 $1$ 后余下的 Floquet 乘子, 其乘积由式~\eqref{eq:liouville} 给出.
+
+若所有横向乘子的模都小于 $1$, 可取整数 $k$ 使 $\|M^k\|<1$. 由导数连续性, $k$ 次返回在不动点邻域内压缩, 其余各次中间返回由连续性同样趋于不动点. 再用有限飞行时间内的连续依赖, 得到轨道渐近稳定性. 若某个横向乘子的模大于 $1$, 则由映射的线性不稳定性定理得到轨道不稳定性. 例~\ref{eg:c7surface} 中 $M$ 恰为对角阵, 两个对角元分别度量沿曲面和横穿曲面的伸缩.
+
+\section{一周径向漂移的首项}\label{app:radial}
+极坐标下, 径向速度随角度改变. 求一周的半径变化时, 每个角度应按轨道在此逗留的时间加权.
+\begin{proposition}[小半径的一周漂移]
+设临界参数处的局部流在 $r\downarrow0$ 时满足关于 $\theta$ 一致的展开
+\[
+ \dot\theta=\omega+O(r),\qquad
+ \dot r=r^3a(\theta)+O(r^4),\qquad \omega>0,
+\]
+其中 $a$ 连续且以 $2\pi$ 为周期. 从 $(r,\theta)=(\rho,0)$ 出发, 首次转过一周后的半径为
+\begin{equation}\label{eq:radialreturn}
+ P(\rho)=\rho+\frac{\rho^3}{\omega}\int_0^{2\pi}a(\theta)\,\dd\theta+O(\rho^4).
+\end{equation}
+\end{proposition}
+\begin{proof}
+在原点附近角度严格递增, 以角度为自变量得
+\[
+ \frac{\dd r}{\dd\theta}=\frac{r^3}{\omega}a(\theta)+O(r^4).
+\]
+在 $\rho/2\le r\le2\rho$ 时右端的绝对值至多为 $C\rho^3$. 取 $\rho$ 使 $2\pi C\rho^3<\rho/2$, 则一周内到达任一边界所需的半径变化都大于实际变化, 从而 $r(\theta)=\rho+O(\rho^3)$ 在整周成立. 代回右端再对 $\theta$ 积分即得.
+\end{proof}
+同为临界线性周期 $2\pi$ 的两个例子, 一周的收缩量由不同的角向权重决定.
+\begin{enumerate}
+\item 例~\ref{exm:5weak} 的 $\dot x=-y-x^3,\ \dot y=x$ 给出 $a(\theta)=-\cos^4\theta$. 用 $\cos^4\theta=(3+4\cos2\theta+\cos4\theta)/8$ 得
+\[
+ P(\rho)-\rho=-\frac{3\pi}4\rho^3+O(\rho^4).
+\]
+\item 例~\ref{eg:c7quiz} 在 $\mu=0$ 时按顺时针方向旋转. 取递增角 $u=-\theta$, 则 $\dot u=1+O(r^2)$ 且 $a(u)=-\cos^2u\sin^2u=(\cos4u-1)/8$. 故
+\[
+ P(\rho)-\rho=-\frac{\pi}4\rho^3+O(\rho^4).
+\]
+\end{enumerate}
+第一个场的收缩在横轴方向最强, 第二个场的收缩在两条对角线方向最强. 将整周系数除以 $2\pi$, 得单位时间的平均三次系数 $-3/8$ 与 $-1/8$.
+
+\chapter{自相似集的覆盖估计}\label{app:selfsimilar}
+压缩率各异时, 同一代的碎片一般具有不同的大小. 给定尺度 $\delta$, 沿每条地址一直细分到碎片第一次小于或等于这个尺度. 这个停止规则把覆盖数和各碎片的概率质量联系起来.
+
+\section{等尺度的停止分支}\label{sec:stopping}
+设 $K\subset\R^d$ 为相似压缩 $S_1,\dots,S_m$ 的非空紧自相似集, $m\ge2$. 记压缩比为 $0<a_i<1$, 令 $s$ 满足 $\sum_i a_i^s=1$. 对有限字 $w=i_1\cdots i_k$, 记
+\[
+ S_w=S_{i_1}\circ\cdots\circ S_{i_k},\qquad
+ a_w=\prod_{j=1}^k a_{i_j},\qquad a_*=\min_i a_i .
+\]
+$w^-$ 表示删去末位所得的字, 空字的压缩比为 $1$. 图~\ref{fig:app-stop} 显示同一停止尺度可以截获不同深度的字. 习题~\ref{ex:synth-scales} 用这两个压缩比计算每代总长和极限集的维数.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.08cm,y=.79cm,font=\small, every node/.style={fill=white,inner sep=2pt}]
+\draw (0,0)--(-1.3,-1) (0,0)--(1.3,-1);
+\draw (-1.3,-1)--(-2.1,-2) (-1.3,-1)--(-.6,-2);
+\draw (1.3,-1)--(.65,-2) (1.3,-1)--(2,-2);
+\draw (-2.1,-2)--(-2.65,-3) (-2.1,-2)--(-1.6,-3);
+\node at (0,0) {$\varnothing$};
+\node at (-1.3,-1) {$1$};\node at (1.3,-1) {$2$};\node at (-2.1,-2) {$11$};
+\foreach \x/\y/\w in {-2.65/-3/111,-1.6/-3/112,-.6/-2/12,.65/-2/21,2/-2/22}
+{\node[draw,rounded corners=1pt] at (\x,\y) {$\w$};}
+\end{tikzpicture}
+\caption{停止尺度 $\delta=1/8$, 两支压缩比分别为 $1/2$ 和 $1/4$. 框内五个字的压缩比依次为 $1/8,1/16,1/8,1/8,1/16$. 到达方框时保留碎片.}\label{fig:app-stop}
+\end{figure}
+
+\begin{proposition}[停止字计数]
+给定 $0<\delta<1$, 取 $\mathcal W_\delta=\{w:a_w\le\delta<a_{w^-}\}$. 这些字对应的碎片覆盖 $K$, 并有
+\begin{equation}\label{eq:stoppingcount}
+ \delta^{-s}\le\#\mathcal W_\delta\le(a_*\delta)^{-s}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+选 $n$ 使 $(\max_i a_i)^n\le\delta$. 每条无限地址在前 $n$ 位中恰好一次首次达到尺度 $\delta$, 相应前缀给出一个停止字. 因此停止字数有限, 相应碎片覆盖 $K$, 且 $a_*\delta<a_w\le\delta$. 各位按概率 $a_i^s$ 独立选择, 前缀 $w$ 的概率为 $a_w^s$. 停止前缀的事件划分全部地址, 故
+\[
+  1=\sum_{w\in\mathcal W_\delta}a_w^s,\qquad
+  \#\mathcal W_\delta(a_*\delta)^s\le1\le\#\mathcal W_\delta\,\delta^s .
+\]
+这给出式~\eqref{eq:stoppingcount}.
+\end{proof}
+每个碎片的直径至多为 $\delta\operatorname{diam}K$. 在 $\operatorname{diam}K>0$ 时, 换去这个固定尺度因子, 计数上界给出 $\overline d_{\mathrm B}(K)\le s$. 同一覆盖的 $s$ 次代价之和恰为 $(\operatorname{diam}K)^s$, 因此 $\mathcal H^s(K)<\infty$. 单点情形亦然.
+
+\clearpage
+\section{小球质量与维数下界}\label{sec:massbound}
+\begin{theorem}[开集条件下的自相似维数]\label{thm:app-similarity}
+若存在非空有界开集 $O$, 各 $S_i(O)$ 两两不交且包含于 $O$, 则
+\[
+ 0<\mathcal H^s(K)<\infty,\qquad \dim_{\mathrm H} K=d_{\mathrm B}(K)=s .
+\]
+\end{theorem}
+\begin{proof}
+在 $O$ 中固定球 $B(y,\rho)$. 不同停止字在共同前缀之后首次取不同字母, 因此 $S_w(O)$ 两两不交, 其中的球 $S_w(B(y,\rho))$ 也两两不交. 每个球的半径至少为 $a_*\rho\delta$.
+
+若 $S_w(K)$ 遇到 $B(x,\delta)$, 取 $z\in K$ 使 $S_w(z)\in B(x,\delta)$. 相应内球的球心满足
+\[
+ |S_w(y)-x|\le a_w|y-z|+\delta
+ \le \bigl(1+\max_{z\in K}|y-z|\bigr)\delta .
+\]
+这些内球都包含于 $B(x,C\delta)$, 其中 $C=1+\max_{z\in K}|y-z|+\rho$. 比较 $d$ 维球的体积, 命中分支的个数至多为 $M=(C/(a_*\rho))^d$.
+
+对每个无限地址 $\alpha=i_1i_2\ldots$, 嵌套的非空紧集 $S_{i_1\cdots i_n}(K)$ 的直径至多为 $(\max_i a_i)^n\operatorname{diam}K$, 其交恰含一个点 $\pi(\alpha)$. 共有前 $n$ 位的地址的像落在同一个碎片中, 因此 $\pi$ 连续. 又由 $K=\bigcup_iS_i(K)$ 可逐步取逆像, 每一点都至少有一条地址. 在地址空间上取各位独立、字母 $i$ 的概率为 $a_i^s$ 的分布 $\nu$, 定义 $\mu(E)=\nu(\pi^{-1}(E))$. 即使两个碎片有公共边界, 按首次到达尺度所分的前缀事件仍在地址空间中互斥. 命中 $B(x,\delta)$ 的地址皆以这些停止字之一开头. 每个前缀的概率至多为 $\delta^s$, 因而 $\mu(B(x,\delta))\le M\delta^s$.
+
+对可数覆盖 $K\subset\bigcup_j U_j$, 设各 $d_j=\operatorname{diam}U_j<1$. 对与 $K$ 相交的 $U_j$, 取其中一点为球心, 半径为 $d_j+\eta$ 的开球包含 $U_j$. 令 $\eta\downarrow0$, 得 $\mu^*(U_j)\le M d_j^s$, 其中 $\mu^*$ 为 $\mu$ 的外测度. 于是
+\[
+  1=\mu(K)\le\sum_j\mu^*(U_j)\le M\sum_j d_j^s .
+\]
+先取覆盖代价的下确界, 再令尺度上界趋于零, 得 $\mathcal H^s(K)\ge1/M$. 结合前节的上界及 $\dim_{\mathrm H} K\le\underline d_{\mathrm B}(K)\le\overline d_{\mathrm B}(K)$ 即得.
+\end{proof}
+自相似集、开集条件与自相似测度的一般理论见 J. Hutchinson, \href{https://doi.org/10.1512/iumj.1981.30.30055}{\emph{Fractals and Self-Similarity}}, Indiana University Mathematics Journal 30 (1981), 713--747.

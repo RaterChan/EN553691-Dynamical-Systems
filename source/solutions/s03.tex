@@ -1,0 +1,117 @@
+% edition1213
+\Solution{ex:circle-portrait}
+在 $[0,2\pi)$ 内, $\cos\theta=0$ 给出 $\pi/2,3\pi/2$, $\sin(3\theta)=0$ 给出 $k\pi/3$ ($k=0,\dots,5$). 八个根按增角顺序为
+\[
+0,\quad \pi/3,\quad\pi/2,\quad 2\pi/3,\quad\pi,\quad4\pi/3,\quad3\pi/2,\quad5\pi/3.
+\]
+求导可得
+\[
+ \left.\frac{\dd f}{\dd\theta}\right|_{j\pi/3}=3(-1)^j\cos(j\pi/3)\quad(0\le j\le5),\qquad
+ \left.\frac{\dd f}{\dd\theta}\right|_{\pi/2}=\left.\frac{\dd f}{\dd\theta}\right|_{3\pi/2}=1.
+\]
+每个零点处恰有一个因子为零, 故八个根均为简单根. 在首弧 $(0,\pi/3)$ 两因子均正, 箭头逆时针, 此后顺时针与逆时针交替. 因而 $\pi/3,2\pi/3,4\pi/3,5\pi/3$ 吸引, 四个余点排斥. 
+
+对实线方程 $\dot x=\cos x$, 由 $V'=-\cos x$ 取 $V=-\sin x$, 于是 $V''=\sin x$. 图~\ref{fig:ch03cospotential} 中, $x=\pi/2+2k\pi$ ($k\in\mathbb Z$) 是势的极小点, 渐近稳定, $x=3\pi/2+2k\pi$ 是势的极大点, 排斥. 取一圈并接合端点, 在 $\cos x>0$ 的弧上标逆时针, 在 $\cos x<0$ 的弧上标顺时针, 即得圆图.
+
+图~\ref{fig:early-circles-key} 给出两场的全部开弧方向.
+\input{diagrams/early-circles-key}
+\input{chapters/ch03-cospotential}
+\FloatBarrier
+
+\Solution{ex:circle-family}
+按第~\ref{sec:ch03method} 节的分支法, 速度可分解为 $F(\theta,\mu)=\sin\theta(\mu-\sin^2\theta)$. 固定支为 $\theta=0,\pi$, 其导数分别为 $\mu,-\mu$. 变动支 $\mu=\sin^2\theta$ 在 $0<\mu<1$ 的四个角为 $a,\pi-a,\pi+a,2\pi-a$, 其中 $a=\arcsin\sqrt\mu$. 沿该支 $F_\theta=-2\mu\cos\theta$. 由式~\eqref{eq:ch03branches}, 变动支在 $\sin\theta\ne0$ 处的合并要求 $\cos\theta=0$, 即 $\mu=1$. 也可直接核对
+\[
+ F_\theta=\cos\theta(\mu-3\sin^2\theta),\qquad
+ F(\theta,3\sin^2\theta)=2\sin^3\theta .
+\]
+在 $F_\theta$ 的第二个因子为零时, 令 $F=0$ 得 $\sin\theta=0$, 故 $\mu=0$, 对应变动支与两条固定支的交点. 两个临界值把参数轴分成五个截面.
+\[
+\begin{array}{c|l|l|l}
+\mu&\text{吸引}&\text{排斥}&\text{半稳定}\\\hline
+\mu<0&0&\pi&\\
+0&0&\pi&\\
+0<\mu<1&a,\pi,2\pi-a&0,\pi-a,\pi+a&\\
+1&\pi&0&\pi/2,\ 3\pi/2\\
+\mu>1&\pi&0&
+\end{array}
+\]
+在 $\mu=0$ 时用 $F=-\sin^3\theta$ 判定. $\mu=1$ 时 $F=\sin\theta\cos^2\theta$, $\pi/2$ 两侧均沿增角方向, $3\pi/2$ 两侧均沿减角方向. 当 $\mu\le0$, 上半圈顺时针, 下半圈逆时针. 若 $0<\mu<1$, 从角零起按增角次序经过 $a,\pi-a,\pi,\pi+a,2\pi-a$, 六个开弧的方向依次为逆、顺、逆、顺、逆、顺. 当 $\mu\ge1$, 上半圈每个正则弧逆时针, 下半圈每个正则弧顺时针. 手绘先画两水平固定支和横坐标为 $\sin^2\theta$ 的曲线, 按表中稳定性选用实线或虚线, 最后接合角坐标相差 $2\pi$ 的点.
+
+接下来按式~\eqref{eq:normal-change} 寻找局部坐标与正时间因子.
+\begin{enumerate}
+ \item 在 $(\mu,\theta)=(0,0),(0,\pi)$ 附近, $F$ 已经是 $\sin\theta$ 的三次多项式. 取 $u=\sin\theta$, $\dd u/\dd\theta=\cos\theta$ 在两点分别为 $1,-1$, 因而局部可逆. 由链式法则,
+ \[
+  \dot u=\cos\theta(\mu u-u^3),\qquad
+  \frac{\dd\tau}{\dd t}=|\cos\theta|,\qquad
+  \frac{\dd u}{\dd\tau}=
+  \begin{cases}
+    \mu u-u^3,&\theta\text{ 在 }0\text{ 附近},\\
+    -\mu u+u^3,&\theta\text{ 在 }\pi\text{ 附近}.
+  \end{cases}
+ \]
+ 在 $\theta=0$ 附近, $\mu>0$ 时生出两条吸引支, 属超临界叉形. 在 $\theta=\pi$ 附近取参数 $r=-\mu$, 化为 $ru+u^3$, 在 $r<0$ 有两条排斥支, 属次临界叉形.
+ \item 在 $(1,\pi/2),(1,3\pi/2)$ 附近, 用 $\mu-\sin^2\theta=\mu-1+\cos^2\theta$ 提取平方项. 选 $u=-\cos\theta$, 此时 $\dd u/\dd\theta=\sin\theta$ 在两点分别为 $1,-1$. 因而
+ \[
+  \dot u=\sin^2\theta(\mu-1+u^2),\qquad
+  \frac{\dd\tau}{\dd t}=\sin^2\theta>0,\qquad
+  \frac{\dd u}{\dd\tau}=\mu-1+u^2 .
+ \]
+ 每处均为鞍结, 增大 $\mu$ 越过 $1$ 时各有一对平衡消失.
+\end{enumerate}
+
+图~\ref{fig:early-ring-branch} 将 $(\mu,\theta)$ 平面中的固定支、变动支与每个区间的圆相图对应起来.
+\input{diagrams/early-ring-branch}
+\FloatBarrier
+
+\Solution{ex:circle-wave}
+响应图依次经过 $(-\pi,0),(-\pi/2,-\pi/2),(0,0),(\pi/2,\pi/2),(\pi,0)$. 以顶点为原点作局部横坐标 $u$, 顶部落差为 $(\pi/2)(2|u|/\pi)^\alpha$. 因而 $3/2,2,3$ 分别给出曲率无界、二次接触、二阶导数为零的顶部, 图的其余部分由每个半圈的镜像与整圈奇对称给出. 值域给出锁相区间 $|\Delta|\le A\pi/2$. 置 $\zeta=\Delta/A$. 当 $0<|\zeta|<\pi/2$, 令 $\sigma=\operatorname{sgn}\zeta$, $q=(1-2|\zeta|/\pi)^{1/\alpha}$. 响应的符号先确定所在半圈, 即 $\operatorname{sgn}\phi=\sigma$ ($-\pi<\phi<\pi$). 在该半圈, 方程化为 $|1-2|\phi|/\pi|=q$, 因此两个交点为
+\[
+\phi_s=\sigma\frac{\pi}{2}(1-q),\qquad
+\phi_u=\sigma\frac{\pi}{2}(1+q)\pmod{2\pi}.
+\]
+$H_\alpha'$ 在这两点分别为 $\alpha q^{\alpha-1}$ 和 $-\alpha q^{\alpha-1}$, 故首点吸引, 次点排斥. $\zeta=0$ 的吸引, 排斥点为 $0,\pi$. $|\zeta|=\pi/2$ 时二者汇为单一半稳定点. 在 $H_\alpha$ 的响应图上画高度 $\pm\pi/2$ 的水平线, 接触位置对应失谐值 $\Delta=\pm A\pi/2$.
+
+图~\ref{fig:early-response} 将正峰附近的落差单独画出. 在同一正漂移失谐下, 指数越大, 峰顶越平缓, 通过正峰附近的时间越长.
+\input{diagrams/early-response}
+
+在漂移区令 $Q=2|\Delta|/(A\pi)>1$, $\rho=Q-1$. 奇对称性使两方向耗时相同. 按两个半圈各自以极值为对称轴拆分, 再令 $v=|1-2\phi/\pi|$ (负半圈先反射), 得
+\[
+T=\frac2A\left(\int_0^1\frac{\dd v}{Q+1-v^\alpha}+\int_0^1\frac{\dd v}{Q-1+v^\alpha}\right).
+\]
+第一项的分母至少为 $Q$, 在临界处有界. 第二项中的两个量 $Q-1$ 与 $v^\alpha$ 在 $v=\rho^{1/\alpha}$ 时相等. 以此作尺度, 取 $v=\rho^{1/\alpha}z$, 得
+\[
+ \int_0^1\frac{\dd v}{\rho+v^\alpha}
+ =\rho^{1/\alpha-1}\int_0^{\rho^{-1/\alpha}}\frac{\dd z}{1+z^\alpha}.
+\]
+当 $\alpha>1$ 时, 从 $L=\rho^{-1/\alpha}$ 到无穷的尾积分小于 $L^{1-\alpha}/(\alpha-1)$, 乘回 $\rho^{1/\alpha-1}$ 后至多为 $1/(\alpha-1)$. 因此
+\[
+T\sim\frac{2K_\alpha}{A}\rho^{1/\alpha-1},\qquad
+K_\alpha=\int_0^\infty\frac{\dd z}{1+z^\alpha}
+=\frac{\pi}{\alpha\sin(\pi/\alpha)} .
+\]
+令 $w=z^\alpha$, 则 $K_\alpha=B(1/\alpha,1-1/\alpha)/\alpha$, 再用 Euler 反射公式得到所列值. 三个参数的首项连同系数为
+\[
+ \begin{array}{c|ccc}
+ \alpha&3/2&2&3\\\hline
+ T\text{ 的主项}&
+ \dfrac{8\pi}{3\sqrt3 A}\rho^{-1/3}&
+ \dfrac{\pi}{A}\rho^{-1/2}&
+ \dfrac{4\pi}{3\sqrt3 A}\rho^{-2/3}
+ \end{array}
+\]
+对 $\alpha=1$, 两个积分依次为 $\log((Q+1)/Q)$ 和 $\log(Q/(Q-1))$, 合并得
+\[
+ T=\frac2A\log\frac{Q+1}{Q-1}=\frac2A\log\frac{2+\rho}{\rho}\sim\frac2A\log\frac1\rho.
+\]
+
+令 $X=\log_{10}(1/\rho)$, $Y=\log_{10}T$. 对 $\alpha>1$, 上面的渐近式给出
+\[
+ Y=(1-1/\alpha)X+\log_{10}(2K_\alpha/A)+o(1).
+\]
+因此当 $X$ 很大时, 横坐标每增加 $1$, 纵坐标的增量趋于 $1-1/\alpha$. 三角波的 $Y=\log_{10}X+O(1)$, 由精确式知同样一步的增量趋于 $0$. 图~\ref{fig:3logperiod} 把峰顶的平缓程度和这些斜率对应起来.
+\input{diagrams/ch03-logperiod}
+
+同一缩放可用于任意正速度 $b\delta+c|x|^\alpha$, $b,c>0$, $\alpha>1$. 令 $x=(b\delta/c)^{1/\alpha}z$, 通过固定小邻域的时间主项为 $2K_\alpha c^{-1/\alpha}(b\delta)^{1/\alpha-1}$. 若另有 $o(\delta+|x|^\alpha)$ 的联合余项, 仍可按命题~\ref{prop:ghost} 的上下界夹逼.
+\FloatBarrier
+
+\input{synthesis/real1key}

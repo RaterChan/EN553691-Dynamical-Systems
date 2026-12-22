@@ -1,0 +1,25 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=stealth,thick]
+\begin{scope}[x=2.55cm,y=2.7cm]
+\draw[gray!62!black,->] (-.05,0)--(1.73,0) node[right] {$u$};
+\draw[gray!62!black,->] (0,-.74)--(0,.53) node[above] {$\dd u/\dd s$};
+\draw[bookteal,very thick,domain=0:1.47,samples=50] plot (\x,{\x*(1-\x)});
+\draw[gray!62!black,dotted] (.5,0) node[below] {$\tfrac12$}--(.5,.25)--(0,.25) node[left] {$\tfrac14$};
+\draw[fill=white] (0,0) circle(1.9pt) node[below left] {$0$};
+\fill (1,0) circle(1.9pt) node[above right] {$1$};
+\draw[bookblue,->] (.16,0)--(.39,0);
+\draw[bookblue,->] (1.52,0)--(1.22,0);
+\end{scope}
+\begin{scope}[xshift=6.6cm,yshift=-1.7cm,x=1cm,y=2.1cm]
+\draw[gray!62!black,->] (-.08,0)--(5.8,0) node[right] {$s$};
+\draw[gray!62!black,->] (0,-.1)--(0,1.86) node[above] {$u$};
+\draw[booknavy,densely dashed] (0,1) node[left] {$1$}--(5.6,1);
+\foreach \w/\t/\c in {4/{0.2}/bookteal,0.4285714/{0.7}/bookblue,-0.375/{1.6}/orange!80!black}{
+\draw[\c,very thick,domain=0:5.6,samples=70] plot (\x,{1/(1+\w*exp(-\x))});
+\fill[\c] (0,{1/(1+\w)}) circle(1.55pt) node[black,left] {$\t$};}
+\draw[gray!62!black,dotted] (1.3863,0) node[below] {$\log4$}--(1.3863,.5);
+\fill[bookteal] (1.3863,.5) circle(1.8pt);
+\end{scope}
+\end{tikzpicture}
+\caption{取 $u=N/K$ 或 $u=x/K$, $s=rt$, 则 $\dd u/\dd s=u(1-u)$. 左图抛物线的最高点对应右图初值 $0.2$ 的曲线在 $s=\log 4$ 处的拐点. 初值位于 $1$ 上下两侧的解都趋于 $1$.}\label{fig:early-logistic}
+\end{figure}

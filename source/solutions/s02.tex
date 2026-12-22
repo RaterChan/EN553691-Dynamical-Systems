@@ -1,0 +1,150 @@
+\Solution{ex:scalar-dom}
+利用 $1+\sin 2x=(\sin x+\cos x)^2$ 及 $\cos2x=(\cos x-\sin x)(\cos x+\sin x)$, 原定义域为
+$D=\mathbb R\setminus\{\pi/4+k\pi/2:k\in\mathbb Z\}$, 在 $D$ 上速度为 $\tan(x+\pi/4)$. 点 $x=-\pi/4+k\pi$ 处极限为零, 填补这些点所得的延拓场在此有简单排斥平衡, 导数为 $1$. 其余删去的点 $x=\pi/4+k\pi$ 为极点. 原场的平衡集为空. 令 $u=\sin x+\cos x$, 则
+\[
+ \dot u=(\cos x-\sin x)\dot x=u,
+\]
+ 从而
+\[
+\sin x(t)+\cos x(t)=(\sin x_0+\cos x_0)e^{t-t_0}.
+\]
+在初值所处的连通区间取对应反函数. 当 $t\to-\infty$, $u\to0$, 解趋向可延拓端点. 令 $t_*=t_0+\log(\sqrt2/|u(t_0)|)$. 当 $t\uparrow t_*$ 时, $|u|\to\sqrt2$, 解趋向极点, 故最大时间区间为 $(-\infty,t_*)$. 延拓场的常解对应 $u=0$.
+
+对第二个场, 根满足 $e^{-1}\le |x|\le e$. 写 $x=-s$. 对 $0<s<1$, $-\sin s-\log s$ 从 $+\infty$ 严格降至 $-\sin1$, 对 $1\le s\le e$ 始终为负. 负根 $\alpha\approx-0.57871$ 唯一. 对 $0<x\le\pi/2$, 凹性给 $\sin x\ge2x/\pi$, 而 $2x/\pi-(x-1)\ge2-\pi/2>0$ 且 $\log x\le x-1$. 在 $(\pi/2,e)$, $\sin x-\log x$ 从正值严格下降至负值, 故正根 $\beta\approx2.21911$ 唯一.
+
+在 $(t,x)$ 平面先画两条平衡解 $x=\alpha,\beta$. 每条轨道的两端按时间从早到晚排列. 在每个开区间应用式~\eqref{eq:flight}. 趋于平衡的时间无穷, 在 $0$ 附近 $1/f(x)\sim1/|\log|x||$ 可积, 在 $|x|\to\infty$ 时 $1/|f(x)|\sim1/\log|x|$ 且积分发散. 记 $t_-,t_+$ 为随初值而定的有限端时刻.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+初值区间 & 时间定义域 & 时间曲线的两端 & 单调性\\\midrule
+$(-\infty,\alpha)$ & $\mathbb R$ & $\alpha\longrightarrow-\infty$ & 下降\\
+$(\alpha,0)$ & $(-\infty,t_+)$ & $\alpha\longrightarrow0^-$ & 上升\\
+$(0,\beta)$ & $(t_-,\infty)$ & $0^+\longrightarrow\beta$ & 上升\\
+$(\beta,\infty)$ & $\mathbb R$ & $+\infty\longrightarrow\beta$ & 下降\\\bottomrule
+\end{tabular}
+\end{center}
+由两侧的时间方向可见 $\alpha$ 排斥, $\beta$ 吸引. 两支以 $0$ 为端点的曲线在该端的斜率都趋于 $+\infty$. 取初值 $-1,-1/4,1,3$, 分别落在上述四个区间内. 用 $\dd t/\dd x=1/(\sin x-\log|x|)$ 可由每行的相线求出相应时间曲线.
+
+图~\ref{fig:early-logflight} 由通过时间的积分反演得到, 两个空心端点对应定义域的同一个缺口.
+\input{diagrams/early-logflight}
+
+\Solution{ex:scalar-pop}
+取 $u=\log(bN)$, 则 $\dot u=-au$, 得 $N(t)=b^{-1}\exp(e^{-at}\log(bN_0))$ ($N_0>0$). 速度导数 $-a[1+\log(bN)]$ 在 $1/b$ 处为 $-a$, 故线性恢复率为 $a$. 正初值从 $1/b$ 两侧单调趋于 $1/b$. 又 $N\log(bN)\to0$ 当 $N\downarrow0$, 可令延拓场在 $0$ 取零. $0<N<1/b$ 时 $\dot N>0$, 故新增的边界平衡 $0$ 排斥. 对 $0<\varepsilon<1/b$, 令 $v=-\log(bN)$ 得
+\[
+ \int_0^\varepsilon\frac{\dd N}{-aN\log(bN)}
+ =\frac1a\int_{-\log(b\varepsilon)}^\infty \frac{\dd v}{v}=+\infty.
+\]
+命题~\ref{prop:waiting} 因而给出零初值的唯一正向解 $N(t)\equiv0$.
+
+取孔口朝下的速率为 $v$. 体积守恒给 $S\dot h=-sv$, 在水位 $h$ 处, 下降微小高度 $-\dd h>0$ 时流出质量 $\dd m=-\rho S\dd h$. 以孔口为零势能面, 柱内水的势能为 $\rho gSh^2/2$, 其一阶减少量为 $gh\,\dd m$. 该质量的流出动能为 $v^2\dd m/2$, 得到 $v=\sqrt{2gh}$. 代回体积守恒式得 $\dot h=-C\sqrt h$, $C=(s/S)\sqrt{2g}$. 水位为正时 $2\sqrt{h(t)}=C(t_*-t)$, 其中 $t_*$ 为首次排空的时刻. 水位非负且单调下降, 已知 $h(0)=0$ 时的全部过去水位曲线为
+\[
+h(t)=\frac{C^2}{4}\max(t_*-t,0)^2,\qquad t\le0,\quad t_*\le0,
+\]
+以及恒零曲线. 每条拼接曲线在 $t_*$ 两侧的导数同为零. 在线性出流模型中 $h(t)=h(0)e^{-\lambda t}$, 正初值始终为正, 从任一时刻的观测可反求 $h(0)=e^{\lambda t}h(t)$.
+
+图~\ref{fig:scalar-empty} 将可能的排空时间画在同一时间轴上. 在任一条正水位线上读出 $\sqrt{h(t)}$, 延长右图中对应的斜线至横轴, 就能求出 $t_*=t+2\sqrt{h(t)}/C$. 空箱观测给出的是整个范围 $t_*\le0$.
+\input{diagrams/scalar-empty}
+\FloatBarrier
+\Solution{ex:scalar-exchange}
+$x+1/x-r$ 的定义域为 $x\ne0$. 分支图用显式参数曲线 $r=x+1/x$ 绘制. 当 $|r|>2$ 时有两根 $(r\pm\sqrt{r^2-4})/2$. 根处导数 $1-1/x^2$ 给出 $|x|<1$ 的吸引支与 $|x|>1$ 的排斥支. 当 $|r|<2$ 时根数为零. 两个折点为 $(r,x)=(2s,s)$, $s=\pm1$. 沿式~\eqref{eq:fold-exact} 寻找带平方因子的坐标. 先从速度中减去驻点高度, 再通分,
+\[
+  x+\frac1x-2s=\frac{x^2-2sx+1}{x}=\frac{(x-s)^2}{x}
+  =s\left(\frac{x-s}{\sqrt{|x|}}\right)^2\qquad(sx>0).
+\]
+保留 $x-s$ 的符号可使坐标穿过零点. 固定 $s$, 在 $sx>0$ 上置 $y=(x-s)/\sqrt{|x|}$, $\rho=r-2s$, 并取
+\[
+ d\tau/dt=dy/dx=(|x|+1)/(2|x|^{3/2})>0.
+\]
+ 于是
+\[
+ \frac{\dd y}{\dd\tau}=sy^2-\rho,\qquad
+ Y=-sy,\quad \mu=s\rho
+ \quad\Longrightarrow\quad
+ \frac{\dd Y}{\dd\tau}=\mu-Y^2.
+\] 临界相线在正折点附近向右, 负折点附近向左, 均为半稳定.
+
+$r^2-\sinh^2x$ 的零点形成两条光滑支 $x=\pm\operatorname{arsinh}r$. 对 $r\ne0$, 以 $x>0$ 的一支画实线, $x<0$ 的一支画虚线, 因为 $f_x=-2\sinh x\cosh x$. 在 $(0,0)$ 两支交换稳定性. 此时 $\dot x=-\sinh^2x$ 两侧均向左. 将因子 $\sinh x-r$ 选作新坐标, 使它的零支成为坐标原点. 再把另一个因子改写成该坐标与参数之和,
+\[
+ u=\sinh x-r,\quad r^2-\sinh^2x=-u(u+2r),\qquad
+ \dot u=-\cosh x\,u(u+2r).
+\]
+所以 $\dd\tau/\dd t=\cosh x>0$, $\mu=-2r$, 得 $\dd u/\dd\tau=\mu u-u^2$. 这也解释了式~\eqref{eq:branch-slope} 求出的两条斜率.
+
+在 $|r|<1$ 上, 二次场 $x^2-2\frac{1+r^2}{1-r^2}x+1$ 的两根之积为 $1$. 将半和 $\frac{1+r^2}{1-r^2}$ 加减有符号的半差 $\frac{2r}{1-r^2}$, 即可得到两条光滑支. 令 $a=(1+r)/(1-r)$, $b=(1-r)/(1+r)$. 右端正是 $(x-a)(x-b)$. 其在 $a,b$ 的导数依次为 $a-b=4r/(1-r^2)$, $b-a$. 两条正根支在 $(0,1)$ 交叉, 较低支吸引, 较高支排斥, 重合处 $\dot x=(x-1)^2$ 给出左吸右斥. 取 $u=a-x$, $\mu=a-b$, 得 $\dot u=\mu u-u^2$. $\left.\frac{\mathrm d\mu}{\mathrm dr}\right|_{r=0}=4$ 保证参数替换局部可逆.
+
+图~\ref{fig:early-branches} 给出三组分支在原参数中的位置, 后两幅都用分支交点处的切向区分两条光滑支.
+图~\ref{fig:hw3lines} 将各临界值及其两侧分别画成相线. 左图在 $0$ 两侧独立定向, 右图两组相线从最外区间定向, 每跨过一个简单根便反向.
+
+\input{diagrams/early-branches}
+\input{diagrams/hw3lines}
+\FloatBarrier
+
+\Solution{ex:scalar-laser}
+令快变量取准静态值 $N=p/(f+Gn)$, 光子数的约化式为
+\[
+\dot n=n\left(\frac{Gp}{f+Gn}-k\right)
+=\frac{kG}{f+Gn}\,n(\mu-n),\qquad
+p_c=\frac{fk}{G},\qquad \mu=\frac{p-p_c}{k}.
+\]
+这里 $p$ 允许为任意实数. 固定 $n$ 时, 快方程的精确解满足 $N(t)-p/(f+Gn)=[N(0)-p/(f+Gn)]e^{-(f+Gn)t}$, 这说明了准静态消元所需的弛豫时间 $1/(f+Gn)$. 在 $n\ge0$ 上, 前因子为正. 取 $d\tau/dt=kG/(f+Gn)$ 即得 $dn/d\tau=\mu n-n^2$. 零支的原时间线性率为 $Gp/f-k$. 当 $p<p_c$ 时零支吸引, 相应 $N=p/f$, 其中 $0\le p<p_c$ 的部分位于物理域. 在 $p=p_c$ 正半轴箭头指向零. 当 $p>p_c$, 零支排斥, 正支 $n=\mu$ 吸引且 $N=k/G$. 在零点邻域延拓状态到实轴, 分别把 $n=0$ 和 $n=(p-p_c)/k$ 画成水平直线与斜直线, 二者在 $p_c$ 交换稳定性.
+
+在原二维模型中, 取 $p\ge0$. 在 $n=0$ 上 $\dot n=0$, 在 $N=0$ 上 $\dot N=p\ge0$, 故物理象限正向不变. 平衡 $(0,p/f)$ 处的两个特征值为 $Gp/f-k$ 和 $-f$. 当 $\mu>0$ 时, 在 $(\mu,k/G)$ 处有
+\[
+ \left.\frac{\partial(\dot n,\dot N)}{\partial(n,N)}\right|_{(\mu,k/G)}
+ =\begin{pmatrix}0&G\mu\\-k&-f-G\mu\end{pmatrix}.
+\]
+迹为负、行列式为正, 故该平衡渐近稳定. 在 $p=p_c$ 处取 $y=N-k/G$, 此时 $\dot n=Gny$ 与 $\dot y=-kn-(f+Gn)y$ 给出
+\[
+ V=\frac{k}{G}n+\frac12y^2,\qquad \dot V=-(f+Gn)y^2.
+\]
+物理象限内 $V$ 的次水平集紧且正向不变, $y=0$ 上又有 $\dot y=-kn$. 因而零耗散集内唯一的不变轨道是临界平衡, 由定理~\ref{thm:invariance} 得它在物理象限内全局渐近稳定.
+
+\Solution{ex:scalar-sqrtpitch}
+持续零支的线性率为 $r-1$, 临界场以 $-x^3/2$ 起首. 表~\ref{tab:scalar-norm} 给出的线性缩放为 $y=x/\sqrt2$. 要吸收其余高次项, 先把完整速度写成
+\[
+ \dot x=x\big[(r-1)-(\sqrt{1+x^2}-1)\big].
+\]
+与式~\eqref{eq:pf-exact} 对照, 需要 $y^2=\sqrt{1+x^2}-1$. 有理化后选与 $x$ 同号的根, 得
+\[
+ y^2=\frac{x^2}{1+\sqrt{1+x^2}},\qquad
+ \boxed{\mu=r-1,\quad y=\frac{x}{\sqrt{1+\sqrt{1+x^2}}}} .
+\] 其逆变换为 $x=y\sqrt{y^2+2}$, 对实线光滑严格递增, 且 $\sqrt{1+x^2}=1+y^2$. 由 $dx/dy=2(1+y^2)/\sqrt{y^2+2}$ 得
+\[
+\dot y=\frac{y^2+2}{2(1+y^2)}\,y(\mu-y^2),\qquad
+\frac{d\tau}{dt}=\frac{y^2+2}{2(1+y^2)}.
+\]
+因此 $dy/d\tau=\mu y-y^3$. 原坐标零支在 $r\le1$ 吸引, 在 $r>1$ 排斥, $r>1$ 的两个外支 $x_\pm=\pm\sqrt{r^2-1}$ 均吸引. 沿非零支有 $f_x=-x^2/\sqrt{1+x^2}<0$. 时钟速率满足 $1/2<\dd\tau/\dd t\le1$, 因此代换覆盖整个实状态轴和原轨道的全部时间. 图~\ref{fig:hw3branches} 对照两个阈值的分支.
+\input{diagrams/hw3branches}
+
+对整数 $N\ge1$, 取 $f(x,r)=\prod_{j=1}^{N}(x^2-jr)$. $r<0$ 时各因子为正. $r>0$ 时 $2N$ 个简单零点为 $\pm\sqrt{jr}$, 在 $r=0$ 汇于原点. $N=2$ 时按增序列四根 $-\sqrt{2r},-\sqrt r,\sqrt r,\sqrt{2r}$, 速度依次为 $+,-,+,-,+$, 第一, 三根吸引, 第二, 四根排斥. 一般地, 若所有新支都是简单根并在固定小区间的内部产生, 两端保持原来的同号, 每经过一个根速度反号一次, 故根数是偶数. 若仅指定 $r>0$ 的简单支数量, 任意正整数 $m$ 均可取
+\[
+ g(x,r)=\prod_{j=1}^m(1-jr e^x).
+\]
+ $r\le0$ 时 $g>0$, $r>0$ 时恰有 $m$ 个简单根 $x_j=-\log(jr)$, 它们在 $r\downarrow0$ 时从 $+\infty$ 进入. 若要求任意 $m$ 条支全部在有限点相接且允许重根, 令 $\eta(r)=\exp(-1/r^2)$ ($r<0$), $\eta(r)=0$ ($r\ge0$), 则光滑族 $[\prod_{j=1}^m(x-jr)]^2+\eta(r)$ 的正参数分支 $x=jr$ 全在原点相接.
+
+图~\ref{fig:scalar-births} 对照有限点和无穷远两种构造. 右图各因子从正变负, 最左侧速度为正, 依次越过三个根便得到吸引、排斥、吸引三种方向.
+\input{diagrams/scalar-branch-gain}
+\FloatBarrier
+\Solution{ex:scalar-unfold}
+(一) 令 $f(x,r)=h+rx-x^2$. 解 $f=f_x=0$ 得 $x=r/2,\ h=-r^2/4$. 图~\ref{fig:unfold} 左侧的抛物线上恰有一个重根, 此时 $\dot x=-(x-r/2)^2$, 两侧箭头都向左. 曲线下方平衡点数为零, 上方有两个简单根,
+\[
+ x_\pm=\frac{r\pm\sqrt{r^2+4h}}2,\qquad
+ f_x(x_\pm,r)=r-2x_\pm=\mp\sqrt{r^2+4h}.
+\]
+故上支吸引, 下支排斥. 要看偏置的作用, 在参数平面沿水平线考察根数的变化.
+
+$h=0$ 时, 水平线与抛物线在原点相切. 此时 $f=x(r-x)$, 两条平衡支 $x=0$ 和 $x=r$ 的线性率分别为 $r$ 和 $-r$, 在 $r=0$ 交换稳定性, 构成跨临界分岔. 任意小的负偏置都把相切改为两次横截. 两个交点之间的区间 $|r|<2\sqrt{-h}$ 内平衡点数降为零, 两端的临界对为
+\[
+ (r_c,x_c)=(2s\sqrt{-h},s\sqrt{-h}),\qquad s=\pm1.
+\]
+在每个临界对处, $f_r=x_c\ne0$, $f_{xx}=-2$. 由定理~\ref{thm:scalar-bif}, 两处都是鞍结. 随 $r$ 增大, 左端两根合并消失, 右端重新出现一对根. 对 $h>0$, 两支在全部 $r$ 上光滑分离.
+
+图~\ref{fig:scalar-tilt} 采用相同的横纵比例. 对 $h\ne0$ 可用 $x$ 作参数画 $r=x-h/x$, 当 $\dd r/\dd x=1+h/x^2=0$ 时打上折点. 再将上下两段按 $r-2x$ 的符号区分线型.
+\input{diagrams/scalar-tilt}
+
+(二) 对 $\dot x=r+hx-x^2$ 配方得
+\[
+\dot x=\left(r+\frac{h^2}{4}\right)-\left(x-\frac h2\right)^2.
+\]
+以 $r$ 为分岔参数, 临界线为 $r=-h^2/4$. 取 $u=x-h/2$, $\rho=r+h^2/4$ 即得 $\dot u=\rho-u^2$. 随 $r$ 增大依次经历零根, 半稳定重根, 两根, 两根时 $x=h/2+\sqrt{\rho}$ 吸引, $x=h/2-\sqrt{\rho}$ 排斥. 小扰动 $h$ 将折叠阈值由 $0$ 移至 $-h^2/4$, 同时将折叠位置平移至 $h/2$.
+
+将图~\ref{fig:unfold} 左图的临界曲线关于 $h=r$ 对称反射, 得到向左开口的抛物线. 左侧为零根区, 右侧为两根区.

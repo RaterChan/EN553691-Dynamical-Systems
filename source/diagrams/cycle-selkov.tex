@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=.70cm,y=.51cm]
+\fill[teal!10] (0,0)--(7,0)--(1,6)--(0,6)--cycle;
+\draw[thick,teal!65!black] (0,0)--(7,0)--(1,6)--(0,6)--cycle;
+\draw[->] (-.18,0)--(7.55,0) node[right] {$x$};
+\draw[->] (0,-.18)--(0,6.7) node[above] {$y$};
+\foreach \x in {1.5,3.8,6.0} \draw[->] (\x,0.04)--(\x,.72);
+\foreach \y in {2.15,4.2} \draw[->] (0.03,\y)--(.60,\y);
+\foreach \x in {2,4,6} \draw[->] (\x,{7-\x})--({\x-.42},{7-\x-.42});
+\draw[->] (.55,6)--(.55,5.31);
+\fill (.5,1.5) circle(1pt) node[right=4pt] {$p$};
+\node[above] at (.91,6) {$y=6$};
+\node[above right] at (3.25,3.75) {$x+y=7$};
+\node at (3.25,-1.50) {外边界的内法向};
+\end{scope}
+\begin{scope}[xshift=7.1cm,x=3.22cm,y=.51cm]
+\draw[->] (-.04,0)--(1.54,0) node[right] {$x$};
+\draw[->] (0,-.18)--(0,6.7) node[above] {$y$};
+\foreach \x in {0.5,1} \draw (\x,.1)--(\x,0) node[below] {$\x$};
+\foreach \y in {2,4,6} \draw (.018,\y)--(0,\y) node[left] {$\y$};
+\draw[teal!65!black,very thick,domain=0:1.45,samples=80] plot (\x,{\x/(1/12+\x*\x)});
+\draw[black,thick,densely dashed,domain=0:1.45,samples=80] plot (\x,{.5/(1/12+\x*\x)});
+\fill (.5,1.5) circle(1.6pt) node[above right] {$p$};
+\node[right] at (.24,4.1) {$\dot y=0$};
+\draw[thin] (1.04,1.88)--(.92,1.02);
+\node[above] at (1.04,1.8) {$\dot x=0$};
+\node at (.7,-1.50) {平衡点附近的零倾线};
+\end{scope}
+\end{tikzpicture}

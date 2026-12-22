@@ -1,0 +1,33 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1.4cm,y=1.4cm,font=\small,>=Stealth]
+\foreach \j in {0,1}{
+ \begin{scope}[xshift={6.45cm*\j}]
+ \draw[gray,->] (-1.67,0)--(1.74,0) node[right] {$x$};
+ \draw[gray,->] (0,-1.67)--(0,1.74) node[above] {$y$};
+ \foreach \x in {-1.35,-.9,...,1.35}{
+  \foreach \y in {-1.35,-.9,...,1.35}{
+    \pgfmathsetmacro{\u}{-\x+\y}
+    \pgfmathsetmacro{\v}{(1-2*\j)*\x-\y}
+
+      \pgfmathtruncatemacro{\skipvec}{abs(\u)+abs(\v)<.01}
+      \ifnum\skipvec=0 \draw[bookblue!70,-{Stealth[length=1mm]}] (\x,\y)--++({.118*\u},{.118*\v});\fi
+  }}
+ \ifnum\j=0
+   \draw[orange!75!black,dashed,thick] (-1.51,-1.51)--(1.51,1.51);
+   \foreach \m/\a in {-.68/.72,0/1.37,.68/.72}{
+   \foreach \s in {-1,1}{
+     \draw[teal,thick] ({\m+\s*\a},{\m-\s*\a})--(\m,\m);
+     \draw[teal,thick,->] ({\m+.65*\s*\a},{\m-.65*\s*\a})--({\m+.43*\s*\a},{\m-.43*\s*\a});}
+     \fill[teal] (\m,\m) circle(1.25pt);}
+   \node at (0,-1.88){(i) 正交投影};
+ \else
+   \foreach \a in {0,90,180,270}{
+   \draw[teal,thick,domain=0:5,samples=75,variable=\t] plot ({1.48*exp(-\t)*cos(\a-deg(\t))},{1.48*exp(-\t)*sin(\a-deg(\t))});
+   \draw[teal,thick,->] ({1.48*exp(-.55)*cos(\a-deg(.55))},{1.48*exp(-.55)*sin(\a-deg(.55))})--({1.48*exp(-.66)*cos(\a-deg(.66))},{1.48*exp(-.66)*sin(\a-deg(.66))});}
+   \fill[teal] (0,0) circle (1.25pt);
+   \node at (0,-1.88){(ii) 顺时针旋入};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\caption{习题~\ref{ex:4decay} 的方向场与轨道. 网格间距为 $0.45$, 蓝色箭头按同一比例 $0.118\,F(x,y)$ 绘制, 绿色实线沿正向解延伸. 左图虚线是平衡集 $y=x$.}\label{diag:4decay}
+\end{figure}

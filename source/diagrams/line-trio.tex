@@ -1,0 +1,15 @@
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \z/\name/\a/\b/\p/\q/\w/\d in {2/{x^2-1}/{-1}/{1}/1/-1/1/1,1/{\cos x-x^2}/{-a}/{a}/-1/1/-1/-1,0/{e^x-e^{-x^2}}/{-1}/{0}/1/-1/1/1}{
+\begin{scope}[shift={(0,\z)}]
+\node[left] at (-.45,0){$\name$};
+\draw[gray] (0,0)--(9,0) node[right] {$x$};
+\foreach \xx/\ddir in {1.5/\p,4.5/\q,7.5/\w}
+{\draw[very thick,booknavy,->] ({\xx-.78*\ddir},0)--({\xx+.78*\ddir},0);}
+\fill[bookteal] ({4.5-1.5*\d},0) circle (2.4pt);
+\draw[draw=orange!84!black,thick,fill=white] ({4.5+1.5*\d},0) circle(2.4pt);
+\node[below] at (3,-.04){$\a$};\node[below] at (6,-.04){$\b$};
+\end{scope}}
+\end{tikzpicture}
+\caption{三条相线. 左列是速度函数, 横线表示状态轴. 零点按顺序等距排开, 实心点吸引, 空心点排斥. 正数 $a$ 满足 $\cos a=a^2$.}\label{fig:line-trio}
+\end{figure}

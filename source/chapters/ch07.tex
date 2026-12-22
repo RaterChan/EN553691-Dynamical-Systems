@@ -1,0 +1,756 @@
+\chapter{平面分岔与耦合振荡}\label{ch:07}
+沿平衡分支改变一个参数, 零特征值处可能分出新的平衡分支, 共轭特征值过虚轴则可能产生小振幅周期轨道. 有限振幅的轨道还可通过截面上的相碰或与鞍点相连而消失. 本章从这些机制导出振幅, 周期及稳定性的可观测变化, 再将它们应用于受驱摆和耦合振子.
+
+\section{零特征值与平衡分支}
+设 $\dot x=f(x,y;\mu),\ \dot y=g(x,y;\mu)$. 在平衡点处, 若 $\partial(f,g)/\partial(x,y)$ 可逆, 隐函数定理使平衡局部延拓为单值光滑分支. 平衡分支的产生及相碰因此首先由行列式为零定位.
+
+\subsection{切向条件与一维约化}
+当零倾线在交点附近都是正则曲线时, 仅由两条切线就可以检测零特征值.
+
+\begin{proposition}[正则零倾线的切触]\label{prop:c7tangent}
+在平衡处设 $\nabla f,\nabla g$ 均非零. 两条零倾线相切当且仅当该点的线性化有零特征值.
+\end{proposition}
+\begin{proof}
+由第~\ref{sec:level}~节, 正则水平集的切空间是相应梯度的正交补. 两条切线相同等价于两个非零梯度线性相关, 即以它们为行的 Jacobi 矩阵行列式为零. 在 $f_y g_y\ne0$ 的点 $p$ 处, 对 $f(x,y(x))=g(x,\widetilde y(x))=0$ 分别微分, 斜率之差为
+\[
+ \left.\left(\frac{\dd y}{\dd x}-\frac{\dd\widetilde y}{\dd x}\right)\right|_{x_p}
+ =\left.\left(-\frac{f_x}{f_y}+\frac{g_x}{g_y}\right)\right|_p
+ =-\left.\frac{f_xg_y-f_yg_x}{f_yg_y}\right|_p .
+\]
+这里 $f_x=\partial f/\partial x$, 其余同理. 法向量的论证也涵盖竖直切线.
+\end{proof}
+
+正则性可由一个鞍结直接检验. 在 $\dot x=\mu-x^2,\ \dot y=-y$ 的临界值 $\mu=0$, 两零集为坐标轴, 正交相交, 而 $\left.\nabla f\right|_{(0,0)}=0$. 此时零特征值对应临界点, 正则零倾线的切线判据适用于命题~\ref{prop:c7tangent} 所述情形.
+
+对 $\dot x=h(x,\mu),\ \dot y=-y$, 纵坐标满足 $y(t)=y_0e^{-t}$.
+在根 $h(x_*,\mu)=0$ 处, 两个特征值是 $\left.\frac{\partial h}{\partial x}\right|_{(x_*,\mu)}$ 和 $-1$.
+因此在横轴上的吸引平衡成为平面汇, 排斥平衡成为鞍. 三个标准机制如下,
+\[
+\begin{array}{c|l|l}
+ \text{机制}& h(x,\mu)&\text{平衡分支}\\ \hline
+ \text{鞍结}&\mu-x^2& x=\pm\sqrt\mu\quad(\mu>0)\\
+ \text{跨临界}&\mu^2-x^2& x=\pm\mu\\
+ \text{叉形}&\mu x\mp x^3& x=0,\quad x^2=\pm\mu
+\end{array}
+\]
+在鞍结例中, $+\sqrt\mu$ 给汇, $-\sqrt\mu$ 给鞍. 在跨临界例中置 $u=x-\mu,\ \nu=-2\mu$, 得 $\dot u=\nu u-u^2$.
+在 $x=\mu$ 与 $x=-\mu$ 两支上, $x$ 方向的线性增长率分别为 $-2\mu$ 和 $2\mu$, 因而两支在交点交换稳定性. 对两种叉形, $x$ 方向的增长率在原点为 $\mu$, 在两条非零支上均为 $-2\mu$. 各支沿 $y$ 方向的增长率恒为 $-1$.
+
+图~\ref{fig:c7lift} 取鞍结为例. 对每个固定参数, 先沿 $y=0$ 画相线, 再沿 $x=x_*$ 画指向平衡的竖直箭头. 其余点从相线上读出水平分量, 再添上大小为 $|y|$ 且指向横轴的竖直分量. 在 $\mu=-\varepsilon<0$ 时, 从 $x=L$ 到 $x=-L$ 的通过时间为
+\[
+ T_L=\int_{-L}^{L}\frac{\dd x}{\varepsilon+x^2}
+ =\frac{2}{\sqrt\varepsilon}\arctan\frac L{\sqrt\varepsilon}.
+\]
+被积函数为偶函数. 轨道抵达 $x=0$ 时纵坐标为入射值的 $e^{-T_L/2}$ 倍, 到达出口 $x=-L$ 时为 $e^{-T_L}$ 倍. 当 $\varepsilon\downarrow0$, 通过时间趋于无穷, 轨道在慢速区内紧贴横轴.
+\begin{center}
+\begin{minipage}{.97\linewidth}\centering
+\input{diagrams/ch07-lift}
+\captionof{figure}{在 $\dot x=\mu-x^2,\ \dot y=-y$ 中从参数分支恢复固定参数的平面相图. 左图标出的 $\mu=1/4$ 截线对应右图. 中图的轨道向原点附近的慢速区集中.}\label{fig:c7lift}
+\end{minipage}
+\end{center}
+
+\subsection{从临界方向求标准型}
+设平面场 $F(z,\mu)$ 光滑, 临界平衡与参数均已平移到零, $A$ 为临界线性化, 特征值为 $0,-\lambda$ 且 $\lambda>0$. 取右、左零特征向量 $q,p$ 并归一化为 $p^{\mathsf T}q=1$. 若 $e$ 是衰减方向, 则 $p^{\mathsf T}e=0$. 写
+\[
+ z=uq+ve,\qquad u=p^{\mathsf T}z,\qquad
+ \dot u=f(u,v,\mu),\qquad \dot v=-\lambda v+g(u,v,\mu).
+\]
+由\term{局部中心流形定理}{local center manifold theorem}, 加上 $\dot\mu=0$ 后可在一张不变图 $v=h(u,\mu)$ 上计算慢方向的方程. 这里 $h(0,0)=h_u(0,0)=0$, 沿图对 $v$ 求导给出逐阶求系数的恒等式
+\begin{equation}\label{eq:c7center}
+ h_u f(u,h,\mu)=-\lambda h+g(u,h,\mu).
+\end{equation}
+因 $p^{\mathsf T}A=0$, 投影后线性项中含 $v$ 的部分消失. 又 $h=O(|\mu|+u^2)$, 所以
+\[
+ \begin{aligned}
+ \dot u&=a\mu+bu^2+O(\mu^2+|\mu u|+|u|^3),\\
+ a&=p^{\mathsf T}F_\mu(0,0),\qquad
+ b=\tfrac12 p^{\mathsf T}
+ \left.\frac{\dd^2}{\dd t^2}F(tq,0)\right|_{t=0}.
+ \end{aligned}
+\]
+若 $ab\ne0$, 令 $X=-bu$, $\nu=-ab\mu$, 主部就是 $\dot X=\nu-X^2$. 若有一条持续平衡支, 可先将它移至 $u=v=0$, 再用式~\eqref{eq:c7center} 比较 $\mu u,u^2,u^3$ 的系数. 反射对称的例子将在例~\ref{eg:c7reflect} 中展开.
+
+\subsection{反馈产生的鞍结与叉形}
+在耦合方程中, 消去一个变量可以求平衡分支. 为判定稳定性, 再把分支条件代回完整线性化.
+
+\begin{example}[反馈饱和与双稳态]\label{eg:c7gene}
+设产物浓度 $x$ 与表达活动 $y$ 满足
+\[
+ \dot x=-ax+y,\qquad \dot y=\frac{x^2}{1+x^2}-by,\qquad a,b>0.
+\]
+零倾线 $y=ax$ 与 $y=x^2/[b(1+x^2)]$ 在原点相交. 第一象限的交点满足
+\[
+ abx^2-x+ab=0,\qquad
+ x_\pm=\frac{1\pm\sqrt{1-4a^2b^2}}{2ab},\qquad x_-x_+=1 .
+\]
+当 $ab<1/2$ 有两个正根, 当 $ab=1/2$ 时它们在 $x=1$ 合并. 图~\ref{fig:cycle-gene} 给出这次切触的三个参数截面.
+线性化矩阵及其迹为
+\[
+ J=\frac{\partial(f,g)}{\partial(x,y)}
+   =\begin{pmatrix}-a&1\\2x/(1+x^2)^2&-b\end{pmatrix},
+ \qquad \tau=-(a+b) .
+\]
+原点的特征值为 $-a,-b$, $a=b$ 时为重根, 只有一个特征方向. 对正根 $x_*$, 代入 $ab=x_* /(1+x_*^2)$ 得
+\[
+ \Delta=ab\frac{x_*^2-1}{1+x_*^2},\qquad
+ D=(a-b)^2+\frac{8x_*}{(1+x_*^2)^2}.
+\]
+中间根为鞍, 大根为稳定结点. 令 $m=ab$, 则 $m=x/(1+x^2)$ 在 $x=1$ 取得非退化极大值 $1/2$, 此时第二特征值为 $-(a+b)<0$, 对应鞍结分岔.
+
+在第一象限画出直线和饱和曲线. 直线上方 $\dot x>0$, 饱和曲线上方 $\dot y<0$. 要看鞍点的两条不稳定分支去向, 取
+\[
+ W(x,y)=\frac{\dot x^2}{2}
+       +\int_0^x \left(ab u-\frac{u^2}{1+u^2}\right)\dd u,
+ \qquad \dot x=y-ax .
+\]
+将 $\dot y$ 代入 $\ddot x=\dot y-a\dot x$, 得 $\dot W=-(a+b)\dot x^2$. 非负象限正向不变, 其中 $W$ 的子水平集紧. 由定理~\ref{thm:invariance}, 每条正轨道趋于单个平衡. 鞍点 $x_-$ 对应积分项的局部极大, 两条离开它的分支能量立即降低, 此后各自留在 $x_-$ 的一侧, 分别趋向原点和大根. 鞍点的稳定流形分开两个吸引域.
+\end{example}
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-gene.tex}
+\captionof{figure}{固定 $b=1$, 从左到右取 $a=0.39,0.50,0.65$. 实线为饱和曲线, 虚线为 $y=ax$. 正平衡从两个交点经切触合并.}\label{fig:cycle-gene}
+\end{minipage}
+\end{center}
+
+\begin{example}[反射对称性与分支方向]\label{eg:c7reflect}
+对称系统 $\dot x=\mu x+y+\sin x,\ \dot y=x-y$ 的平衡都在 $y=x$ 上. 令 $\delta=\mu+2$. 正负反射给出成对分支, 方程为 $\delta=1-\sin x/x=x^2/6+O(x^4)$. 对 $x^2$ 用隐函数定理, 得 $x_\pm=\pm\sqrt{6\delta}(1+O(\delta))$. 临界点的零特征值对应的方向为 $(1,1)$, 衰减方向为 $(1,-1)$. 原点行列式为 $-\delta$, 新根处为 $x_*^2/3+O(x_*^4)$, 迹在临界附近为负且矩阵对称. 因而随 $\mu$ 过 $-2$, 原点由稳定结点变为鞍, 两个新的稳定结点沿对角线分出.
+
+为求运动的实际时间尺度, 取 $u=(x+y)/2,\ v=(x-y)/2$, 令
+\[
+ G(w,\delta)=\tfrac12(\delta w+\sin w-w),\qquad
+ \dot u=G(u+v,\delta),\qquad \dot v=-2v+G(u+v,\delta).
+\]
+在式~\eqref{eq:c7center} 中给 $u$ 权重 $1$, 给 $\delta$ 权重 $2$. 由对称性取关于 $u$ 的奇函数 $h$, 因而 $h$ 从权重三开始, $h_u\dot u$ 从权重五开始. 比较权重三的各项,
+\[
+ h=\frac{\delta u}{4}-\frac{u^3}{24}+O_5,\qquad
+ \dot u=\frac{\delta u}{2}-\frac{u^3}{12}+O_5,
+\]
+其中 $O_5=O(\delta^2|u|+|\delta|\,|u|^3+|u|^5)$. 令 $U=u/\sqrt6,\ s=t/2$, 便得到超临界叉形的主部 $\dd U/\dd s=\delta U-U^3$. 临界轨道贴近 $y=x$ 的方式由 $v=-u^3/24+O(u^5)$ 给出.
+\end{example}
+
+\section{共轭谱穿越与小振幅极限环}
+一对复根的实部控制近圆周运动中每一圈的线性伸缩. 临界时实部为零, 将非线性径向漂移在整圈上平均即可在若干重要模型中判定稳定性和振幅.
+
+\Needspace{11\baselineskip}
+\begin{theorem}[\term{Hopf 分岔}{Hopf bifurcation}]\label{thm:c7hopf}
+设一族光滑平面系统有一支平衡, 其线性谱为 $\alpha(\mu)\pm i\omega(\mu)$. 设
+\[
+ \alpha(\mu_c)=0,\qquad \omega_c=\omega(\mu_c)>0,\qquad
+ \left.\frac{\dd\alpha}{\dd\mu}\right|_{\mu_c}\ne0 .
+\]
+在本章的时间和振幅归一化下, 记临界标准型的三次径向系数为
+$\ell$, 即\term{第一 Lyapunov 系数}{first Lyapunov coefficient}.
+若 $\ell\ne0$, 则在 $-\alpha/\ell>0$ 一侧有局部唯一的一族小周期轨. 在标准型坐标中
+\[
+ R^2=-\frac{\alpha(\mu)}{\ell}+O((\mu-\mu_c)^2),\qquad T=\frac{2\pi}{\omega_c}+O(|\mu-\mu_c|).
+\]
+$\ell<0$ 时环吸引, 称\term{超临界 Hopf 分岔}{supercritical Hopf bifurcation}.
+$\ell>0$ 时环排斥, 称\term{次临界 Hopf 分岔}{subcritical Hopf bifurcation}.
+\end{theorem}
+为看清振幅的来源, 用横截条件以 $\alpha$ 为局部参数. 将 Hopf 标准型保留到四次, 以 $\rho$ 记正半轴上出发时的半径, $P$ 记转一圈后的半径. 径向主项为 $\alpha r+\ell r^3$, 角速度为 $\omega_c+O(|\alpha|+r^2)$. 积分一圈得到
+\[
+ \frac{\omega_c}{2\pi}\frac{P(\rho,\alpha)-\rho}{\rho}
+ =\alpha+\ell\rho^2+O\bigl((|\alpha|+\rho^2)^2\bigr).
+\]
+左端在 $\rho=0$ 光滑延拓, 对 $\alpha$ 的偏导在原点为 $1$. 隐函数定理给 $\alpha=-\ell\rho^2+O(\rho^4)$. 在非零不动点, 返回乘子为 $1+(4\pi\ell/\omega_c)\rho^2+O(\rho^4)$, 两类稳定性随之确定. 正规化证明见 Kuznetsov 的 \emph{Elements of Applied Bifurcation Theory}.
+
+平面上以 $\tau,\Delta$ 记临界分支上线性化的迹与行列式. 谱横截条件为 $\tau=0,\Delta>0,d\tau/d\mu\ne0$, 此时 $\omega_c=\sqrt\Delta$.
+
+\subsection{沿移动平衡支求横截速度}
+在一族平衡 $F(z_*(\mu),\mu)=0$ 上, 临界点处 $\Delta>0$, 因而 $z_*$ 在邻域内随参数光滑变化. 令 $J=\partial F/\partial z$, $\tau(z,\mu)=\operatorname{tr}J(z,\mu)$. 对平衡方程和谱实部分别求全导数,
+\begin{equation}\label{eq:c7cross}
+ z_*'=-J^{-1}F_\mu,\qquad
+ \alpha'=\tfrac12\left(\tau_\mu-\nabla_z\tau\cdot J^{-1}F_\mu\right).
+\end{equation}
+右端各量取在平衡分支上. 例如在例~\ref{eg:c7chem} 中变动 $b$ 时平衡固定, 在习题~\ref{ex:c7pred} 中变动 $a$ 时平衡沿零倾线移动. 后者必须一并计算移动对迹的贡献.
+
+临界平衡移至原点后, 用 $(X,Y)$ 表示偏差. 若
+\[
+ J_c=\begin{pmatrix}a&b\\c&-a\end{pmatrix},\qquad
+ -a^2-bc=\omega_c^2>0,
+\]
+则 $bc<0$. 取 $u=X,\ v=-(aX+bY)/\omega_c$. 由 $J_c^2=-\omega_c^2 I$, 线性部分恰为 $\dot u=-\omega_c v,\dot v=\omega_c u$. 把原场的非线性余项 $(F_*,G_*)$ 同时变为
+\[
+ p=F_*,\qquad q=-(aF_*+bG_*)/\omega_c,\qquad
+ (X,Y)=\left(u,\frac{-au-\omega_c v}{b}\right).
+\]
+由此即可提取命题~\ref{prop:c7quadratic} 的二、三次齐次项. 将半径 $R$ 的小圆拉回原坐标, 得到近似椭圆
+\[
+ X^2+\frac{(aX+bY)^2}{\omega_c^2}=R^2.
+\]
+原坐标中两个分量相对平衡的振幅首项分别为 $R$ 和 $R\sqrt{a^2+\omega_c^2}/|b|$, 椭圆在正 $X$ 半轴交点处的纵向速度首项为 $cX$, 因而 $c$ 的正负给出逆时针或顺时针的旋向.
+
+\subsection{两种临界方向与吸引域}
+\begin{example}[超临界与次临界的径向分支]\label{eg:c7nf}
+对 $\dot r=r(\mu-r^2),\ \dot\theta=\omega+br^2$, 设 $\omega>0$ 并取临界附近. $\mu<0$ 时半径收缩.
+$\mu=0$ 时 $r'=-r^3$ 仍给吸引. $\mu>0$ 时, 图~\ref{fig:hopf} 的稳定环满足
+\[
+ R=\sqrt{\mu},\qquad T=\frac{2\pi}{|\omega+b\mu|}.
+\]
+在直角坐标中, 场为 $(\mu-r^2)(x,y)+(\omega+br^2)(-y,x)$, 临界谱为 $\pm i\omega$.
+
+在 $\dot r=r(\mu+r^2-r^4),\ \dot\theta=1$ 中取 $q=r^2$. 周期半径与其横向稳定性由
+\[
+ q_\pm=\frac{1\pm\sqrt{1+4\mu}}2,\qquad
+ \left.\frac{\partial\dot r}{\partial r}\right|_{q=q_\pm}=2q_\pm(1-2q_\pm)
+\]
+决定. 在 $-1/4<\mu<0$, $q_-$ 对应内排斥环, $q_+$ 对应外吸引环.
+内环分开稳定原点与外环的吸引域. 在 $\mu=-1/4$ 两条环合并, 在 $\mu=0$ 内环收缩到原点.
+见图~\ref{fig:cycle-hopf}.
+\end{example}
+\BookFig{hopf}
+
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-hopf.tex}
+\captionof{figure}{在五次径向模型中, 实线为吸引支, 虚线为排斥支. $\mu=-0.16$ 时内排斥环半径为 $\sqrt{0.2}$, 外吸引环半径为 $\sqrt{0.8}$, 箭头标示径向运动.}\label{fig:cycle-hopf}
+\end{minipage}
+\end{center}
+
+退化情形可由 $\ddot x+b\dot x+\sin x=0$ 逐项计算. 原点的根在 $b=0$ 穿越虚轴. $E=\dot x^2/2+1-\cos x$ 满足 $\dot E=-b\dot x^2$. 在 $b=0$ 时原点周围为一族闭能级, 在充分小的正, 负 $b$ 时分别为吸引, 排斥焦点. 三次径向系数的条件因此具有具体的几何作用.
+
+\begin{example}[曲面内外的两个乘子]\label{eg:c7surface}
+在 $\dot r=r(\mu-r^2)$, $\dot\theta=1$ 的系统上加一个状态 $z$,
+\[
+ \dot z=\sigma(z-r^2)+2r^2(\mu-r^2),\qquad \sigma=\pm1.
+\]
+沿解求导, 得 $(z-r^2)'=\sigma(z-r^2)$, 因此抛物面 $z=x^2+y^2$ 不变. 在 $\mu=0$ 时它切于纯虚谱所在的平面, 是一张\term{中心流形}{center manifold}. 对 $\mu>0$, 周期轨为 $r=\sqrt\mu,\ z=\mu$. 在截面 $\theta=0$ 取 $(r-\sqrt\mu,z-r^2)$ 为坐标, 两个方向的线性增长率为 $-2\mu,\sigma$. 一周乘子分别为
+\[
+ e^{-4\pi\mu},\qquad e^{2\pi\sigma}.
+\]
+在 $\sigma=-1$ 时环在空间中吸引, 在 $\sigma=1$ 时环在曲面内吸引而沿竖直方向排斥. 附录~\ref{app:manyreturn} 将给出多维截面导数的一般计算.
+\end{example}
+
+\subsection{一周位移的三次系数}
+为在原模型上确定 Hopf 分岔的方向, 先把临界线性部分化成匀速旋转. 线性变换把小圆映为小椭圆, 角向非线性还会改变各段弧的通过时间.
+
+\begin{proposition}[含二次项的整周平均]\label{prop:c7quadratic}
+设临界点移至原点, 在坐标 $(u,v)$ 中有
+\[
+ \binom{\dot u}{\dot v}=\omega\binom{-v}{u}+
+ \binom{p_2(u,v)}{q_2(u,v)}+\binom{p_3(u,v)}{q_3(u,v)}+O(r^4),
+ \qquad r^2=u^2+v^2,\quad \omega>0,
+\]
+其中下标指齐次次数. 令 $c=\cos\theta$, $d=\sin\theta$, 各齐次式取在 $(c,d)$ 上, 记
+\[
+ A=cp_2+dq_2,\qquad B=cp_3+dq_3,\qquad C=cq_2-dp_2 .
+\]
+以 $\langle\cdot\rangle$ 记角度平均, 在正 $u$ 轴取起始半径 $\rho$. 则
+\begin{equation}\label{eq:c7quadratic}
+ \ell=\left\langle B-\frac{AC}{\omega}\right\rangle,\qquad
+ P(\rho)=\rho+\frac{2\pi}{\omega}\ell\rho^3+O(\rho^4).
+\end{equation}
+\end{proposition}
+\begin{proof}
+极坐标下 $\dot r=r^2 A+r^3B+O(r^4)$, $\dot\theta=\omega+rC+O(r^2)$. 二式相除,
+\[
+ \frac{\dd r}{\dd\theta}=\frac A\omega r^2+
+ \left(\frac B\omega-\frac{AC}{\omega^2}\right)r^3+O(r^4).
+\]
+在固定的一周内光滑展开 $r(\theta)=\rho+\rho^2U(\theta)+\rho^3V(\theta)+O(\rho^4)$, 其中 $U(0)=V(0)=0$. 比较同次项得
+\[
+ U'=\frac A\omega,\qquad V'=(U^2)'+\frac B\omega-\frac{AC}{\omega^2}.
+\]
+由 $A(\theta+\pi)=-A(\theta)$, 有 $U(2\pi)=0$. 因而 $(U^2)'$ 的整周积分也为零. 其余两项给出一周位移的三次系数, 除以临界周期即得时间标准型的系数.
+\end{proof}
+计算只需偶次三角矩. 任一指数为奇数时整周平均为零, 其余情形由分部积分递推得到
+\[
+ \langle c^{2m}d^{2n}\rangle=
+ \frac{(2m)!(2n)!}{4^{m+n}m!n!(m+n)!},\qquad m,n\in\{0,1,\ldots\}.
+\]
+顺时针模型可先将 $v$ 反号. 当二次项为零, 系数直接等于三次径向项的角平均.
+
+若已知临界非线性项 $(p,q)$ 在原点的偏导数, 也可用下式直接计算. 将 $p_2=\tfrac12p_{uu}u^2+p_{uv}uv+\tfrac12p_{vv}v^2$ 等 Taylor 项代入式~\eqref{eq:c7quadratic}, 保留两个指数同时为偶数的单项式, 得
+\[
+ \begin{aligned}
+ 16\langle B\rangle &= p_{uuu}+p_{uvv}+q_{uuv}+q_{vvv},\\
+ -16\langle AC\rangle &=
+ p_{uv}(p_{uu}+p_{vv})-q_{uv}(q_{uu}+q_{vv})\\
+ &\qquad -p_{uu}q_{uu}+p_{vv}q_{vv}.
+ \end{aligned}
+\]
+例如 $cp_3$ 中 $p_{uuu}$ 的系数平均为 $\langle c^4\rangle/6=1/16$, $p_{uvv}$ 的系数平均为 $\langle c^2d^2\rangle/2=1/16$. 最后将第二行的结果除以 $\omega$, 与第一行相加再除以 $16$, 即得 $\ell$.
+
+\begin{example}[可精确求出的小排斥环]\label{eg:c7exacthopf}
+考虑
+\[
+ \dot x=\mu x-y+xy^2,\qquad \dot y=x+\mu y+y^3 .
+\]
+两个三次项组成径向向量 $y^2(x,y)$, 因而 $\dot\theta=1,\ \dot r=\mu r+r^3\sin^2\theta$. 三次系数 $\ell=1/2$ 给出次临界 Hopf 分岔, 在 $\mu<0$ 一侧有排斥小环, 半径首项为 $\sqrt{-2\mu}$.
+
+再取 $u=r^{-2}$ 核对环的形状. 线性方程 $\dd u/\dd\theta+2\mu u=-1+\cos2\theta$ 在 $\mu\ne0$ 时的唯一周期解为
+\[
+ u_*(\theta)=-\frac1{2\mu}
+             +\frac{\mu\cos2\theta+\sin2\theta}{2(1+\mu^2)} .
+\]
+振荡项的幅值为 $1/(2\sqrt{1+\mu^2})$, 故恰在 $\mu<0$ 时 $u_*>0$. 扰动一周后乘以 $e^{-4\pi\mu}>1$, 与三次系数的判断一致. 手绘时在四条坐标半轴上标出 $u_*^{-1/2}$, 再按逆时针方向连接.
+\end{example}
+
+\subsection{从局部小环到有限参数的振荡}
+局部计算给出分岔方向. 选定参数后, 还可以从一次同向返回的轨段出发, 拼成封闭的捕获边界.
+
+\begin{example}[从回返轨段构造捕获区域]\label{eg:c7quiz}
+给定
+\begin{equation}\label{eq:c7quiz}
+ \dot x=\mu x+y,\qquad \dot y=-x+\mu y-x^2y .
+\end{equation}
+原点特征值为 $\mu\pm i$. 用 $x=r\cos\theta,\ y=r\sin\theta$ 得
+\[
+ \dot r=\mu r-r^3\cos^2\theta\sin^2\theta,\qquad
+ \dot\theta=-1-r^2\cos^3\theta\sin\theta .
+\]
+沿正转角 $-\theta$ 应用附录的径向返回公式~\eqref{eq:radialreturn}, 在 $\mu=0$ 处以一圈为单位计算半径改变量, $\dot\theta=-1+O(r^2)$, 一圈中半径为 $r_0+O(r_0^3)$. 故净三次漂移为 $-r_0^3\int_0^{2\pi}\cos^2u\sin^2u\,du=-\pi r_0^3/4$. 除以临界周期 $2\pi$, 得 $\ell=-1/8$, 从而分岔超临界, 原坐标中的稳定小环首阶振幅为 $\sqrt{8\mu}$.
+
+在 $\mu=0.05$ 时, 从 $(0.6,-0.9)$ 出发, 记录首次向左返回 $x=0.6$ 的事件. 用四阶 Runge--Kutta 法积分, 在从 $x>0.6$ 回到 $x\le0.6$ 的一步内作线性插值, 得
+\[
+ h=0.006,\ 0.003
+ \qquad\Longrightarrow\qquad
+ t_1\simeq6.122,\qquad y(t_1)\simeq-0.5252.
+\]
+沿轨段标出正向箭头, 再以竖线连接两端. 图~\ref{fig:qhopf} 中, 竖直连线上 $\dot x=0.03+y<0$, 指入围成的区域, 弯曲边上场与边界相切. 取内圆 $r=0.15$, 在圆上 $\dot r\ge r(0.05-r^2/4)>0$. 两个非零平衡满足 $x^2=(1+\mu^2)/\mu>20$, 位于外边界之外. 内外边界之间构成无平衡的紧捕获域, 由定理~\ref{thm:pb} 得周期轨道.
+
+为在命题~\ref{prop:c7contraction} 中比较两条轨道在同一角度处的距离, 改用 $u=r^{-2}$ 构造捕获环带. 由径向方程得
+\[
+ \dot u=-u/10+(1-\cos4\theta)/4.
+\]
+取 $W=u-\sin(4\theta)/16$, 用 $\dot\theta$ 中的常数项抵消 $-\cos(4\theta)/4$, 得
+\[
+ \dot W=\frac14-\frac{u}{10}+
+    \frac{\cos4\theta\cos^3\theta\sin\theta}{4u}.
+\]
+因 $|\cos^3\theta\sin\theta|\le1/2$, $|u-W|\le1/16$, 两条边界上分别有
+\[
+ \begin{aligned}
+ W=21/16:\quad&\dot W\ge1/4-11/80-1/10=1/80>0,\\
+ W=4:\quad&\dot W\le1/4-63/160+2/63<0 .
+ \end{aligned}
+\]
+紧捕获环带 $21/16\le W\le4$ 内有 $u\ge5/4$, 故 $\dot\theta\le-1+2/5<0$. 由定理~\ref{thm:pb} 得周期轨.
+\end{example}
+\BookFig{qhopf}
+
+\begin{proposition}[捕获环带中的整周收缩]\label{prop:c7contraction}
+在例~\ref{eg:c7quiz} 的 $21/16\le W\le4$ 内, 系统~\eqref{eq:c7quiz} 在 $\mu=0.05$ 时有唯一周期轨道, 且它是吸引极限环.
+\end{proposition}
+\begin{proof}
+以顺时针转角 $s=-\theta$ 为时间. 记 $A=\cos^2s\sin^2s$, $C=\cos^3s\sin s$. 由 $\dot s=1-C/u$ 得
+\[
+ \frac{\dd u}{\dd s}=\frac{u(2A-u/10)}{u-C}=G(u,s).
+\]
+环带的下界 $u\ge5/4$ 使 $0\le A\le1/4\le u/5$, 即 $|u/10-A|\le u/10$. 结合 $|2C|\le1$ 得
+\[
+ (u-C)^2\frac{\partial G}{\partial u}
+ =-\frac{u^2}{10}+2C\left(\frac u{10}-A\right)
+ \le-\frac{u(u-1)}{10}<0 .
+\]
+由紧性, 存在 $c>0$ 使整个环带上 $\partial G/\partial u\le-c$. 每个角度处允许的 $u$ 构成闭区间. 对区间内的两解用中值定理, 得
+\[
+ \frac{\dd}{\dd s}(u_1-u_2)^2=2(u_1-u_2)[G(u_1,s)-G(u_2,s)]
+ \le-2c(u_1-u_2)^2 .
+\]
+因此一周返回映射将截面闭区间映入自身, 压缩因子至多为 $e^{-2\pi c}$. 所有迭代都趋于唯一不动点, 对应环带内部唯一的吸引极限环.
+\end{proof}
+
+\begin{example}[浓度振荡的临界频率]\label{eg:c7chem}
+令 $x,y$ 表示碘离子和亚氯酸根离子的无量纲浓度, $a,b>0$ 为速率参数, 取
+\[
+ \dot x=a-x-\frac{4xy}{1+x^2},\qquad
+ \dot y=bx\left(1-\frac y{1+x^2}\right).
+\]
+ 在正象限的零倾线为 $y=(a-x)(1+x^2)/(4x)$ 和 $y=1+x^2$. 它们唯一的交点为 $(s,1+s^2),\ s=a/5$. 在该点
+\[
+ A=\frac1{1+s^2}\begin{pmatrix}3s^2-5&-4s\\2bs^2&-bs\end{pmatrix},
+ \qquad \det A=\frac{5bs}{1+s^2}.
+\]
+置 $b_c=3s-5/s$, 迹为 $s(b_c-b)/(1+s^2)$. 若 $s\le\sqrt{5/3}$, 所有 $b>0$ 均给出汇. 若 $s>\sqrt{5/3}$, 则 $b>b_c$ 为汇, $0<b<b_c$ 为源. 判别式
+\[
+ D=\tau^2-4\det A=\frac{s^2}{(1+s^2)^2}
+ \left[(b-b_c)^2-20b\frac{1+s^2}{s}\right]
+\]
+为负时平衡是焦点. 临界频率平方为 $5(3a^2-125)/(a^2+25)$, 随 $a\to\infty$ 趋于 $15$. 例如 $a=10$ 时 $b_c=3.5$, 原时间临界角频率为 $\sqrt7$.
+
+\par\smallskip
+在 $b=b_c$ 处以正函数 $1+x^2$ 乘原场, 记 $D_0=3s^2-5$, $\varpi^2=5D_0(1+s^2)$,
+并取
+\[
+ u=x-s,\qquad v=\frac{4s(y-1-s^2)-D_0u}{\varpi}.
+\]
+新时间的线性部分是 $u'=-\varpi v,\ v'=\varpi u$. 直接展开, 余下的项恰为
+\[
+ \begin{aligned}
+ f(u,v)&=A_2 u^2-\frac{\varpi}{s}uv-u^3, &A_2&=\frac{5-s^2}{s},\\
+ g(u,v)&=C_2 u^2+\frac{5D_0}{\varpi}u^3, &C_2&=\frac{10D_0s}{\varpi}.
+ \end{aligned}
+\]
+在式~\eqref{eq:c7quadratic} 中代入这两个多项式, 三次径向系数为
+\[
+ \ell=-\frac38-\frac{A_2}{8s}-\frac{A_2C_2}{4\varpi}
+      =\frac{2s^4-27s^2-5}{8s^2(1+s^2)}.
+\]
+由 $u=x-s$, 小环的 $x$ 振幅可直接在这个坐标中读取. 新时间下的线性实部为 $s(b_c-b)/2$, 故 $\ell\ne0$ 时在小环存在侧有
+\[
+ A_x\sim\sqrt{\frac{s(b-b_c)}{2\ell}},\qquad
+ T_{\text{原}}\longrightarrow\frac{2\pi(1+s^2)}{\varpi}.
+\]
+正的时间变换保持轨道及稳定性. 令 $s_0=\sqrt{(27+\sqrt{769})/4}$,
+则 $\sqrt{5/3}<s<s_0$ 时小环吸引, $s>s_0$ 时小环排斥. 在 $s=s_0$ 三次系数为零. 因为 $\left.\dd\tau/\dd b\right|_{b_c}=-s/(1+s^2)<0$, 前两类小环分别出现在 $b<b_c$ 和 $b>b_c$ 一侧.
+
+全局周期轨另由矩形构造. 依次选 $M>a,\ N>1+M^2,\ 0<\eta<1$, 再选 $0<\delta<a/(1+4N)$ 且 $\delta<s$. 在 $x=\delta,M$ 上, $\dot x$ 分别正, 负. 在 $y=\eta,N$ 上, $\dot y$ 分别正, 负. 当 $0<b<b_c$, 删去源点周围的一个小开椭圆 (构造见例~\ref{eg:c6selkov}), 得捕获环域, 再用定理~\ref{thm:pb} 即得周期解.
+\end{example}
+
+为对照小环的幅值, 固定 $a=10$, 从 $(2.15,5)$ 出发, 用四阶 Runge--Kutta 法以 $0.02$ 和 $0.01$ 两个步长积分, 取 $2170\le t\le2200$ 内 $x$ 的半极差. 由 $s=2,\ \ell=-81/160$, 得
+\[
+\begin{array}{c|ccc}
+ b&3.44&3.48&3.49\\\hline
+ \sqrt{160(3.5-b)/81}&0.3443&0.1988&0.1405\\
+ \text{两步长所得半极差}&0.3372&0.1974&0.1400
+\end{array}
+\]
+在 $b=3.51$ 时, 同一时间窗内的半极差已缩小至约 $0.0014$.
+
+图~\ref{fig:c7chemical} 把浓度平面和参数平面并列. 在正象限内两条零倾线下方各自的速度分量为正, 上方为负. 固定 $s=2$, 从 $b=3$ 逐渐增加 $b$, 在 $b=3.5$ 的左邻域内, 吸引小环随 $b$ 增大而收缩至平衡.
+\begin{center}
+\begin{minipage}{.97\linewidth}\centering
+\input{diagrams/cycles_newchem.tex}
+\captionof{figure}{化学振子的零倾线与失稳曲线. 左图取 $a=10$, $b=3$. 右图取 $s=a/5$, 实线段对应超临界 Hopf 分岔, 虚线段对应次临界 Hopf 分岔, 空心点的三次径向系数为零.}\label{fig:c7chemical}
+\end{minipage}
+\end{center}
+
+同样的谱判据用于捕食种群时, 鞍结与 Hopf 曲线可由一条正平衡分支同时参数化. 习题~\ref{ex:c7pred} 导出这种参数化. 图~\ref{fig:predhopf} 将 $b=4$ 时的零倾线, 轨道和时间曲线置于同一参数截面.
+\BookFig{predhopf}
+
+\section{有限振幅周期轨道的分岔}
+除追踪平衡的谱外, 还可追踪周期轨的返回不动点, 环上的停留时间和鞍点的分离轨. 这三条途径给出不同的周期尺度.
+
+\subsection{周期轨的折叠}
+\term{周期轨道鞍结}{saddle-node bifurcation of cycles} 中, 两个周期轨的返回不动点相碰. 取 $\dot r=r(\mu+2r-r^2),\ \dot\theta=1$. $\mu=-1$ 时 $r=1$ 为二重根, 径向速度在其两侧为负, 从外侧吸引而从内侧排斥. $\mu$ 稍大于 $-1$ 时 $r_\pm=1\pm\sqrt{\mu+1}$, 内环排斥, 外环吸引. 两环振幅趋于 $1$, 周期均为 $2\pi$.
+
+在一般曲线上, 对截面坐标 $s$ 写出位移 $G(s,\mu)=P_\mu(s)-s$. 将临界点和参数平移至零, 若
+\[
+ G=G_s=0,\qquad G_\mu G_{ss}\ne0,
+\]
+则乘子为 $1$. 对 $G=0$ 解出参数, 再对 $s$ 两次微分得到
+\[
+ \mu(s)=-\frac{G_{ss}}{2G_\mu}s^2+O(s^3),\qquad
+ P_{\mu(s)}'(s)=1+G_{ss}s+O(s^2).
+\]
+两条支在同一参数侧出现, 一条乘子小于 $1$, 另一条大于 $1$. 横截性使飞行时间连续趋于临界周期. 习题~\ref{ex:q08fold} 中的角速度依赖半径, 两环周期可由此分别追踪.
+
+\subsection{圆周鞍结与长周期}
+\term{不变圆上的鞍结}{saddle-node on invariant circle}, 简称 SNIC, 将产生环向运动的快弧和一个低速瓶颈接在一起. 如 $\dot r=r(1-r^2),\ \dot\theta=\mu-\sin\theta$ 在 $r=1,\mu=1$ 处的平衡由 $-1<\mu<1$ 时的一对平衡并合而成. 对 $\mu>1$, 令 $u=\theta-\pi/2$, 临界附近的角速为 $(\mu-1)+u^2/2+O(u^4)$. 分离变量并令 $v=\tan(\theta/2)$, 绕一周的积分为
+\[
+ T=\int_0^{2\pi}\frac{d\theta}{\mu-\sin\theta}=\frac{2\pi}{\sqrt{\mu^2-1}}
+ \sim\frac{\sqrt2\,\pi}{\sqrt{\mu-1}}.
+\]
+在 $\mu<1$ 且接近 $1$ 的参数侧, 先画两条 $\sin\theta=\mu$ 的不变射线. 在单位圆上, 径向特征值都是 $-2$, 角向特征值为 $-\cos\theta$. 因此第一象限有汇, 第二象限有鞍, 两点在顶端合并. 穿过阈值后, 等时间间隔的采样点在顶端最密. 若局部角速度的主部为 $a\varepsilon+bu^2$, $a,b>0$, 将坐标放大为 $u=\sqrt{a\varepsilon/b}\,v$, 有
+\[
+ \int_{-L}^{L}\frac{\dd u}{a\varepsilon+bu^2}
+ \sim\frac1{\sqrt{ab\varepsilon}}\int_{-\infty}^{\infty}\frac{\dd v}{1+v^2}
+ =\frac{\pi}{\sqrt{ab\varepsilon}} .
+\]
+这给出有限振幅下的平方根发散. 图~\ref{fig:global} 取 $u=\theta-\pi/2$, $\varepsilon=\mu-1$, 将角速度写成 $\dot u=\varepsilon+1-\cos u$.
+\BookFig{global}
+\FloatBarrier
+
+\subsection{鞍点同宿}
+\term{同宿分岔}{homoclinic bifurcation} 中, 鞍点的不稳定分支与稳定分支接成环. 设局部不稳定特征值为 $\lambda_u>0$, 小的入射距离为 $\delta$. 由 $\dot u\simeq\lambda_u u$, 从 $u=\delta$ 走到固定 $u=L$ 的时间首项为 $\lambda_u^{-1}\log(L/\delta)$. 在通常的横截展开中 $\delta$ 按参数偏差的正幂缩小, 其余弧段的时间有界, 因而周期按对数发散, 轨道直径趋向同宿环的有限直径.
+
+图~\ref{fig:cycle-global} 比较三种临界轨道的局部几何. 对同宿图取
+$H=y^2/2-x^2/2+x^4/4$. 能级 $H=0$ 的右支从原点出发, 在 $(\sqrt2,0)$ 折返并回到原点.
+令 $\delta$ 为临界参数距离, 各类振荡的尺度如下,
+\[
+\begin{array}{c|c|c}
+ \text{分岔} & \text{振幅极限} & \text{周期量级}\\ \hline
+ \text{非退化 Hopf} & 0\ (O(\sqrt{\delta}))& T\to2\pi/\omega_c\\
+ \text{周期轨鞍结}& R_c>0&T\to T_c<\infty\\
+ \text{圆上鞍结}&R_c>0&T\asymp \delta^{-1/2}\\
+ \text{普通同宿连接}&R_c>0&T\asymp \log(1/\delta)
+\end{array}
+\]
+后两行分别取二次瓶颈与非退化鞍点的横截参数展开.
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-global.tex}
+\captionof{figure}{三种全局临界几何. 左图实环吸引, 虚环排斥. 中图的实点是临界角速度的二重零点. 右图沿 $H=0$ 的右支连接同一鞍点.}\label{fig:cycle-global}
+\end{minipage}
+\end{center}
+
+\begin{example}[阻尼与振幅的共同缩放]\label{eg:c7scaled}
+定理~\ref{thm:c7hopf} 中的平方根振幅律要求临界三次系数非零. 在式~\eqref{eq:c6vdp} 中取 $\mu\downarrow0$, 径向增益与三次损耗同时趋于零. 临界系统是线性中心, 而从正参数侧选出的极限环振幅趋于 $2$. 若在 $\mu>0$ 时置 $u=\sqrt\mu\,x$, 则
+\[
+ \ddot u+u+u^2\dot u-\mu\dot u=0 .
+\]
+新方程可独立延拓到 $\mu=0$, 此时立方阻尼系数保持为 $1$. 其谱实部为 $\mu/2$, 临界径向三次系数为 $-\langle\cos^2\theta\sin^2\theta\rangle=-1/8$. 所以 $u$ 振幅首项为 $2\sqrt\mu$. 除回 $\sqrt\mu$ 后恰好恢复原坐标的有限振幅.
+\end{example}
+
+\begin{example}[用分离轨的截距定位同宿连接]\label{eg:c7loop}
+取
+\[
+ \dot x=y,\qquad \dot y=x-x^2+(\mu+x)y.
+\]
+原点的特征值 $\lambda_\pm=(\mu\pm\sqrt{\mu^2+4})/2$ 异号. 另一平衡 $(1,0)$ 的迹为 $\mu+1$, 行列式为 $1$. 从右半平面的两条鞍点分支出发, 在 $y=0,\ x>1$ 上比较首次截距. 这里 $\dot y=x(1-x)<0$, 所以该截面上的穿越是横截的.
+\begin{enumerate}
+\item 从 $(\eta,\lambda_+\eta)$ 正向积分至 $y=0$, 记横坐标为 $x_u$. 从 $(\eta,\lambda_-\eta)$ 反向积分至 $y=0$, 记横坐标为 $x_s$. 两初值的切线近似误差为 $O(\eta^2)$.
+\item 用四阶 Runge--Kutta 法取 $(\eta,|h|)=(10^{-5},0.004)$, 在穿越的一步内将时间二分定位. 得到
+\[
+\begin{array}{c|ccc}
+ \mu& x_u & x_s & x_u-x_s\\\hline
+ -0.920&1.46761&1.55999&-0.09237\\
+ -0.865&1.52180&1.52257&-0.00078\\
+ -0.864&1.52284&1.52190& 0.00093\\
+ -0.820&1.57081&1.49289& 0.07792
+\end{array}
+\]
+\item 对参数再作二分. 将 $\eta$ 和步长同时减半, 两次均得匹配参数 $\mu_c\simeq-0.864545$. 如图~\ref{fig:c7loop}, 截距相同时, 两条分支由解的唯一性接成一条同宿轨道.
+\end{enumerate}
+\end{example}
+\begin{center}
+\begin{minipage}{.97\linewidth}\centering
+\input{diagrams/ch07-loop}
+\captionof{figure}{同宿连接附近的截距顺序. 实线从原点沿不稳定方向离开, 虚线沿稳定方向回到原点. 箭头均按正时间标出, 两段在中图的右端接合.}\label{fig:c7loop}
+\end{minipage}
+\end{center}
+
+还可以用局部映射解释稳定环在哪侧出现. 在鞍点的线性模型 $\dot u=\lambda_+u,\ \dot v=\lambda_-v$ 中, 从 $(\delta,L)$ 到 $u=L$ 时,
+\[
+ v_{\rm out}=L(\delta/L)^\rho,\qquad \rho=|\lambda_-|/\lambda_+ .
+\]
+在例~\ref{eg:c7loop} 的匹配参数附近 $\rho>1$, 小入射距离经过鞍点后被高次压缩. 其余弧段是正则的, 返回后加上两分支的有向间距. 在 $x_u<x_s$ 一侧, 离开鞍点的分支先进入环的内侧, 靠近临界时可观察到吸引的周期运动, 其一周中的主要时间耗在原点附近.
+
+\section{受驱摆的旋转与滞后}
+对圆周角变量, 一圈后的提升角相差 $2\pi$, 速度则可以直接在截面上比较. 这使驱动与耗散间的平衡化为标量返回方程.
+
+设质量 $m$, 摆长 $l$, 重力加速度 $g$, 阻尼转矩为 $-c\dot\theta$, 外加恒矩为 $M$. 由 $ml^2\ddot\theta+c\dot\theta+mgl\sin\theta=M$, 取时间 $s=t\sqrt{g/l}$ 与 $\nu=d\theta/ds$, 得
+\begin{equation}\label{eq:c7pend}
+ \theta'=\nu,\qquad \nu'=\gamma-\beta\nu-\sin\theta,\qquad
+ \beta=\frac{c}{ml^2\sqrt{g/l}}>0,\quad \gamma=\frac{M}{mgl}\ge0 .
+\end{equation}
+这里 $s$ 是惯性时间. 在式~\eqref{eq:ch03inertia} 中取 $b=c,\ \Gamma=M$, 则 $\beta=1/\sqrt\epsilon$ 即命题~\ref{prop:ch03rot} 中的 $\kappa$. 该命题在 $2\beta<\gamma<1$ 给出静止与旋转共存的充分条件. 下面用鞍点的分离轨定位共存区边界.
+
+状态空间是柱面. 当 $\gamma<1$, 一圈上有两个平衡, $\nu=0,\sin\theta=\gamma$. 迹 $-\beta$, 行列式 $\cos\theta$, 故上升正弦支为汇, 下降支为鞍. 汇在 $\beta^2<4\cos\theta$ 时为焦点, 大于时为结点, 等号时为只有一个特征方向的重根结点. $\gamma=1$ 时两者相碰.
+
+当 $\gamma>1$, 选 $0<L<(\gamma-1)/\beta$, $U>(\gamma+1)/\beta$. 由 $\gamma-1-\beta\nu\le\nu'\le\gamma+1-\beta\nu$ 和标量比较, 每个轨道最终进入 $L\le\nu\le U$. 条带内 $\theta'>0$, 将 $\theta$ 提升为新时间, 得
+\[
+ \frac{d\nu}{d\theta}=\frac{\gamma-\sin\theta}{\nu}-\beta,\qquad
+ \frac{\mathrm dP}{\mathrm d\nu_0}=\exp\!\left(-\int_0^{2\pi}\frac{\gamma-\sin\theta}{\nu(\theta)^2}\,d\theta\right)
+ \le e^{-2\pi(\gamma-1)/U^2}<1 .
+\]
+将 $\nu(\theta)$ 的方程对初速度 $\nu_0$ 微分, 再积分一周即得返回导数. 一圈返回 $P$ 把 $[L,U]$ 映入自身且严格压缩, 因而有唯一吸引旋转轨道. 在其上, 把能量 $E=\nu^2/2-\cos\theta$ 的变化整周积分得到 $2\pi\gamma=\beta\int_0^{2\pi}\nu(\theta)\,d\theta$. 两条旋转轨道若存在, 必沿所有角度严格有序, 因而也可用该能量等式直接证明唯一性.
+
+\subsection{分离轨的能量差与两条阈值}
+若一条非常值轨道在柱面上闭合, 以 $T$ 记最小正周期. 在时间 $T$ 内, 提升角的增量为 $2\pi m$, $m\in\mathbb Z$. 由 $E'=\gamma\nu-\beta\nu^2$ 可得
+\[
+ 2\pi m\gamma=\beta\int_0^T\nu^2\,\dd s .
+\]
+在 $\gamma>0$ 时, 每条非常值闭轨的绕数均为正. 简单闭曲线在柱面绕行的正绕数为 $1$, 因而周期运动正好对应一周旋转. 当 $\gamma=0$ 时, 能量下降使轨道趋向静止状态.
+
+弱阻尼下, 逐渐降低 $\gamma$ 时旋转可以维持至同宿阈值 $\gamma_c(\beta)<1$. 在 $\gamma_c<\gamma<1$ 中静止与旋转共存. 下降至 $\gamma_c$ 时, 旋转的周期按鞍点滞留时间发散. 对 $0\le\gamma<\gamma_c$, 吸引态为静止平衡. 同宿轨在提升平面上把相邻的鞍点副本连接, 在柱面上回到同一鞍点. 用保守摆分离轨 $\nu_0(\theta)=2\cos(\theta/2)$, $-\pi<\theta<\pi$, 求一圈能量首阶失配
+\[
+ \int_{-\pi}^{\pi}(\gamma-\beta\nu_0)\,\dd\theta=2\pi\gamma-8\beta
+ \qquad\Longrightarrow\qquad
+ \gamma_c\sim\frac{4\beta}{\pi}\quad(\beta\downarrow0).
+\]
+在零阻尼、零力矩时, 两个鞍点的能量均为 $1$, 故正向分离轨满足 $\nu_0=\sqrt{2(1+\cos\theta)}$. 这里 $\int_{-\pi}^{\pi}\nu_0\,\dd\theta=8$, 一周的耗散首项为 $8\beta$, 令它与输入 $2\pi\gamma$ 相等即得阈值首项. 以 $\gamma$ 为横轴画平均转速时, 从静止支缓慢上调力矩到 $\gamma=1$ 后转入旋转支. 再沿旋转支下调至 $\gamma_c$ 才回到静止支. 两处切换力矩的差给出滞后区间的宽度.
+
+大阻尼时慢支近似为 $\nu=(\gamma-\sin\theta)/\beta$, 对应前节的圆周瓶颈. 对电容 $C>0$ 的 Josephson 结, 相位方程为
+\[
+ \frac{\hbar C}{2e}\ddot\phi+\frac{\hbar}{2eR}\dot\phi+I_c\sin\phi=I_B.
+\]
+取 $s=t\sqrt{2eI_c/(\hbar C)}$, 得到方程~\eqref{eq:c7pend}, 其中 $\gamma=I_B/I_c$, $\beta=\sqrt{\hbar/(2eI_cR^2C)}$. 这里的阻尼系数等于第~\ref{ch:03}~章麦坎伯参数的负二分之一次幂. 由 $V=(\hbar/2e)\dot\phi$, 两个转速分支对应同一电流下的两种平均电压.
+
+图~\ref{fig:cycle-drive} 的左, 中图取 $\beta=0.35$, 右图以同一计算逐次改变阻尼. 为求同宿阈值, 在提升平面上取
+$\theta_s=\pi-\arcsin\gamma$, 并令 $q=\nu^2/2$. 正向旋转满足
+\[
+ \frac{\mathrm dq}{\mathrm d\theta}=\gamma-\sin\theta-\beta\sqrt{2q}.
+\]
+从 $\theta_s$ 沿不稳定支向右积分, 从 $\theta_s+2\pi$ 沿稳定支向左积分. 求积分初值可用鞍点的特征方向. 令
+\[
+ \lambda_\pm=\frac{-\beta\pm\sqrt{\beta^2-4\cos\theta_s}}2 .
+\]
+对小的 $\delta>0$, 两端分别从 $\theta_s+\delta$ 和 $\theta_s+2\pi-\delta$ 起步, 取 $q=\lambda_\pm^2\delta^2/2+O(\delta^3)$, 左端取 $+$, 右端取 $-$. 在中间截面匹配两者的 $q$ 值, 得到 $\gamma_c\simeq0.43215$.
+转动态的周期及平均转速从同一闭轨求得,
+\[
+ T=\int_{\theta_s}^{\theta_s+2\pi}\frac{\mathrm d\theta}{\sqrt{2q(\theta)}},
+ \qquad \langle\nu\rangle=\frac{2\pi}{T}.
+\]
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-drive.tex}
+\captionof{figure}{左图取 $\beta=0.35,\ \gamma=0.67$, 左右边相认, 粗线为稳定旋转轨. 中图在 $\beta=0.35$ 上改变力矩, $\gamma_c$ 处的竖直点线标出同宿极限. 右图展示阻尼与力矩参数平面. 阴影中静止与旋转共存.}\label{fig:cycle-drive}
+\end{minipage}
+\end{center}
+
+\section{环面流, 拟周期与锁相}
+两个周期变量的状态位于 $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$. 第~\ref{sec:quotient}~节的商坐标可把状态画成对边识别的正方形, 也可嵌入三维成为环面. 在这两种表示中, 同一条轨道的绕行数和两次返回的偏移保持一致.
+
+\begin{definition}[可公度频率与拟周期运动]\label{def:c7quasiperiodic}
+两个正频率之比为有理数时称为\term{可公度频率}{commensurate frequencies}.
+由两个具有无理频率比的独立匀速相位产生的运动称为双频\term{拟周期运动}{quasiperiodic motion}.
+\end{definition}
+\Needspace{7\baselineskip}
+\begin{proposition}[线性环面流的绕行与占时]\label{prop:c7torus}
+设 $\dot\theta_i=\omega_i>0$, $i=1,2$. 若 $\omega_1/\omega_2=p/q$, 其中 $p,q$ 为互素正整数, 则轨道闭合, 其最小周期为
+\[
+ T=\frac{2\pi p}{\omega_1}=\frac{2\pi q}{\omega_2}.
+\]
+两个角在一周期分别绕行 $p,q$ 次. 在标准嵌入的环面上, 这条闭曲线是 $(p,q)$ 型\term{环面纽结}{torus knot}. 取 $p=1$ 或 $q=1$ 得平凡结. 若比值无理, 则轨道在环面上稠密. 以角坐标面积元 $\dd\theta_1\,\dd\theta_2$ 度量面积. 对每个边界面积为零的可测区域 $B$, 有
+\[
+ \lim_{t\to\infty}\frac1t\int_0^t{\boldsymbol 1}_B(\theta_0+\omega s)\,\mathrm ds
+       =\frac{\operatorname{area}(B)}{(2\pi)^2}.
+\]
+\end{proposition}
+\begin{proof}
+周期条件即 $\omega_iT\in2\pi\mathbb Z$. 无理比值时, 对每个非零整数对 $k$ 有 $k\cdot\omega\ne0$, 故 $e^{ik\cdot(\theta_0+\omega t)}$ 的时间平均趋于零, 等于它的面积平均. 三角多项式逼近将等式推广至连续函数, 再以连续函数上下夹逼上述区域的指标函数. 每个开圆盘的平均占时为正, 因而轨道稠密.
+\end{proof}
+图~\ref{fig:torus} 取 $(\omega_1,\omega_2)=(1,\sqrt2)$. 每当第一相位转完一周, 第二相位增加 $2\pi\sqrt2$, 截面交点逐渐遍布角度圆. 若改取 $(1,2/3)$, 三次返回后即回到初始截面点.
+\BookFig{torus}
+\FloatBarrier
+
+\subsection{从截面旋转到绕行比}
+把正方形两对边分别识别. 令第一相位每增加 $2\pi$ 记录一次第二相位, 在截面 $\theta_1=0$ 得到刚性旋转
+\[
+ P(\theta_2)=\theta_2+2\pi\frac{\omega_2}{\omega_1}\pmod{2\pi}.
+\]
+若 $\omega_1/\omega_2=p/q$, 轨道在正方形内沿斜率 $q/p$ 画直线段. 每次从右边界离开即在左边界同一高度接续, 从上边界离开则在下边界同一横坐标接续. 依次标出 $p$ 个截面点即可闭合. 在三维中, 固定 $R>r>0$, 同一组角度对应
+\[
+ ((R+r\cos\theta_2)\cos\theta_1,\,
+   (R+r\cos\theta_2)\sin\theta_1,\,r\sin\theta_2).
+\]
+对大圆和小圆分别绕行 $p$ 圈和 $q$ 圈. 嵌入曲面的面积元为 $r(R+r\cos\theta_2)\,\dd\theta_1\,\dd\theta_2$, 因而对无理频率比, 内侧与外侧等角宽的条带占时相同, 内侧单位曲面面积的占时较高.
+
+若角速度各自仅依赖本身相位且处处为正, 可按式~\eqref{eq:ch03uniform} 用各自的一周时间归一化飞行时间, 得到匀速相位. 习题~\ref{ex:q08torus} 将从该坐标变换导出原角度中的占时密度.
+
+\subsection{相位差, 锁相与滑移}
+
+对耦合系统
+\begin{equation}\label{eq:c7lock}
+ \dot\theta_1=\omega_1-K_1\sin(\theta_1-\theta_2),\quad
+ \dot\theta_2=\omega_2+K_2\sin(\theta_1-\theta_2),\qquad K_i\ge0,\quad K=K_1+K_2>0 ,
+\end{equation}
+
+令 $d=\omega_1-\omega_2$, $\phi=\theta_1-\theta_2$. 两式相减, 及按耦合强度加权相加, 分别得到
+\[
+ \dot\phi=d-K\sin\phi,\qquad
+ \frac{\mathrm d}{\mathrm dt}\left(\frac{K_2\theta_1+K_1\theta_2}{K}\right)
+       =\omega_*=\frac{K_2\omega_1+K_1\omega_2}{K}.
+\]
+若 $|d|<K$, 两个锁定相位满足 $\sin\phi=d/K$. 在 $\cos\phi>0$ 的解 $\phi_s$ 附近, 横向位移 $u=\phi-\phi_s$ 满足
+\[
+ \dot u=-K\cos\phi_s\,u+O(u^2)
+       =-\sqrt{K^2-d^2}\,u+O(u^2).
+\]
+这条锁相线吸引, 另一条排斥. 画在基本正方形上, 它们是两条斜率为 $1$ 的直线按对边识别后形成的圆. 两振子的共同频率为 $\omega_*$.
+$\omega_*\ne0$ 时锁定轨道的周期为 $2\pi/|\omega_*|$, $\omega_*=0$ 时两个相位共同静止.
+在 $|d|=K$ 两个锁定解相碰, 当 $\omega_*\ne0$ 时对应一对周期轨道的鞍结. 若 $|d|>K$, 一周的时间为
+\[
+ T_\phi=\int_0^{2\pi}\frac{\dd u}{|d-K\sin u|}
+ =\frac{2\pi}{\sqrt{d^2-K^2}}.
+\]
+将有向转角 $\operatorname{sgn}(d)\,2\pi$ 除以 $T_\phi$, 再解出两相位的平均提升速度, 得
+\begin{equation}\label{eq:cycle-slip}
+ v=\operatorname{sgn}(d)\sqrt{d^2-K^2},\qquad
+ \Omega_1=\omega_*+\frac{K_1v}{K},\qquad
+ \Omega_2=\omega_*-\frac{K_2v}{K}.
+\end{equation}
+于是 $\Omega_2\ne0$ 时, 长期绕行比为 $\Omega_1/\Omega_2$.
+图~\ref{fig:cycle-lock} 将相位差的速度和长期平均放在相邻两轴上.
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-lock.tex}
+\captionof{figure}{左图取 $K=1$, 实线 $d=0.5$ 有一个吸引零点 (实心) 和一个排斥零点 (空心) , 虚线 $d=1.2$ 处处为正. 右图给出同一方程的平均滑移速度.}\label{fig:cycle-lock}
+\end{minipage}
+\end{center}
+
+在 $|d|>K$ 的滑移区, 为求长期占时, 定义连续提升 $\psi(\phi)=\int_0^\phi v/(d-K\sin u)\,du$. 它满足 $\psi(\phi+2\pi)=\psi(\phi)+2\pi$, 且 $\dot\psi=v$. 令 $\chi=\theta_2+(K_2/K)(\phi-\psi)$, 则 $\dot\chi=\Omega_2$, 其中周期修正使 $\chi$ 模 $2\pi$ 单值. 现在 $(\psi,\chi)$ 作恒速运动, 命题~\ref{prop:c7torus} 的 Fourier 论证同样适用于非零有符号速度. 从 $(\theta_1,\theta_2)$ 到 $(\phi,\theta_2)$ 的行列式为 $1$, 再到 $(\psi,\chi)$ 的行列式为 $\dd\psi/\dd\phi$. 拉回归一化面积可得原角度的不变密度
+\[
+ \rho(\theta_1,\theta_2)=\frac{\sqrt{d^2-K^2}}{(2\pi)^2\,|d-K\sin(\theta_1-\theta_2)|}.
+\]
+两速度之比无理时每条轨道均按此密度分布. 比值有理或 $\Omega_2=0$ 时, 每条轨道在自身的闭曲线上周期运行.
+
+图~\ref{fig:c7square} 将三种运动放回同一个基本正方形. 中图的法向箭头由 $\dot\phi$ 的符号确定, 沿直线的箭头由 $\omega_*$ 的符号确定. 右图两角均正向运动, $\theta_1-\theta_2$ 连续滑移, 曲线的局部斜率为 $\dot\theta_2/\dot\theta_1$.
+\begin{center}
+\begin{minipage}{.97\linewidth}\centering
+\input{diagrams/ch07-square}
+\captionof{figure}{横轴 $\theta_1$, 纵轴 $\theta_2$, 对边识别. 左图取无耦合频率比 $3/2$. 中、右图取 $K_1=K_2=1/2,\ \omega_2=1$, 分别取 $\omega_1=1.5,2.2$. 中图实线吸引、虚线排斥. 右图从 $(0.07\pi,0.044\pi)$ 出发画至 $t=16$.}\label{fig:c7square}
+\end{minipage}
+\end{center}
+
+若只观测两个振子的正弦输出, 则环面轨道经 $(\theta_1,\theta_2)\mapsto(\sin\theta_1,\sin\theta_2)$ 投影至方形. 图~\ref{fig:lissajous} 取 $\omega=5/3$, 方形中的曲线按最小周期 $6\pi$ 重复描过. 图~\ref{fig:cycle-liss} 将它与三种无理频率比的轨道比较. 习题~\ref{ex:c7liss} 将各图的闭包从环面流直接推出.
+\BookFig{lissajous}
+\FloatBarrier
+
+\subsection{周期采样与多振子同步}
+一个频率由外部驱动给定时, 可在驱动相位每次回到零时取样. 当所有振子由自身方程驱动时, 可以沿共同轨道考察相位差的返回.
+
+\begin{example}[周期采样与同步乘子]\label{eg:c7array}
+周期驱动电路 $x'+x=A\sin(\omega t)$, $A,\omega>0$, 有稳态解
+\[
+ x_p(t)=\frac{A(\sin\omega t-\omega\cos\omega t)}{1+\omega^2}.
+\]
+两解之差按 $e^{-t}$ 衰减. 加入 $\dot\theta=\omega$ 后在 $\theta=0\bmod 2\pi$ 处取样, 得到固定时间 $T=2\pi/\omega$ 的映射
+\[
+ P(x)=x_p(0)+e^{-T}\bigl(x-x_p(0)\bigr).
+\]
+所有初值趋于该不动点所对应的周期信号.
+\end{example}
+
+\begin{example}[Josephson 阵列的同步旋转]\label{eg:c7josephson}
+
+对 $N\ge2$ 个 Josephson 相位, 考虑
+\[
+ \dot\phi_i=\Omega+a\sin\phi_i+\frac1N\sum_{j=1}^N\sin\phi_j,\qquad 1\le i\le N.
+\]
+同步对角线上 $\dot\phi_*=\Omega+(a+1)\sin\phi_*$. 当 $|\Omega|>|a+1|$, 同步轨道的周期为 $2\pi/\sqrt{\Omega^2-(a+1)^2}$. 取小位移 $\eta_i$ 的均值 $\bar\eta$ 及差量 $\xi_i=\eta_i-\bar\eta$, 线性化后有
+\[
+ \dot{\bar\eta}=(a+1)\cos\phi_*\,\bar\eta,\qquad
+ \dot\xi_i=a\cos\phi_*\,\xi_i,\qquad \sum_{i=1}^N\xi_i=0.
+\]
+因整周的 $\int_0^T\cos\phi_*(t)\,dt$ 等于 $\cos u/[\Omega+(a+1)\sin u]$ 沿有向圆周的积分, 配对 $u$ 与 $\pi-u$ 给出零. 因此所有线性位移整周恢复, 切向及横向乘子都为 $1$.
+
+此系统的反射 $R(\phi_i)=\pi-\phi_i$ 保持同步轨道 $\Gamma$, 并将正向流变为反向流, 因为 $F(R\phi)=F(\phi)=-DR\,F(\phi)$. 若 $\Gamma$ 轨道渐近稳定, 则从其吸引邻域选 $z\notin\Gamma$ 且使 $Rz$ 也在邻域内. 反射将 $Rz$ 的正向收敛转为 $z$ 的负向收敛. 取 $\varepsilon<\operatorname{dist}(z,\Gamma)$, $z$ 在充分早的时刻已进入稳定性给出的 $\delta$ 邻域, 此后又到达 $z$, 矛盾. 因而这族同步旋转具有中性线性乘子和排除渐近稳定性的可逆对称性.
+\end{example}
+
+图~\ref{fig:bifatlas} 的两根磁针受外场和相互作用共同驱动. 它们的角度趋向平衡 $(u,-u)$, $u=\arccos(1/(2K))$. 因此右图夹角在 $K=0.60$ 时趋向 $2\arccos(5/6)$. 习题~\ref{ex:c7magnets} 推导这条分支. 第~\ref{ch:11}~章将从两个相位的锁定转向大群振子的同步, 以群体平均度量相位聚集程度.
+\BookFig{bifatlas}
+
+\Needspace{8\baselineskip}
+\section{习题}
+下列模型将线性谱, 约化相位或临界零倾线的形状与原坐标中的轨道联系起来.
+
+\begin{exercise}\label{ex:c7magnets}
+两磁针的角度满足 $\dot\theta_i=K\sin(\theta_i-\theta_j)-\sin\theta_i$ ($\{i,j\}=\{1,2\}$, $K\ge0$). 在环面上找出平衡, 分别求线性稳定性及临界分岔. 构造势函数, 判断周期运动, 并画出临界前后的相图.
+\end{exercise}
+\begin{exercise}\label{ex:c7cub}
+设 $\dot x=\mu x+y-x^3,\ \dot y=-x+\mu y-2y^3$. 计算原点线性谱, 在临界点判稳, 并确定小周期轨的存在侧, 稳定性及幅值首项. 用相图比较 $\mu=-0.08$ 与 $\mu=0.08$ 两侧的运动.
+\end{exercise}
+\begin{exercise}\label{ex:c7pred}
+对 $a,b>0$, $x,y\ge0$ 考虑
+$\dot x=x(b-x-y/(1+x)),\
+ \dot y=y(x/(1+x)-ay)$.
+写出零倾线和全部平衡的方程. 证明各 $a,b>0$ 都有正平衡, 随 $b$ 改变讨论正平衡数和分支折点, 并确定小 $b>0$ 情形下的各平衡类型. 求 $b=0$ 时的退化以及正平衡处的 Hopf 候选曲线. 取 $b=4$, 说明改变 $a$ 时振荡出现的方向并画典型相图.
+\end{exercise}
+\begin{exercise}\label{ex:c7liss}
+画 $x=\sin t,\ y=\sin(\omega t)$ 的平面投影, 依次取 $\omega=5/3,\sqrt2,\pi,(1+\sqrt5)/2$. 求周期或轨道闭包, 并说明投影中曲线交叉的原因.
+\end{exercise}
+
+\Needspace{30\baselineskip}
+\begin{exercise}[临界系数与可观测量]\label{ex:cycle-measurements}
+\begin{enumerate}
+\item 将习题~\ref{ex:c7cub} 的第二个三次项改为 $+2y^3$, 求新系统的 Hopf 系数, 旋向和小环的振幅首项.
+在例~\ref{eg:c7chem} 中取 $a=20$, 判断临界频率及小环的稳定性.
+\item 对式~\eqref{eq:c7pend} 取 $\beta=0.4,\ \gamma=1.3$, 给出一个具体的捕获带和旋转返回导数的界.
+\item 对式~\eqref{eq:c7lock} 取 $\omega_1=1,\ \omega_2=2,\ K_1=0.2,\ K_2=0.3$. 求平均滑移速度, 两个平均频率, 并描述在环面上的长期占时分布.
+\item 振幅趋于正常数时, 若观测到周期随参数距离 $\delta$ 分别按 $\delta^{-1/2}$ 与 $\log(1/\delta)$ 增长, 给出两种对应的临界几何及各自的通行时间估计.
+\item 平面光滑自治系统中, 一个周期轨的横向乘子可能等于 $-0.8$ 吗? 为乘子等于 $1$ 的情形各构造一个吸引环、排斥环和半稳定环.
+\end{enumerate}
+\end{exercise}
+
+\Needspace{19\baselineskip}
+\input{synthesis/quiz08}
+
+\input{synthesis/real3}

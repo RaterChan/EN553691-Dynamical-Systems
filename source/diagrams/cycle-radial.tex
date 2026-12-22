@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \dx/\mode/\ttl in {0/1/吸引环,4.05/2/排斥环,8.10/3/半稳定环}{
+  \begin{scope}[xshift=\dx cm]
+    \draw[gray,thin] (0,0)--(1.68,0) node[right] {$r$};
+    \draw[teal!65!black,very thick] (0,0) circle (1);
+    \draw[teal!65!black,thick,->] (40:1) arc[start angle=40,end angle=70,radius=1];
+    \fill (0,0) circle (1.15pt);
+    \ifnum\mode=1
+      \draw[->,thick] (.28,0)--(.82,0);
+      \draw[->,thick] (1.57,0)--(1.13,0);
+      \node at (0,-1.52) {$\left.\frac{\dd h}{\dd r}\right|_1<0$};
+    \fi
+    \ifnum\mode=2
+      \draw[->,thick] (.83,0)--(.28,0);
+      \draw[->,thick] (1.13,0)--(1.57,0);
+      \node at (0,-1.52) {$\left.\frac{\dd h}{\dd r}\right|_1>0$};
+    \fi
+    \ifnum\mode=3
+      \draw[->,thick] (.83,0)--(.28,0);
+      \draw[->,thick] (1.57,0)--(1.13,0);
+      \node at (0,-1.52) {$h(r)=-r(r-1)^2$};
+    \fi
+    \node at (0,1.40) {\ttl};
+  \end{scope}
+}
+\end{tikzpicture}

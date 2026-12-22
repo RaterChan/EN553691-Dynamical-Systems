@@ -1,0 +1,26 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,x=2.65cm,y=1.11cm,>=Stealth,s/.style={bookteal,very thick},u/.style={orange!84!black,very thick,dashed}]
+\draw[gray,->] (-.67,0)--(1.76,0) node[right] {$r$};
+\draw[gray,->] (0,-1.95)--(0,2.02) node[above] {$x$};
+\draw[densely dotted] (1,-1.83)--(1,1.83);
+\draw[s,domain=-1.75:0,variable=\t,samples=50] plot ({\t*\t/2},\t);
+\draw[u,domain=0:1.75,variable=\t,samples=50] plot ({\t*\t/2},\t);
+\draw[u,domain=-1.24:0,variable=\t,samples=50] plot ({\t*\t},\t);
+\draw[s,domain=0:1.24,variable=\t,samples=50] plot ({\t*\t},\t);
+\foreach \z in {1,-1.4142}{\fill[bookteal] (1,\z) circle(2pt);}
+\foreach \z in {-1,1.4142}{\draw[draw=orange!84!black,fill=white,thick] (1,\z) circle(2pt);}
+\node[below right] at (1,0){$1$};
+\node[booknavy] at (.57,-2.31){四条支在有限点会合};
+\begin{scope}[shift={(2.95,0)}]
+\draw[gray,->] (-.43,0)--(1.85,0) node[right] {$r$};
+\draw[gray,->] (0,-1.97)--(0,2.20) node[above] {$x$};
+\draw[densely dotted] (1,-1.66)--(1,1.92);
+\draw[s,variable=\t,domain=-1.58:2,samples=70] plot ({exp(-\t)/3},\t);
+\draw[u,variable=\t,domain=-1.17:2,samples=70] plot ({exp(-\t)/2},\t);
+\draw[s,variable=\t,domain=-.48:2,samples=70] plot ({exp(-\t)},\t);
+\node[above right] at (1,0){$1$};
+\node[booknavy] at (.74,-2.31){三条支从无穷远进入};
+\end{scope}
+\end{tikzpicture}
+\caption{两种增加根数的方式. 左图在 $r=1$ 的四根按实心、空心交替, 每过一个简单根速度变号. 右图取 $m=3$, 各支为 $r=e^{-x}/j$. 当 $r\downarrow0$ 时, 它们一起离开每个固定的有界区间.}\label{fig:scalar-births}
+\end{figure}

@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=2.5cm,y=1.48cm,font=\small,>=Stealth,
+ a/.style={very thick,bookteal},r/.style={very thick,dashed,orange!78!black}]
+\foreach \j/\z/\t in {0/x/{原平衡支},3.1/u/{平移后的平衡支}} {
+\begin{scope}[shift={(\j,0)}]
+\draw[->,gray] (-1.14,0)--(1.16,0) node[right] {$r$};
+\draw[->,gray] (0,-1.1)--(0,2.08) node[left] {$\z$};
+\foreach \v in {-.68,.68}{\draw[gray!62,densely dotted] (\v,-1.08)--(\v,1.8);}
+\node[booknavy] at (0,-1.4) {\t};
+\end{scope}}
+\draw[a,domain=-1:0,samples=36] plot (\x,{\x*\x});
+\draw[r,domain=0:1,samples=36] plot (\x,{\x*\x});
+\draw[a,domain=0:1,samples=36] plot (\x,{\x*\x+\x});
+\draw[r,domain=-1:0,samples=36] plot (\x,{\x*\x+\x});
+\node[bookteal] at (-.64,1.36) {$x=r^2$};
+\node[bookteal] at (.58,1.87) {$x=r^2+r$};
+\draw[->,bookblue,thick] (1.11,1.17)--(1.99,1.17) node[midway,above] {$u=x-r^2$};
+\begin{scope}[shift={(3.1,0)}]
+\draw[a] (-1,0)--(0,0)--(1,1);
+\draw[r] (-1,-1)--(0,0)--(1,0);
+\node at (-.72,.35) {$u=0$};
+\node at (.64,1.34) {$u=r$};
+\end{scope}
+\foreach \v in {-.68,.68}{
+ \fill[bookteal] (\v,{\v*\v+max(\v,0)}) circle(1.9pt) ({3.1+\v},{max(\v,0)}) circle(1.9pt);
+ \draw[draw=orange!80!black,fill=white,thick] (\v,{\v*\v+min(\v,0)}) circle(1.9pt) ({3.1+\v},{min(\v,0)}) circle(1.9pt);}
+\end{tikzpicture}
+\caption{用一条平衡支作移动原点. 每个竖直截面向下平移 $r^2$, 两根的间距 $|r|$ 保持不变. 实线和实心点表示吸引, 虚线和空心点表示排斥.}\label{fig:movingcross}
+\end{figure}

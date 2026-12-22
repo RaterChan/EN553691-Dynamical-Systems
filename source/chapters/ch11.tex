@@ -1,0 +1,477 @@
+\chapter{Kuramoto 模型与集体同步}\label{ch:11}
+两只频率相近的振子可以相互牵引, 形成固定的相位差. 换成一大群频率各异的振子, 哪些会同步? 它们占多大比例? 本章先把两两耦合写成每只振子与群体平均场的相互作用, 再用第~\ref{ch:03} 章的圆周流求出这个场所产生的相位分布. 让该分布重现原来的场, 即可求出同步阈值.
+
+\section{从相位到平均场}\label{sec:kura-field}
+萤火虫的闪光、节拍器的摆动和约瑟夫森结中的振荡都有可以逐周期跟踪的相位. 当振幅的恢复较快, 相位差的变化较慢时, 可以从相位的相互作用入手研究群体节律.
+
+\begin{definition}\label{def:kura-model}
+$N$ 个振子的相位构成环面 $(\mathbb S^1)^N$ 上的一点. 第 $i$ 个振子的相位为 $\Theta_i$, 自由转动时的角速度为固有频率 $\Omega_i$. \term{Kuramoto 模型}{Kuramoto model}取正弦相互作用与\term{全连接耦合}{all-to-all coupling},
+\begin{equation}\label{eq:kura-model}
+ \dot\Theta_i=\Omega_i+\frac K N\sum_{j=1}^N\sin(\Theta_j-\Theta_i),
+ \qquad 1\le i\le N,\quad K\ge0 .
+\end{equation}
+耦合网络是一张完全图, 每对不同的振子之间都有一条权为 $K/N$ 的边. 这样的边共有 $N(N-1)/2$ 条. 第 $i$ 个振子的邻点若都超前 $\pi/2$, 则 $\dot\Theta_i-\Omega_i$ 达到最大值 $(N-1)K/N$. 因子 $1/N$ 使该最大值在 $N\to\infty$ 时趋于 $K$.
+\end{definition}
+
+若 $0<\Theta_j-\Theta_i<\pi$, $K>0$, 这条边提高 $i$ 的角速度, 降低 $j$ 的角速度. 取 $N=2$, 两式相减便回到式~\eqref{eq:c7lock} 中 $K_1=K_2=K/2$ 的情形,
+\[
+ \dot\phi=\Omega_1-\Omega_2-K\sin\phi,\qquad \phi=\Theta_1-\Theta_2.
+\]
+记 $\Delta=\Omega_1-\Omega_2$. 当 $K>|\Delta|$, 稳定相差 $\phi_*=\arcsin(\Delta/K)$ 处的恢复率为 $\sqrt{K^2-\Delta^2}$, 共同频率由两式相加得到 $(\Omega_1+\Omega_2)/2$. 当 $K=|\Delta|>0$, 平衡在 $\phi=\operatorname{sgn}(\Delta)\pi/2$ 处相遇. 当 $0\le K<|\Delta|$, 由式~\eqref{eq:sine-period}, 相差每绕一周用时 $2\pi/\sqrt{\Delta^2-K^2}$. 当 $K=\Delta=0$, 每种相差都保持恒定.
+
+对任意 $N$, 在实数轴上连续提升各相位, 把式~\eqref{eq:kura-model} 相加, 每条边的两项相消. 于是算术平均相位以恒速运动,
+\begin{equation}\label{eq:kura-arithmetic}
+ \frac1N\sum_i\Theta_i(t)
+ =\frac1N\sum_i\Theta_i(0)+\overline\Omega\,t,\qquad
+ \overline\Omega=\frac1N\sum_i\Omega_i.
+\end{equation}
+描述相位在圆上的聚集程度, 则要把相差整圈的相位放在同一点.
+
+\subsection{圆上的质心}
+将每个振子放在复平面上的单位圆周, 每点赋予质量 $1/N$. 质心的方向给出圆周平均相位, 距原点的长度度量相干程度.
+\begin{definition}\label{def:kura-order}
+振子群的\term{复序参量}{complex order parameter}为
+\begin{equation}\label{eq:kura-order}
+ Z(t)=\frac1N\sum_{j=1}^N e^{\mathrm i\Theta_j(t)}=r(t)e^{\mathrm i\Psi(t)}.
+\end{equation}
+这里 $\mathrm i^2=-1$, $r=|Z|$ 称为\term{相干度}{coherence}. $r>0$ 时平均相位 $\Psi=\arg Z$ 按模 $2\pi$ 确定. $Z=0$ 时可任选 $\Psi$ 来写这个乘积.
+\end{definition}
+
+由三角不等式, $0\le r\le1$. 取等 $r=1$ 当且仅当所有单位向量方向相同. 图~\ref{fig:kura-order} 中的正六边形与两个等重对径簇都给出 $r=0$. 用二次谐波 $N^{-1}\sum_j e^{2\mathrm i\Theta_j}$ 再作一次平均, 前者仍为零, 后者模长为一.
+\input{diagrams/kura-order}
+\FloatBarrier
+
+\begin{example}\label{eg:kura-arc}
+若相位均匀分布在以 $\Phi$ 为中心、半宽 $\beta\in(0,\pi]$ 的圆弧上, 转过 $-\Phi$ 后, 纵坐标因对称性相消. 复平均为
+\[
+ Z=e^{\mathrm i\Phi}\frac1{2\beta}\int_{-\beta}^{\beta}\cos u\,\dd u
+   =e^{\mathrm i\Phi}\frac{\sin\beta}{\beta}.
+\]
+半圆的相干度为 $2/\pi$, 整圆为零. 当弧长趋于零, 相干度趋于一.
+\end{example}
+
+\subsection{平均场恒等式与旋转坐标}
+每只振子只需知道质心相对于它的切向投影. 这个几何事实把 $N$ 个求和式变成一次共享的复数求和.
+\begin{proposition}\label{prop:kura-mf}
+式~\eqref{eq:kura-model} 等价于下列\term{平均场耦合}{mean-field coupling}方程,
+\begin{equation}\label{eq:kura-mf}
+ \boxed{\ \dot\Theta_i=\Omega_i+K\operatorname{Im}(Z e^{-\mathrm i\Theta_i})
+ =\Omega_i+Kr\sin(\Psi-\Theta_i)\ } .
+\end{equation}
+\end{proposition}
+\begin{proof}
+把第 $i$ 只振子转到正实轴, 其正向单位切向量就转到正虚轴. 将式~\eqref{eq:kura-order} 乘以 $e^{-\mathrm i\Theta_i}$, 得
+\[
+ r e^{\mathrm i(\Psi-\Theta_i)}
+   =\frac1N\sum_{j=1}^N e^{\mathrm i(\Theta_j-\Theta_i)} .
+\]
+取虚部得到每只振子受到的平均正弦作用,
+\[
+ \frac1N\sum_{j=1}^N\sin(\Theta_j-\Theta_i)
+ =\operatorname{Im}(Z e^{-\mathrm i\Theta_i})
+ =r\sin(\Psi-\Theta_i),\qquad 1\le i\le N .
+\]
+乘以 $K$ 并加上 $\Omega_i$ 即得式~\eqref{eq:kura-mf}. 这一恒等变换对任意实耦合系数 $K$ 都成立.
+\end{proof}
+
+图~\ref{fig:11meanproj} 用旋转后的两条坐标轴读出切向投影.
+\input{diagrams/ch11-meanproj}
+作数值积分时, 先算 $C=N^{-1}\sum_j\cos\Theta_j$ 与 $S=N^{-1}\sum_j\sin\Theta_j$, 再逐个代入
+\[
+ \operatorname{Im}(Ze^{-\mathrm i\Theta_i})
+    =S\cos\Theta_i-C\sin\Theta_i.
+\]
+这也可由正弦差角公式直接导出. 每次计算整个向量场的运算量由 $O(N^2)$ 降到 $O(N)$, 且公式在质心穿过原点时保持光滑.
+
+取参考角速度 $\mu$, 写
+\begin{equation}\label{eq:kura-rot}
+ \theta_i=\Theta_i-\mu t,\qquad \omega_i=\Omega_i-\mu,\qquad
+ z=e^{-\mathrm i\mu t}Z=r e^{\mathrm i\psi},\quad \psi=\Psi-\mu t .
+\end{equation}
+平移保持相位差, 于是旋转系中 $\dot\theta_i=\omega_i+Kr\sin(\psi-\theta_i)$. 设固有频率的密度 $G$ 关于位置参数 $\mu$ 对称, 则频差密度 $g(\omega)=G(\mu+\omega)$ 为偶函数. 若一阶绝对矩有限, $\mu$ 也就是总体平均频率.
+
+\begin{example}\label{eg:kura-finite}
+取 $K=0$, 则 $\Theta_j(t)=\Theta_j(0)+\Omega_jt$. 对 $\Omega_1=\mu-\omega,\ \Omega_2=\mu+\omega$ 且初相均为零的两个振子,
+\[
+ Z(t)=e^{\mathrm i\mu t}\cos(\omega t),\qquad r(t)=|\cos(\omega t)|.
+\]
+余弦由正变负时, $\Psi$ 由 $\mu t$ 转到 $\mu t+\pi$, 而式~\eqref{eq:kura-arithmetic} 中的平均相位仍为 $\mu t$. 若换成连续的标准正态频差和相同的零初相, 则
+\[
+ z(t)=\int_{\R}e^{\mathrm i\omega t}g(\omega)\,\dd\omega=e^{-t^2/2}.
+\]
+事实上 $\omega g=-g'$, 且 $|\omega|g$ 可积. 对积分求导再分部积分得 $\dot z=-tz$, $z(0)=1$.
+\end{example}
+
+图~\ref{fig:kura-motion} 将频差固定在标准正态分位点上. 取 $M=2^{31}-1$, $x_0=38471$, 递推 $x_j=16807x_{j-1}\bmod M$, 令 $\theta_j(0)=2\pi x_j/M$ ($1\le j\le80$). 若改取独立均匀的随机相位, 那么
+\[
+ r^2=\frac1N+\frac2{N^2}\sum_{j<k}\cos(\Theta_j-\Theta_k),
+ \qquad \mathbb E Z=0,\quad \mathbb E r^2=\frac1N .
+\]
+每个交叉项可先对 $\Theta_j$ 积分, 其期望为零. 因此随机相位的均方根相干度为 $N^{-1/2}$. 当 $K=0$ 且初相独立均匀、独立于固有频率时, 给定频率后每个相位只平移了一个确定角度, 该结论在任意固定时刻成立.
+\BookFig{kura-motion}
+
+\subsection{有限群体如何逼近连续分布}
+给每只振子分配质量 $1/N$, 即可用同一种记法处理有限点群和连续分布. 设 $(\theta_0,\omega)$ 是从初始联合分布抽取的随机变量, 由式~\eqref{eq:kura-mf} 在旋转系内演化, 场取 $z(t)=\mathbb E e^{\mathrm i\theta(t)}$. 当初始分布在 $N$ 个点上等分质量时, 期望恰是这 $N$ 项的均值. 固有频差沿每条轨道保持恒定.
+
+\begin{proposition}[给定时间窗内的平均场误差]\label{prop:11finite}
+将两群振子的初始状态配成具有指定边缘分布的随机对 $(\theta_0,\omega)$ 和 $(\tilde\theta_0,\tilde\omega)$. 在相位提升上设 $D_0=\mathbb E|\theta_0-\tilde\theta_0|$, $B=\mathbb E|\omega-\tilde\omega|$ 均有限. 对同一 $K\ge0$, 各群在自己的场下演化, 则
+\[
+ |z(t)-\tilde z(t)|\le (D_0+tB)e^{2Kt},\qquad t\ge0 .
+\]
+\end{proposition}
+\begin{proof}
+置 $D(t)=\mathbb E|\theta(t)-\tilde\theta(t)|$. 单位圆上弦长至多为弧长, 所以 $|z-\tilde z|\le D$. 把场的变化和本身相位的变化分别估计, 得
+\[
+ |ze^{-\mathrm i\theta}-\tilde z e^{-\mathrm i\tilde\theta}|
+ \le |z-\tilde z|+|\theta-\tilde\theta|.
+\]
+将两条运动方程之差从 $0$ 积分至 $t$ 并取期望, 得
+$D(t)\le D_0+tB+2K\int_0^t D(s)\,\dd s$. 在 $[0,t]$ 上以 $D_0+tB$ 控制初值和频差项, Gronwall 不等式即给结论.
+\end{proof}
+例如初相全同, 频差均匀分布在 $[-W,W]$. 将频差轴分成 $N$ 个等长区间, 把每个频差配给所在区间的中点, 则 $D_0=0$, $B=W/(2N)$. 因此在 $[0,T]$ 上, 中点采样的场误差至多为 $TW e^{2KT}/(2N)$. 这个估计量化了固定观察时长下加密样本的作用.
+
+\section{稳态中的锁定与漂移}\label{sec:kura-lock}
+群体的质心可以静止, 同时一部分振子仍在转动. 要描述这样的稳态, 需同时给出每个频差上的相位分布和这些分布产生的质心.
+
+\subsection{连续分布与守恒方程}
+用 $g(\omega)\dd\omega$ 描述频差在 $\omega$ 附近的群体比例. 给定频差 $\omega$, 记圆周上的条件相位分布为 $\rho_\omega(t)$, 允许它把全部质量放在一个点. 对任一有界连续函数 $h$, 全体平均定义为
+\[
+ \langle h\rangle_t=
+ \int_{\R}\left(\int_{\mathbb S^1}h(\theta,\omega)\,\dd\rho_\omega(t)(\theta)\right)
+    g(\omega)\,\dd\omega.
+\]
+特别地, $z(t)=\langle e^{\mathrm i\theta}\rangle_t$. 若给定 $\omega$ 的条件分布对圆周弧长绝对连续, 写 $\dd\rho_\omega(t)(\theta)=\rho(\theta,\omega,t)\dd\theta$, 其中 $\int_0^{2\pi}\rho\,\dd\theta=1$. 若密度与速度光滑, 弧段 $[\alpha,\beta]$ 中质量的变化率等于左端流入量减去右端流出量,
+\[
+ \frac{\dd}{\dd t}\int_\alpha^\beta\rho\,\dd\theta
+   =(\rho v)(\alpha,\omega,t)-(\rho v)(\beta,\omega,t).
+\]
+在光滑情形下, 对任意弧成立的守恒式等价于\term{连续性方程}{continuity equation}
+\begin{equation}\label{eq:kura-cont}
+ \frac{\partial \rho}{\partial t}
+ +\frac{\partial}{\partial\theta}(\rho v)=0,\qquad
+ v=\omega+K\operatorname{Im}(ze^{-\mathrm i\theta}).
+\end{equation}
+
+在旋转系中求各条件分布均与时间无关的稳态. 若 $z$ 为非零常数, 转动角度原点可令 $z=r>0$. 对给定的场强 $a=Kr$, 每只振子的运动都归结到例~\ref{eg:sine-period} 的圆周方程
+\begin{equation}\label{eq:kura-circle}
+ \dot\theta=\omega-a\sin\theta.
+\end{equation}
+这个方程中的 $a$ 正是频差轴上锁定区间的半宽.
+
+\subsection{频差决定锁定相位与漂移速度}
+在图~\ref{fig:kura-lock} 中, 由频差出发可读出三件事, 即振子属于哪一群、锁定后处在什么位置、漂移时平均偏离群体多快.
+
+手绘时, 把 $-\sin\theta$ 的图像上移 $\omega/a$. 图~\ref{fig:11driftlines} 由零点的斜率读出稳定性, 由速度的符号标出运动方向.
+\input{diagrams/ch11-driftlines}
+\begin{proposition}\label{prop:kura-lock}
+设 $a>0$. 对式~\eqref{eq:kura-circle} 在实线上连续提升的解, 记
+$\nu=\lim_{t\to\infty}[\theta(t)-\theta(0)]/t$.
+\begin{enumerate}
+ \item $|\omega|<a$ 时, 吸引平衡为 $\theta_*=\arcsin(\omega/a)$, 排斥平衡为 $\pi-\theta_*$, 每个解都有 $\nu=0$.
+ \item $|\omega|=a$ 时, 两平衡合并为半稳定点 $\operatorname{sgn}(\omega)\pi/2$, 仍有 $\nu=0$.
+ \item $|\omega|>a$ 时, 振子相对平均场发生\term{相位漂移}{phase drift}, $\nu=\operatorname{sgn}(\omega)\sqrt{\omega^2-a^2}$.
+\end{enumerate}
+原坐标中的平均角速度为 $\mu+\nu$.
+\end{proposition}
+\begin{proof}
+在第一种情形, 两个平衡处的线性系数分别为 $-\sqrt{a^2-\omega^2}$ 和 $\sqrt{a^2-\omega^2}$. 在第二种情形, 以合并点为原点的局部角 $u$ 满足 $\dot u=(\omega/2)u^2+O(u^4)$. 两种情形下提升解均被相邻平衡限制. 第三种情形直接用周期公式~\eqref{eq:sine-period}.
+\end{proof}
+\input{diagrams/kura-lock}
+
+在锁定区间选取主支 $\theta_*(\omega)=\arcsin(\omega/a)$, 相应的条件分布为点质量 $\delta_{\theta_*(\omega)}$. 由 $\omega=a\sin\theta$ 换元, 弧段 $\dd\theta$ 内的锁定振子占全群的比例为
+\begin{equation}\label{eq:kura-push}
+ a\cos\theta\,g(a\sin\theta)\,\dd\theta,\qquad
+ -\frac{\pi}{2}\le\theta\le\frac{\pi}{2}.
+\end{equation}
+这里 $\cos\theta$ 描述频差间距向角间距的换算. 两端的振子靠近锁定边界, 恢复率也趋于零.
+
+\subsection{漂移群的定常密度}
+固定一个漂移频差. 振子沿圆周各处的速度有快有慢, 在慢处停留得久, 因而稳定的流量要求该处的密度更高.
+\begin{proposition}\label{prop:kura-drift}
+当 $|\omega|>a\ge0$ 时, 归一化的定常相位密度唯一, 为
+\begin{equation}\label{eq:kura-density}
+ \rho(\theta,\omega)=
+ \frac{\sqrt{\omega^2-a^2}}{2\pi\,|\omega-a\sin\theta|}.
+\end{equation}
+若 $g$ 为偶函数, 所有漂移振子对复序参量的总贡献为零.
+\end{proposition}
+\begin{proof}
+式~\eqref{eq:kura-cont} 在稳态给出 $\rho v$ 对 $\theta$ 为常数. 速度保号, 故 $\rho$ 与 $1/|v|$ 成正比. 由式~\eqref{eq:turn-period} 和式~\eqref{eq:sine-period},
+\[
+ \int_0^{2\pi}\frac{\dd\theta}{|\omega-a\sin\theta|}
+   =T=\frac{2\pi}{\sqrt{\omega^2-a^2}} .
+\]
+以 $T$ 归一化即得式~\eqref{eq:kura-density}. 再用变换
+$(\theta,\omega)\mapsto(\theta+\pi,-\omega)$. 它保持漂移区及权重 $\rho(\theta,\omega)g(\omega)$, 并把 $e^{\mathrm i\theta}$ 变成 $-e^{\mathrm i\theta}$. 因此
+\[
+ \int_{|\omega|>a}\int_0^{2\pi}e^{\mathrm i\theta}\rho(\theta,\omega)
+        \,\dd\theta\,g(\omega)\,\dd\omega=0 .\qedhere
+\]
+\end{proof}
+
+图~\ref{fig:kura-density} 给出另一种读法. 对单个频差, 反射 $\theta\mapsto\pi-\theta$ 保持密度, 故平均余弦为零. 对 $a>0$, 由式~\eqref{eq:kura-circle} 对一圈取时间平均, 得平均正弦为 $(\omega-\nu)/a$. 它是频差的奇函数, 要把相反频差的贡献加起来才相消.
+\input{diagrams/kura-density}
+
+\section{自洽条件与同步阈值}\label{sec:kura-consistency}
+给定 $a$, 圆周方程给出了相位分布. 现在反过来, 从相位分布求出质心, 再令它产生的场强等于 $a$. 这样就把求解一族稳态的问题化为一个标量方程.
+
+\subsection{锁定比例和相干度}
+继续假定 $g$ 为偶概率密度. 当 $r=0$, 取每个频差上的条件密度恒为 $1/(2\pi)$, 代入式~\eqref{eq:kura-cont} 即得稳态. 这称为\term{非相干态}{incoherent state}, 对任意 $K\ge0$ 都存在.
+
+若 $a=Kr>0$, 令锁定群集中在主支, 漂移群取式~\eqref{eq:kura-density} 的密度. 由命题~\ref{prop:kura-drift}, 质心由锁定群给出. 其虚部为 $\int_{-a}^{a}(\omega/a)g(\omega)\,\dd\omega=0$, 实部则带有每个振子在正实轴上的投影因子. 因此锁定比例 $p$ 与所得相干度 $R$ 分别为
+\begin{equation}\label{eq:kura-fraction}
+ p(a)=\int_{-a}^a g(\omega)\,\dd\omega,\qquad
+ R(a)=\int_{-a}^a \sqrt{1-(\omega/a)^2}\,g(\omega)\,\dd\omega .
+\end{equation}
+只要 $p(a)>0$, 就有 $0<R(a)<p(a)$. 靠近锁定边缘的振子对人数与质心的贡献差别尤大.
+
+利用式~\eqref{eq:kura-push}, 投影因子与换元因子各给出一个 $\cos\theta$. 令
+\begin{equation}\label{eq:kura-H}
+ H(a)=\int_{-\pi/2}^{\pi/2}\cos^2\theta\, g(a\sin\theta)\,\dd\theta,
+ \qquad R(a)=aH(a).
+\end{equation}
+要求 $r=R(Kr)$, 即得\term{自洽方程}{self-consistency equation} $r=KrH(Kr)$. 正解支可写成
+\begin{equation}\label{eq:kura-param}
+ \boxed{\ K(a)=\frac1{H(a)},\qquad r(a)=aH(a),\qquad a>0,\quad H(a)>0\ } .
+\end{equation}
+这给出一种作图方法. 逐次扩大锁定区间, 对每个半宽 $a$ 积分一次, 将得到的点 $(K(a),r(a))$ 依次连起来.
+
+\subsection{临界耦合与平方根律}
+对单峰分布, 临界耦合取决于峰高, 临界附近的增长速度则取决于峰顶形状.
+\begin{proposition}\label{prop:kura-threshold}
+设 $g$ 连续、偶, 在 $[0,\infty)$ 上严格递减. 主支锁定的自洽方程在
+\begin{equation}\label{eq:kura-threshold}
+ K>K_c,\qquad \boxed{\ K_c=\frac2{\pi g(0)}\ }
+\end{equation}
+时恰有一个正解, 在 $0\le K\le K_c$ 时只有零解. 该正解 $r$ 随 $K$ 从 $0$ 严格增至 $1$.
+\end{proposition}
+\begin{proof}
+式~\eqref{eq:kura-H} 的被积函数由 $g(0)\cos^2\theta$ 控制, 且在 $0<|\theta|<\pi/2$ 随 $a$ 严格递减. 由连续性和控制收敛,
+\[
+ H(0)=\frac{\pi}{2}g(0),\qquad H(a)\downarrow0\quad (a\to\infty).
+\]
+这里用到单调可积的 $g$ 在无穷远趋于零. 因此 $1/H$ 连续且严格递增, 值域在 $a>0$ 时为 $(K_c,\infty)$. 在式~\eqref{eq:kura-fraction} 中把积分核在 $|\omega|>a$ 处补零, 它随 $a$ 单调增至一, 且在原有区间的内部除原点外严格增长. 由此 $R(a)$ 严格增加并趋于一, 又 $R(a)\le aH(0)$, 结论成立.
+\end{proof}
+
+以 $g(0)$ 为高画一个面积为 $1$ 的矩形, 宽 $1/g(0)$ 就是将频差密度按峰高折算出的有效宽度. 式~\eqref{eq:kura-threshold} 给出该宽度的 $2/\pi$ 倍. 对尺度族 $g_\sigma(\omega)=g_1(\omega/\sigma)/\sigma$, $\sigma>0$, 峰高按 $1/\sigma$ 缩小, 所需的临界耦合则按 $\sigma$ 增大. 例如对标准差为 $\sigma$ 的正态频差,
+\[
+ g_\sigma(0)=\frac1{\sqrt{2\pi}\sigma},\qquad K_c=\sqrt{8/\pi}\,\sigma .
+\]
+$\sigma=1$ 时, $K_c\approx1.596$. 取图~\ref{fig:kura-motion} 的 $80$ 个频率与同一组分散初相, $r(0)\approx0.132$. 在阈值两侧取 $K=1$ 和 $2.5$, 数值积分给出 $r(20)$ 分别约为 $0.250$ 和 $0.873$.
+
+\begin{corollary}\label{cor:kura-root}
+在命题~\ref{prop:kura-threshold} 的假设下, 若 $g$ 在零点附近属 $C^2$, $\left.g''\right|_0<0$, 则当 $K\downarrow K_c$ 时
+\begin{equation}\label{eq:kura-root}
+ r\sim\frac4{K_c^2\sqrt{-\pi \left.g''\right|_0}}\sqrt{K-K_c}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+因 $|a\sin\theta|\le a\to0$, 可在整个积分区间一致使用零点附近的展开. 偶性给出 $\left.g'\right|_0=0$, 又 $\int_{-\pi/2}^{\pi/2}\sin^2\theta\cos^2\theta\,\dd\theta=\pi/8$. 因此
+\[
+ \frac1K=H(a)=\frac1{K_c}+\frac{\pi \left.g''\right|_0}{16}a^2+o(a^2).
+\]
+把 $1/K_c-1/K$ 写成 $(K-K_c)/(KK_c)$, 代入 $a=Kr$ 即得式~\eqref{eq:kura-root}.
+\end{proof}
+
+\subsection{正态频差的自洽曲线与千振子实验}
+给定 $K$, 可先算连续群体的稳态, 再看一组有限样本怎样靠近这个水平. 这也给出了由实验估计阈值时所需的两个量, 即平均相干度和它在取样时段内的起伏.
+
+\begin{example}[从正态密度求解自洽方程]\label{eg:11gauss}
+取 $g=g_\sigma$ 为中心在零点的正态密度. 写 $u=a^2/(4\sigma^2)$, 则指数中的 $-a^2\sin^2\theta/(2\sigma^2)$ 化为 $-u+u\cos2\theta$. 令 $\varphi=2\theta$, 由偶性和 $2\cos^2\theta=1+\cos2\theta$,
+\begin{align*}
+ H(a)&=\frac{e^{-u}}{2\sqrt{2\pi}\sigma}
+ \int_0^\pi (1+\cos\varphi)e^{u\cos\varphi}\,\dd\varphi\\
+ &=\frac{\sqrt{\pi/8}}{\sigma}\,e^{-u}\bigl[I_0(u)+I_1(u)\bigr],\qquad
+ I_j(u)=\frac1\pi\int_0^\pi e^{u\cos\varphi}\cos(j\varphi)\,\dd\varphi .
+\end{align*}
+最后一个积分是整数阶\term{第一类修正 Bessel 函数}{modified Bessel function of the first kind}. 按式~\eqref{eq:kura-param} 取 $(1/H(a),aH(a))$ 可描出整支. 若直接求指定 $K>K_c$ 的点, 则 $H(0)>1/K$, $H(K)=R(K)/K<1/K$, 故可在 $[0,K]$ 二分求根.
+
+取 $\sigma=1$. 将式~\eqref{eq:kura-H} 在 $[0,\pi/2]$ 上用 $512$ 个等长区间的中点求积再乘 $2$, 二分 $40$ 次. 对 $K=2.5$ 得
+\[
+ a\simeq2.17430,\qquad r=a/K\simeq0.86972,\qquad
+ p=\int_{-a}^a g(\omega)\,\dd\omega\simeq0.97032 .
+\]
+\end{example}
+
+\begin{example}[相干度的时间均值与起伏]\label{eg:11thousand}
+沿用 Strogatz 例 13.2.5--6 的参数, 取 $N=1000$, $\mu=5$, $\sigma=1$. 先从标准正态分布独立抽取 $N$ 个频差, 在以 $\mu$ 转动的坐标中用同一批频差作两次实验. 取 $K=1$ 时初相全为零, 取 $K=2.5$ 时初相独立均匀分布于 $[0,15\pi/8]$. 计算用 NumPy 的 PCG64 生成器, 种子 $553691$, 先生成频差, 再生成随机初相.
+
+取步长 $h=0.025$ 做四阶 Runge--Kutta 积分, 各级都从该级相位向量重新求 $C,S$. 在 $t_j=20+jh$ 处记录 $r_j$ ($0\le j<M$, $M=801$), 定义
+\[
+ \bar r=\frac1M\sum_{j=0}^{M-1}r_j,\qquad
+ s_r=\sqrt{\frac1M\sum_{j=0}^{M-1}(r_j-\bar r)^2}.
+\]
+图~\ref{fig:11ensemble} 中第一组从 $1$ 降至低水平, 第二组从 $0.0669$ 升至高水平. 对应的 $(\bar r,s_r)$ 分别为 $(0.0471,0.0219)$ 与 $(0.8603,0.0049)$. 步长减半后, 在原网格上比较两次积分的 $r$, 两组最大差均小于 $4\cdot10^{-8}$.
+\end{example}
+\input{diagrams/ch11-ensemble}
+
+固定 $K=2.5$, 改变 $N$, 每次重新按例~\ref{eg:11thousand} 的次序抽样并计算同一时间窗的统计量,
+\begin{center}
+\begin{tabular}{crrrrr}\toprule
+ $N$ & $250$ & $500$ & $1000$ & $2000$ & $4000$\\\midrule
+ $\bar r$ & $0.8491$ & $0.8573$ & $0.8603$ & $0.8632$ & $0.8657$\\
+ $s_r$ & $0.00839$ & $0.00451$ & $0.00493$ & $0.00264$ & $0.00207$\\\bottomrule
+\end{tabular}
+\end{center}
+两端样本数相差 $16$ 倍, 时间起伏相差约 $4.1$ 倍. 中间各列也显示了抽样带来的变化. 若要估计幂律 $s_r\propto N^{-\alpha}$, 可对每个 $N$ 更换种子重复实验, 再对 $\log N$ 与 $\log s_r$ 作线性拟合, 斜率给出 $-\alpha$.
+\FloatBarrier
+
+\subsection{可显式求解的分布}
+对下列密度, 用锁定半宽 $a$ 先求 $H(a)$, 再消去 $a$, 可以得到整条曲线.
+\begin{example}\label{eg:kura-lorentz}
+取 Cauchy 密度, 亦称 Lorentz 型密度,
+\begin{equation}\label{eq:kura-lorentz}
+ g(\omega)=\frac{\gamma}{\pi(\omega^2+\gamma^2)},\qquad \gamma>0 .
+\end{equation}
+设 $b=\sqrt{\gamma^2+a^2}$. 令 $u=\tan\theta$, 利用偶性和部分分式,
+\begin{align*}
+ H(a)&=\frac{2\gamma}{\pi}\int_0^\infty
+     \frac{\dd u}{(1+u^2)(\gamma^2+b^2u^2)}\\
+ &=\frac{2\gamma}{\pi a^2}\int_0^\infty
+    \left(\frac{b^2}{\gamma^2+b^2u^2}-\frac1{1+u^2}\right)\dd u
+   =\frac{b-\gamma}{a^2}=\frac1{\gamma+b}.
+\end{align*}
+于是 $K=\gamma+b$, 故 $a^2=K(K-2\gamma)$. 由式~\eqref{eq:kura-fraction} 和式~\eqref{eq:kura-param},
+\begin{equation}\label{eq:kura-cauchybranch}
+ K>2\gamma,\qquad
+ r=\sqrt{1-\frac{2\gamma}{K}},\qquad
+ p=\frac2\pi\arctan\frac{\sqrt{K(K-2\gamma)}}{\gamma}.
+\end{equation}
+例如 $K=(1+\sqrt2)\gamma$ 时锁定区间为 $[-\gamma,\gamma]$, 恰有一半振子锁定, 相干度为 $\sqrt2-1$.
+\end{example}
+图~\ref{fig:kura-branch} 把自洽方程的求根和正解分支对应起来. 有限的 $a$ 总在 Cauchy 分布两端留下正的漂移比例.
+\input{diagrams/kura-branch}\FloatBarrier
+
+\subsection{完全锁定与有界频差}
+若频差分布的支集为 $[-W,W]$, 则 $a\ge W$ 时全体振子都可以锁定. 对关于零点对称且在 $(0,W)$ 严格递减的有界密度, 式~\eqref{eq:kura-H} 中 $H$ 仍连续且严格递减. 取 $g$ 在零点连续, 则\term{完全锁定阈值}{locking threshold}为
+\begin{equation}\label{eq:kura-full}
+ K_L=\frac1{H(W)}=\frac W{R(W)}.
+\end{equation}
+在 $K_c<K<K_L$ 时, 一部分振子锁定, 一部分漂移, 称为\term{部分同步}{partial synchronization}. 当 $K>K_L$, 锁定群进一步缩到 $|\theta|\le\arcsin(W/a)$.
+
+\begin{example}\label{eg:kura-parabolic}
+取 $W=1$, 在 $[-1,1]$ 上令 $g(\omega)=3(1-\omega^2)/4$, 其余处为零. 若 $0\le a\le1$, 将二次式代入式~\eqref{eq:kura-H}, 得
+\[
+ H(a)=\frac{3\pi}{8}\left(1-\frac{a^2}{4}\right),\qquad
+ K_c=\frac8{3\pi},\quad K_L=\frac{32}{9\pi}.
+\]
+在部分同步支上 $r=2\sqrt{1-K_c/K}/K$. 刚好完全锁定时 $p=1$, 而 $r=9\pi/32$. 对 $a>1$, 令 $\alpha=\arcsin(1/a)$. 由式~\eqref{eq:kura-H} 在 $[-\alpha,\alpha]$ 上积分, 得
+\begin{align*}
+ H(a)&=\frac34\left[\alpha+\frac{\sin 2\alpha}{2}
+      -a^2\left(\frac\alpha4-\frac{\sin 4\alpha}{16}\right)\right]\\
+ &=\frac3{16}\left[(4-a^2)\alpha+
+       \frac{(a^2+2)\sqrt{a^2-1}}{a^2}\right].
+\end{align*}
+把它代回式~\eqref{eq:kura-param}, 即得到完全锁定的分支. 绘制图~\ref{fig:11compact} 时, 左侧曲线先用 $0<a<1$, 再用 $a\ge1$. 锁定比例由式~\eqref{eq:kura-fraction} 直接积分, 两段分别为 $(3a-a^3)/2$ 和 $1$.
+\end{example}
+
+\input{diagrams/ch11-compact}
+
+\section{稳态的选择与网络结构}\label{sec:kura-network}
+同一耦合强度可以对应多种稳态. 选择哪一种, 取决于动力学、初始分布与连接方式. 下面从时间演化和空间结构考察这种选择, 再追溯相位模型的振荡器来源.
+
+\subsection{从存在性到吸引性}
+在连续模型中, 若每个频差的初始相位分布都均匀, 则无论 $K$ 多大, $z=0$ 一直保持. 要了解微小的相干扰动是增长还是衰减, 须考察式~\eqref{eq:kura-cont} 的演化. 对式~\eqref{eq:kura-lorentz} 的频差密度, 附录~\ref{app:oa} 在一类具有解析延拓性质的相位分布上给出精确约化,
+\begin{equation}\label{eq:kura-oa-r}
+ \dot r=\left(\frac K2-\gamma\right)r-\frac K2r^3.
+\end{equation}
+若 $r(0)>0$, 当 $K\le 2\gamma$ 时 $r$ 下降到零, 当 $K>2\gamma$ 时 $r$ 趋于式~\eqref{eq:kura-cauchybranch} 的正根. 这条相线将集体同步与第~\ref{ch:02} 章的三次分岔联系起来. 对连续、偶且在正半轴严格递减的密度, 附录~\ref{app:oa} 的命题~\ref{prop:11growth} 从均匀态的第一谐波独立求出正实增长率出现的阈值. 对有限群体, 例~\ref{eg:kura-finite} 中的两只振子会反复聚散. 命题~\ref{prop:11finite} 的误差界中 $e^{2KT}$ 则展示了延长观测时段的代价.
+
+\subsection{网络上的相位差}
+把全连接图换成由权重 $b_{ij}=b_{ji}\ge0$ 指定的无向网络, 只保留权重为正的边. 当所有固有频率都等于 $\mu$ 时, 在以 $\mu$ 旋转的坐标系中有
+\begin{equation}\label{eq:kura-net}
+ \dot\theta_i=\sum_j b_{ij}\sin(\theta_j-\theta_i).
+\end{equation}
+在全连接情形 $b_{ij}=K/N$ 时, 每个振子所见的场相同. 在一般网络上, 第 $i$ 只振子感受的复场为 $\sum_j b_{ij}e^{\mathrm i\theta_j}$. 由此, 两个全局相干度相同的构型可以有很不同的局部相互作用.
+
+\begin{proposition}\label{prop:kura-net}
+式~\eqref{eq:kura-net} 是以
+\[
+ V(\theta)=\sum_{i<j}b_{ij}\bigl(1-\cos(\theta_i-\theta_j)\bigr)
+\]
+为势的梯度系统. 若图连通, 同相平衡族在去掉整体旋转自由度后局部指数渐近稳定.
+\end{proposition}
+\begin{proof}
+逐边求偏导, 得 $\dot\theta_i=-\partial V/\partial\theta_i$, 故 $\dot V=-\sum_i\dot\theta_i^2$. 同相时, 对扰动向量 $u$ 作二阶展开, 得势的二次项
+\[
+ \frac12\sum_{i<j}b_{ij}(u_i-u_j)^2.
+\]
+它为零当且仅当每条边的两个端点取值相同. 图连通时, 这正是所有分量相同的方向. 取局部提升, 因各边贡献相消, $\sum_i\theta_i$ 守恒. 在固定相位和的超平面上, 势的 Hessian 正定, 故向量场的线性化负定, 得到局部指数吸引.
+\end{proof}
+
+在全连接图上, 展开 $|\sum_j e^{\mathrm i\theta_j}|^2$ 得 $V=KN(1-r^2)/2$. 因此同频且 $K>0$ 时, $r^2$ 沿轨道单调不减. 若改成最近邻环, 相位可以沿环均匀递增, 同时使相邻作用相消. 习题~\ref{ex:kura-twist} 将给出这样一类全局相干度为零而局部稳定的构型.
+
+还可从线性化直接辨认网络的对称性. 在同相点, 对 $j\ne i$, 第 $i$ 个速度对 $\theta_j$ 的偏导为 $b_{ij}$. 欧氏梯度场的导数为对称矩阵, 因此双向权重相等也是式~\eqref{eq:kura-net} 具有欧氏梯度结构的必要条件. 全连接且 $b_{ij}=K/N$ 时, 扰动满足 $\dot u_i=K(\bar u-u_i)$. 除整体转动外, 全部 $N-1$ 个方向的指数均为 $-K$.
+
+图~\ref{fig:kura-net} 用同一个构型比较三种网络. 链上可逐段求和, 环上可取等间隔相位.
+\input{diagrams/kura-net}\FloatBarrier
+
+\subsection{弱耦合振子怎样产生正弦项}
+以一组 Van der Pol 振子为例, 设 $0<\varepsilon,\delta\ll1$, 固定 $N$, $\kappa>0$, $d_i\in\R$. 考虑
+\[
+ \ddot x_i+x_i=\varepsilon F_i,\qquad
+ F_i=(1-x_i^2)\dot x_i-\delta d_i x_i
+             +\frac{\delta\kappa}{N}\sum_j\dot x_j .
+\]
+先作一阶平均, 再在平均系统中考察小失谐与弱耦合. 令 $x_i=A_i\cos u_i$, $\dot x_i=-A_i\sin u_i$, $u_i=t+\phi_i$, $A_i>0$. 对两个坐标求导并解出径向和角向分量, 得
+\[
+ \dot A_i=-\varepsilon F_i\sin u_i,\qquad
+ A_i\dot\phi_i=-\varepsilon F_i\cos u_i.
+\]
+固定振幅和慢相位, 对快时间取一周平均. 例如 $\sin u_j\cos u_i$ 的平均为 $\tfrac12\sin(\phi_j-\phi_i)$, 这就给出了正弦耦合. 以 $T=\varepsilon t$ 为慢时间, 一阶平均方程为
+\begin{align*}
+ \frac{\dd A_i}{\dd T}&=\frac{A_i}{2}-\frac{A_i^3}{8}
+       +\frac{\delta\kappa}{2N}\sum_j A_j\cos(\phi_j-\phi_i),\\
+ \frac{\dd\phi_i}{\dd T}&=\frac{\delta d_i}{2}
+       +\frac{\delta\kappa}{2N}\sum_j \frac{A_j}{A_i}\sin(\phi_j-\phi_i).
+\end{align*}
+$\delta=0$ 时, 振幅在 $2$ 处的线性恢复率为 $1$. 对固定 $M>\kappa$, 在 $A_i=2\pm M\delta$ 的两面, 径向自作用为 $\mp M\delta+O(\delta^2)$, 在各 $|A_j-2|\le M\delta$ 时耦合项的绝对值至多为 $\kappa\delta(1+M\delta/2)$. 故 $\delta$ 充分小时, 所有 $|A_i-2|\le M\delta$ 构成正向不变的箱体. 在其中取 $s=\delta T/2$, 便有
+\[
+ \frac{\dd\phi_i}{\dd s}
+   =d_i+\frac{\kappa}{N}\sum_j\sin(\phi_j-\phi_i)+O(\delta).
+\]
+这样, 从振幅和相位的联合演化中就得到式~\eqref{eq:kura-model} 作为相位速度的首项.
+
+\section{习题}
+先用复平均辨认构型, 再由频差分布计算临界耦合, 最后把全连接网络换成链和环. 将标量流的初值极限与同步阈值处的分支选择并读, 再用离散频差和非均匀圆周运动练习自洽法.
+
+\begin{exercise}\label{ex:kura-zeros}
+设 $N=2,3,4$, 分别刻画 $Z=0$ 的全部相位构型, 允许相位重合. 对 $N=4$, 说明四点互异时沿圆周次序连接所得的四边形有何特征.
+\end{exercise}
+
+\begin{exercise}\label{ex:kura-flat}
+设频差均匀分布于 $[-1,1]$. 对 $0<a\le1$ 和 $a>1$ 分别求 $H(a)$ 及相应的 $(K,r)$. 确定在 $K=4/\pi$ 处所有主支锁定的自洽解, 并求从 $K>4/\pi$ 一侧逼近阈值时的相干度极限.
+\end{exercise}
+
+\begin{exercise}\label{ex:kura-chain}
+在 $N\ge2$ 个振子组成的开链 $1,\ldots,N$ 上, 相邻振子以相同权重 $b>0$ 相互耦合, 即 $\dot\Theta_i=\Omega_i+b\sum_{|j-i|=1}\sin(\Theta_j-\Theta_i)$, 求和只遍历链上的邻点. 求存在锁定解 $\Theta_i(t)=ct+\phi_i$ 的充要条件. 若 $\Omega_i-\Omega_{i+1}=\delta$ 对每条边都成立, 求 $|\delta|$ 的最大值, 并代入 $N=6$.
+\end{exercise}
+
+\begin{exercise}\label{ex:kura-twist}
+在式~\eqref{eq:kura-net} 中令 $N\ge3$, 每个振子只与环上的前后两点以权重 $b>0$ 耦合. 对整数 $q$, 验证 $\theta_j=2\pi qj/N$ 是平衡, 并求全部线性化特征值. 取 $N=6,\ q=1$, 求 $r$ 及去掉整体旋转方向后的稳定性.
+\end{exercise}
+
+\begin{exercise}\label{ex:kura-power}
+在正半轴上考虑 $\dot x=Ax^h$, $A\in\R$, $x(0)=x_0>0$. 对 $0<h<1$ 和 $h=1$ 分别用分离变量法求正解及其最大时间区间. 将向量场连续延拓到 $x=0$, 固定 $t>0$, 求非负解在 $x_0\downarrow0$ 时的极限. 对 $A>0$, 结合命题~\ref{prop:waiting} 解释两个指数范围选出的零初值解有何差异.
+\end{exercise}
+
+
+\Needspace{10\baselineskip}
+\begin{exercise}[有限群体的完全锁定]\label{ex:11finitefull}
+设 $N\ge2$, 固有频率至少有两个不同的取值. 从各频率中减去样本均值, 得 $\omega_i$, 令 $W=\max_i|\omega_i|$. 对 $a\ge W$, 定义
+\[
+ R_N(a)=\frac1N\sum_{i=1}^N\sqrt{1-\omega_i^2/a^2}.
+\]
+\begin{enumerate}
+\item[(a)] 证明完全锁定的最小耦合强度为 $\min_{a>W} a/R_N(a)$. 说明为什么每个更大的耦合强度都可以实现锁定.
+\item[(b)] 证明该最小值恰在一个内部点取得. 对频差为 $-W,W$ 的两个振子, 求此点并用相差方程验证结果.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[等时间差的轮转]\label{ex:11splay}
+考虑相同振子 $\dot\phi_j=\Omega+b\sin\phi_j+N^{-1}\sum_k\sin\phi_k$, $\Omega,b>0$. 设全群沿同一波形 $\Phi$ 转动, 相邻振子在时间上相差 $T/N$, 且 $\Phi(t+T)=\Phi(t)+2\pi$. 在 $N\to\infty$ 的连续模型中, 令 $c$ 为常数项 $\Omega$ 加上全群的平均正弦. 从一周平均推导 $c$ 的自洽条件, 求使正向轮转波形恰有两种的 $\Omega$ 区间, 并描述两端的周期变化. 波形相差整体时间平移时算作同一种.
+\end{exercise}
+
+\begin{exercise}[同频全连接系统的全部平衡]\label{ex:11homogeneous}
+在式~\eqref{eq:kura-model} 中取全部 $\Omega_i=\mu$, $K>0$, $N\ge2$. 变换相位和时间使参数归一化, 再按质心是否为零列出旋转系中的全部平衡. 证明去掉整体转动方向后, 其中局部渐近稳定的恰为同相态. 对零质心的构型, 可直接计算一阶扰动怎样改变质心.
+\end{exercise}

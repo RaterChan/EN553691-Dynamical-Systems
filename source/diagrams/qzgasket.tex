@@ -1,0 +1,19 @@
+% Recursive similarities fixing the three vertices of an equilateral triangle.
+\begin{tikzpicture}[x=2.55cm,y=2.55cm,font=\small]
+\def\qzTri#1{%
+  \ifnum#1=0
+    \path[fill=bookteal!23,draw=booknavy,line width=.34pt,line join=round]
+      (0,0)--(1,0)--(.5,.8660254)--cycle;
+  \else
+    \edef\qzNext{\number\numexpr#1-1\relax}
+    \begin{scope}[scale=.5]\expandafter\qzTri\expandafter{\qzNext}\end{scope}
+    \begin{scope}[shift={(.5,0)},scale=.5]\expandafter\qzTri\expandafter{\qzNext}\end{scope}
+    \begin{scope}[shift={(.25,.4330127)},scale=.5]\expandafter\qzTri\expandafter{\qzNext}\end{scope}
+  \fi}
+\foreach \qzn in {0,1,2,3,4}{
+  \begin{scope}[shift={({1.21*\qzn},0)}]
+   \expandafter\qzTri\expandafter{\qzn}
+   \node[below=2pt] at (.5,0) {$K_{\qzn}$};
+  \end{scope}
+}
+\end{tikzpicture}

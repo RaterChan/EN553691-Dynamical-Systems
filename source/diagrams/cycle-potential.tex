@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small,>=Stealth,x=1cm,y=1cm]
+\begin{scope}
+\clip (-2.4,-1.6) rectangle (2.4,1.6);
+\foreach \sg in {-1,1}{
+ \draw[teal!70!black,domain=-2.3:2.3,samples=70] plot (\x,{\sg*sqrt((1+\x*\x)/3)});
+ \draw[teal!70!black,dashed,domain=-1.5:1.5,samples=70,variable=\y] plot ({\sg*sqrt(1+3*\y*\y)},\y);
+}
+\draw[gray!65,dotted] (-2.4,-1.386)--(2.4,1.386) (-2.4,1.386)--(2.4,-1.386);
+\foreach \u/\v in {-1.6/.6,-1.6/-.6,-.8/1.0,-.8/-1,.8/1,.8/-1,1.6/.6,1.6/-.6}{
+ \draw[->,thick] (\u,\v)--({\u+.17*\u},{\v-.51*\v}); }
+\end{scope}
+\draw[gray,->] (-2.4,0)--(2.55,0) node[right] {$u$};
+\draw[gray,->] (0,-1.65)--(0,1.70) node[above] {$v$};\fill (0,0) circle(1.5pt);
+\end{tikzpicture}

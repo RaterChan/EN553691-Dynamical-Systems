@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\small,>=Stealth,
+  qzstable/.style={bookteal,very thick},
+  qzunstable/.style={bookblue,thick,dashed}]
+\begin{scope}[x=7.2cm,y=2.18cm]
+\draw[->,gray] (-.17,0)--(.68,0) node[right] {$a$};
+\draw[->,gray] (0,-.06)--(0,2.0) node[above] {$r$};
+\draw[booknavy!55,densely dotted,thick] (.25,0) -- (.25,1.82);
+\draw[qzstable,domain=0:.75,samples=60,variable=\u] plot ({\u*\u},{1+\u});
+\draw[qzunstable,domain=0:.75,samples=60,variable=\u] plot ({\u*\u},{1-\u});
+\fill[booknavy] (0,1) circle (1.8pt) node[left] {$1$};
+\node[below left] at (0,0) {$0$};
+\node[below] at (.25,0) {$1/4$};
+\fill[bookteal] (.25,1.5) circle (2pt);
+\draw[bookblue,fill=white,thick] (.25,.5) circle (2pt);
+\node[above,bookteal] at (.46,1.70) {$r_+$};
+\node[above,bookblue] at (.46,.36) {$r_-$};
+\end{scope}
+\begin{scope}[shift={(10.0cm,2.08cm)},x=1.26cm,y=1.26cm]
+\draw[->,gray] (-1.92,0)--(2.10,0) node[right] {$x$};
+\draw[->,gray] (0,-1.72)--(0,1.80) node[above] {$y$};
+\draw[qzstable] (0,0) circle[radius=1.5];
+\draw[qzunstable] (0,0) circle[radius=.5];
+\draw[->,bookteal,very thick] (23:1.5) arc (23:54:1.5);
+\draw[->,bookblue,thick] (28:.5) arc (28:71:.5);
+\fill[booknavy] (0,0) circle (1.6pt);
+\foreach \p/\q in {.43/.075,.62/1.39,1.97/1.56}
+  \draw[-{Stealth[length=4.3pt]},booknavy,thick] (\p,0)--(\q,0);
+\node[booknavy] at (-1.57,1.43) {$a=1/4$};
+\end{scope}
+\end{tikzpicture}

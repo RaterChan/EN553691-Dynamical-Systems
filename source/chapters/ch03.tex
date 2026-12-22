@@ -1,0 +1,519 @@
+% edition1213
+\chapter{圆周流、瓶颈与相位锁定}\label{ch:03}
+将实线坐标按一圈长度取商后, 单调运动可以反复经过同一点. 由角速度的符号和大小可以求出一周耗时, 长期平均角速度及受迫振子的相位差.
+
+\section{圆周向量场与周期势}
+在圆上画出一个速度场需要回答两个问题. 每个圆点的箭头怎样由角度算出, 绕行一圈以后势的高度又怎样改变?
+
+\subsection{速度图与圆相图}
+借助第~\ref{sec:quotient} 节的商空间表示, 给定角度 $[\theta]\in\mathbb R/(2\pi\mathbb Z)$, 取连续的 $2\pi$ 周期场 $f$, 在覆盖空间上求解
+\begin{equation}\label{eq:circle-field}
+\dot\theta=f(\theta),\qquad f(\theta+2\pi)=f(\theta).
+\end{equation}
+$[\theta]$ 称为\term{相位}{phase}. 本章计算角位移时用连续提升 $\widetilde\theta$, 在微分方程和一段开弧中简记为 $\theta$. 式~\eqref{eq:circle-field} 的周期条件保证每个圆点的速度唯一. 例如 $f(\theta)=\sin(a\theta)$ 在 $a\in\Z$ 时满足该条件. 反过来, 当 $a\ne0$ 时, 令 $z=a\theta$, 要求 $\sin(z+2\pi a)=\sin z$ 对所有 $z$ 成立, 取 $z=\pi/2$ 即得 $\cos(2\pi a)=1$, 故 $a\in\Z$. 取 $a=0$ 则全圆静止. 若提升角在时间 $T$ 内增加 $2\pi$, 圆上运动完成一圈. 负向旋转则减少 $2\pi$. 本章把增角方向取为逆时针. 在单位圆上, 点 $p$ 和它的实际速度满足
+\[
+ p=(\cos\theta,\sin\theta),\qquad
+ \dot p=f(\theta)(-\sin\theta,\cos\theta).
+\]
+因此先在横轴上标出 $f$ 的零点, 把这些角标到圆上, 再按各开弧上的速度符号画切向箭头. 箭头长度可以按 $|f|$ 缩放. 简单根两侧变号, 转一圈回到原符号, 故若全体根简单, 它们必成偶数且吸引和排斥交替出现. 在重根处取局部坐标 $u=\theta-\theta_*$, 若首项是 $cu^m$, $c\ne0$, 余项为 $o(|u|^m)$, 就选邻域使余项绝对值小于首项绝对值的一半 ($u\ne0$). 此时按 $cu^m$ 的符号画箭头.
+
+\begin{example}[从一个正弦波到多个平衡点]\label{eg:ch03portrait}
+对 $f=-k\sin\theta$, $k>0$, 在 $(-\pi,0)$ 速度为正, 在 $(0,\pi)$ 速度为负. 两弧都从 $[\pi]$ 指向 $[0]$. 在 $(-\pi,\pi)$ 内引入 $z=\tan(\theta/2)$, 则
+\[
+ \dot z=\tfrac12(1+z^2)(-k\sin\theta)=-kz,\qquad
+ \theta(t)=2\arctan\!\left(e^{-kt}\tan\frac{\theta_0}{2}\right)
+ \quad(-\pi<\theta_0<\pi).
+\]
+这里 $\arctan$ 的值在 $(-\pi/2,\pi/2)$ 内. 初值 $[\pi]$ 给出另一条常值解. 将 $k$ 改为负值, 箭头反向, 两点交换稳定性.
+
+更一般地, 对 $f=B\sin(n\theta+\beta)$, $B\ne0$, $n$ 为正整数, 有
+\[
+ \theta_j=\frac{j\pi-\beta}{n}\pmod{2\pi},\qquad
+ \left.\frac{\dd f}{\dd\theta}\right|_{\theta_j}=Bn(-1)^j,\qquad 0\le j<2n .
+\]
+以 $f=\sin 2\theta$ 为例, 从右端起依次标出 $0,\pi/2,\pi,3\pi/2$. 在这四点的导数依次是 $2,-2,2,-2$, 在各开弧中点的速度依次是 $1,-1,1,-1$. 图~\ref{fig:ch03sines} 把相应的速度区间卷回圆上. 第一个开弧以逆时针走向顶端, 第二个顺时针走向顶端, 其余两弧都走向底端.
+\end{example}
+\input{chapters/ch03-sines}
+
+\subsection{整圈通行与旋转周期}
+对局部 Lipschitz 的周期场, 有界速度保证提升在有限时间内的位移有界. 定理~\ref{thm:scalar-ivp} 随即给出全时间唯一解, 加上 $2\pi k$ 仍是解, 由此得到圆周流. 对处处非零的连续场, 还可直接用通过时间构造解.
+\begin{proposition}\label{prop:circle-routes}
+若连续周期场 $f$ 处处非零, 圆上的全体解沿同一方向旋转, 最小正周期为
+\begin{equation}\label{eq:turn-period}
+T=\int_0^{2\pi}\frac{\dd\theta}{|f(\theta)|},\qquad
+\overline{\dot\theta}=\operatorname{sgn}(f)\frac{2\pi}{T}.
+\end{equation}
+若 $f$ 局部 Lipschitz 且有零点, 位于两个相邻零点之间的解沿该开弧趋向下游零点.
+\end{proposition}
+\begin{proof}
+设 $f$ 处处非零, 记 $s=\operatorname{sgn}(f)$, $0<m=\min |f|\le M=\max |f|$. 在提升上令
+\[
+ H(y)=\int_{\theta_0}^y\frac{\dd u}{f(u)}.
+\]
+它严格单调, $|H(y)|\ge |y-\theta_0|/M$ 保证值域是实线. 沿每条解有 $\dd H(\theta(t))/\dd t=1$, 因而 $\theta(t)=H^{-1}(t)$, 反函数求导也验证它确为解. 首次返回对应沿实际方向走一圈. 由周期性,
+\[
+ T=\int_{\theta_0}^{\theta_0+2\pi s}\frac{\dd u}{f(u)}
+  =\int_0^{2\pi}\frac{\dd u}{|f(u)|},\qquad
+ \frac{2\pi}{M}\le T\le\frac{2\pi}{m}.
+\]
+写 $t=nT+r$, $0\le r<T$, 则提升角位移为 $2\pi sn$ 加一段长度小于 $2\pi$ 的剩余位移. 除以 $t$ 再取极限得到式~\eqref{eq:turn-period} 中的均速. 对有零点的 Lipschitz 场, 在覆盖空间的相邻零点之间应用命题~\ref{prop:phase-line} 即得结论.
+\end{proof}
+\subsection{单值势与提升势}
+圆周上的\term{单值势}{single-valued potential}给每个圆点指定一个实数. 例如 $[0]=[2\pi]=[4\pi]$, 在这三个角上代入公式应当得到同一个值. 写 $\widetilde V(\theta)=V([\theta])$, 求势就是同时满足
+\[
+ \widetilde V'(\theta)=-f(\theta),\qquad
+ \widetilde V(\theta+2\pi)=\widetilde V(\theta).
+\]
+前式规定斜率, 后式规定提升上的高度怎样相接.
+\begin{proposition}\label{prop:circle-potential}
+连续圆周场存在单值周期势 $V$ 满足 $f=-V'$ 当且仅当其\term{环流}{circulation} $\int_0^{2\pi}f(\theta)\,\dd\theta=0$.
+\end{proposition}
+\begin{proof}
+记 $C_f=\int_0^{2\pi}f(\theta)\,\dd\theta$. 在实线上, 所有原函数 $\widetilde V(\theta)=V_0-\int_0^\theta f(u)\,\dd u$ 都满足
+\[
+ \widetilde V(\theta+2\pi)-\widetilde V(\theta)
+   =-\int_{\theta}^{\theta+2\pi} f(u)\,\dd u=-C_f .
+\]
+最后一步用到 $f$ 的周期性. 因而圆上的势必有 $C_f=0$. 反过来, 在 $C_f=0$ 时, 整圈势差为零, 任意代表元给出的 $V([\theta])=\widetilde V(\theta)$ 都相同, 且导数正是 $-f$.
+\end{proof}
+把环流除以 $2\pi$ 就得到场的角度平均 $f_{\rm ang}$. 从 $f$ 减去这个常数, 余下部分的环流为零. 根据命题~\ref{prop:circle-potential}, 存在周期函数 $U$ 使
+\begin{equation}\label{eq:ch03tilt}
+ f=f_{\rm ang}-U',\qquad
+ \widetilde V(\theta)=-f_{\rm ang}\theta+U(\theta).
+\end{equation}
+这把提升势分成匀斜的直线与周期起伏. 场为有限三角和时, 各个正频率项在一圈的积分均为零, 常数项正是 $f_{\rm ang}$.
+
+若一条圆轨道在 $T$ 后返回起点, 绕数为 $k$, 则提升的两端相差 $2\pi k$. 将式~\eqref{eq:scalar-potential} 沿提升积分, 得到
+\begin{equation}\label{eq:ch03work}
+ -\int_0^T f(\theta(t))^2\,\dd t
+ =\widetilde V(\theta(0)+2\pi k)-\widetilde V(\theta(0))=-kC_f .
+\end{equation}
+实线上返回起点时实坐标本身复原, 对应 $k=0$. 圆上有单值势时 $C_f=0$. 两种情形的左端都为零, 连续性迫使 $f(\theta(t))$ 处处为零, 因而解恒定. 圆上的非恒定周期解则满足 $kC_f>0$.
+
+\begin{example}[同一圆点的三次访问]\label{eg:circle-potential-first}
+对 $f=\sin\theta$, 取 $V=\cos\theta$, 在 $0,2\pi,4\pi$ 都得到 $1$. 对 $f=1$, 取 $\widetilde V=-\theta$, 三次分别得到 $0,-2\pi,-4\pi$. 此时一圈环流为 $2\pi$, 从角零出发的解为 $\theta=t$. 一圈后的圆点已复原, 提升势恰下降 $2\pi$, 与式~\eqref{eq:ch03work} 一致.
+\end{example}
+\begin{example}\label{eg:circle-pot}
+比较两个光滑场的局部箭头与全局环流. 对 $f=\cos^2\theta$, 环流为 $\pi$, 平衡 $\pi/2,3\pi/2$ 两侧均沿增角方向, 因此从小角侧吸引, 大角侧排斥. 对 $f=\cos\theta\sin\theta$, 周期势 $\tfrac12\cos^2\theta$ 在 $\pi/2,3\pi/2$ 取最小值而在 $0,\pi$ 取最大值, 前两点吸引, 后两点排斥. 提升区间的端点 $0$ 与 $2\pi$ 对应同一状态, 在第一场中为正则点, 在第二场中为排斥平衡. 第二场的速度是图~\ref{fig:ch03sines} 下排场 $\sin(2\theta)$ 的一半, 图~\ref{fig:early-periodicfields} 右图保持相同箭头, 走过同一段正则弧所需的时间加倍.
+
+直接积分得到两种提升势
+\[
+ -\int_0^\theta\cos^2s\,\dd s=-\frac{\theta}{2}-\frac{\sin2\theta}{4},\qquad
+ -\int_0^\theta\cos s\sin s\,\dd s=-\frac12\sin^2\theta .
+\]
+$\cos^2\theta$ 的提升势每圈下降 $\pi$, $\cos\theta\sin\theta$ 的势由圆点唯一确定. 图~\ref{fig:early-periodicfields} 给出各象限中相应的流向.
+\end{example}
+\input{diagrams/early-periodicfields}
+
+\section{周期积分与临界通过时间}
+\term{匀速振子}{uniform oscillator}的相位为 $\theta=\omega t+\theta_0$, 一圈用时 $2\pi/|\omega|$ ($\omega\ne0$). 非匀速时每一小段弧的耗时与当地速度成反比. 旋转转入静止的临界尺度, 可以从这一权重直接算出.
+\subsection{双频叠加的拍与包络}
+观测一个振子得到的波形可以是 $B\cos\theta$. 它的幅值 $|B|$ 由观测方式指定. 叠加两个波形时, 幅值的变化来自相位差.
+
+\begin{example}[追及时间与拍周期]\label{eg:beats}
+设 $\theta_j=\omega_j t+\alpha_j$. 两匀速振子的相位差 $\psi=\theta_1-\theta_2$ 以角速率 $\omega_1-\omega_2$ 积累. 两相位重合恰在 $\psi=2k\pi$, 相反恰在 $\psi=(2k+1)\pi$. 若频率相异, 相邻同相时刻相隔一个\term{拍周期}{beat period}
+\[
+ T_b=\frac{2\pi}{|\omega_1-\omega_2|}
+ =\frac{1}{|T_1^{-1}-T_2^{-1}|}\quad(\omega_1,\omega_2>0).
+\]
+这里 $T_j=2\pi/\omega_j$. 初相位决定第一次追及的时刻. 相位差每过 $T_b$ 复原一次, 而两只指针各自回到原位还要求 $\omega_1T$ 和 $\omega_2T$ 同为 $2\pi$ 的整数倍.
+
+以单位振幅的两列波为例, 和化积给出
+\[
+ x(t)=\cos(10t)+\cos(11t)=2\cos(t/2)\cos(21t/2),
+\]
+快振荡\term{载波}{carrier} $\cos(21t/2)$ 的周期是 $4\pi/21$, 有符号慢因子 $2\cos(t/2)$ 的周期是 $4\pi$. 取慢因子的绝对值就得到每时刻的非负幅值. 于是
+\[
+ \mathcal A(t)=2|\cos(t/2)|,\qquad
+ -\mathcal A(t)\le x(t)\le\mathcal A(t).
+\]
+上下两条界线构成\term{包络}{envelope}. 在 $t=2k\pi$ 幅值为 $2$, 在 $t=(2k+1)\pi$ 幅值为零, 相邻包络峰距为 $2\pi$. 本例信号的最小周期也为 $2\pi$. 事实上, 若 $T$ 为周期, 则 $x(T)=x(0)=2$, 两个余弦都必须为 $1$, 故 $10T,11T$ 同为 $2\pi$ 的整数倍, 相减便得 $T\in2\pi\Z$.
+\end{example}
+
+图~\ref{fig:early-beats} 同时标出相消和重新同相的时刻. 蓝线两次相邻局部峰之间的时间由快振荡控制, 两次包络峰之间的时间由频差控制.
+
+\input{chapters/ch03-beats}
+
+一般地, 将 $B_1\cos\theta_1+B_2\cos\theta_2$ 看成两旋转向量之和的水平投影, $B_j\ge0$. 合向量的长度给出幅值, 由内积得
+\[
+ \mathcal A(t)^2=B_1^2+B_2^2+2B_1B_2\cos\psi(t).
+\]
+同相时为最大幅值 $B_1+B_2$, 反相时为最小幅值 $|B_1-B_2|$. 例如 $3\cos(10t)+2\cos(11t)$ 的幅值在 $1$ 到 $5$ 间变化, 拍周期仍为 $2\pi$.
+
+\subsection{从速度的极值到临界标准型}\label{sec:ch03sine}
+先把速度曲线的最高点和最低点与零线比较, 可以同时读出平衡的个数、合并位置和旋转方向.
+
+\begin{example}[正弦回复与恒定驱动]\label{eg:sine-period}
+\term{非匀速振子}{nonuniform oscillator} $\dot\theta=\omega-a\sin\theta$, $a>0$, 的速度值域是 $[\omega-a,\omega+a]$. 对 $|\omega|<a$, 令 $\alpha=\arcsin(\omega/a)\in(-\pi/2,\pi/2)$. 由 $f'=-a\cos\theta$ 得
+\[
+ \begin{aligned}
+ \theta_s&=\alpha, & \left.\frac{\dd f}{\dd\theta}\right|_{\theta_s}&=-\sqrt{a^2-\omega^2},\\
+ \theta_u&=\pi-\alpha\pmod{2\pi}, & \left.\frac{\dd f}{\dd\theta}\right|_{\theta_u}&=\sqrt{a^2-\omega^2}.
+ \end{aligned}
+\]
+从 $\theta_s$ 到 $\theta_u$ 的增角开弧上速度为负, 其余开弧上为正. 除排斥平衡外, 全部解趋向 $\theta_s$. 对 $\omega>a$ 则全圆正转, 对 $\omega<-a$ 全圆反转.
+
+图~\ref{fig:ch03regimes} 固定 $\omega>0$, 随 $a$ 增大而降低速度最小值 $\omega-a$. 手绘时先标 $\theta=\pi/2$ 的最低点和 $\theta=3\pi/2$ 的最高点, 在二者之间平滑连线. 针对 $a<\omega$, $a=\omega$, $a>\omega$, 分别画整圈箭头、一个半稳定点、一对吸引与排斥点.
+\end{example}
+\input{chapters/ch03-regimes}
+
+\begin{example}[把临界场精确化为鞍结]\label{eg:ch03exact}
+在正边界 $(\omega,\theta)=(a,\pi/2)$ 附近, 平移 $x=\theta-\pi/2$, $\delta=\omega-a$. 用 $1-\cos x=2\sin^2(x/2)$ 可将速度写成参数加完全平方,
+\[
+ \dot x=\delta+2a\sin^2(x/2).
+\]
+取有符号平方根作局部坐标, 并把链式法则产生的正系数吸收到时间中,
+\begin{equation}\label{eq:ch03exact}
+ u=\sqrt{2a}\sin(x/2),\qquad
+ \frac{\dd\tau}{\dd t}=\frac{\dd u}{\dd x}=\sqrt{a/2}\cos(x/2)>0
+ \quad (|x|<\pi).
+\end{equation}
+于是 $\dot u=(\dd u/\dd x)(\delta+u^2)$, 由式~\eqref{eq:normal-change} 得到精确标准型
+\[
+ \frac{\dd u}{\dd\tau}=\delta+u^2.
+\]
+当 $\delta<0$ 且 $|\delta|$ 很小时, 局部两根 $-\sqrt{-\delta},\sqrt{-\delta}$ 依次吸引、排斥. 还原角度, 两根对称地偏离 $\pi/2$, 偏离量为 $2\arcsin\sqrt{-\delta/(2a)}\sim\sqrt{-2\delta/a}$ (固定 $a$). 因而增大 $\omega$ 越过 $a$ 使两根消失, 固定 $\omega$ 增大 $a$ 越过 $\omega$ 则产生两根.
+
+当 $\delta=0$ 时, 临界点从小角侧吸引、大角侧排斥. 在圆上, 从大角侧任意近处出发的解先经过对径点, 再从小角侧趋回. 全局吸引与局部半稳定因而同时出现. 负边界 $\omega=-a$ 可用 $\vartheta=-\theta$ 反射到正边界, 临界点为 $-\pi/2$, 右侧吸引, 左侧排斥.
+\end{example}
+
+\subsection{整圈积分与局部通过时间}
+标准型中的时间缩放保留了轨道方向. 为计算原时钟上的周期, 从角速度本身出发.
+\begin{proposition}\label{prop:ch03period}
+对例~\ref{eg:sine-period} 中的 $|\omega|>a$, 轨道作整圈运动, 精确周期及平均角速率为
+\begin{equation}\label{eq:sine-period}
+T=\frac{2\pi}{\sqrt{\omega^2-a^2}},\qquad
+\overline{\dot\theta}=\operatorname{sgn}(\omega)\sqrt{\omega^2-a^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+先取 $\omega>a$. 令 $u=\tan(\theta/2)$, 当 $-\pi<\theta<\pi$ 时 $\theta=2\arctan u$, 两端对应 $u\to-\infty,+\infty$. 对反函数求导, 再将倍角公式的分子、分母同除以 $\cos^2(\theta/2)$,
+\[
+ \dd\theta=\frac{2\,\dd u}{1+u^2},\qquad
+ \sin\theta=\frac{2\sin(\theta/2)\cos(\theta/2)}
+ {\cos^2(\theta/2)+\sin^2(\theta/2)}=\frac{2u}{1+u^2}.
+\]
+先在截去两个端点的紧区间上代换, 再令截去的长度趋于零. 分母中的 $1+u^2$ 与微分中的同一因子相消, 配方得
+\[
+ T=2\int_{-\infty}^\infty\frac{\dd u}{\omega(1+u^2)-2au}
+  =\frac2{\omega}\int_{-\infty}^{\infty}
+  \frac{\dd u}{(u-a/\omega)^2+1-a^2/\omega^2}.
+\]
+令 $b=\sqrt{1-a^2/\omega^2}$, 则
+\[
+ T=\frac{2}{\omega b}
+ \left[\arctan\frac{u-a/\omega}{b}\right]_{-\infty}^{+\infty}
+ =\frac{2\pi}{\sqrt{\omega^2-a^2}}.
+\]
+当 $\omega<-a$ 时, 取 $\vartheta=-\theta$, 得 $\dot\vartheta=|\omega|-a\sin\vartheta$, 因而负向和正向旋转具有相同的周期. \end{proof}
+$a=0$ 时式~\eqref{eq:sine-period} 回到匀速模型. 对 $\omega>a>0$, 最慢在 $\pi/2$, 最快在 $3\pi/2$. 图~\ref{fig:circle} 采用相对时间 $s=at$ 和驱动比 $\omega/a=1.08$, 交互图中将这个比值简记为 $a$. 提升曲线在 $\theta=\pi/2$ 附近最平缓, 一周的大部分时间花在这里.
+\BookFig{circle}
+
+\begin{example}[有多个慢区的谐波]\label{eg:ch03harmonic}
+对 $f(\theta)=c+b\cos n\theta+d\sin n\theta$, $n$ 为正整数, 令 $R=\sqrt{b^2+d^2}>0$. 选 $\beta$ 使 $b=R\cos\beta,\ d=R\sin\beta$, 就得到 $f=c+R\cos(n\theta-\beta)$. 一个谐波单元内, $|c|<R$ 给两简单根, $|c|=R$ 给一个二重根, 整圈分别为 $2n$ 根和 $n$ 根. 在 $|c|>R$ 时, 令 $w=n\theta-\beta$. 每个单元的通过时间是普通正弦场周期的 $1/n$, 全部 $n$ 个单元合起来给出
+\[
+ T=\frac1n\int_{-\beta}^{2n\pi-\beta}\frac{\dd w}{|c+R\cos w|}
+   =\frac{2\pi}{\sqrt{c^2-b^2-d^2}}.
+\]
+例如 $-3+2\sin(2\theta)$ 使角度单调减小. 半周用时 $\pi/\sqrt5$, 圆点来到对径处, 首次返回共需 $2\pi/\sqrt5$.
+\end{example}
+\Needspace{6\baselineskip}
+\begin{proposition}\label{prop:ghost}
+设连续周期场 $f_\delta$ 在 $\delta>0$ 时处处为正, 在唯一慢点附近具有局部表达式
+\[
+ f_\delta(x)=b\delta+cx^2+o(\delta+x^2),\qquad b,c>0,
+\]
+其中 $x$ 为相对慢点的角度, 余项按 $(x,\delta)\to(0,0)$ 联合估计. 任一固定小邻域以外若速度一致有正下界, 则整圈周期满足
+\begin{equation}\label{eq:ch03ghost}
+ T_\delta\sim\frac{\pi}{\sqrt{bc\delta}}\qquad(\delta\downarrow0).
+\end{equation}
+这种通过时间集中的区域称\term{瓶颈}{bottleneck}.
+\end{proposition}
+\begin{proof}
+先在固定邻域 $[-L,L]$ 上积分二次模型. 令 $x=\sqrt{b\delta/c}\,v$, 得
+\[
+ J_L=\int_{-L}^L\frac{\dd x}{b\delta+cx^2}
+  =\frac{2}{\sqrt{bc\delta}}\arctan\!\left(L\sqrt{\frac{c}{b\delta}}\right),
+ \qquad
+ 0\le\frac{\pi}{\sqrt{bc\delta}}-J_L\le 2\int_L^\infty\frac{\dd x}{cx^2}=\frac{2}{cL}.
+\]
+对任意 $0<\eta<1$, 取充分小的 $L$ 和 $\delta_0$, 使 $|x|\le L$ 且 $0<\delta<\delta_0$ 时余项绝对值至多为 $\eta(b\delta+cx^2)$. 取倒数并积分, 加上外区通过时间的上界 $C_L$, 则
+\[
+ \frac{J_L}{1+\eta}\le T_\delta\le\frac{J_L}{1-\eta}+C_L.
+\]
+两端乘以 $\sqrt{bc\delta}$, 先令 $\delta\downarrow0$, 再令 $\eta\downarrow0$, 两侧极限均为 $\pi$.
+\end{proof}
+对于 $C^3$ 速度场, 若在 $(x,\delta)=(0,0)$ 有 $f=f_x=0$, 参数偏导为 $b>0$ 且 $f_{xx}=2c>0$, Taylor 余项为 $O(\delta |x|+\delta^2+|x|^3)$. 除以 $\delta+x^2$ 后三项依次受 $|x|,\delta,|x|$ 控制, 满足命题的联合估计.
+
+在例~\ref{eg:sine-period} 中取固定 $a$, $\omega=a+\delta$, $x=\theta-\pi/2$, 则
+\[
+ \dot x=\delta+a(1-\cos x)=\delta+\tfrac a2x^2+R(x),
+ \qquad |R(x)|\le\tfrac a{24}|x|^4 .
+\]
+固定小邻域外 $1-\cos x$ 有正下界, 所以 $T\sim\pi\sqrt{2/(a\delta)}$. 若改为固定 $\omega>0$, 令 $a=\omega-\delta$ 增至 $\omega$, 则 $c=\omega/2$, 余项再加 $-\delta x^2/2$. 同样得到 $T\sim\pi\sqrt{2/(\omega\delta)}$. 图~\ref{fig:ch03time} 将后一个渐近式与精确积分比较. 这种平衡对消失后保留在速度场中的慢区也称\term{鞍结残迹}{saddle-node ghost}.
+
+\input{chapters/ch03-time}
+\subsection{由速度换算停留时间}
+对处处非零的连续圆周场, 以一整圈的时间 $T$ 归一化. 经过弧段 $[a,b]$ 的时间份额和\term{停留密度}{residence density}为
+\begin{equation}\label{eq:early-density}
+ \frac1T\int_a^b\frac{\dd\theta}{|f(\theta)|},\qquad
+ \rho(\theta)=\frac1{T|f(\theta)|},\qquad
+ \int_0^{2\pi}\rho(\theta)\,\dd\theta=1 .
+\end{equation}
+这个密度给出任一连续观测量 $g$ 的长期时间平均. 将 $t$ 拆成整数圈和长度小于 $T$ 的余段, 余段的积分有界. 因而
+\[
+ \lim_{t\to\infty}\frac1t\int_0^t g(\theta(s))\,\dd s
+ =\frac1T\int_0^T g(\theta(s))\,\dd s
+ =\int_0^{2\pi}g(\theta)\rho(\theta)\,\dd\theta .
+\]
+例如 $\dot\theta=1-0.8\sin\theta$ 的角度平均速度是 $1$, 时间平均速度是 $\sqrt{1-0.8^2}=0.6$. 在最慢与最快处取相同小弧长, 弧长趋于零时, 停留时间之比趋于 $1.8/0.2=9$.
+
+以累计停留时间作新角度, 还可以精确地把运动化为匀速. 令
+\begin{equation}\label{eq:ch03uniform}
+ \psi(\theta)=2\pi\int_0^\theta \rho(u)\,\dd u,\qquad
+ \dot\psi=2\pi\rho(\theta)f(\theta)=\frac{2\pi}{T}\operatorname{sgn}(f).
+\end{equation}
+角度变换满足 $\dd\psi/\dd\theta=2\pi\rho(\theta)>0$, 且 $\psi(\theta+2\pi)=\psi(\theta)+2\pi$, 故 $\psi$ 给出圆上可逆的 $C^1$ 坐标. 在原时钟中, 每段慢弧都被展宽到与通过时间成正比. 第~\ref{sec:kura-lock} 节将用这一权重求漂移振子对平均场的贡献.
+按相等的小时间步长标出一圈内的状态时, 低速区积聚较多观测点. 若临界点附近以局部角 $u$ 表示速度 $\dot u=\delta+cu^2$, $c,\delta>0$, 两项在 $|u|\sim\sqrt{\delta/c}$ 上同阶. 取 $M>0$, 令 $u=\sqrt{\delta/c}\,v$, 对应的通过时间为
+\begin{equation}\label{eq:early-residence}
+ \int_{-M\sqrt{\delta/c}}^{M\sqrt{\delta/c}}
+       \frac{\dd u}{\delta+cu^2}
+ =\frac1{\sqrt{c\delta}}\int_{-M}^{M}\frac{\dd v}{1+v^2}
+ =\frac{2\arctan M}{\sqrt{c\delta}} .
+\end{equation}
+图~\ref{fig:early-circle} 把每单位弧长的时间画在速度图旁. 缩小的角区贡献增长如 $\delta^{-1/2}$ 的时间, 这解释了刚失锁时每圈中漫长的等待段.
+\input{diagrams/early-circle}
+
+\subsection{通过时间可积的零点与等待}\label{sec:ch03through}
+将命题~\ref{prop:waiting} 用于零点两侧. 对连续非负场, 若零点两侧 $f(\theta_*+u)\sim c|u|^\beta$, $c>0$, 则穿越零点的局部时间由 $\int_0^\epsilon u^{-\beta}\,\dd u$ 决定. $0<\beta<1$ 时可在有限时间抵达, 停留任意时长后再出发. 拼接点的两侧导数均为零, 给出经典解. $\beta\ge1$ 时趋近该点耗时无穷.
+\begin{example}\label{eg:circle-wait}
+对 $\dot\theta=\sqrt{|\sin\theta|}$, $0$ 与 $\pi$ 都是平衡. 两侧的 $\beta=1/2$ 给出可通过的零点. 设 $\Gamma$ 和 $B$ 分别为 Euler Gamma 函数和 Beta 函数. 由象限对称性, 四段四分之一圈等时. 在第一象限令 $v=\sin^2\theta$, 则
+\[
+ \frac{\dd\theta}{\sqrt{\sin\theta}}=\tfrac12 v^{-3/4}(1-v)^{-1/2}\,\dd v.
+\]
+由 $B(a,b)=\int_0^1 v^{a-1}(1-v)^{b-1}\,\dd v=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ ($a,b>0$), 连续通行的最短整圈耗时为
+\[
+T_0=4\int_0^{\pi/2}(\sin\theta)^{-1/2}\,\dd\theta
+=2B(1/4,1/2)=\frac{2\sqrt\pi\,\Gamma(1/4)}{\Gamma(3/4)}
+\approx10.4882.
+\]
+取提升角, 在每段 $[j\pi,(j+1)\pi]$ 上定义
+\[
+ H_j(u)=\int_{j\pi}^u|\sin s|^{-1/2}\,\dd s .
+\]
+它严格递增, 将闭弧映到 $[0,T_0/2]$. 在起点附近 $H_j(j\pi+v)\sim2\sqrt v$, 故反函数从端点以 $v\sim t^2/4$ 启动, 到达末端时速度同样为零. 两段反函数之间可插入任意非负时长的常值段, 拼接点的导数等于场值零. 所有解的提升都单调. 在正速度开弧中, 每段由 $H_j$ 唯一确定, 在零点则由等待时间指定.
+
+在 $0,\pi$ 分别固定停留 $\tau_0,\tau_\pi\ge0$, 然后在每一圈重复该选择, 得到最小正周期 $T_0+\tau_0+\tau_\pi$ 的旋转解. 另有两条恒定解. 取每一圈的等待时长严格递增, 可得非周期解. 图~\ref{fig:ch03wait} 画出同一初值的两种延续. 连接等待段时, 先标 $j\pi$ 上的水平切线, 再从停留终点接上沿时间轴平移的下一段解.
+\end{example}
+
+\input{chapters/ch03-wait}
+\section{驱动、锁相与频率响应}
+摆, 受刺激的生物振子及超导结都把周期回复与恒定驱动叠加. 将模型化为例~\ref{eg:sine-period} 的相位方程后, 静止阈值和平均输出由同一周期积分控制.
+\subsection{摆的时间尺度与转速}
+给定轴上的恒力矩, 可先估计摆从静止加速所需的时间, 再计算它走过一个角度所需的时间.
+\begin{example}[由力矩到一阶方程]\label{eg:pendulum-circle}
+角度 $\theta$ 从竖直向下方向逆时针量起. 长 $\ell$ 的摆末端有质量 $m$, 重力的切向分量为 $-mg\sin\theta$, 力矩为 $-mg\ell\sin\theta$. 转动惯量为 $m\ell^2$, 因而摆在阻尼力矩 $-b\dot\theta$ 和恒力矩 $\Gamma$ 下满足
+\[
+m\ell^2\ddot\theta+b\dot\theta+mg\ell\sin\theta=\Gamma.
+\]
+这里 $b>0$ 是角速度对应的力矩系数. 若给定的是切向线速度对应的阻力系数 $b_{\rm lin}$, 则由末端速度 $\ell\dot\theta$ 与力臂 $\ell$ 得 $b=b_{\rm lin}\ell^2$. 以最大重力矩 $mg\ell$ 除各项, 引入两个时间尺度
+\[
+ t_i=\frac{m\ell^2}{b},\qquad t_s=\frac{b}{mg\ell},\qquad
+ t_i t_s\ddot\theta+t_s\dot\theta+\sin\theta=\gamma,\qquad
+ \gamma=\frac{\Gamma}{mg\ell}.
+\]
+取 $\tau=t/t_s$, 撇号表示对 $\tau$ 求导, 则 $\dot\theta=\theta'/t_s$ 和 $\ddot\theta=\theta''/t_s^2$ 给出
+\begin{equation}\label{eq:ch03inertia}
+ \epsilon\theta''+\theta'+\sin\theta=\gamma,\qquad
+ \epsilon=t_i/t_s=m^2g\ell^3/b^2.
+\end{equation}
+在\term{过阻尼极限}{overdamped limit} $\epsilon\to0$ 中, 慢方程为 $\theta'=\gamma-\sin\theta$. 将图~\ref{fig:ch03regimes} 中的圆图整体顺时针旋转 $\pi/2$, 即为物理摆的角度约定. $|\gamma|\le1$ 时提升夹在相邻平衡之间, 净角位移有界. $|\gamma|>1$ 时解持续旋转. 将式~\eqref{eq:sine-period} 的时间单位换回秒, 得
+\begin{equation}\label{eq:ch03pendmean}
+ \overline{\dot\theta}=\frac1{t_s}
+ \begin{cases}
+ 0,&|\gamma|\le1,\\
+ \operatorname{sgn}(\gamma)\sqrt{\gamma^2-1},&|\gamma|>1.
+ \end{cases}
+ \qquad
+ T_t=\frac{2\pi t_s}{\sqrt{\gamma^2-1}}\quad(|\gamma|>1).
+\end{equation}
+快慢位置也可以从摆本身读出. 当 $\gamma$ 略大于 $1$, 摆在右水平位置附近缓行, 此时重力矩与外力矩接近平衡. $\sin\theta$ 长时间接近 $1$, 而 $\theta'=\gamma-\sin\theta$ 形成短促的速度峰.
+\end{example}
+\subsection{速度调整与圆柱相图}
+一阶模型只给初始角度, 完整模型还给初速度. 为比较两者, 先估计附加的速度分量如何调整.
+\begin{proposition}[有限时间的角度误差]\label{prop:ch03err}
+在式~\eqref{eq:ch03inertia} 中令 $v=\theta'$, $G(\theta)=\gamma-\sin\theta$, $M=\max(|v(0)|,1+|\gamma|)$, $w=v-G(\theta)$. 若 $\vartheta'=G(\vartheta)$ 且 $\vartheta(0)=\theta(0)$, 则对 $0\le\tau\le T$ 有
+\[
+ |w(\tau)|\le |w(0)|e^{-\tau/\epsilon}+\epsilon M,\qquad
+ |\theta(\tau)-\vartheta(\tau)|\le\epsilon\bigl(|w(0)|+MT\bigr)e^T.
+\]
+\end{proposition}
+\begin{proof}
+由 $\epsilon v'=G(\theta)-v$, 用积分因子得
+\[
+ v(\tau)=e^{-\tau/\epsilon}v(0)+\frac1\epsilon
+ \int_0^\tau e^{-(\tau-s)/\epsilon}G(\theta(s))\,\dd s.
+\]
+积分核的总质量是 $1-e^{-\tau/\epsilon}$, 故 $|v|\le M$. 对 $w'=-w/\epsilon+v\cos\theta$ 使用同一积分因子, 即得 $|w|$ 的界.
+再写 $e=\theta-\vartheta$, 由 $|G'|\le1$ 得
+\[
+ |e(\tau)|\le\int_0^\tau |e(s)|\,\dd s+\int_0^\tau |w(s)|\,\dd s
+ \le\int_0^\tau |e(s)|\,\dd s+\epsilon\bigl(|w(0)|+MT\bigr).
+\]
+记最后的右端为 $B(\tau)$, 则 $B'\le B$, 从而 $B(\tau)\le B(0)e^\tau$, 得角度误差界.
+\end{proof}
+因此初速度偏差在时间尺度 $\epsilon$ 上衰减, 而有界初速对应的角度误差在固定时间窗内为 $O(\epsilon)$. 有限惯性的状态 $(\theta\bmod2\pi,v)$ 位于圆柱上, 可同时描述静止解, 摆动及旋转. 对适当阻尼与驱动, 稳定静止态与持续旋转可共存, 随升降力矩产生不同启动与回落阈值. 图~\ref{fig:inertia} 用惯性时间 $s=\tau/\sqrt\epsilon$ 记录运动. 令 $\omega=\dd\theta/\dd s=\sqrt\epsilon\,v$, 原方程化为
+\[
+ \frac{\dd\theta}{\dd s}=\omega,\qquad
+ \frac{\dd\omega}{\dd s}=\gamma-\sin\theta-\omega/\sqrt\epsilon .
+\]
+从角度零、正初速 $1.8$ 出发的轨道在所示时间内反复越过同一条母线.
+\BookFig{inertia}
+
+\subsection{静止与旋转的共存}\label{sec:ch03coexist}
+设 $\kappa=1/\sqrt\epsilon>0$, 在惯性时间 $s$ 下写 $E=\omega^2/2+1-\cos\theta-\gamma\theta$. 沿解求导得
+\[
+ \frac{\dd E}{\dd s}=-\kappa\omega^2.
+\]
+若 $|\gamma|<1$, 则 $(\arcsin\gamma,0)$ 是 $E$ 的严格局部极小点. 在其周围任取充分小的圆, 圆周上的能量最小值高于中心值, 初始能量低于此值的内部轨线留在圆内. 这给出静止解的稳定性. 正向周期旋转则在一圈后恢复角速度, 角度增加 $2\pi$, 故 $\kappa\int_{\text{一圈}}\omega^2\,\dd s=2\pi\gamma$. 一圈内消耗的能量正好由外力补给.
+
+\begin{proposition}\label{prop:ch03rot}
+在 $2\kappa<\gamma<1$ 时, 稳定静止态与一条吸引的正向周期旋转轨道共存.
+\end{proposition}
+\begin{proof}
+在 $\omega>0$ 的区域用 $\theta$ 作自变量. 取 $q=\omega^2/2-\cos\theta$, 则
+\[
+ \frac{\dd q}{\dd\theta}=\gamma-\kappa\sqrt{2(q+\cos\theta)}.
+\]
+令 $Q=\gamma^2/(2\kappa^2)>2$. 区间 $[Q-1,Q+1]$ 上有 $q+\cos\theta\ge Q-2>0$, 左端导数非负, 右端导数非正. 由标量比较, 区间内出发的解始终留在其中. 记微分方程的右端为 $F(\theta,q)$, 则
+\[
+ F_q=\frac{-\kappa}{\sqrt{2(q+\cos\theta)}}
+ \le -\frac{\kappa}{\sqrt{2(Q+2)}}=-c<0.
+\]
+两解相减再用中值定理, 走过 $2\pi$ 后的差至多为初始差的 $e^{-2\pi c}$ 倍. 故一圈映射 $P$ 将闭区间压缩到自身, 有唯一不动点 $q_*$. 这条解与根号内的零点保持正距离, 因而 $P$ 在 $q_*$ 的一个开邻域中光滑. 由上述收缩估计取差商, 得 $\bigl|\left.\frac{\dd P}{\dd q}\right|_{q_*}\bigr|\le e^{-2\pi c}<1$, 故 $q_*$ 吸引邻近初值. 相应的 $q$ 和 $\omega$ 随角度每圈重复, $\omega$ 有正下界, 于是原时间中的一圈耗时有限, 给出圆柱上的吸引闭轨.
+\end{proof}
+图~\ref{fig:ch03scan} 在 $\kappa=1/3$ 时描出往返扫描. 每次改变驱动都延续上一次的末状态. 例如 $\gamma=0.70$ 同时满足命题~\ref{prop:ch03rot} 的两个严格不等式, 升程处于静止支, 降程沿旋转支运行. 升程与降程的转速曲线围出滞后回线.
+\input{chapters/ch03-scan}
+\subsection{由相位差判断锁定}
+当外界刺激周期性地校正一个振子的相位, 可以把两者的共同进动消去, 只研究相位差.
+\begin{example}[萤火虫的闪光节律]\label{eg:locking}
+每当萤火虫的相位 $\theta$ 或刺激的相位 $\Theta$ 到达 $0$ 模 $2\pi$, 相应光源就闪光一次. 设刺激相位 $\Theta=\Omega t+\Theta_0$, 振子自然频率 $\omega$, 校正强度 $A>0$. 取 $\dot\theta=\omega+A\sin(\Theta-\theta)$, 则 $\phi=\Theta-\theta$ 满足
+\[
+\dot\phi=\Delta-A\sin\phi,\qquad \Delta=\Omega-\omega .
+\]
+$\Delta$ 为\term{失谐}{detuning}. 若 $0<\phi<\pi$, 刺激在前, 正弦项使萤火虫加速. 若 $-\pi<\phi<0$, 则萤火虫减速. 用相位校正的时间尺度作单位, 取 $\tau=At$, $\mu=\Delta/A$, 就得到
+\[
+ \frac{\dd\phi}{\dd\tau}=\mu-\sin\phi.
+\]
+ 相位差恒定时称\term{相位锁定}{phase locking}或\term{牵引}{entrainment}. 此时两者同速. $|\Delta|<A$ 时, 两条分支及其线性率分别为
+\[
+ \begin{aligned}
+ \phi_s&=\arcsin(\Delta/A), & -A\cos\phi_s&=-\sqrt{A^2-\Delta^2},\\
+ \phi_u&=\pi-\phi_s\pmod{2\pi},& -A\cos\phi_u&=\sqrt{A^2-\Delta^2}.
+ \end{aligned}
+\]
+图~\ref{fig:ch03lock} 将每组参数对应的相差根画到同一分支图上. 在吸引支上, $\Delta>0$ 时振子\term{相位落后}{phase lag}, $\Delta<0$ 时\term{相位超前}{phase lead}, $\Delta=0$ 时同步闪光. 若 $\Omega>0$, 取 $\Theta=\Omega t$, 则 $\theta=\Omega t-\phi_s$. 分别令两相位达到 $2k\pi$, 得
+\[
+ t_k^{\rm fly}-t_k^{\rm stim}=\frac{\phi_s}{\Omega}.
+\]
+例如 $\omega=3,\Omega=3.6,A=1$, 单位均为弧度每秒, 得 $\phi_s=\arcsin(0.6)$, 萤火虫约晚 $0.179$ 秒闪光. 扰动的线性恢复时间为 $1/\sqrt{A^2-\Delta^2}$, 接近锁相边界时越来越长.
+
+在 $|\Delta|=A$ 锁相分支合并于半稳定点. 对 $|\Delta|>A$, 相位差的连续提升每绕一周改变 $2\pi$ 或 $-2\pi$, 称为一次\term{相位滑移}{phase slip}. 正漂移在 $\pi/2$ 最慢, 负漂移在 $-\pi/2$ 最慢. 由式~\eqref{eq:sine-period} 先求相位差的均速, 再用 $\theta=\Theta-\phi$ 得到萤火虫的实际均频,
+\[
+T_{\rm drift}=\frac{2\pi}{\sqrt{\Delta^2-A^2}},\qquad
+\overline{\dot\theta}=\Omega-\operatorname{sgn}(\Delta)\sqrt{\Delta^2-A^2}.
+\]
+将 $\overline{\dot\theta}-\omega$ 有理化, 可见
+\[
+ \overline{\dot\theta}-\omega
+ =\frac{\operatorname{sgn}(\Delta)A^2}{|\Delta|+\sqrt{\Delta^2-A^2}}.
+\]
+右端与 $\Delta$ 同号且绝对值小于 $|\Delta|$, 所以平均角频率位于自然频率和驱动频率之间, 这称为\term{频率牵拉}{frequency pulling}. 例如 $\omega=3,A=1,\Omega=1$ 时相对相位负向漂移, 周期为 $2\pi/\sqrt3$, 实际均频为 $1+\sqrt3$.
+
+在 $(A,\Delta)$ 参数平面, 锁相边界为 $\Delta=\pm A$. 图~\ref{fig:locking} 取 $A=1$, $\Delta=0.72$, 交互图中记耦合强度为 $K$, 相位差为 $\varphi$. 从 $\varphi(0)=0$ 出发, 提升角单调趋近 $\arcsin(0.72)$. 保持耦合强度, 增大失谐, 速度曲线整体上移, 在 $\Delta=A$ 时与横轴相切, 此后相位差开始单调滑移.
+\end{example}
+\BookFig{locking}
+\input{chapters/ch03-lock}
+\FloatBarrier
+\subsection{一般相位响应}\label{sec:circle-response}
+把正弦校正换为局部 Lipschitz 连续的 $2\pi$ 周期响应 $H$, 则 $\dot\phi=\Delta-AH(\phi)$. 平衡条件 $\Delta/A=H(\phi_*)$ 给出锁相范围
+\[
+ A\min H\le\Delta\le A\max H,\qquad
+ \omega+A\min H\le\Omega\le\omega+A\max H .
+\]
+在响应图上作高度为 $\Delta/A$ 的水平线, 每个从下向上穿过该线的交点吸引, 从上向下穿过的交点排斥. 若 $H$ 从唯一极小点到唯一极大点沿增角方向严格递增, 再严格递减回到极小点, 则对区间内部的频率, 在两个单调段上分别取反函数就得到吸引相位与排斥相位. 在可微且斜率非零的交点 $\phi_*$ 处, 指数速率为 $A\left|\left.\frac{\dd H}{\dd\phi}\right|_{\phi_*}\right|$.
+
+在 $\Delta>A\max H$ 时相差正转, 在 $\Delta<A\min H$ 时反转. 记 $s$ 为该速度的符号, 由式~\eqref{eq:turn-period} 得
+\[
+ T_{\rm drift}=\int_0^{2\pi}\frac{\dd\phi}{|\Delta-AH(\phi)|},\qquad
+ \overline{\dot\theta}=\Omega-s\,\frac{2\pi}{T_{\rm drift}}.
+\]
+例如取 $H(\phi)=1+2\sin\phi$, $\omega=3,A=1$, 则相差方程化为 $\dot\phi=(\Omega-4)-2\sin\phi$. 锁相区间为 $2\le\Omega\le6$, 中心移到 $4$. 区间内部稳定相差为 $\arcsin((\Omega-4)/2)$, 区间外漂移周期为 $2\pi/\sqrt{(\Omega-4)^2-4}$.
+
+相同的锁相范围可以对应不同的临界通过时间. 习题~\ref{ex:circle-wave} 将从响应的峰形求出发散指数. 图~\ref{fig:circleatlas} 以 $\varphi$ 记相位差, 左图的零点给出锁相角, 右图把三种响应的松弛过程放在同一时间轴上.
+\BookFig{circleatlas}
+
+\subsection{超导结的平均电压}
+\term{约瑟夫森结}{Josephson junction}两端的超导相位差记为 $\phi$. 电阻 $R>0$、电容 $C\ge0$ 和超电流支路并联, 共用电压 $V$. 临界电流为 $I_c>0$. 令 $e$ 为元电荷, $\hbar$ 为约化 Planck 常数, $K=\hbar/(2e)$. 由电压与相位的关系和各支路的电流之和, 得
+\[
+ V=K\dot\phi,\qquad I=C\dot V+V/R+I_c\sin\phi
+ \quad\Longrightarrow\quad KC\ddot\phi+(K/R)\dot\phi+I_c\sin\phi=I .
+\]
+三项分别对应摆的惯性、阻尼与回复力矩. 取 $\tau=I_c R t/K$, $i=I/I_c$, 则
+\[
+ \beta\phi''+\phi'+\sin\phi=i,\qquad
+ \beta=I_cR^2C/K.
+\]
+$\beta$ 为\term{麦坎伯参数}{McCumber parameter}. 当 $C=0$ 时, 相位差精确满足 $\phi'=i-\sin\phi$. 当 $\beta$ 很小时, 同一方程给出过阻尼约化, 在有限时间上可用命题~\ref{prop:ch03err} 估计角度误差.
+
+在一阶模型中, 取恒定偏置电流. 式~\eqref{eq:ch03tilt} 给出提升势 $-i\phi-\cos\phi$, 增大正电流会增大斜坡的倾角. 当 $|i|<1$ 时势有局部极小点, 当 $|i|>1$ 时相位持续滑移. 相位提升每正向绕行一圈, 积分电压为 $2\pi K$, 所以
+\[
+ \langle V\rangle=K\lim_{t\to\infty}\frac{\widetilde\phi(t)-\widetilde\phi(0)}{t}
+ =\begin{cases}
+ 0, & |I|\le I_c,\\
+ R\,\operatorname{sgn}(I)\sqrt{I^2-I_c^2}, & |I|>I_c .
+ \end{cases}
+\]
+图~\ref{fig:early-iv} 呈现阈值以内的平台及阈值以外的旋转支.
+\input{diagrams/early-iv}
+
+摆的平均转速和结的平均电压都是净绕行数乘每圈观测增量后除以时间.
+
+\subsection{从固定支和变动支寻找标准型}\label{sec:ch03method}
+相位响应的水平截线法还可以处理带有固定平衡点的族. 设 $A,B$ 是光滑周期函数, 速度为 $F(\theta,\mu)=A(\theta)[\mu-B(\theta)]$. 作图时先横放参数 $\mu$, 纵放角度 $\theta$. 每个 $A$ 的零点给一条水平线, 再以 $\theta$ 为参数画曲线 $(B(\theta),\theta)$. 沿两类分支, 导数分别为
+\begin{equation}\label{eq:ch03branches}
+ \left.F_\theta\right|_{A=0}=A'(\theta)[\mu-B(\theta)],
+ \qquad
+ \left.F_\theta\right|_{\mu=B(\theta)}=-A(\theta)B'(\theta).
+\end{equation}
+因此 $A$ 的零点简单时, 临界位置来自两支相交或 $B'(\theta)=0$ 的折叠候选. 若 $A$ 在某点有重根, 则相应的固定支需逐段看首个非零项. 每个候选点还需检验邻近根数和箭头的变化.
+
+\begin{example}[从局部坐标选取正时间因子]\label{eg:ch03factor}
+考察 $\dot\theta=\mu\sin\theta-\sin(2\theta)$. 写成 $\sin\theta(\mu-2\cos\theta)$ 后, 固定支 $0,\pi$ 的导数分别是 $\mu-2,-\mu-2$, 变动支 $\mu=2\cos\theta$ 的导数为 $2\sin^2\theta$. 两个相交点分别在 $(2,0)$ 和 $(-2,\pi)$. 在第一点附近令 $u=2\sin(\theta/2)$, 于是
+\[
+ 2\cos\theta=2-u^2,\qquad
+ \sin\theta=u\cos(\theta/2),\qquad
+ \dot u=\cos^2(\theta/2)\,u(\mu-2+u^2).
+\]
+这里 $\dd u/\dd\theta=\cos(\theta/2)$ 在零点为 $1$, 可作局部坐标. 取 $\dd\tau/\dd t=\cos^2(\theta/2)>0$, 得次临界叉形 $\dd u/\dd\tau=(\mu-2)u+u^3$. 在第二点附近令 $x=\theta-\pi$, 原方程变成 $\dot x=\sin x(-\mu-2\cos x)$, 复用同一计算, 这一次展开参数为 $-\mu-2$. 两处参数方向由此相反.
+\end{example}
+这个例子展示了选坐标的依据. 在相交点附近将变动支写成常数加有符号的平方项, 再查看固定支留下的一次因子. 在单独的折点附近, 直接使用例~\ref{eg:ch03exact} 的平方代换. 两种情形都由式~\eqref{eq:normal-change} 给出新速度, 并将严格为正的因子归入时间.
+
+\section{习题}
+在一圈内先标全体零点及端点的等价关系, 再沿每段开弧定箭头. 在包含参数的问题中, 简单根用速度导数判稳, 临界根由两侧箭头或首个非零项判稳.
+\begin{exercise}\label{ex:circle-portrait}
+绘出 $\dot\theta=\cos\theta\sin(3\theta)$ 的圆相图, 标出全部平衡和开弧方向. 对 $\dot x=\cos x$ 在实线上求势并画出相邻两周期的势图, 标出全部平衡的稳定性, 并说明如何由提升图得到圆图.
+\end{exercise}
+\begin{exercise}\label{ex:circle-family}
+对 $\dot\theta=\mu\sin\theta-\sin^3\theta$, 作 $(\mu,\theta)$ 中的平衡分支图和所有定性不同的圆相图, 求各临界角附近的标准型.
+\end{exercise}
+\begin{exercise}\label{ex:circle-wave}
+将下式先作奇延拓到 $[-\pi,\pi]$, 再以 $2\pi$ 为周期延拓到实线, 得响应函数
+\[
+H_\alpha(\phi)=\frac{\pi}{2}\left(1-\left|1-\frac{2\phi}{\pi}\right|^\alpha\right)
+\quad(0\le\phi\le\pi),\qquad \alpha\ge1.
+\]
+对 $\dot\phi=\Delta-AH_\alpha(\phi)$, $A>0$, 作 $\alpha=3/2,2,3$ 的响应图, 求锁相区间及各平衡相位的稳定性, 给出漂移周期的定积分与靠近边界时的渐近式. 另求三角波 $\alpha=1$ 的精确周期.
+\end{exercise}
+
+\input{synthesis/real1}

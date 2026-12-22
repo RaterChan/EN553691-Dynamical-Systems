@@ -1,0 +1,28 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}
+  \draw[gray!85](0,0)circle(1.50);
+  \foreach \angle in {0,60,120,180,240,300}
+   \draw[bookblue,thick,->](0,0)--(\angle:1.5);
+  \fill[ink](0,0)circle(1.6pt)node[above left,inner sep=1pt,xshift=-9pt,yshift=3pt]{$z=0$};
+  \draw[->,bookteal,very thick](4:1.72)arc(4:56:1.72);
+  \draw[->,orange!80!black,very thick](-4:1.72)arc(-4:-56:1.72);
+  \node[bookteal,right]at(32:1.88){$+\eta$};
+  \node[orange!80!black,right]at(-32:1.88){$-\eta$};
+  \node[right]at(1.64,0){$j$};
+  \node[above]at(60:1.51){$j+1$};\node[below]at(300:1.51){$j-1$};
+ \end{scope}
+ \begin{scope}[xshift=6.06cm,yshift=1.14cm,x=1.03cm,y=1.26cm]
+  \draw[->,gray](-.56,0)--(5.76,0)node[right,ink]{$m$};
+  \draw[->,gray](-.45,-2.23)--(-.45,.39)node[above,ink]{$\lambda_m/b$};
+  \foreach \v/\txt in {-.5/{-1/2},-1.5/{-3/2},-2/{-2}}
+    \draw[gray!65,dotted](5.2,\v)--(-.45,\v)node[left,ink]{$\txt$};
+  \foreach \m/\v in {0/0,1/-.5,2/-1.5,3/-2,4/-1.5,5/-.5}{
+    \draw[bookteal,very thick](\m,0)node[above,ink]{$\m$}--(\m,\v);
+    \fill[bookteal](\m,\v)circle(2.2pt);}
+  \fill[orange!80!black](0,0)circle(2.3pt);
+ \end{scope}
+\end{tikzpicture}
+\caption{取 $N=6$, $q=1$, 将第 $j$ 个相位转到正实轴. 两个相邻相位的正弦贡献相消. 右图按离散 Fourier 模式标出增长率. 整体旋转给出零特征值, 最慢的相对扰动以 $e^{-bt/2}$ 衰减.}\label{fig:11twist}
+\end{figure}
+\FloatBarrier

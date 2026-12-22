@@ -1,0 +1,48 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=15.2cm,y=.64cm]
+\draw[->] (.276,0)--(.955,0) node[right] {$x$};
+\foreach \x in {.3,.4,.5,.6,.7,.8,.9}{\draw (\x,0)--++(0,-.11) node[below,font=\scriptsize] {$\x$};}
+\draw[densely dashed,gray] (.5,0)--(.5,4.4);
+\node[left,font=\scriptsize] at (.275,4) {$1$};
+\draw[gray!30] (.285,4)--(.93,4);
+\fill[orange!90!black] (0.5000000,4) circle (1.35pt);
+\node[left,font=\scriptsize] at (.275,3) {$2$};
+\draw[gray!30] (.285,3)--(.93,3);
+\draw[gray!70] (0.5000000,4)--(0.5000000,3);
+\draw[gray!70] (0.5000000,4)--(0.8090170,3);
+\fill[orange!90!black] (0.5000000,3) circle (1.35pt);
+\fill[teal] (0.8090170,3) circle (1.35pt);
+\node[left,font=\scriptsize] at (.275,2) {$4$};
+\draw[gray!30] (.285,2)--(.93,2);
+\draw[gray!70] (0.5000000,3)--(0.3835982,2);
+\draw[gray!70] (0.5000000,3)--(0.5000000,2);
+\draw[gray!70] (0.8090170,3)--(0.8272371,2);
+\draw[gray!70] (0.8090170,3)--(0.8746404,2);
+\fill[teal] (0.3835982,2) circle (1.35pt);
+\fill[orange!90!black] (0.5000000,2) circle (1.35pt);
+\fill[teal] (0.8272371,2) circle (1.35pt);
+\fill[teal] (0.8746404,2) circle (1.35pt);
+\node[left,font=\scriptsize] at (.275,1) {$8$};
+\draw[gray!30] (.285,1)--(.93,1);
+\draw[gray!70] (0.3835982,2)--(0.3517077,1);
+\draw[gray!70] (0.3835982,2)--(0.3722676,1);
+\draw[gray!70] (0.5000000,2)--(0.5000000,1);
+\draw[gray!70] (0.5000000,2)--(0.5459752,1);
+\draw[gray!70] (0.8272371,2)--(0.8104915,1);
+\draw[gray!70] (0.8272371,2)--(0.8306642,1);
+\draw[gray!70] (0.8746404,2)--(0.8811467,1);
+\draw[gray!70] (0.8746404,2)--(0.8886602,1);
+\fill[teal] (0.3517077,1) circle (1.35pt);
+\fill[teal] (0.3722676,1) circle (1.35pt);
+\fill[orange!90!black] (0.5000000,1) circle (1.35pt);
+\fill[teal] (0.5459752,1) circle (1.35pt);
+\fill[teal] (0.8104915,1) circle (1.35pt);
+\fill[teal] (0.8306642,1) circle (1.35pt);
+\fill[teal] (0.8811467,1) circle (1.35pt);
+\fill[teal] (0.8886602,1) circle (1.35pt);
+\node[above left,font=\scriptsize] at (.302,4.24) {周期};
+\end{scope}
+\end{tikzpicture}
+\caption{主倍周期序列中前四条超稳定轨道, 各行分别使用该周期对应的参数. 圆点按横坐标从小到大排列. 连线将上层一个点与下一层相应的一对点相连, 虚线标出临界点 $1/2$.}\label{fig:09super}
+\end{figure}

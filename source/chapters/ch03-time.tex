@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=5.5cm,y=.76cm]
+\draw[gray,->] (0,0)--(1.13,0) node[right,text=black] {$a$};
+\draw[gray,->] (0,0)--(0,4.52) node[above,text=black] {$T/(2\pi)$};
+\foreach \x in {0.5,1} \draw (\x,.04)--(\x,-.04) node[below] {$\x$};
+\foreach \y in {1,2,3,4} \draw (.01,\y)--(-.01,\y) node[left] {$\y$};
+\draw[gray,dotted] (1,0)--(1,4.47);
+\draw[bookblue,very thick,domain=0:76.5,samples=101,variable=\x] plot ({sin(\x)},{1/cos(\x)});
+\draw[orange!80!black,thick,dashed,domain=0:76.5,samples=101,variable=\x] plot ({sin(\x)},{1/sqrt(2*(1-sin(\x)))});
+\node[bookblue] at (.31,3.42) {精确周期};
+\node[orange!80!black] at (.31,2.58) {临界主项};
+\end{scope}
+\begin{scope}[xshift=8.4cm,x=5.45cm,y=.76cm]
+\draw[gray,->] (0,0)--(1.12,0) node[right,text=black] {$a$};
+\draw[gray,->] (0,0)--(0,4.52) node[above,text=black] {比值};
+\draw[gray,dotted] (0,2.5)--(1,2.5);
+\draw[gray,dotted] (1,0)--(1,2.5);
+\draw[bookteal,very thick,domain=0:1,samples=76,variable=\x] plot (\x,{2.5*sqrt(2/(1+\x))});
+\draw[bookteal,fill=white] (1,2.5) circle (2pt);
+\foreach \x in {.5,1} \draw (\x,.04)--(\x,-.04) node[below] {$\pgfmathprintnumber{\x}$};
+\node[left] at (0,2.5) {$1$};
+\node[left] at (0,3.5355) {$\sqrt{2}$};
+\node at (.52,1.21) {$\sqrt{2/(1+a)}$};
+\end{scope}
+\end{tikzpicture}
+\caption{固定 $\omega=1$. 左图为 $T/(2\pi)=1/\sqrt{1-a^2}$ (实线) 与主项 $1/\sqrt{2(1-a)}$ (虚线). 右图中两者之比在 $a\uparrow1$ 时趋于 $1$.}
+\label{fig:ch03time}
+\end{figure}

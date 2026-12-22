@@ -1,0 +1,26 @@
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,>=stealth,every node/.append style={text=black}]
+\begin{scope}[xshift=0cm]
+\draw[gray] (0,0) circle(1.02);
+\draw[very thick,blue!75!black,->] (30:1.02) arc (30:60:1.02);
+\draw[very thick,blue!75!black,->] (120:1.02) arc (120:150:1.02);
+\draw[very thick,blue!75!black,->] (210:1.02) arc (210:240:1.02);
+\draw[very thick,blue!75!black,->] (300:1.02) arc (300:330:1.02);
+\begin{scope}[shift={(90:1.02)}]\draw[fill=white] (0,0) circle(2pt);\fill (0,0)--(0,2pt) arc (90:-90:2pt)--cycle;\end{scope}
+\begin{scope}[shift={(270:1.02)}]\draw[fill=white] (0,0) circle(2pt);\fill (0,0)--(0,2pt) arc (90:270:2pt)--cycle;\end{scope}
+\node at (0,0) {$\cos^2\theta$};\node[right] at (1.07,0) {$0$};\node[above] at (0,1.05) {$\pi/2$};\end{scope}
+\begin{scope}[xshift=6.5cm]
+\draw[gray] (0,0) circle(1.02);
+\draw[very thick,blue!75!black,->] (30:1.02) arc (30:60:1.02);
+\draw[very thick,blue!75!black,->] (150:1.02) arc (150:120:1.02);
+\draw[very thick,blue!75!black,->] (210:1.02) arc (210:240:1.02);
+\draw[very thick,blue!75!black,->] (330:1.02) arc (330:300:1.02);
+\draw[fill=white] (0:1.02) circle(2pt);
+\draw[fill=black] (90:1.02) circle(2pt);
+\draw[fill=white] (180:1.02) circle(2pt);
+\draw[fill=black] (270:1.02) circle(2pt);
+\node at (0,0) {$\cos\theta\sin\theta$};\node[right] at (1.07,0) {$0$};\node[above] at (0,1.05) {$\pi/2$};\end{scope}
+
+\end{tikzpicture}
+\caption{两图均以右端为零角, 逆时针为增角方向. 左图的半实心点为半稳定平衡. 右图中实心点吸引、空心点排斥.}\label{fig:early-periodicfields}
+\end{figure}

@@ -1,0 +1,34 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,ax/.style={thin,gray,->}]
+\begin{scope}[x=2.47cm,y=2.47cm]
+ \draw[ax] (-.06,0)--(2.56,0) node[right,text=black] {$x$};
+ \draw[ax] (0,-.06)--(0,1.34) node[above,text=black] {$y$};
+ \draw[gray,dotted] (1,0) node[below,text=black] {$1$} arc[start angle=0,end angle=90,radius=2.47cm] node[left,text=black] {$1$};
+ \begin{scope}
+  \clip (0,0) rectangle (2.42,1.29);
+  \foreach \h in {.08,.35,1,2,3.5}{
+   \draw[bookblue!74,dashed,domain=0:1,samples=42,variable=\s] plot ({sqrt(2*\h-5*\s*\s*2*\h/9)-2*\s*sqrt(2*\h/9)},{\s*sqrt(2*\h/9)});
+  }
+ \end{scope}
+ \draw[bookteal,very thick,postaction={decorate},decoration={markings,mark=at position .15 with {\arrow{Stealth}},mark=at position .65 with {\arrow{Stealth}}},
+  domain=0:7,samples=141,variable=\s] plot ({(1+4*\s)*exp(-\s)/sqrt(2)},{exp(-\s)/sqrt(2)});
+ \fill[booknavy] (.707107,.707107) circle(1.75pt) node[above right] {$\bm z_0$};
+ \fill[orange!85!black] (1.3329,.3572) circle(1.85pt) node[above right] {最远点};
+ \node[bookblue] at (2.02,.97) {$V=7/2$};
+ \draw[bookblue,thin,->] (2.02,.86)--(1.985,.30);
+\end{scope}
+\begin{scope}[xshift=8.02cm,x=1.36cm,y=2.03cm]
+ \draw[ax] (-.1,0)--(4.36,0) node[right,text=black] {$t$};
+ \draw[ax] (0,-.06)--(0,1.66);
+ \foreach \j in {1,2,3,4}\draw (\j,0)--(\j,-.035) node[below] {$\j$};
+ \draw[gray,dotted] (0,1) node[left,text=black] {$1$}--(4,1);
+ \draw[gray,dotted] (.68301,0)--(.68301,1.380);
+ \draw[bookteal,very thick,domain=0:4,samples=80,variable=\s] plot (\s,{sqrt(((1+4*\s)^2+1)/2)*exp(-\s)});
+ \draw[bookblue,thick,dashed,domain=0:4,samples=80,variable=\s] plot (\s,{((3+4*\s)^2+5)*exp(-2*\s)/14});
+ \fill[orange!85!black] (.68301,1.380) circle(1.85pt);
+ \node[bookteal] at (2.24,1.32) {$\|\bm z(t)\|$};
+ \node[bookblue] at (1,.22) {$V(t)/V(0)$};
+\end{scope}
+\end{tikzpicture}
+\caption{暂态放大与能量衰减, $M=4$. 左图虚线为 $V$ 的等值线, 点线为单位圆. 轨道向外穿过单位圆, 同时向内穿过能量椭圆. 右图橙点是这条轨道离原点最远的时刻, 虚线从 $1$ 单调降到 $0$.}\label{fig:4growth}
+\end{figure}

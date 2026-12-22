@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \dx/\ww/\tt/\lab in {0/1.666667/18.84956/{5/3},3.16/1.414214/28/{\sqrt2},6.32/3.141593/28/{\pi},9.48/1.618034/28/{(1+\sqrt5)/2}}{
+\begin{scope}[xshift=\dx cm,x=1.17cm,y=1.17cm]
+\draw[gray!60] (-1,-1) rectangle (1,1);
+\draw[thin,gray!60] (-1,0)--(1,0) (0,-1)--(0,1);
+\draw[teal!65!black,thin,domain=0:\tt,samples=350,variable=\t]
+ plot ({sin(\t r)},{sin(\ww*\t r)});
+\node at (0,-1.33) {$\omega=\lab$};
+\end{scope}}
+\end{tikzpicture}

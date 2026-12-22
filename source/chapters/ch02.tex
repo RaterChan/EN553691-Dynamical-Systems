@@ -1,0 +1,533 @@
+\chapter{实线上的流与平衡分岔}\label{ch:02}
+在实直线上, 两个相邻平衡点之间的速度符号决定整个区间内的运动方向. 把参数也作为坐标, 平衡点连成曲线, 稳定与排斥的交换, 两条分支的相遇及对称破缺便可在同一张图上描述.
+
+\section{流、相线与通过时间}
+实线的顺序把一个微分方程转化为有向区间. 先确定给定初值能够访问的状态与所需时间, 再用同一语言描述更高维的运动.
+
+\subsection{由物理模型选取状态}
+对质量 $m$、阻尼系数 $b$、弹簧常数 $k$ 的振子, 时刻 $t$ 的位置 $q$ 和速度 $v$ 共同确定加速度. 把二阶方程写为一阶向量场,
+\[
+ m\ddot q+b\dot q+kq=F(t)
+ \quad\Longleftrightarrow\quad
+ \dot q=v,\qquad m\dot v=F(t)-bv-kq .
+\]
+当 $F=0$ 时, 右端随状态线性变化. 两个解的任意线性组合仍满足方程, 这就是叠加原理. 若外力 $F$ 显含时间, 可增加时钟 $\dot s=1$, $s(0)=0$. 将外力写成 $F(s)$ 后, 当前的 $(q,v,s)$ 决定了全部导数. 这种右端只依赖当前状态的方程称为\term{自治方程}{autonomous equation}.
+
+对于摆长 $\ell$ 的单摆, $q$ 是角度, 取值于圆. 阻尼力矩为 $-bv$, 驱动力矩为 $F_0\cos(\Omega t)$ 时, 用角变量 $\phi=\Omega t\bmod 2\pi$ 记录驱动相位, 得
+\[
+ \dot q=v,\quad m\ell^2\dot v=F_0\cos\phi-bv-mg\ell\sin q,\quad \dot\phi=\Omega .
+\]
+自由摆由 $(q,v)\in\mathbb S^1\times\R$ 描述, 加入周期驱动后, 状态空间是圆柱再乘一个圆. 同一个摆角可以对应两个方向的运动, 因而速度是确定下一时刻状态所需的坐标.
+
+\begin{definition}\label{def:flow}
+设 $M$ 为状态空间. 一个\term{局部流}{local flow}是在含 $\{0\}\times M$ 的开集上定义的连续族 $\Phi(t,p)$, 每个 $p$ 的时间定义域为含零的区间, $\Phi(0,p)=p$, 并且记 $\Phi_t(p)=\Phi(t,p)$, 则在相应时间均有定义时 $\Phi_t(\Phi_s(p))=\Phi_{t+s}(p)$. 时间域为 $\mathbb R\times M$ 时称\term{流}{flow}.
+\end{definition}
+\begin{definition}
+映射 $t\mapsto\Phi_t(p)$ 为穿过 $p$ 的解, 其像为\term{轨道}{orbit}. \term{平衡点}{equilibrium} $p$ 满足 $\Phi_t(p)=p$ 对全部可用时间成立. 对自治方程 $\dot x=f(x)$, 这等价于 $f(p)=0$ (在解唯一时).
+\end{definition}
+按固定间隔 $h>0$ 观察一个流, 得到离散映射 $P(p)=\Phi_h(p)$. 反复使用流的复合律, 有 $P^n(p)=\Phi_{nh}(p)$. 例如 $\dot\theta=1$ 的采样点为 $[\theta_0+nh]$, 取 $h=\pi$ 只能观测到两个互为对径的状态, 而一周内的连续轨道是整个圆.
+
+\begin{definition}\label{def:stability}
+在度量空间 $(M,d)$ 上, 平衡点 $p$ 称为\term{李雅普诺夫稳定}{Lyapunov stable}, 若对每个 $\epsilon>0$ 存在 $\delta>0$, 使 $d(q,p)<\delta$ 的解在所有 $t\ge0$ 存在且 $d(\Phi_t(q),p)<\epsilon$.
+\end{definition}
+\begin{definition}
+称 $p$ \term{吸引}{attracting}, 若某邻域中各点的正向解均趋于 $p$. 兼有两性质时称\term{渐近稳定}{asymptotically stable}. 当该收敛对整个状态空间成立, 称其全局吸引. 交换正负时间得到排斥的定义.
+\end{definition}
+\subsection{解的存在、唯一性与初值依赖}
+要使微分方程确定局部流, 每个初值都要给出唯一的运动. 下述估计同时回答两条邻近轨道的距离在一段时间内能放大多少.
+
+\begin{definition}
+若每点都有一个邻域, 在其内存在常数 $L\ge0$ 使 $|f(x)-f(y)|\le L|x-y|$, 则称 $f$ \term{局部 Lipschitz 连续}{locally Lipschitz continuous}. 例如连续可微的函数具有这一性质, 对任意紧子区间可取 $L=\max|f'|$.
+\end{definition}
+\begin{theorem}[局部初值问题]\label{thm:scalar-ivp}
+设 $f$ 在开区间 $I$ 上局部 Lipschitz 连续, $x_0\in I$. 方程 $\dot x=f(x)$, $x(0)=x_0$ 有唯一的极大解. 若两条解 $x,y$ 在时刻 $0$ 与 $t$ 之间留在同一 Lipschitz 常数为 $L$ 的子区间内, 则
+\begin{equation}\label{eq:early-dependence}
+ |x(t)-y(t)|\le e^{L|t|}|x(0)-y(0)|.
+\end{equation}
+\end{theorem}
+\begin{proof}
+在 $J=[x_0-R,x_0+R]\subset I$ 上取 $|f|\le M$ 和 Lipschitz 常数 $L$. 选 $\eta>0$ 使 $\eta M\le R$ 且 $\eta L<1$. 在取值于 $J$ 的连续曲线空间 $C([-\eta,\eta],J)$ 上定义
+\[
+ (\mathcal T u)(t)=x_0+\int_0^t f(u(s))\,\dd s.
+\]
+由 $\eta M\le R$ 知 $\mathcal T u$ 仍取值于 $J$, 而
+$\|\mathcal T u-\mathcal T v\|_\infty\le\eta L\|u-v\|_\infty$.
+从常曲线 $u_0=x_0$ 逐次迭代, 相邻两项的距离至多为 $(\eta L)^n\|u_1-u_0\|_\infty$. 几何级数收敛, 故迭代一致收敛于连续曲线 $u$. 令迭代式取极限得 $\mathcal T u=u$, 求导即得局部解.
+
+对 $t\ge0$ 令 $B(t)=|x(0)-y(0)|+L\int_0^t|x(s)-y(s)|\,\dd s$. 积分方程给出 $|x(t)-y(t)|\le B(t)$, 故
+\[
+ B'\le LB,\qquad
+ \frac{\dd}{\dd t}\big(e^{-Lt}B(t)\big)\le0,\qquad
+ B(t)\le e^{Lt}B(0).
+\]
+这就是\term{Gronwall 不等式}{Gronwall inequality}在这里的应用. 反向时间对 $-f$ 给出相同估计. 由式~\eqref{eq:early-dependence}, 同一初值的解在局部重合, 从每个重合点再应用一次可知它们在公共区间上处处相等. 将所有这样的解拼接即得唯一的极大解.
+\end{proof}
+
+\begin{corollary}[有限端点与延拓]\label{cor:extend-scalar}
+若极大解的右端时刻 $T$ 有限, 则在 $t\uparrow T$ 时, 解最终离开 $I$ 的每个紧子集. 特别地, 在 $I=\R$ 上若 $|f(x)|\le A+B|x|$ 且 $A,B>0$, 则每个解可延拓到全部实时间.
+\end{corollary}
+\begin{proof}
+对任意紧集 $K\subset I$, 取紧邻域 $K'\subset I$. 在 $K'$ 上取速度上界和局部 Lipschitz 邻域的有限覆盖, 使定理~\ref{thm:scalar-ivp} 的构造对 $K$ 上的起点有统一的正存在时长 $\eta$. 若存在 $t_n\uparrow T$ 使 $x(t_n)\in K$, 则对充分大的 $n$, 解可从 $t_n$ 延拓到 $t_n+\eta>T$, 与极大性矛盾. 线性增长条件给出
+\[
+ |x(t)|+A/B\le (|x(0)|+A/B)e^{B|t|},
+\]
+这是将积分不等式应用于 $|x|+A/B$ 所得. 有限时间段上的轨道因而留在某个紧区间中.
+\end{proof}
+
+\subsection{相线和恢复率}
+先找零点, 再把沿线的距离换算成时间. 时间积分的两个端点决定了轨道在两个时间方向上的去向.
+\begin{proposition}\label{prop:phase-line}
+设 $f$ 满足定理~\ref{thm:scalar-ivp} 的条件. 令 $C$ 为 $\{f\ne0\}$ 的一个连通分支. 从 $x_0\in C$ 出发的解严格沿 $f$ 的符号运动, 到达同一分支中下游点 $y$ 所需的时间为
+\begin{equation}\label{eq:flight}
+t(y)=\int_{x_0}^{y}\frac{ds}{f(s)} .
+\end{equation}
+当 $y$ 趋于下游端点时, 此积分的极限给出最大正向存在时间. 若下游端点在 $I$ 内, 它是平衡, 解在 $t\to\infty$ 时趋近该点.
+\end{proposition}
+\begin{proof}
+$f$ 在 $C$ 上保号, 式~\eqref{eq:flight} 对 $y$ 的导数为 $1/f(y)$, 反函数的导数正是 $f$. 唯一性使该反函数与初值解一致. 在区域内部的端点 $p$, 连续性给出 $f(p)=0$, 局部 Lipschitz 界 $|f(s)|\le L|s-p|$ 使通过时间的绝对值积分发散.
+\end{proof}
+\term{相线}{phase line}的画法是标出定义域端点及全部零点, 在每段取一个点确定箭头. 两侧箭头指向的孤立平衡渐近稳定, 两侧指离的平衡排斥, 箭头同向的平衡具有一侧吸引, 一侧排斥的\term{半稳定性}{semistability}. 若 $p$ 为简单根, 令
+\[
+ \lambda=\left.\frac{\mathrm df}{\mathrm dx}\right|_{x=p}.
+\]
+写 $u=x-p$, 可微性给出 $\dot u=\lambda u+o(u)$. 主项决定点 $p$ 两侧的流向. 在线性近似 $\dot u=\lambda u$ 中,
+\[
+ u(t)=u(0)e^{\lambda t},\qquad \tau_{\mathrm{rel}}=\frac1{|\lambda|}\quad(\lambda<0).
+\]
+经过一个 $\tau_{\mathrm{rel}}$, 初始偏差缩至 $e^{-1}$ 倍. 更一般地, 主项为 $a(x-p)^m$, $a\ne0$, $m\ge1$ 时, 奇数 $m$ 由 $a<0$ 或 $a>0$ 决定吸引或排斥, 偶数 $m$ 在两侧给出同向箭头.
+
+\begin{example}[由交点图读相线]\label{eg:line-crossings}
+把速度写成两函数之差, 交点给出平衡, 竖直高差的符号给出流向.
+\begin{enumerate}
+\item $\dot x=x^2-1$ 的三个区间依次向右、向左、向右. 两个零点 $-1,1$ 的线性率依次为 $-2,2$. 取 $x(0)=1/2$, 则
+\[
+ u=\frac{x-1}{x+1},\quad \dot u=2u,\quad
+ u(t)=-\tfrac13 e^{2t},\quad
+ x(t)=\frac{3-e^{2t}}{3+e^{2t}}.
+\]
+当 $t\to-\infty$ 与 $t\to+\infty$ 时, 解分别趋于 $1$ 与 $-1$.
+\item $\dot x=\cos x-x^2$ 的根全在 $[-1,1]$. 由偶对称性及正半轴上 $-\sin x-2x<0$ 得一对根 $\pm a$. 速度符号为 $-,+,-$, 故 $-a$ 排斥, $a$ 吸引.
+\item 对 $\dot x=e^x-e^{-x^2}$, 指数函数严格递增, 速度与 $x(x+1)$ 同号. 从左到右箭头依次向右、向左、向右, 故 $-1$ 吸引, $0$ 排斥.
+\item $\dot x=\sin x$ 的原点有线性率 $1$, 从两侧排斥. $\dot x=x^4$ 的原点线性率为零, 两侧速度均正, 故左吸右斥.
+\end{enumerate}
+\end{example}
+
+图~\ref{fig:line-trio} 将三组零点按大小排开. 先从最左侧的测试值定向, 再在每个简单根处反转箭头.
+\input{diagrams/line-trio}
+
+图~\ref{fig:early-order} 将初值 $1/2$ 的同一条解画在三组坐标中. 速度的零点确定两端平衡, 在中图给定高度画水平线, 交点的横坐标给出到达时刻, 势函数给出运动的下坡方向.
+\input{diagrams/early-order}
+
+\begin{example}[种群与浓度的饱和增长]\label{eg:logistic}
+\term{逻辑斯谛方程}{logistic equation} $\dot N=rN(1-N/K)$ 取 $r,K>0$, $N\ge0$. 人均增长率 $r(1-N/K)$ 随种群规模线性下降. 零点 $0$ 与环境承载量 $K$ 的线性率分别为 $r,-r$. 对 $N_0>0$, 令 $w=K/N-1$, 则 $\dot w=-rw$, 从而
+\begin{equation}\label{eq:early-logistic}
+ N(t)=\frac{K}{1+(K/N_0-1)e^{-rt}},\qquad t\ge0.
+\end{equation}
+$0<N_0<K$ 时解单调上升, $N_0>K$ 时单调下降. 由 $\ddot N=r(1-2N/K)\dot N$ 知速度在 $N=K/2$ 处达到最大值 $rK/4$. 当 $0<N_0<K/2$ 时, 正向时间曲线在此出现拐点.
+
+在自催化反应 $A+X\rightleftharpoons 2X$ 中, 维持 $A$ 的浓度 $a$ 恒定. 正、逆反应速率分别与 $ax$ 和 $x^2$ 成正比, $x=[X]$. 每次正向反应净增一个 $X$, 所以
+\[
+ \dot x=k_1ax-k_{-1}x^2,\qquad r=k_1a,\qquad K=\frac{k_1a}{k_{-1}}.
+\]
+将这两个正参数代入式~\eqref{eq:early-logistic}, 就得到图~\ref{fig:early-logistic} 中不同初始浓度的时间曲线.
+\end{example}
+\input{diagrams/early-logistic}
+\FloatBarrier
+
+\subsection{有限通过时间、等待与逃逸}
+平衡点附近的运动取决于速度趋于零的快慢. 把命题~\ref{prop:phase-line} 的反函数法直接用在单侧开区间, 可以得到刻画全部解的积分判据.
+\begin{proposition}[由零点出发的积分判据]\label{prop:waiting}
+设 $f:[0,b]\to\R$ 连续, $f(0)=0$, $f(x)>0$ 于 $(0,b]$. 从 $0$ 到 $y\in(0,b]$ 的最短时间为
+\[
+ H(y)=\int_0^y\frac{\dd s}{f(s)}.
+\]
+积分发散时, 零初值的解恒为零. 积分收敛时, 从零出发并到达 $b$ 的解恰为
+\[
+ x_a(t)=\begin{cases}
+ 0,&0\le t\le a,\\
+ H^{-1}(t-a),&a<t\le a+H(b),
+ \end{cases}
+ \qquad 0\le a<\infty.
+\]
+\end{proposition}
+\begin{proof}
+解单调非减, 故正值时刻构成终端区间. 若解于 $a$ 离开零点, 对 $a<s<t$ 分离变量得
+\[
+ t-s=\int_{x(s)}^{x(t)}\frac{\dd u}{f(u)}.
+\]
+令 $s\downarrow a$, 则 $t-a=H(x(t))$ 必为有限值. 反之, 当 $H(b)<\infty$ 时, $H$ 连续严格递增, 在正值区间上反函数的导数等于 $f(x_a(t))$. 当 $t\downarrow a$ 时此导数趋于零, 由中值定理, 拼接点的右导数也为零. 因此每条拼接曲线都满足原方程.
+\end{proof}
+对 $\dot x=\sqrt x$, 有 $H(y)=2\sqrt y$. 记 $s_+=\max(s,0)$, 得 $x_a(t)=(t-a)_+^2/4$. 零点处差商 $1/\sqrt x$ 无界, 正好说明这里缺少定理~\ref{thm:scalar-ivp} 所用的 Lipschitz 界. 习题~\ref{ex:kura-power} 进一步比较两类幂律场在正初值趋于零时选出的解.
+
+图~\ref{fig:early-wait} 比较同一初值在三种等待时间下的延拓. 每个启动点都有水平切线, 因此与常值段拼接后仍满足微分方程.
+\input{diagrams/early-wait}
+对 $\dot x=\sqrt[3]x$, 等待结束后可沿正负两侧离开原点, 位移为 $\pm[2(t-a)/3]^{3/2}$. 在粒子分离的标度模型 $\dot\ell=C\ell^{1/3}$ 中, $C>0$, 初始距离 $\ell_0>0$ 给出
+\[
+ \ell(t)^2=\big(\ell_0^{2/3}+2Ct/3\big)^3
+ \ \longrightarrow\ (2C/3)^3t^3\qquad(\ell_0\downarrow0).
+\]
+这给出 Richardson 粒子分离律中的三次时间标度. 当末端是无穷远时, 通过时间有限意味着解发生\term{有限时间爆破}{finite-time blow-up}. 例如 $\dot x=x^2$ 在 $x_0>0$ 时有
+\[
+ t_*=\int_{x_0}^\infty\frac{\dd s}{s^2}=\frac1{x_0},\qquad
+ x(t)=\frac{x_0}{1-tx_0}\longrightarrow+\infty\quad(t\uparrow t_*).
+\]
+
+回到命题~\ref{prop:phase-line} 的条件. 设一条全局正向轨道始终位于定义域中的某个紧区间. 在相邻平衡之间, $f$ 保持定号, 故解单调并有有限极限 $\ell$. 取任意 $h>0$, 积分恒等式给出
+\[
+ 0=\lim_{t\to\infty}\big[x(t+h)-x(t)\big]
+  =\lim_{t\to\infty}\int_t^{t+h}f(x(s))\,\dd s=h f(\ell).
+\]
+最后一步用到 $f(x(s))$ 在轨道尾段趋于 $f(\ell)$, 故 $\ell$ 是平衡.
+
+\subsection{势函数与单调性}
+要在整段轨道上比较初末状态, 可以引入一个随时间下降的标量. 在区间内对连续场 $f$ 定义\term{势函数}{potential} $V(x)=-\int_{x_0}^x f(s)\,\dd s$. 沿任一解有 $\dot V=-f(x)^2$, 积分得
+\begin{equation}\label{eq:scalar-potential}
+ V(x(t_2))-V(x(t_1))=-\int_{t_1}^{t_2} f(x(t))^2\,\dd t,\qquad t_2>t_1 .
+\end{equation}
+被积函数连续且非负, 故两端等值当且仅当 $f$ 在整个轨道像 $x([t_1,t_2])$ 上恒为零. 周期解的每个周期都取等号, 因而自治实线系统的周期解均为平衡解.
+
+时间驱动改变了这一结论的适用条件. 例如在 $\dot x=x-\sin t$, $x(0)=1/2$ 中,
+\begin{equation}\label{eq:augmented-sine}
+ x(t)=\frac{\sin t+\cos t}{2},\qquad
+ \dot x(t)=\frac{\cos t-\sin t}{2}=x(t)-\sin t .
+\end{equation}
+将驱动相位 $s=t\bmod2\pi$ 作为状态, 便得到圆柱上的自治系统 $(\dot x,\dot s)=(x-\sin s,1)$.
+
+\begin{example}[从速度重建势井]\label{eg:scalar-wells}
+先在每段标出 $f$ 的符号, 再由 $V'=-f$ 连接势的单调段. 按这个顺序, 同样的计算可以处理简单根和高阶根.
+\begin{enumerate}
+\item 对 $f=x^2-1$, $V=x-x^3/3$ 在 $-1$ 为极小, $1$ 为极大, 对应图~\ref{fig:early-order} 中的实心点和空心点.
+\item 对 $f=rx-x^3$, $V=x^4/4-rx^2/2$. 原点线性率为 $r$. 当 $r<0$ 时原点指数吸引, $r=0$ 时由 $-x^3$ 的符号知原点仍吸引. 当 $r>0$ 时原点变为局部极大点, 两个极小点 $\pm\sqrt r$ 的线性率为 $-2r$.
+\item 对 $f=x-x^5$, 势为 $x^6/6-x^2/2$, 两外井在 $\pm1$, 中央峰在 $0$. 对 $f=e^x$, 势 $-e^x$ 严格递减, 平衡集为空. 对 $f=-x^2$, 势 $x^3/3$ 在原点有水平拐点, 对应右吸左斥的半稳定平衡.
+\end{enumerate}
+\end{example}
+
+图~\ref{fig:potential} 以同一横坐标比较速度, 相线与势的驻点. 画出速度符号后, 令势在正速度区下降, 负速度区上升, 即可从相线重建势图的全部单调段.
+
+\BookFig{potential}
+\FloatBarrier
+
+图~\ref{fig:early-wells} 的第一幅把 $r<0,r=0,r>0$ 的情形叠在同一坐标内, 后两幅展示单调势的两种驻点结构.
+\input{diagrams/early-wells}
+
+\section{平衡曲线与局部标准型}
+当参数 $r$ 改变时, 相线上的零点在 $(r,x)$ 平面扫出曲线. 绘制曲线后沿每条分支计算速度导数, 就能同时回答平衡个数, 方向及稳定性的问题.
+\begin{definition}\label{def:bifurcation}
+光滑族 $\dot x=f(x,r)$ 的\term{分岔}{bifurcation}是参数跨越临界值时局部或全局轨道结构发生定性变化.
+\end{definition}
+\begin{definition}
+\term{分岔图}{bifurcation diagram}把参数作横坐标, 平衡状态作纵坐标, 用实线表示吸引分支, 虚线表示排斥分支. \end{definition}
+对简单平衡 $(x_0,r_0)$ 有 $\left.f_x\right|_{(x_0,r_0)}\ne0$, 其中 $f_x$ 表示 $\partial f/\partial x$. 由隐函数定理, 局部存在唯一光滑平衡分支 $x_*(r)$. 对恒等式 $f(x_*(r),r)=0$ 求导得
+\begin{equation}\label{eq:early-tangent}
+ \frac{\dd x_*}{\dd r}
+ =-\left.\frac{f_r}{f_x}\right|_{(x_*(r),r)}.
+\end{equation}
+更高阶的近似也能从同一恒等式递推. 在 $(x_0,r_0)$ 处写 $v=r-r_0$, $x_*=x_0+c_1v+c_2v^2+O(v^3)$, 一阶项由式~\eqref{eq:early-tangent} 给出. 收集 $v^2$ 项得
+\[
+ f_x c_2+\tfrac12 f_{xx}c_1^2+f_{xr}c_1+\tfrac12 f_{rr}=0,
+ \qquad
+ c_2=-\frac{f_{xx}c_1^2+2f_{xr}c_1+f_{rr}}{2f_x}.
+\]
+例如 $f=r-x^2$ 在 $(x_0,r_0)=(1,1)$ 给出 $c_1=1/2$, $c_2=-1/8$, 与 $\sqrt{1+v}$ 的展开相符. 在 $r>0$ 时有 $x_\pm=\pm\sqrt r$. 分支斜率 $1/(2x_\pm)$ 在趋向原点时绝对值趋于无穷. 把 $x$ 用作参数, 就能将两支接成光滑的抛物线 $r=x^2$.
+
+\begin{definition}
+固定状态区域和边界条件. 若对所有充分小的 $C^1$ 摄动, 都存在将原场的轨道映到摄动场轨道并保持时间方向的状态空间同胚, 则称原场具有\term{结构稳定性}{structural stability}.
+\end{definition}
+\begin{definition}
+给定允许的摄动空间, 设它是 Baire 空间, 即可数个开稠密集的交仍然稠密. 在这样的交集上成立的性质称为\term{泛性}{genericity}性质.
+\end{definition}
+参数族中的普通鞍结有一个具体的持续性判据. 在 $f=f_x=0$ 处, 若 $f_rf_{xx}\ne0$, 则
+\[
+ \left.\begin{vmatrix}
+ f_r&f_x\\f_{xr}&f_{xx}
+ \end{vmatrix}\right|_{(x_c,r_c)}
+ =\left.f_r f_{xx}\right|_{(x_c,r_c)}\ne0.
+\]
+因此隐函数定理保证 $(f,f_x)=0$ 在充分小的 $C^2$ 摄动下仍有唯一的邻近解. 这个判据描述临界对随摄动的移动.
+
+\subsection{由首项识别分岔}
+在内部状态上考察局部平衡分岔, 先联立 $f=f_x=0$, 再检验根的实际变化. 移动的持续分支可通过 $u=x-x_*(r)$ 固定于零. 一个\term{标准型}{normal form}呈现决定邻近运动的最低阶项. 从原场实施状态变换 $y=\psi(x,r)$, 参数变换 $\mu=\eta(r)$ 和\term{正时间重参数化}{orientation-preserving time reparametrization} $d\tau/dt=q(x,r)>0$, 得
+\begin{equation}\label{eq:normal-change}
+\frac{dy}{d\tau}=\frac{\psi_x}{q}f(x,r),\qquad \psi_x\ne0,\quad\eta'\ne0.
+\end{equation}
+状态局部一一对应, 正时间变换保持运动的先后次序. 将速度的低阶项化到单位系数的方法见第~\ref{sec:normal-recipe} 节. 对完整方程, 第~\ref{sec:normal-exact} 节说明如何找出正因子与可逆坐标.
+
+在临界对 $(x_c,r_c)$ 附近, 令 $u=x-x_c$、$\mu=r-r_c$. 若 $f=f_x=0$, 二元 Taylor 展开为
+\[
+ f=f_r\mu+\tfrac12f_{xx}u^2+f_{xr}u\mu
+       +\tfrac12f_{rr}\mu^2+O\!\big((|u|+|\mu|)^3\big),
+\]
+各导数取在临界对. 持续平衡支 $u=0$ 使所有纯参数项消失. 关于 $u$ 的奇对称性又使所有偶次状态项消失. 因此各种标准型分别从允许保留的最低次项中读出.
+
+\Needspace{10\baselineskip}
+\begin{theorem}\label{thm:scalar-bif}
+设 $f$ 光滑, 临界对已平移到原点, $f=f_x=0$ 于此点. 下列条件给出相应的局部平衡分支和稳定性.
+\begin{enumerate}
+\item \term{鞍结分岔}{saddle-node bifurcation}. 若 $a=f_r\ne0$, $b=f_{xx}/2\ne0$, 主项为 $ar+bx^2$. 在 $-ar/b>0$ 一侧出现两条分支, $x_\pm=\pm\sqrt{-ar/b}+O(r)$, 两根的稳定性由 $2bx_\pm$ 给出.
+\item \term{跨临界分岔}{transcritical bifurcation}. 若 $f(0,r)=0$, $a=f_{xr}\ne0$, $b=f_{xx}/2\ne0$, 则零支与 $x=-ar/b+O(r^2)$ 横截相交并交换稳定性.
+\item \term{叉形分岔}{pitchfork bifurcation}. 设 $f$ 关于 $x$ 为奇函数, $a=f_{xr}\ne0$, $b=f_{xxx}/6\ne0$. 零支在 $ar$ 变号时改变稳定性. 在 $-ar/b>0$ 一侧出现两条镜像分支
+\[
+ x_\pm=\pm\sqrt{-ar/b}\,\bigl(1+O(r)\bigr).
+\]
+当 $b<0$ 时侧支吸引, 称\term{超临界叉形}{supercritical pitchfork}. 当 $b>0$ 时侧支排斥, 称\term{次临界叉形}{subcritical pitchfork}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第一种情形以 $x$ 为自变量解 $r(x)$, 得
+\[
+ \left.\frac{\mathrm dr}{\mathrm dx}\right|_{x=0}=0,\qquad \left.\frac{\mathrm d^2r}{\mathrm dx^2}\right|_{x=0}=-2b/a\ne0.
+\]
+ 因此 $r=-(b/a)x^2+O(x^3)$. 在局部极值的两侧分别反解, 由 $|x|=O(\sqrt{|r|})$ 可得 $x_\pm=\pm\sqrt{-ar/b}+O(r)$. 根处 $f_x=2bx+O(x^2)$. 后两种情形写 $f=xg$, 其中将 $f$ 的第一变量记为 $u$, 有
+\[
+ g(x,r)=\int_0^1\left.\frac{\partial f}{\partial u}\right|_{u=sx}\,ds.
+\]
+ 跨临界时 $g_r=a,g_x=b$, 故 $g=0$ 给出所列支, $f_x$ 沿零支与侧支的首项分别为 $ar,-ar$. 叉形时 $g$ 为偶函数, $g=a r+b x^2+O(r^2+|r|x^2+x^4)$. 解出偶函数 $r(x)=-(b/a)x^2+O(x^4)$. 沿两条侧支, 速度的导数满足
+\[
+ f_x=xg_x=2bx^2+O(x^4),
+\]
+ 故 $b$ 的符号决定两条侧支的稳定性.
+\end{proof}
+
+图~\ref{fig:early-forms} 采用同一坐标约定画出四种常用标准型. 在 $f=xg$ 的持续零支上, $\left.f_x\right|_{x=0}=g(0,r)$. 在 $g=0$ 的非零支上, $f_x=xg_x$. 这两式直接给出图中的实、虚线.
+\input{diagrams/early-forms}
+
+压杆屈曲时压缩负载控制横向偏移, Rayleigh--Bénard 热对流中竖向温差控制对流振幅. 对称装置允许成对的弯曲或环流方向. 图~\ref{fig:scalar} 的参数截面同时给出分支位置与相线方向.
+\BookFig{scalar}
+\FloatBarrier
+\begin{example}\label{eg:expfold}
+对 $f=r-x-e^{-x}$, 平衡曲线 $r=x+e^{-x}$ 在 $x=0$ 取最小值 $1$. 左斥右吸. 令
+\[
+ \xi=x/2,\rho=(r-1)/2,
+\]
+ 得 $\dot\xi=\rho-\xi^2+O(\xi^3)$. 这里 $a=1$, $b=-1/2$, 因而 $\xi=-bx$ 且 $\rho=-ab(r-1)$. 对 $f=r+\cosh x$, 图为 $r=-\cosh x$, $r<-1$ 时左根吸引, 右根排斥. $r=-1$ 时 $\dot x\ge0$, 原点左吸右斥. 取
+\[
+ \xi=-x/2,\rho=-(r+1)/2,
+\]
+ 得 $\dot\xi=\rho-\xi^2+O(\xi^4)$.
+\end{example}
+\begin{example}\label{eg:magpitch}
+
+在零外场下, 记单个自旋 $\sigma=\pm1$, 平均自旋为 $M$, 温度 $T>0$ 已按相互作用强度无量纲化. 两个取向的统计权重与 $e^{\sigma M/T}$ 成正比, 因而平均场的自洽方程为
+\[
+ M=\frac{e^{M/T}-e^{-M/T}}{e^{M/T}+e^{-M/T}}=\tanh(M/T).
+\]
+取弛豫动力学 $\dot M=-M+\tanh(M/T)$. 在每个固定温度下写 $m=M/T$、$\tau=t/T$, 随即有
+\[
+ \frac{\dd m}{\dd\tau}=-Tm+\tanh m
+ =(1-T)m-\frac{m^3}{3}+O(m^5).
+\]
+临界温度为 $T_c=1$. 当 $T\uparrow1$ 时, 两条有序支满足 $m_\pm\sim\pm\sqrt{3(1-T)}$. 故 $M_\pm=T m_\pm$.
+
+$\tanh m/m$ 在 $m>0$ 由 $1$ 严格降至 $0$ ($\tanh$ 严格凹), $T<1$ 时出现吸引支 $\pm m_*$, 中央支排斥. 类似地, $f=x-r\sinh x$ 的非零支由 $r=x/\sinh x$ 给出, 在 $x>0$ 从 $1$ 严格降到 $0$. 非零支上的 $f_x=1-x\coth x<0$, 零支上 $f_x=1-r$. 当 $r<0$ 时 $x-r\sinh x$ 与 $x$ 同号, 原点排斥. $r=0$ 时场为 $x$, 两非零分支在 $r\downarrow0$ 时趋向正负无穷. $r=1$ 时 $x-\sinh x$ 与 $x$ 异号, 原点仍吸引. 于 $r=1$ 附近置 $\mu=1-r$, 得到
+\[
+ \xi=\sqrt{r/6}\,x,\qquad \dot\xi=\mu\xi-\xi^3+O(\xi^5).
+\] 两支吸引解出现在 $0<r<1$.
+\end{example}
+图~\ref{fig:early-hyperbolic} 给出两个双曲函数场在原参数中的分支. 两图都可直接以 $x$ 为参量描出 $r$, 再根据速度对状态的导数确定线型.
+\input{diagrams/early-hyperbolic}
+
+\input{chapters/normalforms}
+\subsection{双曲函数场的精确标准型}\label{sec:hyp-exact}
+在例~\ref{eg:expfold} 的 $\dot x=r+\cosh x$ 中, 先把速度拆成临界高度 $r+1$ 与非负余项 $\cosh x-1$. 要把后者写成光滑坐标的平方, 取半角公式并让坐标随 $x$ 穿过零点变号. 二次项为正, 依式~\eqref{eq:fold-exact} 反转状态轴, 令 $y=-\sqrt2\sinh(x/2)$, $\mu=-(r+1)$. 恒等式 $\cosh x=1+2\sinh^2(x/2)$ 给出
+\[
+ \frac{\dd y}{\dd t}=\frac{\cosh(x/2)}{\sqrt2}(\mu-y^2),\qquad
+ \frac{\dd\tau}{\dd t}=\frac{\cosh(x/2)}{\sqrt2}>0 .
+\]
+因此 $\dd y/\dd\tau=\mu-y^2$. 吸引支 $y>0$ 对应 $x<0$, 两根出现在 $r<-1$.
+
+对例~\ref{eg:magpitch} 的 $\dot x=x-r\sinh x$, 先提取持续支的因子 $x$. 将余式写成 $(1-r)-r(\sinh x-x)/x$. 第二项在零点按 $x^2$ 消失, 这提示应取 $y^2=r(\sinh x-x)/x$. 在 $(r,x)=(1,0)$ 邻域令
+\[
+ A(x)=\frac{\sinh x-x}{x^3},\quad A(0)=\tfrac16,\qquad
+ g(x)=\sqrt{r A(x)},\quad y=xg(x),\quad \mu=1-r.
+\]
+偶次幂级数给出平滑延拓, 且 $\left.\dd y/\dd x\right|_{x=0}=\sqrt{r/6}>0$. 原场成为 $\dot x=x(\mu-y^2)$. 取
+\[
+ \frac{\dd\tau}{\dd t}=1+\frac{x}{g(x)}\,\frac{\dd g}{\dd x}>0,
+ \qquad \frac{\dd y}{\dd\tau}=\mu y-y^3 .
+\]
+时间因子在原点等于 $1$, 故它在原点的一个邻域保持正值.
+
+\begin{example}[临界阶数与退化叉形]\label{eg:higher-pitch}
+对整数 $m\ge1$ 和 $b>0$, 考察 $\dot x=\mu x-bx^{2m+1}$. 零支线性率为 $\mu$. 两条非零支位于 $\mu>0$ 一侧, 其平衡值及线性率为
+\[
+ x_\pm=\pm(\mu/b)^{1/(2m)},\qquad
+ \left.\frac{\partial f}{\partial x}\right|_{x_\pm}
+ =\mu-(2m+1)bx_\pm^{2m}=-2m\mu .
+\]
+在 $\mu=0$ 的截面, 分离变量得 $x(t)=x_0(1+2mbx_0^{2m}t)^{-1/(2m)}$, 因而原点也吸引. 取 $m=2,b=1$ 就得到五次退化超临界叉形, 分支幅度为 $\mu^{1/4}$.
+
+临界截面上设 $f=cx^k+o(x^k)$, $c\ne0$. 对式~\eqref{eq:normal-change} 的光滑变换写 $\psi(x,0)=d x+O(x^2)$, $d\ne0$, $q(0,0)=q_0>0$. 由 $x=y/d+O(y^2)$ 得
+\[
+ \frac{\dd y}{\dd\tau}=\frac{c}{q_0 d^{k-1}}y^k+o(y^k).
+\]
+零点的阶数保持为 $k$, 故 $m=2$ 的临界场在上述光滑等价下仍以五次项起首. 定理~\ref{thm:scalar-bif} 中三次叉形的非退化条件为 $f_{xxx}\ne0$, 此处恰为三次系数消失的情形.
+\end{example}
+图~\ref{fig:early-quintic} 给出 $m=2$ 对应的平衡集合和三个参数截面. 在临界截面上, 两侧箭头均指向五重根.
+\input{diagrams/early-quintic}
+
+\subsection{从次临界门槛求逃逸时间}
+在 $\dot x=rx+x^3$ 中, 令 $y=x^{-2}$. 非零轨道满足 $y'=-2ry-2$. 对 $r\ne0$, 解线性方程并取 $y(t_*)=0$ 得
+\[
+ y(t)=\left(x_0^{-2}+\frac1r\right)e^{-2rt}-\frac1r,\qquad
+ t_*=\frac1{2r}\log\left(1+\frac r{x_0^2}\right).
+\]
+正的有限 $t_*$ 适用于 $r>0$ 的所有非零初值, 以及 $r<0$、$|x_0|>\sqrt{-r}$ 的外侧初值. 内侧初值则趋于原点, $|x_0|=\sqrt{-r}$ 给出两个门槛平衡. $r=0$ 时 $y'= -2$, 故 $t_*=1/(2x_0^2)$. 加入高阶恢复项 $-x^5$ 后, 外侧运动可终止于另一条吸引支, 形成有限振幅跳跃.
+
+\subsection{次临界分支及饱和}
+$\dot x=rx+x^3$ 在 $r<0$ 的零支吸引, 两条侧支 $\pm\sqrt{-r}$ 排斥. 加入饱和项 $-x^5$, 令 $s=x^2>0$, 平衡关系成为 $r=s^2-s$. 折点在 $s=1/2$, $r=-1/4$. 侧支导数 $2s(1-2s)$ 给出外支吸引, 内支排斥. 因而 $-1/4<r<0$ 有三个吸引态及两个分界点. 按准静态过程追踪吸引支时, 外支在折点终止, 零支在 $r=0$ 失稳, 两个阈值产生\term{滞后}{hysteresis}. 图~\ref{fig:early-hysteresis} 给出两个阈值. 沿稳定外支减小参数, 到 $r=-1/4$ 时向零支跃迁. 反向增加参数, 经过 $r=0$ 后, 初始的微小正负偏差决定向哪一条外支偏转. 精确的零解则对任意随时间变化的参数持续存在.
+\input{diagrams/early-hysteresis}
+
+\begin{example}[旋转圆环上的微珠]\label{eg:early-bead}
+在半径 $R$ 的竖直圆环上, 以最低点为角度 $\theta=0$, 令圆环绕竖直直径以角速度 $\omega$ 旋转. 如图~\ref{fig:scalar-hoop} 所示, 微珠距转轴的有向水平坐标为 $R\sin\theta$. 沿圆环切线, 离心力和重力的分量依次为 $m\omega^2R\sin\theta\cos\theta$ 与 $-mg\sin\theta$. 切向阻力取 $-bR\dot\theta$. 先写出切向方程
+\[
+ mR\ddot\theta+bR\dot\theta=mg\sin\theta(\gamma\cos\theta-1),
+ \qquad \gamma=\omega^2R/g .
+\]
+用 $T=bR/(mg)$ 作慢时间尺度, 令 $\tau=t/T$, 则惯性项在无量纲方程中的系数为 $\varepsilon=m/(bT)$. 记右端无量纲速度为 $G(\theta)$, 快速阶段的速度 $w=\dd\theta/\dd\tau$ 满足 $\varepsilon w'=G(\theta)-w$. 冻结角度时, $w-G$ 按 $e^{-\tau/\varepsilon}$ 衰减. 当 $\varepsilon\ll1$ 时, 越过初始弛豫阶段取 $w=G$ 的首阶近似. 由 $\tau=mgt/(bR)$, 得
+\[
+ \frac{\dd\theta}{\dd\tau}=\sin\theta(\gamma\cos\theta-1),\qquad
+ \gamma=\frac{\omega^2R}{g}.
+\]
+最低点与最高点的线性率分别为 $\gamma-1$ 与 $1+\gamma$. 两支 $\cos\theta=1/\gamma$ 在 $\gamma>1$ 出现, 线性率为 $-\gamma\sin^2\theta<0$. 取 $\gamma=1$ 在最低点展开, 速度为 $-\theta^3/2+O(\theta^5)$, 故这里发生超临界叉形.
+\end{example}
+
+\input{diagrams/scalar-hoop}
+\subsection{参数路径与分岔类型}
+对于 $\dot N=aN-qN^2$, 固定 $q>0$, 允许 $N$ 取实值, 调节 $a$ 即得到普通跨临界. 取 $x=qN$, 有 $\dot x=ax-x^2$. 对 $\dot N=RN(1-N/K)$ 固定 $K$ 改变 $R$, $R=0$ 时全体状态成为平衡, $R\ne0$ 的两支为 $0,K$. 若试取 $x=RN/K$, 在 $R\ne0$ 时确有 $\dot x=Rx-x^2$. 在 $R=0$ 处 $\partial x/\partial N=0$, 整条平衡线映到一个点. 由式~\eqref{eq:normal-change} 可知这一缩放仅在两侧分别有效. 分支几何由在系数空间中所取的路径决定.
+
+\section{双参数展开与临界阈值}
+两个独立参数可以分别调节线性增益和常值偏置. 把临界点投影到参数平面, 即可由一条判别曲线控制整族截面的根数.
+对 $h+rx-x^2$, 把恒等式 $h+rx-x^2=h+r^2/4-(x-r/2)^2$ 看作随参数移动的抛物线, 则其顶点的有符号高度 $h+r^2/4$ 决定根数. 图~\ref{fig:unfold} 将 $h=-0.32$ 的截面与判别曲线相连.  在二次场 $h+rx-x^2$ 的每个具有两个简单根的截面中, 较高根吸引, 较低根排斥.
+\BookFig{unfold}
+\begin{example}\label{eg:cusp}
+加外场的平均场模型在临界点附近引出 $\dot x=h+rx-x^3$. 平衡面 $h=x^3-rx$ 关于 $(r,h)$ 的折叠满足 $r=3x^2$, $h=-2x^3$. 消去 $x$, 得\term{尖点}{cusp} $27h^2=4r^3$. 当 $4r^3>27h^2$ 有三个简单根, 外侧吸引, 中间排斥. 当 $4r^3<27h^2$ 有一个吸引根. 因为 $r\le0$ 时 $x^3-rx$ 严格递增, $r>0$ 时它有一对极值, 根数由高度 $h$ 与两个极值的相对位置决定. 边界上 $r>0$ 有一个半稳定重根, 一个简单吸引根, 原点为吸引三重根. 横切或纵切图~\ref{fig:cusp} 的平衡面分别给出固定外场的分岔图或固定增益的滞后曲线.
+\end{example}
+
+把方程 $x^3-rx=h$ 当作状态 $x$ 到外场 $h$ 的图像. 固定 $r>0$ 时, 两个驻点为 $x_c=\pm\sqrt{r/3}$, 代入得到两个阈值
+\[
+ h_c=\mp2(r/3)^{3/2}.
+\]
+在两阈值之间水平线与曲线有三个交点. 沿吸引外支改变 $h$, 该支在临界外场与相邻的排斥支相遇.
+
+\BookFig{cusp}
+\FloatBarrier
+\input{chapters/scalar-unfolding}
+\subsection{增长与捕食的切触阈值}
+在种群模型中, 两个有效参数分别控制增长与饱和. 可以利用两条曲线的相切条件求出整条折叠线.
+\begin{example}\label{eg:budworm}
+虫口 $N$ 的增长, 饱和捕食模型为 $\dot N=RN(1-N/K)-BN^2/(A^2+N^2)$, $R,K,A,B>0$. $B$ 是捕食者数量与单个捕食者最大摄食率之积, $A$ 是半饱和虫口. 令 $x=N/A$, $\tau=Bt/A$, $r=RA/B$, $k=K/A$, 得
+\begin{equation}\label{eq:budworm}
+x'=x\left[r(1-x/k)-\frac{x}{1+x^2}\right],\qquad x\ge0.
+\end{equation}
+零虫口平衡的线性率为 $r>0$, 故它排斥. 正根在 $0<x<k$ 内, 对应下降直线 $r(1-x/k)$ 与单峰曲线 $x/(1+x^2)$ 的交点. 联立等高, 等斜率 $-r/k=(1-x^2)/(1+x^2)^2$ 得到折叠线
+\[
+r(x)=\frac{2x^3}{(1+x^2)^2},\qquad k(x)=\frac{2x^3}{x^2-1},\qquad x>1.
+\]
+沿切点位置 $x$ 求导得
+\[
+ \frac{\dd r}{\dd x}=\frac{2x^2(3-x^2)}{(1+x^2)^3},\qquad
+ \frac{\dd k}{\dd x}=\frac{2x^2(x^2-3)}{(x^2-1)^2}.
+\]
+当 $x\downarrow1$, $(r,k)\to(1/2,+\infty)$. 当 $x\to\infty$, $r\sim2/x$, $k\sim2x$. 两个导数同时在 $\sqrt3$ 处变号, 对应图~\ref{fig:early-bud-params} 中的最高点与最低点. 将 $x=\sqrt3$ 代入参数式得尖点
+\[
+ (x,k,r)=\left(\sqrt3,3\sqrt3,\frac{3\sqrt3}{8}\right).
+\]
+\end{example}
+\input{diagrams/early-bud-params}
+要从参数曲线恢复平衡支, 对固定 $k$ 解出 $r=R_k(x)=x/[(1+x^2)(1-x/k)]$. 其导数的符号由
+\[
+ k(1-x^2)+2x^3
+\]
+决定. 当 $k>3\sqrt3$, $R_k$ 先增、再减、再增. 两个折叠阈值之间的三正根依次为低密度吸引态、排斥态、高密度吸引态, 因为式~\eqref{eq:budworm} 的右端正是 $x(1-x/k)(r-R_k(x))$. 中间根分开两个吸引域, 超过上阈值的低密度态转向暴发. 图~\ref{fig:budworm} 以高度表示虫口, 右图取 $k=10$, 竖虚线取 $r=0.54$.
+\BookFig{budworm}
+\input{chapters/scalar-sweep}
+
+\subsection{离散时间近似与误差阶}\label{sec:scalar-methods}
+平衡图描述长期趋势, 给定时间的轨道位置则可由短步推进求得. 对 $\dot x=f(x)$ 取步长 $h$, 记 $x_{n+1}=x_n+hS_n$. 三种常用方法区别在于斜率 $S_n$ 的取法.
+\begin{enumerate}
+\item \term{前向 Euler 法}{forward Euler method}取起点斜率 $S_n=k_1=f(x_n)$.
+\item \term{Heun 法}{Heun method}先作 Euler 预测, 将起点斜率与预测端点的斜率平均, 得 $S_n=\tfrac12[k_1+f(x_n+hk_1)]$.
+\item \term{经典四阶 Runge--Kutta 法}{classical fourth-order Runge--Kutta method}在两次半步试算后估计终点斜率, 再加权平均,
+\[
+ \begin{aligned}
+ k_1&=f(x_n),& k_2&=f(x_n+hk_1/2),\\
+ k_3&=f(x_n+hk_2/2),& k_4&=f(x_n+hk_3),\\
+ S_n&=\tfrac16(k_1+2k_2+2k_3+k_4).
+ \end{aligned}
+\]
+\end{enumerate}
+在 $f$ 光滑且精确轨道位于定义域的紧子集内时, 固定时间区间上三法的全局误差阶依次为 $1,2,4$.
+图~\ref{fig:early-heun} 给出 Heun 法的一步校正. 对 $\dot x=f(t,x)$, 沿精确解与预测步分别展开, 得
+\begin{align*}
+ x(t+h)&=x(t)+hf+\tfrac12 h^2(f_t+f_x f)+O(h^3),\\
+ f(t+h,x+hf)&=f+h(f_t+f_x f)+O(h^2).
+\end{align*}
+右端各导数取于 $(t,x(t))$, 自治情形取 $f_t=0$. 将预测端点斜率与 $f$ 取平均, 再乘 $h$, 恰好复现精确轨道的二次项, 故 Heun 法的单步误差为 $O(h^3)$.
+\input{diagrams/early-heun}
+\input{chapters/scalar-numerics}
+
+设从精确初值开始的一步误差至多为 $Ch^{p+1}$, 一步映射的 Lipschitz 常数至多为 $1+Lh$, $L>0$. 记 $e_n=|x_n-x(nh)|$, 取 $e_0=0$, 对 $nh\le T$ 有
+\[
+ e_{n+1}\le(1+Lh)e_n+Ch^{p+1}
+ \quad\Longrightarrow\quad
+ e_n\le Ch^{p+1}\sum_{j=0}^{n-1}(1+Lh)^j
+ \le \frac{C}{L}(e^{LT}-1)h^p.
+\]
+在精确轨道的一条紧邻域内取 $f$ 的 Lipschitz 常数 $M$. 对 $h\le h_0$, 各级斜率关于步首状态的 Lipschitz 常数可取
+\[
+ L_1=M,\qquad L_j=M(1+h_0 a_j L_{j-1}).
+\]
+Heun 法取 $a_2=1$, 四阶法依次取 $1/2,1/2,1$. 加权斜率的常数可取 $L=\max(1,L_1,\ldots,L_j)$, 一步映射的 Lipschitz 常数至多为 $1+hL$. 选 $h$ 使全局误差界和各级试探位移均小于邻域厚度的一半, 逐步归纳可知所有计算点都在所取邻域内.
+
+以 $\dot x=\cos x$, $x(0)=0$ 为例, 解留在 $(-\pi/2,\pi/2)$. 分离变量得 $\sec x+\tan x=e^t$. 乘以 $\sec x-\tan x$ 得 $\sec x-\tan x=e^{-t}$. 两式相减得到 $\tan x=\sinh t$, 即 $x=\arctan(\sinh t)$.
+
+\input{chapters/scalar-endpoints}
+记 $E(h)=|x_h(1)-\arctan(\sinh 1)|$. 表~\ref{tab:early-odeerror} 每行从同一初值执行 $1/h$ 步. 若 $E(h)=C h^p(1+o(1))$ 且 $C>0$, 误差斜率 $\log_{10}[E(h)/E(h/10)]$ 趋于 $p$. 由 $10^{-2}$ 细化到 $10^{-3}$, 三列斜率约为 $1.0004,2.0020,4.0004$.
+\begin{table}[htbp]\centering
+\caption{在 $t=1$ 的绝对误差. 以四十八位十进制工作精度计算, 解析终值为 $0.8657694832396586\ldots$. }\label{tab:early-odeerror}
+\begin{tabular}{rccc}\toprule
+$h$ & 前向 Euler & Heun & 经典四阶 Runge--Kutta\\\midrule
+$1$       &$1.3423\times10^{-1}$&$9.5618\times10^{-2}$&$1.9073\times10^{-3}$\\
+$10^{-1}$ &$1.4191\times10^{-2}$&$7.0406\times10^{-4}$&$2.4669\times10^{-7}$\\
+$10^{-2}$ &$1.4069\times10^{-3}$&$6.7231\times10^{-6}$&$2.4451\times10^{-11}$\\
+$10^{-3}$ &$1.4057\times10^{-4}$&$6.6915\times10^{-8}$&$2.4428\times10^{-15}$\\
+$10^{-4}$ &$1.4056\times10^{-5}$&$6.6883\times10^{-10}$&$2.4426\times10^{-19}$\\\bottomrule
+\end{tabular}\end{table}
+在五个步长上, 前向 Euler 终值都在解析解之上, Heun 与四阶法都在其下. 取 $h=0.1$, 三种方法的终值依次为 $0.87996022$、$0.86506542$、$0.86576924$. 图~\ref{fig:early-dualerror} 在普通及双对数坐标中比较同一批终点数据.
+\input{diagrams/early-dualerror}
+
+图~\ref{fig:scalaratlas} 将激光约化模型的速度和时间轨迹并列. 取习题~\ref{ex:scalar-laser} 中的 $G=f=k=1$, $p=2.6$. 则 $n=0$ 排斥, $n=1.6$ 吸引, 正平衡两侧的初值分别从下方和上方趋近它.
+\BookFig{scalaratlas}
+
+\section{习题}
+通过时间用式~\eqref{eq:flight} 和命题~\ref{prop:waiting}. 对习题~\ref{ex:scalar-exchange} 至~\ref{ex:scalar-sqrtpitch}, 可先按表~\ref{tab:scalar-norm} 求首项, 再按定理~\ref{thm:exact-normal} 处理完整方程. 鞍结处以 $x$ 作参量解 $r(x)$. 当 $f=f_x=f_r=0$ 时, 用式~\eqref{eq:branch-slope} 求有限斜率, 再沿平衡支平移. 每个含参系统都用原参数作横轴, 将简单吸引支与排斥支标在分岔图上.
+\begin{exercise}\label{ex:scalar-dom}
+对 $\dot x=(1+\sin 2x)/\cos 2x$ 确定原定义域, 找出可连续延拓的点, 延拓场的平衡与隐式通解. 对 $\dot x=\sin x-\log|x|$ 确定两个半轴上的根数和方向, 并按初值区间画出时间曲线, 标出定义域端点的到达时间为有限还是无穷.
+\end{exercise}
+\begin{exercise}\label{ex:scalar-pop}
+取 $a,b,\lambda>0$. 求 $\dot N=-aN\log(bN)$ 在 $N>0$ 上的解及连续延拓到 $N=0$ 后的稳定性. 柱形水箱横截面积为 $S$, 底部小孔面积为 $s\ll S$. 假设流体无黏, 出流准稳, 忽略自由液面的动能. 由重力出流推导水位方程, 求在时刻零观察到空箱时的全部过去水位曲线, 并与线性出流 $\dot h=-\lambda h$ 比较.
+\end{exercise}
+\begin{exercise}\label{ex:scalar-exchange}
+对下列系统分别画出各参数区间及临界值上的相线, 作分支图, 标出平衡点的稳定性, 并求各临界点附近的标准型.
+\[
+\dot x=x+1/x-r,\qquad \dot x=r^2-\sinh^2x,\qquad
+\dot x=x^2-2\frac{1+r^2}{1-r^2}x+1\quad(|r|<1).
+\]
+\end{exercise}
+\begin{exercise}\label{ex:scalar-laser}
+光子数 $n$ 与受激原子数 $N$ 满足
+\[
+ \dot n=GnN-kn,\qquad \dot N=-GnN-fN+p,\qquad G,k,f>0.
+\]
+取泵浦参数 $p\in\R$. 利用原子数的快弛豫约化得到标量模型, 求泵浦阈值, 确定物理域 $p,n,N\ge0$ 的平衡及稳定性, 并将临界点附近的方程化为标准型.
+\end{exercise}
+\begin{exercise}\label{ex:scalar-sqrtpitch}
+分析 $\dot x=rx-x\sqrt{1+x^2}$, 给出将整个方程精确化为叉形标准型的可逆状态与时间变换. 另构造一族在 $r<0$ 无平衡, $r>0$ 有四个简单平衡的系统, 并将构造推广到指定支数.
+\end{exercise}
+\begin{exercise}\label{ex:scalar-unfold}
+在 $(r,h)$ 平面画出以下两个系统的临界曲线, 标明各区及边界上的平衡点数.
+
+(一) 对 $\dot x=h+rx-x^2$, 分别画出 $h=0$, $h<0$ 和 $h>0$ 时的 $(r,x)$ 分岔图. 判定各分岔的类型, 解释任意小的负偏置怎样改变零偏置时的分支交叉.
+
+(二) 对 $\dot x=r+hx-x^2$, 求鞍结阈值及碰撞位置随 $h$ 的变化, 并判定各支的稳定性.
+\end{exercise}

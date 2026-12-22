@@ -1,0 +1,131 @@
+\Solution{ex:synth-scales}
+\emph{(a) 前三阶段.} $K_1=[0,1/2]\cup[3/4,1]$. 再对这两个区间分别施以 $S_0,S_1$, 在图~\ref{fig:synth-unequal} 中从左到右读得
+\[
+ K_2=[0,1/4]\cup[3/8,1/2]\cup[3/4,7/8]\cup[15/16,1].
+\]
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.44cm,y=.47cm,>=stealth,font=\small]
+\draw[->] (-.2,0)--(17.4,0) node[right] {$16x$};
+\foreach \x in {0,4,6,8,12,14,15,16}{\draw (\x,0)--++(0,-.15) node[below,font=\scriptsize] {$\x$};}
+\foreach \y/\name in {3/K_0,2/K_1,1/K_2}{\node[left] at (-.4,\y) {$\name$};}
+\foreach \a/\b/\y in {0/16/3,0/8/2,12/16/2,0/4/1,6/8/1,12/14/1,15/16/1}{
+ \draw[blue!65!black,line width=1.6pt] (\a,\y)--(\b,\y);
+ \fill (\a,\y) circle (1pt) (\b,\y) circle (1pt);}
+\end{tikzpicture}
+\caption{不等收缩比下的前三阶段. 图中横坐标的一个单位表示原区间长度的 $1/16$.}\label{fig:synth-unequal}
+\end{figure}
+
+\emph{(b) 长度.} 两个像集分离, 每步将总长乘以 $1/2+1/4=3/4$. 因而 $|K_n|=(3/4)^n$. 嵌套有限测度集的上连续性给出 $|K|=0$.
+
+\emph{(c) 维数.} 取 $O=(0,1)$, 它的两个像 $(0,1/2),(3/4,1)$ 分离且包含在 $O$ 内. 用附录~\ref{app:selfsimilar} 的自相似维数定理, $d=\dim_{\mathrm H} K$ 满足
+\[
+ 2^{-d}+4^{-d}=1.
+\]
+令 $w=2^{-d}$, 由 $w+w^2=1$ 得 $w=(\sqrt5-1)/2$. 所以 $d=\log((1+\sqrt5)/2)/\log2$.
+
+\Solution{ex:09snow}
+\emph{(a) 边界的计数.} 图~\ref{fig:synth-koch} 中四段的方向角依次为 $0,\pi/3,-\pi/3,0$. 每步边数乘以 $4$, 边长除以 $3$, 所以
+\[
+ \#\text{边}=3\cdot4^n,\qquad r_n=3^{-n},\qquad P_n=3(4/3)^n.
+\]
+每条极限边由四个收缩比为 $1/3$ 的相似副本组成, 相似维数 $s$ 满足 $4(1/3)^s=1$, 即 $s=\log4/\log3$. 每条极限边满足开集条件. 图~\ref{fig:09snow} 中三边并成的边界, 覆盖数介于一边的计数及其三倍之间, 故盒维数为 $s$. 同样由 Hausdorff 测度的单调性与次可加性, 边界的 Hausdorff 维数也为 $s$. 由命题~\ref{prop:09kocharc}, 各边弧长均为无穷.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=5.8cm,y=5.8cm,>=stealth,font=\small]
+\draw[densely dashed] (0,0)--(1,0);
+\draw[blue!65!black,very thick] (0,0)--(1/3,0)--(.5,.288675)--(2/3,0)--(1,0);
+\draw[->,blue!65!black,very thick] (.37,.06351)--(.455,.21073);
+\fill (0,0) circle (1.2pt) (1,0) circle (1.2pt);
+\node[below] at (0,0) {$0$};\node[below] at (1,0) {$1$};
+\end{tikzpicture}
+\caption{Koch 生成元. 水平有向边的中间三分之一被两条等长斜边替换.}\label{fig:synth-koch}
+\end{figure}
+
+\input{chapters/ch09snow}
+\FloatBarrier
+
+\emph{(b) 面积亏损.} 初始面积为 $A_0=\sqrt3/4$. 第 $j\ge1$ 步加入 $3\cdot4^{j-1}$ 个边长 $3^{-j}$ 的等边三角形, 各自的内部不交. 逐步加入的面积和无限和为
+\[
+ A_j-A_{j-1}=\frac{A_0}{3}(4/9)^{j-1},\qquad
+ A_\infty=A_0\left(1+\frac{1/3}{1-4/9}\right)=\frac{2\sqrt3}{5}.
+\]
+从第 $n+1$ 步起求和, 得相对亏损为 $(3/8)(4/9)^n$. 满足所给精度的最小 $n$ 为
+$\lceil\log(8\cdot10^{-3}/3)/\log(4/9)\rceil=8$.
+
+\emph{(c) 标尺的误差.} 精确关系为 $\log P_n=\log3+(1-s)\log r_n$. 设两次观测值为 $e_nP_n,e_{n+m}P_{n+m}$. 在两阶段的对数标尺之差为 $-m\log3$, 所以
+\[
+ \widehat s-s=\frac{\log(e_{n+m}/e_n)}{m\log3},\qquad
+ \max|\widehat s-s|=\frac{\log(1.02/0.98)}{m\log3}.
+\]
+当两个误差因子分别取区间的两个端点时达到此最大值. 要使误差至多为 $0.01$, 所需的最小间隔为
+\[
+ m_{\min}=\left\lceil\frac{\log(1.02/0.98)}{0.01\log 3}\right\rceil=4 .
+\]
+
+\Solution{ex:synth-mass}
+\emph{(a) 柱集质量.} 两级地址 $LL,LR,RL,RR$ 的质量依次为 $3/8,1/8,3/8,1/8$. 两次独立取样都落入区间 $I$ 的概率为 $p_I^2$, 对各区间求和便是同盒概率 $C_n$.
+
+\emph{(b) 两层递推.} 若父质量 $q$ 分成 $qp,q(1-p)$, 两项熵的和为 $-q\log q+q h(p)$, 其中 $h(p)=-p\log p-(1-p)\log(1-p)$. 两项质量平方的和为 $q^2[p^2+(1-p)^2]$. 在全部父区间上求和, 每两级的熵增加 $h(1/2)+h(3/4)$, 同盒概率乘以 $(1/2)(5/8)$. 从初值 $H_0=0,C_0=1$ 得
+\[
+ H_{2m}=m(3\log2-\tfrac34\log3),\qquad C_{2m}=(5/16)^m .
+\]
+
+\emph{(c) 维数.} 再加一个奇数层, $H_{2m+1}=H_{2m}+\log2$, $C_{2m+1}=C_{2m}/2$. $H_n$ 与 $-\log C_n$ 均增加 $\log2$. 增量除以 $n\log4$ 后趋于零. 所以
+\[
+ D_1=\frac{3\log2-\tfrac34\log3}{2\log4},\qquad
+ D_2=\frac{\log(16/5)}{2\log4}.
+\]
+第 $n$ 级区间长 $4^{-n}$, 间隙至少为其两倍. 对 $4^{-(n+1)}<r\le4^{-n}$, 有 $C_{n+1}\le\Pr(|X-Y|\le r)\le C_n$. 每段至多交五个长 $r$ 的网格盒, 每盒至多遇一段. 由例~\ref{eg:09weighted} 的细分估计, 网格熵与 $H_n$ 之差至多为 $\log5$. 因而两式适用于任意趋零的尺度.
+
+\Solution{ex:synth-mixed}
+\emph{(a) 盒质量与熵.} 最左盒的质量是 $w=p+q/M$, 其余 $M-1$ 盒各有质量 $q/M$. 每个开子区间均有正质量, 故支撑为 $[0,1]$, 其盒维数与 Hausdorff 维数均为 $1$. 分开首盒与余盒可得
+\[
+ H_n=-w\log w+q(1-1/M)(\log M-\log q).
+\]
+除以 $\log M$ 后令 $M\to\infty$, 得 $D_1=q$.
+
+\emph{(b) 相关积分与局部维数.} 在图~\ref{fig:09mix} 的左图中, 两观测均取原子的概率为 $p^2$. 恰有一个原子时, 均匀点须落在 $[0,r]$, 贡献 $2pqr$. 两观测均来自均匀部分时, 单位方形中满足 $|X-Y|\le r$ 的对角带面积为 $1-(1-r)^2$. 因此
+\[
+ C(r)=p^2+2pqr+q^2[1-(1-r)^2]=p^2+2qr-q^2r^2.
+\]
+它趋于正常数 $p^2$, 故 $D_2=\lim_{r\downarrow0}\log C(r)/\log r=0$. 原点的半径 $r$ 邻域质量为 $p+qr$, 局部维数为 $0$. 在 $0<x<1$ 处取 $r<\min(x,1-x)$, 邻域质量为 $2qr$, 局部维数为 $1$.
+
+\emph{(c) 割线.} 此时 $C(r)=(1+12r-4r^2)/9$. 代入两个尺度,
+\[
+ s(1/8)=\frac{\log(20/13)}{\log2}\simeq0.6215,\qquad
+ s(1/64)=\frac{\log(52/45)}{\log2}\simeq0.2086 .
+\]
+图~\ref{fig:09mix} 右图的左端趋近水平线 $\log_2 C=\log_2(1/9)$, 相邻倍尺度割线斜率趋于零.
+\input{diagrams/ch09-mix}
+\FloatBarrier
+
+\Solution{ex:synth-spect}
+\emph{(a) 长度.} $(1,2)$ 元是几何和 $3\sum_{j=0}^{n-1}2^j$. 因而
+\[
+ M^n=\begin{pmatrix}2^n&3(2^n-1)&0\\0&1&0\\0&0&4^{-n}\end{pmatrix}.
+\]
+向量 $e_1$, $-3e_1+e_2$ 和 $e_3$ 各自确定一条特征直线, 每步的伸缩因子依次为 $2$, $1$ 和 $1/4$. 每步耗时 $2$, 三个指数依次为 $(\log2)/2$, $0$ 和 $-(\log4)/2$. 再令 $u=2^{-n}$. 由 $M^n$ 的第二列得
+\[
+ \frac{\|M^n e_2\|}{2^n}=\sqrt{9(1-u)^2+u^2},\qquad
+ 0\le \frac{\log\|M^ne_2\|}{2n}-\frac{\log2}{2}\le\frac{\log3}{2n}.
+\]
+此处 $0<u\le1/2$, 根号内的表达式落在 $[1,9]$.
+
+\emph{(b) 面积与体积.} 将 $M^n$ 的第 $i,j$ 列取叉积再取长度, 可得
+\[
+ A_{12}=2^n,\qquad A_{23}=4^{-n}\sqrt{9(2^n-1)^2+1},\qquad A_{13}=2^{-n}.
+\]
+任一单位面积元在三个坐标面积元上的系数绝对值至多为 $1$. 其像的面积至多为 $A_{12}+A_{23}+A_{13}\le2^n+4\cdot2^{-n}$. $e_1,e_2$ 平面达到最大渐近率 $(\log2)/2$, $e_2,e_3$ 平面的渐近率为 $-(\log2)/2$. 更一般地, 面积元在 $e_1,e_2$ 平面上的有向投影若为 $c\ne0$, 其像的该投影即为 $c\,2^n$, 故也达到最大率. 若此投影为零, 面积像只含后两个衰减项. 最后, $|\det M|=1/2$, $n$ 步的体积倍率为 $2^{-n}$.
+
+\Needspace{12\baselineskip}
+\emph{(c) 累计谱.} 令 $a=(\log2)/2$. 折线通过 $(0,0),(1,a),(2,a),(3,-a)$, 图~\ref{fig:synth-cumul} 的末段与横轴相交于 $2$ 与 $3$ 的中点, 故 $D_{\rm KY}=5/2$.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.15cm,y=.72cm,>=stealth,font=\small]
+\draw[->] (-.15,0)--(3.45,0) node[right] {$j$};
+\draw[->] (0,-1.25)--(0,1.5) node[above] {$L_j$};
+\draw[blue!65!black,very thick] (0,0)--(1,1)--(2,1)--(3,-1);
+\foreach \x/\y in {0/0,1/1,2/1,3/-1}{\fill (\x,\y) circle (1.3pt);}
+\foreach \x in {1,2,3}{\draw (\x,0)--++(0,-.08) node[below] {$\x$};}
+\node[above right] at (2.5,0) {$5/2$};\node[left] at (0,1) {$a$};\node[left] at (0,-1) {$-a$};
+\end{tikzpicture}
+\caption{有序 Lyapunov 指数的累计和与零交点.}\label{fig:synth-cumul}
+\end{figure}

@@ -1,0 +1,26 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+    ax/.style={gray,thin,->},orbit/.style={bookteal,thick},
+    segment/.style={orange!85!black,very thick,postaction={decorate},
+       decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
+\begin{scope}[x=.63cm,y=.63cm]
+ \draw[ax] (-3.8,0)--(3.9,0) node[right,text=black] {$U$};
+ \draw[ax] (0,-3.68)--(0,3.9) node[above,text=black] {$V$};
+ \draw[bookblue,densely dotted] (-3,-1)--(3,1) (-1,3)--(1,-3);
+ \draw[orbit] (0,0) circle[radius=1.9922cm];
+ \draw[segment] (3,1) arc[start angle=18.43495,end angle=108.43495,radius=1.9922cm];
+ \foreach \x/\y/\id/\pos in {3/1/A/right,-1/3/B/above left,-3/-1/C/left,1/-3/D/below right}
+   \fill[booknavy] (\x,\y) circle (1.65pt) node[\pos] {$\id$};
+\end{scope}
+\begin{scope}[xshift=7.2cm,x=.47cm,y=.47cm]
+ \draw[ax] (-4.4,0)--(4.5,0) node[right,text=black] {$X$};
+ \draw[ax] (0,-4.95)--(0,5.24) node[above,text=black] {$Y$};
+ \draw[bookblue,densely dotted] (-3,-4)--(3,4) (-1,2)--(1,-2);
+ \draw[orbit,domain=0:360,samples=121,variable=\a] plot ({3*cos(\a)-sin(\a)},{4*cos(\a)+2*sin(\a)});
+ \draw[segment,domain=0:90,samples=37,variable=\a] plot ({3*cos(\a)-sin(\a)},{4*cos(\a)+2*sin(\a)});
+ \foreach \x/\y/\id/\pos in {3/4/A/right,-1/2/B/left,-3/-4/C/left,1/-2/D/right}
+   \fill[booknavy] (\x,\y) circle (1.65pt) node[\pos] {$\id$};
+\end{scope}
+\end{tikzpicture}
+\caption{复根的四分之一周. 去掉公共衰减后, $A,B,C,D$ 依次相差 $\pi/6$ 个时间单位. 左图中 $A=(3,1)$ 逆时针转至 $B=(-1,3)$. 右图经 $X=U,\ Y=U+V$ 剪切, 同一段橙弧从 $(3,4)$ 到 $(-1,2)$.}\label{fig:4quarter}
+\end{figure}

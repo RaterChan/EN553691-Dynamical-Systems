@@ -1,0 +1,31 @@
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\begin{tikzpicture}[x=.074cm,y=.074cm,font=\footnotesize,>=Stealth]
+ % Heights are exact multiples of 1/54 for a=1/3 through n=3.
+ \foreach \offset/\n/\h/\bases/\top in
+ {0/1/18/{0,27}/27,71/2/6/{0,9,27,36}/36,142/3/2/{0,3,9,12,27,30,36,39}/39}{
+  \begin{scope}[shift={(\offset,0)}]
+   \node[ink] at (27,61) {$n=\n$};
+   \draw[ink!30,thin](0,54)--(54,54)--(54,0);
+   \draw[->,ink](0,0)--(60,0)node[below]{$x$};
+   \draw[->,ink](0,0)--(0,60)node[left]{$y$};
+   \node[below left]at(0,0){$0$};
+   \node[below]at(54,0){$1$};
+   \foreach \t/\v in {27/{1/2},54/1}{
+     \draw[ink] (0,\t)--(-1,\t)node[left,inner sep=1pt]{$\v$};}
+   \pgfmathtruncatemacro{\last}{54/\h-1}
+   \foreach \b in \bases {
+     \fill[bookteal!20](0,\b)rectangle(54,\b+\h);
+     \draw[bookteal,thin](0,\b)--(0,\b+\h)--(54,\b+\h);
+     \foreach \j in {1,...,\last}
+       \draw[bookteal!65,very thin](\j*\h,\b)--(\j*\h,\b+\h);
+     \draw[booknavy,semithick](0,\b)--(54,\b);
+   }
+   \draw[orange!83!black,line width=1.6pt,line cap=round](54,\top)--(54,\top+\h);
+  \end{scope}
+ }
+\end{tikzpicture}
+\captionof{figure}{取 $a=1/3$. 青色条带按带高分成正方形, 深蓝线标出各带的底边. 在 $x=1$ 上, 第 $n$ 次像恰含橙色线段, 其长度从 $1/3$ 缩至 $1/9$, 再缩至 $1/27$.}\label{fig:dec4}
+\end{minipage}
+\end{center}

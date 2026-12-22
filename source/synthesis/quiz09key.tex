@@ -1,0 +1,38 @@
+\Solution{ex:q09burke}
+(a) 对固定初始位置 $p$, 式~\eqref{eq:liouville} 给出流映射的体积倍率
+\[
+ j_t(p)=\det\left(\left.\frac{\partial\Phi_t}{\partial q}\right|_p\right)
+   =\exp\!\left(\int_0^t(\nabla\!\cdot F)(\Phi_\tau(p))\,\dd\tau\right)>0.
+\]
+在任意紧时间段与 $\overline U_0$ 的乘积上, $j_t$ 的时间导数连续有界. 因此可在 $V(t)=\int_{U_0}j_t(p)\,\dd p$ 中逐点求导, 再换元 $q=\Phi_t(p)$ 得
+\[
+ V'(t)=\int_{U_0}(\nabla\!\cdot F)(\Phi_t(p))j_t(p)\,\dd p
+      =\int_{U(t)}\nabla\!\cdot F(q)\,\dd q.
+\]
+当边界分片光滑时, 右端也等于穿过边界的瞬时外向通量 $\int_{\partial U(t)}F\cdot n\,\dd S$.
+
+(b) 两个含 $sxyz$ 的项在能量 $E=(x^2+y^2+z^2)/2$ 的导数中抵消,
+\[
+ \dot E=-sx^2-sxy-y^2+vz\le (s+1)E+v^2/2.
+\]
+由微分不等式, 每个有限正向时间段上解保持有界, 可延拓到全部 $t\ge0$. 散度为 $-s-1+0=-(s+1)$, 故
+\[
+ V'(t)=-(s+1)V(t),\qquad V(t)=V(0)e^{-(s+1)t}.
+\]
+衰减率为 $s+1$, 对所有 $v>0$ 相同.
+
+(c) 依例~\ref{eg:08sensitive}, 取沿最大伸长方向的指数增长近似. 误差放大 $10^{12}$ 倍时到达阈值,
+\[
+ 10^{-16}e^{0.6951t_H}=10^{-4},
+ \qquad t_H\simeq\frac{12\log10}{0.6951}\simeq39.75.
+\]
+
+(d) 以 $p$ 表示轨道初值. 对 $\Phi_t(\Phi_h(p))=\Phi_{t+h}(p)$ 在 $h=0$ 求导, 得
+\[
+ \left.\frac{\partial\Phi_t}{\partial q}\right|_p F(p)=F(\Phi_t(p)).
+\]
+取回返时刻 $t_j\to\infty$ 使 $\Phi_{t_j}(p)\to p$. 由于 $F(p)\ne0$, 流向向量长度与初长之比沿此列趋于 $1$. 流向指数存在, 故它等于该子列给出的 $0$.
+由命题~\ref{prop:volume}, 三个主伸缩因子的积恰为 $j_t(p)=e^{-11t}$, 取对数除以 $t$ 得指数和为 $-11$. 最大指数为正, 余下两项中一项为零, 另一项为负, 排序后
+\[
+ \boxed{(\lambda_1,\lambda_2,\lambda_3)\simeq(0.6951,\,0,\,-11.6951).}
+\]

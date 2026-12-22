@@ -1,0 +1,22 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,x=1.24cm,y=1.02cm,>=Stealth]
+\draw[gray,->] (-1.9,0)--(2.62,0) node[right] {$x$};
+\draw[gray,->] (0,-1.42)--(0,1.28) node[above] {$f$};
+\draw[bookteal,thick,domain=-1.47:2.46,samples=85] plot (\x,{1.58-\x-exp(-\x)});
+\draw[gray,densely dashed] (-1.57,.58)--(2.32,.58) node[right] {$D$};
+\draw[bookblue,<->] (1.84,.58)--(1.84,-.4188) node[midway,right] {$z^2$};
+\fill[booknavy] (0,.58) circle(1.9pt);
+\node at (.24,-1.81){$f=1.58-x-e^{-x}$};
+\begin{scope}[shift={(6.05,0)}]
+\draw[gray,->] (-1.97,0)--(2.09,0) node[right] {$z$};
+\draw[gray,->] (0,-1.42)--(0,1.28) node[above] {$y'$};
+\draw[bookteal,thick,domain=-1.4:1.4,samples=70] plot (\x,{.58-\x*\x});
+\draw[dashed,gray] (-1.76,.58)--(1.6,.58) node[right] {$D$};
+\draw[bookblue,<->] (1,.58)--(1,-.42) node[midway,right] {$z^2$};
+\fill[booknavy] (0,.58) circle(1.9pt);
+\node at (0,-1.81){$y'=D-z^2,\quad y=z$};
+\end{scope}
+\draw[->,bookblue,thick] (2.87,-.82)--(4.10,-.82) node[midway,above] {$z(x)$};
+\end{tikzpicture}
+\caption{从速度图构造鞍结坐标. 以最高点的高度 $D=r-1$ 为基准, 将竖直落差的平方根加上状态的符号. 左图两侧宽度不同, 右图相同落差的点恰为 $z$ 与 $-z$.}\label{fig:normal-gap}
+\end{figure}

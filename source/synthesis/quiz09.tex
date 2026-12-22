@@ -1,0 +1,15 @@
+\begin{exercise}[Burke--Shaw 系统的体积收缩与预测时限]\label{ex:q09burke}
+设 $s,v>0$, 考虑三维流
+\[
+ \dot x=-s(x+y),\qquad \dot y=-y-sxz,\qquad \dot z=sxy+v.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 设 $\dot q=F(q)$ 为一般的 $C^1$ 自治系统, 有界开集 $U_0$ 的闭包上各点的解在共同时间区间内存在. 对 $U(t)=\Phi_t(U_0)$ 和体积 $V(t)=|U(t)|$, 证明
+\[
+ V'(t)=\int_{U(t)}\nabla\!\cdot F(q)\,\dd q.
+\]
+\item 证明 Burke--Shaw 系统使体积指数衰减, 求衰减率.
+\item 取 $s=10$, $v=4.272$. 双卷混沌吸引子上典型轨道的最大 Lyapunov 指数约为 $0.6951$. 若相对初始误差为 $10^{-16}$, 要求相对误差小于 $10^{-4}$, 估算预测时限.
+\item 取吸引子上一条反复回到初值任意小邻域的非平衡轨道, 设各方向的 Lyapunov 指数存在并构成上述典型谱. 由流向与体积收缩求出三个有序指数.
+\end{enumerate}
+\end{exercise}

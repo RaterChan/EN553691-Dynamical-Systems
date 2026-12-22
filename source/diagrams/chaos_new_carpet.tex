@@ -1,0 +1,20 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,x=.38cm,y=.38cm]
+\foreach \offset/\tag in {0/1,13/2,26/3}{
+ \begin{scope}[shift={(\offset,0)}]
+ \fill[teal!58](0,0) rectangle(9,9);
+ \fill[white](3,3)rectangle(6,6);
+ \ifnum\tag=2
+  \foreach \i in {1,4,7}{\foreach \j in {1,4,7}{\fill[white](\i,\j)rectangle++(1,1);}}
+ \fi
+ \ifnum\tag=3
+  \foreach \i/\j in {0/1,4/0,8/1,2/5,6/4,1/8,4/6,7/7}{\fill[white](\i,\j)rectangle++(1,1);}
+ \fi
+ \draw[step=3,ink,thin](0,0)grid(9,9);
+ \ifnum\tag=1\node[below] at(4.5,-.3){首层 $8$ 格};\fi
+ \ifnum\tag=2\node[below] at(4.5,-.3){同位删格 $8^2$};\fi
+ \ifnum\tag=3\node[below] at(4.5,-.3){异位删格 $8^2$};\fi
+ \end{scope}}
+\end{tikzpicture}
+\caption{同一个单位正方形的两种二级构造. 在八个父方格中各删一格, 删去位置可以随父格变化. 两图的保留格数和尺度完全相同.}\label{diag:09carpet}
+\end{figure}

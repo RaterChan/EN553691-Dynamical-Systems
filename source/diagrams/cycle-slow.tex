@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small,>=Stealth,x=1.22cm,y=1.30cm]
+\draw[->,thin,gray] (-2.45,0)--(2.55,0) node[right] {$x$};
+\draw[->,thin,gray] (0,-1.11)--(0,1.12) node[above] {$w$};
+\draw[teal!70!black,very thick,domain=-2.16:-1,samples=60] plot (\x,{\x^3/3-\x});
+\draw[teal!70!black,very thick,domain=1:2.16,samples=60] plot (\x,{\x^3/3-\x});
+\draw[gray,dashed,domain=-1:1,samples=55] plot (\x,{\x^3/3-\x});
+\draw[teal!65!black,very thick,->,domain=-1.89:-1.59,samples=20] plot (\x,{\x^3/3-\x});
+\draw[teal!65!black,very thick,->,domain=1.89:1.59,samples=20] plot (\x,{\x^3/3-\x});
+\draw[thick,->] (-1,2/3)--(2,2/3);
+\draw[thick,->] (1,-2/3)--(-2,-2/3);
+\foreach \x/\y in {-2/-0.6667,-1/0.6667,1/-0.6667,2/0.6667}\fill (\x,\y) circle(1.4pt);
+\node[above left] at (-1,.667) {$(-1,2/3)$}; \node[below right] at (1,-.667) {$(1,-2/3)$};
+\node[above right] at (2,.667) {$(2,2/3)$};\node[below left] at (-2,-.667) {$(-2,-2/3)$};
+\end{tikzpicture}

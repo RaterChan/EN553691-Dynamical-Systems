@@ -1,0 +1,153 @@
+\subsection{从系数方程求出代换}\label{sec:normal-recipe}
+取临界对 $(x_c,r_c)$, 先令 $v=r-r_c$. 鞍结处取 $u=x-x_c$. 已知一条经过临界点的光滑平衡支 $x=e(r)$ 时, 取 $u=x-e(r)$. 记新右端为 $F(u,v)$. 每条轨道上 $r$ 固定, 故后一种取法给出
+\[
+ F(u,v)=f\big(e(r_c+v)+u,r_c+v\big),\qquad
+ F(0,v)=0,\qquad F_{uv}=f_{xr}+e'(r)f_{xx}.
+\]
+最后一式说明要在平移之后读取混合项的系数. 若先沿平衡支写出线性率 $\lambda(v)=F_u(0,v)$, 则 $F_{uv}(0,0)=\lambda'(0)$.
+
+\begin{proposition}[常数缩放的配系数法]\label{prop:normal-match}
+令 $y=A u$, $\mu=Bv$, $\tau=Ct$, 其中 $AB\ne0$, $C>0$. 在 $\dot u=F(u,v)$ 中, 单项 $c_{ij}u^iv^j$ 对新速度的贡献为
+\begin{equation}\label{eq:match-monomial}
+ \frac{A}{C}c_{ij}\left(\frac{y}{A}\right)^i
+                    \left(\frac{\mu}{B}\right)^j
+ =\frac{c_{ij} A^{1-i}}{C B^j}y^i\mu^j .
+\end{equation}
+当 $ab\ne0$ 时, 表~\ref{tab:scalar-norm} 逐项给出一种保持原时间的解.
+\end{proposition}
+\begin{proof}
+链式法则给出 $\dd y/\dd\tau=(A/C)\dot u$. 将 $u=y/A$, $v=\mu/B$ 代入即得式~\eqref{eq:match-monomial}. 例如鞍结的两个系数应满足
+\[
+ \frac{Aa}{CB}=1,\qquad \frac{b}{CA}=-1 .
+\]
+先由第二式取 $A=-b/C$, 再由第一式取 $B=-ab/C^2$. 跨临界与叉形的混合项都要求 $a/(CB)=1$. 它们的纯状态项系数分别为 $b/(CA)$ 与 $b/(CA^2)$. 取 $C=1$ 即得下表. 立方项的符号由 $b$ 决定.
+\end{proof}
+\begin{table}[!htb]\centering
+\caption{从速度的首项求标准型. 表中 $a,b$ 是平移后的实际系数, $a,b$ 均可取负值.}\label{tab:scalar-norm}
+\begin{tabular}{@{}lllll@{}}\toprule
+类型 & 原速度的首项 & $y$ & $\mu$ & 新速度的首项\\\midrule
+鞍结 & $av+bu^2$ & $-bu$ & $-abv$ & $\mu-y^2$\\
+跨临界 & $avu+bu^2$ & $-bu$ & $av$ & $\mu y-y^2$\\
+叉形 & $avu+bu^3$ & $\sqrt{|b|}\,u$ & $av$ & $\mu y+\operatorname{sgn}(b)y^3$\\\bottomrule
+\end{tabular}
+\end{table}
+
+保留哪些项由平衡方程中相抵消的量决定. 鞍结的两项平衡给 $v=O(u^2)$, 因此混合项 $uv$ 与 $u^3$ 同属下一阶. 跨临界先提取 $u$, 余下的 $av+bu$ 给 $v=O(u)$. 叉形提取 $u$ 后为 $av+bu^2$, 于是 $v=O(u^2)$. 对光滑场, 这三种情况下的速度余项依次可写为
+\begin{equation}\label{eq:weights-normal}
+ \begin{aligned}
+ R_{\rm sn}&=O(|u|^3+|uv|+v^2),\\
+ R_{\rm tc}&=u\,O(u^2+|uv|+v^2),\\
+ R_{\rm pf}&=u\,O(|u|^3+|uv|+v^2).
+ \end{aligned}
+\end{equation}
+最后一行假定 $F(0,v)=0$ 且 $F_{uu}(0,0)=0$. 奇对称时括号内的余项进一步收紧为 $O(u^4+u^2|v|+v^2)$. 常数缩放将每个余项一并带入新方程.
+
+\begin{example}[把移动分支固定在原点]\label{eg:movebranch}
+考察 $\dot x=(x-r^2)(r+r^2-x)$. 零点集合已经分成两条图线. 选第一条作基线, $u=x-r^2$, 得
+\[
+ \dot u=(x-r^2)\big[r-(x-r^2)\big]=u(r-u).
+\]
+这里 $a=1,b=-1$, 表~\ref{tab:scalar-norm} 给出 $y=u$, $\mu=r$. 若选第二条作基线, $w=x-r-r^2$, 则 $\dot w=-rw-w^2$, 得到 $\mu=-r$. 两种写法都把原图中较高的一支标为吸引支. 图~\ref{fig:movingcross} 中每条竖直截线的两根一起平移.
+\end{example}
+\input{diagrams/movingcross}
+
+\subsection{由平衡集合构造精确标准型}\label{sec:normal-exact}
+对一个具体方程, 可以先把零点放到标准位置, 再把余下的正因子吸收到时钟中. 若 $q$ 随状态变化, 新时间为
+\[
+ \tau(t)=\int_0^t q(x(s),r)\,\dd s .
+\]
+缩小邻域可使 $q$ 介于两个正常数之间. 记新速度为 $P(y,\mu)$. 对恒等式 $qP(\psi(x,r),\eta(r))=\psi_x f(x,r)$ 在平衡处对 $x$ 求导, 得
+\begin{equation}\label{eq:clock-stability}
+ \left.P_y\right|_{y_*}=\frac{\left.f_x\right|_{x_*}}{q(x_*,r)} .
+\end{equation}
+因此时间尺度可以改变恢复率的数值, 同时保持吸引与排斥. 当 $\psi_x<0$ 时状态轴的左右互换, 当 $\eta'<0$ 时原图的参数顺序反转.
+
+\begin{lemma}[沿一条零支除去因子]\label{lem:divide-branch}
+设 $L$ 与 $e$ 都光滑, 且 $L(e(v),v)=0$. 在连接 $e(v)$ 与 $u$ 的线段位于定义域内的邻域中, 有
+\begin{equation}\label{eq:div-integral}
+ L(u,v)=(u-e(v))\int_0^1 L_u(e(v)+s(u-e(v)),v)\,\dd s .
+\end{equation}
+积分在零支上光滑, 其值为 $L_u(e(v),v)$.
+\end{lemma}
+\begin{proof}
+把 $L(u,v)-L(e(v),v)$ 沿连接两个状态的线段积分. 积分变量 $s$ 的区间固定, 对参数作任意次求导都可移入积分号.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{theorem}[三种精确局部归约]\label{thm:exact-normal}
+设 $F$ 光滑, $F(0,0)=F_u(0,0)=0$. 下列导数均取于原点. 通过式~\eqref{eq:normal-change} 的光滑局部变换, 可将整个局部向量场分别化为下列标准型.
+\begin{enumerate}
+\item $a=F_v\ne0$, $b=F_{uu}/2\ne0$ 时, $y'=\mu-y^2$.
+\item $F(0,v)\equiv0$, $a=F_{uv}\ne0$, $b=F_{uu}/2\ne0$ 时, $y'=\mu y-y^2$.
+\item $F(0,v)\equiv0$, $F_{uu}=0$, $a=F_{uv}\ne0$, $b=F_{uuu}/6\ne0$ 时, $y'=\mu y+\operatorname{sgn}(b)y^3$.
+\end{enumerate}
+这里撇号表示对 $\tau$ 求导.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item 鞍结处先找速度曲线的驻点. 由 $F_{uu}\ne0$, 方程 $F_u(c(v),v)=0$ 给出 $c(0)=0$ 的光滑函数. 令 $w=u-c(v)$, $D(v)=F(c(v),v)$. 带积分余项的展开给
+\[
+ F=D(v)+w^2 H(w,v),\qquad
+ H=\int_0^1(1-s) F_{uu}(c(v)+sw,v)\,\dd s .
+\]
+有 $D'(0)=a$, $H(0,0)=b$. 令 $\sigma=\operatorname{sgn}(b)$, $z=w\sqrt{|H|}$, 则 $F=D+\sigma z^2$ 且 $z_u(0,0)=\sqrt{|b|}>0$. 取
+\begin{equation}\label{eq:fold-exact}
+ y=-\sigma z,\qquad \mu=-\sigma D(v),\qquad q=z_u>0 .
+\end{equation}
+于是 $y'=-\sigma F=\mu-y^2$. 这个构造正是把配方中的常系数二次项推广到一个光滑变系数二次项.
+\item 跨临界处先找另一根. 用引理~\ref{lem:divide-branch} 写 $F=uG$, 则 $G(0,0)=0$, $G_v=a$, $G_u=b$. 解 $G(h(v),v)=0$ 得 $h'(0)=-a/b$. 再沿这条支除一次,
+\[
+ F=u(u-h(v))Q(u,v),\qquad Q(0,0)=b .
+\]
+令 $\sigma=\operatorname{sgn}(b)$, 取
+\begin{equation}\label{eq:tc-exact}
+ y=-\sigma u,\qquad \mu=-\sigma h(v),\qquad q=|Q| .
+\end{equation}
+由 $Q/|Q|=\sigma$ 得 $y'=-u(u-h)=\mu y-y^2$.
+\item 叉形处把非零支写成参数关于状态的函数. 仍写 $F=uG$, 此时 $G_v=a$, $G_u=0$, $G_{uu}=2b$. 解 $G(u,h(u))=0$, 两次求导得 $h'(0)=0$, $h''(0)=-2b/a$. 因此
+\[
+ h(u)=u^2 H(u),\quad H(0)=-b/a,\qquad
+ G(u,v)=(v-h(u))Q(u,v),\quad Q(0,0)=a.
+\]
+前一个因式分解来自二阶积分余项, 后一个沿参数方向用引理~\ref{lem:divide-branch}. 取 $\sigma=\operatorname{sgn}(a)$, $k(u)=\sqrt{|H(u)|}$, 令
+\begin{equation}\label{eq:pf-exact}
+ y=u k(u),\qquad \mu=\sigma v,\qquad q=|Q|\frac{y_u}{k(u)} .
+\end{equation}
+由 $y_u(0)=k(0)>0$ 知 $q>0$ 于原点附近. 又 $\sigma h(u)=-\operatorname{sgn}(b)y^2$, 故
+\[
+ y'=\sigma y\big(v-h(u)\big)=y\big(\mu+\operatorname{sgn}(b)y^2\big).
+\]
+\end{enumerate}
+三组参数变换在原点的导数依次为 $-\operatorname{sgn}(b)a$, $\operatorname{sgn}(b)a/b$, $\operatorname{sgn}(a)$, 因而都是局部可逆的.
+\end{proof}
+
+\begin{example}[从速度落差找坐标]\label{eg:normal-gap}
+回到例~\ref{eg:expfold} 的 $f=r-x-e^{-x}$. 对固定的 $r$, 最高点位于 $x=0$, 高度为 $D=r-1$. 从该点向曲线上任一点量出竖直落差, 有
+\[
+ D-f=x+e^{-x}-1
+ =x^2\int_0^1(1-s)e^{-sx}\,\dd s .
+\]
+图~\ref{fig:normal-gap} 中的横坐标变换正是
+\[
+ y=z(x)=x\sqrt{\int_0^1(1-s)e^{-sx}\,\dd s},\qquad
+ \mu=D,\qquad \frac{\dd\tau}{\dd t}=z'(x).
+\]
+在 $x=0$ 有 $z'(0)=1/\sqrt2$, 其余各点 $z'=(1-e^{-x})/(2z)>0$. 因而 $y'=\mu-y^2$. 用积分表示根号中的函数, 可同时得到坐标的光滑性和零点导数.
+\end{example}
+\input{diagrams/scalar-fold-map}
+\subsection{由原方程寻找持续分支}\label{sec:normal-raw}
+若平衡支尚未显式解出, 可以先求可能的切线, 再从切线构造平滑分支. 设临界点已平移到原点, $f=f_x=f_v=0$ 于原点. 在一条斜率有限的候选支上写 $x=vz$, 此时速度至少有因子 $v^2$. 把 $s\mapsto f(svz,sv)$ 在 $s=0$ 展开, 得
+\begin{align}
+ f(vz,v)&=v^2 L(z,v),\label{eq:branch-slope}\\
+ L(z,v)&=\int_0^1(1-s)\left.
+ (z^2 f_{xx}+2z f_{xv}+f_{vv})\right|_{(svz,sv)}\dd s.\notag
+\end{align}
+$L$ 在 $v=0$ 光滑. 写 $a=f_{xv}$, $b=f_{xx}/2$, $c=f_{vv}/2$, 就有 $L(z,0)=bz^2+az+c$. 每个简单实根 $z_0$ 都由隐函数定理给出 $z(v)$, 原方程相应的持续支为 $e(v)=vz(v)$, $e'(0)=z_0$. 这里 $z$ 用来求斜率, 随后取 $u=x-e(v)$ 作为可逆状态坐标.
+
+\begin{enumerate}
+\item 当 $b\ne0$ 且 $D=a^2-4bc>0$, 有两个不同的斜率. 平移任一条支后, $F_{uv}=a+2bz_0=\pm\sqrt D$, 故可用式~\eqref{eq:tc-exact}. 例如 $f=v^2-\sinh^2 x$ 给出 $1-z^2=0$, 两条光滑支正是 $x=\pm\operatorname{arsinh}v$. 对 $f=x^2+xv+v^2$, 有 $D=-3$, 配方得 $(x+v/2)^2+3v^2/4$, 零点只有原点.
+\item 当 $b=0$, $a\ne0$, $f_{xxx}\ne0$, 斜率方程为 $az+c=0$. 平移该支保持 $F_{uu}=0$, $F_{uv}=a$, $F_{uuu}=f_{xxx}$. 由式~\eqref{eq:pf-exact} 得叉形. 例如 $f=vx-x^3+v^2$ 中, $z+1-vz^3=0$ 给 $z(0)=-1$, 因此 $e(v)=-v+O(v^2)$. 平移后的三次系数为 $-1$, 是超临界叉形. 由此可从斜率确定持续支, 进而识别叉形.
+\end{enumerate}
+参数路径也影响分类. 例如 $\dot x=v^2-x^2$ 写成 $\mu-x^2$ 时 $\mu=v^2$ 把正、负两个参数合到了一起, $\eta'(0)=0$. 保留 $v$ 并固定一条根 $x=v$ 后, 有 $\dot u=-2vu-u^2$, 正好给出可逆参数 $\mu=-2v$ 的跨临界.
+
+式~\eqref{eq:fold-exact} 至式~\eqref{eq:pf-exact} 给出了三种通用构造. 对初等函数, 配方、因式分解和有理化常能把其中的积分写成初等式. 以下两例分别从二阶余项与三阶余项中取出状态坐标.

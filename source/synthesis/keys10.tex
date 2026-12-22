@@ -1,0 +1,133 @@
+\Solution{ex:synth-delaymap}
+\emph{(a) 参数.} 对 $n\ge1$, 由第二分量得 $y_n=bx_{n-1}$, 故
+\[
+ x_{n+1}=1-ax_n^2+bx_{n-1}.
+\]
+在 $n=1$ 处代入记录, 得 $0=1-a$, 在 $n=2$ 处得 $5/4=1+b$. 因此 $a=1,b=1/4$.
+
+\emph{(b) 延迟坐标.} 状态更新与坐标变换为
+\[
+ G(u,v)=(v,1-v^2+u/4),\qquad
+ T(u,v)=(v,u/4),\qquad T^{-1}(x,y)=(4y,x).
+\]
+因此延迟状态完整确定平面状态. 写 $F(x,y)=(1-x^2+y,x/4)$, 逐分量代入即得 $T\circ G=F\circ T$.
+
+\emph{(c) 面积与定向.} 延迟更新有导数矩阵及逆映射
+\[
+ \frac{\partial(G_1,G_2)}{\partial(u,v)}
+ =\begin{pmatrix}0&1\\1/4&-2v\end{pmatrix},\qquad
+ G^{-1}(U,V)=(4(V-1+U^2),U).
+\]
+一次迭代的导数行列式为 $-1/4$. 换元公式给出三步后的面积倍率 $1/64$, 定向反转.
+
+\Solution{ex:synth-harmonics}
+\emph{(a) 三个等距相位.} 写 $t_j=2\pi j/3$, 则 $2t_j\equiv-t_j\pmod{2\pi}$. 因此
+\[
+ h(t_j)=(a+c)\cos t_j+(b-d)\sin t_j .
+\]
+第零个观测确定 $a+c$, 随后第一个观测确定 $b-d$. 保持记录的全部系数扰动为 $(u,v,-u,v)$, 其中 $u,v\in\R$.
+
+\emph{(b) 五点重构.} 令 $t_j=2\pi j/5$, $h_j=h(t_j)$. 几何和 $\sum_{j=0}^4 e^{imt_j}$ 在 $5\mid m$ 时为 $5$, 其余整数 $m$ 时为 $0$. 用积化和差, 四个采样列 $\cos t_j,\sin t_j,\cos2t_j,\sin2t_j$ 两两正交, 长度平方均为 $5/2$. 故
+\[
+ (a,b,c,d)=\frac25\sum_{j=0}^4h_j(\cos t_j,\sin t_j,\cos 2t_j,\sin 2t_j).
+\]
+给定记录是常向量 $(-1/2,\ldots,-1/2)$ 与 $(5/2,0,0,0,0)$ 之和. 每个采样列的和为零, 故重构结果为 $(1,0,1,0)$. 代回 $h(t)=\cos t+\cos2t$, 首点为 $2$, 其余四个相位均满足 $1+2\cos t_j+2\cos2t_j=0$, 给出 $-1/2$.
+
+\emph{(c) 噪声的影响.} 以四个样本列组成 $5\times4$ 矩阵 $X$. 对样本误差向量 $e$, 系数误差为 $(2/5)X^{\mathsf T}e$. 相位等距导致 $X^{\mathsf T}X=(5/2)I$, 因而
+\[
+ \left\|\frac25 X^{\mathsf T}e\right\|_2
+ \le\frac25\sqrt{\frac52}\,\sqrt5\,\epsilon=\sqrt2\,\epsilon.
+\]
+
+\Solution{ex:synth-duff}
+\emph{(a) 两段半周期.} 令 $f(t,(x,v))=(v,-\delta v+x-x^3+F\cos t)$. 对称性 $f(t+T/2,Rz)=Rf(t,z)$ 与解的唯一性给出
+\[
+ U(T,T/2)=R\circ U(T/2,0)\circ R,\qquad
+ P=U(T,T/2)\circ U(T/2,0)=B^2 .
+\]
+当 $Pz_0=z_0$, 写 $z_1=Bz_0$, 则 $Pz_1=z_1$, $Bz_1=z_0$. 若从 $z_0$ 出发的解为 $z(t)$, 则从 $z_1$ 出发的是 $-z(t+T/2)$. 因此 $Bz_0=z_0$ 当且仅当 $z(t+T/2)=-z(t)$ 对整条解成立.
+
+\emph{(b) 半周期对称解的迹.} 相空间散度为 $-\delta$. 由式~\eqref{eq:liouville}, 历时 $s$ 的演化导数行列式是 $e^{-\delta s}$. 又 $|R|=1$, 故 $|DP|=1/2$, $|DB|=1/\sqrt2$. 若 $Bz_0=z_0$, 写 $A=\left.DB\right|_{z_0}$, 则 $\left.DP\right|_{z_0}=A^2$. 由二阶特征恒等式得
+\[
+ \left.\operatorname{tr}DP\right|_{z_0}
+     =(\operatorname{tr}A)^2-2|A|\ge-\sqrt2 .
+\]
+
+\emph{(c) 两个频闪鞍点.} 特征方程与两根为
+\[
+ \lambda^2+\tfrac85\lambda+\tfrac12=0,\qquad
+ \lambda=\frac{-8\pm\sqrt{14}}{10}.
+\]
+一根落在 $(-1,0)$, 另一根落在 $(-\infty,-1)$. 两个一维特征方向每次返回时均反转. 由于 $-8/5<-\sqrt2$, (b) 表明 $z_1=Bz_0$ 与 $z_0$ 相异. 这两点构成 $B$ 的一个二周期, 分别代表一条 $T$ 周期解. 两解经半周期移位和反射交换. 用 $P\circ B=B\circ P$ 在 $z_0$ 处求导, 得
+\[
+ \left.DP\right|_{z_1}
+  =\left.DB\right|_{z_0}\,\left.DP\right|_{z_0}
+   \bigl(\left.DB\right|_{z_0}\bigr)^{-1}.
+\]
+因此两点的乘子相同, 局部稳定与不稳定流形分别经 $B$ 相互映射.
+
+\Solution{ex:synth-flux}
+\emph{(a) 总能量.} 将三个方程依次乘 $a,b,c$ 后相加, 耦合贡献 $(-2+1+1)abc=0$. 所以
+\[
+ \dot E=-\nu(a^2+4b^2+16c^2)\le-2\nu E,\qquad
+ E(t)\le E(0)e^{-2\nu t}.
+\]
+第二式来自 $e^{2\nu t}E(t)$ 的单调性. 这一界使全部正向解有界且可延拓.
+
+\emph{(b) 壳间通量.} 令 $E_{12}=(a^2+b^2)/2$, $E_3=c^2/2$. 分组求导得
+\[
+ \dot E_{12}=-abc-\nu(a^2+4b^2),\qquad
+ \dot E_3=abc-16\nu c^2 .
+\]
+以流入第三壳为正, 通量为 $\Pi=abc$. 在 $(1,2,-1)$ 处 $\Pi=-2$, 每单位时间有两个能量单位从第三壳流向前两壳.
+
+\emph{(c) 相体积.} 相空间速度的散度为 $-\nu-4\nu-16\nu=-21\nu$. 式~\eqref{eq:liouville} 给出历时 $t$ 的体积倍率 $e^{-21\nu t}$.
+
+\Solution{ex:synth-shell}
+\emph{(a) 频带积分.} 写 $A=C\varepsilon^{2/3}$. 在任一频带 $k_0\le u<v\le k_d$ 上, 能量与耗散分别为
+\[
+ \mathcal E(u,v)=\tfrac32 A(u^{-2/3}-v^{-2/3}),\qquad
+ \mathcal D(u,v)=\tfrac32\nu A(v^{4/3}-u^{4/3}).
+\]
+以 $k_0$ 为单位, 从 $8$ 到 $64$ 的能量与耗散份额分别为
+\[
+ \frac{1/4-1/16}{1-1/16}=\frac15,\qquad
+ \frac{256-16}{256-1}=\frac{16}{17}.
+\]
+将频带的上下端点同时乘以 $2$, 得相邻倍频程的能量比 $2^{-2/3}$、耗散比 $2^{4/3}$.
+
+\emph{(b) 保留九成耗散.} 将 $[k_0,K]$ 上的耗散除以全段耗散, 得
+\[
+ \frac{\mathcal D(k_0,K)}{\mathcal D(k_0,64k_0)}
+    =\frac{(K/k_0)^{4/3}-1}{255}.
+\]
+此比值随 $K$ 严格递增. 令其等于 $9/10$, 最小 $K/k_0=(461/2)^{3/4}\simeq59.16$. 两个相邻端点为 $32k_0$, $64k_0$, 因此只取倍频程时应取 $64k_0$.
+
+图~\ref{fig:10shellshares} 将每一带的积分与累计量并列. 右图橙线达到 $90\%$ 时的标记点落在最后一个倍频程.
+\input{diagrams/ch10-shellshares}
+
+\emph{(c) 改变 Reynolds 数.} 由 $\varepsilon=U^3/L$ 及 $k_0=1/L$,
+\[
+ \frac{k_d}{k_0}=L\left(\frac{U^3}{L\nu^3}\right)^{1/4}
+           =\mathrm{Re}^{3/4},\qquad
+ \left(\frac{k_d}{k_0}\right)^3=\mathrm{Re}^{9/4}.
+\]
+固定 $L$, 当 $\mathrm{Re}$ 增至原来的 $16$ 倍, 波数范围倍增因子为 $16^{3/4}=8$, 增加三个倍频程, 三维单元数变为 $8^3=512$ 倍.
+
+\Solution{ex:10gaps}
+按式~\eqref{eq:10iterates} 中竖向位移的权重从大到小排地址. 若两条相邻带的公共前缀有 $k$ 位, 下一位在下带为 $0$, 在上带为 $1$. 为了相邻, 下带余位全为 $1$, 上带余位全为 $0$. 两底边的距离扣掉带高 $a^n$, 得
+\[
+ G_{n,k}=\frac{a^k}{2}-\frac12\sum_{j=k+1}^{n-1}a^j-a^n,
+ \qquad 0\le k<n .
+\]
+每个前缀有一处这种间隙, 共 $2^k$ 处, 重数之和为 $2^n-1$. 因 $G_{n,k}-G_{n,k+1}=a^k(1/2-a)>0$, 最大值在 $k=0$, 最小值在 $k=n-1$. 逐层代入得
+\[
+ \begin{array}{c|cc}
+ n & G_{n,0} & G_{n,n-1}\\\hline
+ 2 & (1-a)/2-a^2 & a(1/2-a)\\
+ 3 & (1-a-a^2)/2-a^3 & a^2(1/2-a)
+ \end{array}
+\]
+图~\ref{fig:10gapcodes} 在同一高度轴上列出各层, 两个相邻区间之间的空白即为对应间隙.
+\input{diagrams/ch10-gapcodes}
+固定 $k$ 而令 $n\to\infty$, 几何级数给出极限 $a^k(1-2a)/[2(1-a)]$. 它是 Cantor 梳中对应的两簇水平线之间的竖直距离.

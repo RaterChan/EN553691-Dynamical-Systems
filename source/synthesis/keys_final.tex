@@ -1,0 +1,398 @@
+\FloatBarrier
+\Solution{ex:synth-circbott}
+\emph{(a) 平衡支与流向.} 写 $f_a(\theta)=a+\sin^2\theta$. 与习题~\ref{ex:circle-family} 一样, 先用角度作参量, 再按导数符号分段描线. 图~\ref{fig:synth-doublebott} 的平衡曲线为 $a=-\sin^2\theta$. 当 $-1<a<0$, 令 $\alpha=\arcsin\sqrt{-a}$. 四根按角度递增的顺序为
+\[
+ \alpha,\quad \pi-\alpha,\quad \pi+\alpha,\quad 2\pi-\alpha .
+\]
+由 $\partial f_a/\partial\theta=\sin2\theta$, 第一、三根排斥, 第二、四根吸引. 从第一根起沿正向走完一周, 四段开弧的速度符号依次为 $+,-,+,-$. 当 $a<-1$ 全圈沿负向绕行, $a>0$ 全圈沿正向绕行. 当 $a=-1$, 场为 $-\cos^2\theta$, 两根 $\pi/2,3\pi/2$ 均右吸左斥. 当 $a=0$, 两根 $0,\pi$ 均左吸右斥. 这里右侧指角度增大的方向.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=3.1cm,y=.53cm,>=stealth,font=\small]
+\draw[->] (-1.22,0)--(.28,0) node[right] {$a$};
+\draw[->] (0,-.24)--(0,6.88) node[above] {$\theta$};
+\draw (-1,0)--(-1,-.13) node[below] {$-1$};
+\foreach \v/\name in {1.5708/{\pi/2},3.1416/\pi,4.7124/{3\pi/2},6.2832/{2\pi}}
+ {\draw (0,\v)--(.03,\v) node[right] {$\name$};}
+\foreach \lo/\hi in {0/90,180/270}{\draw[orange!80!black,thick,dashed,variable=\t,domain=\lo:\hi,samples=30] plot ({-(sin(\t))^2},{\t*pi/180});}
+\foreach \lo/\hi in {90/180,270/360}{\draw[blue!65!black,very thick,variable=\t,domain=\lo:\hi,samples=30] plot ({-(sin(\t))^2},{\t*pi/180});}
+\foreach \x/\y in {0/0,-1/1.5708,0/3.1416,-1/4.7124,0/6.2832}{\fill (\x,\y) circle (1.3pt);}
+\begin{scope}[x=1cm,y=1cm,shift={(2.55,1.66)}]
+\foreach \a/\p/\m in {0/-1/90,2.69/{-\tfrac12}/45,5.38/0/0}{
+  \begin{scope}[xshift=\a cm]
+    \draw[booknavy!70] (0,0) circle[radius=.94cm];
+    \node at (0,-1.42) {$a=\p$};
+    \ifnum\m=45
+      \foreach \t in {45,225}{\draw[booknavy,thick,fill=white] (\t:.94) circle (2pt);}
+      \foreach \t in {135,315}{\fill[booknavy] (\t:.94) circle (2pt);}
+      \foreach \t in {0,180}{\draw[->,bookblue,very thick] ({\t+16}:.94) arc ({\t+16}:{\t-16}:.94);}
+      \foreach \t in {90,270}{\draw[->,bookblue,very thick] ({\t-16}:.94) arc ({\t-16}:{\t+16}:.94);}
+    \else
+      \foreach \t in {0,180}{
+        \begin{scope}[rotate=\t+\m]
+          \fill[booknavy] (.94,0) circle (2pt);
+          \foreach \v in {52,128}{
+            \ifnum\m=90
+              \draw[->,bookblue,very thick] ({\v+17}:.94) arc ({\v+17}:{\v-17}:.94);
+            \else
+              \draw[->,bookblue,very thick] ({\v-17}:.94) arc ({\v-17}:{\v+17}:.94);
+            \fi}
+        \end{scope}}
+    \fi
+    
+  \end{scope}}
+\end{scope}
+\end{tikzpicture}
+\caption{平衡支 $a=-\sin^2\theta$. 实线表示吸引支, 虚线表示排斥支. 纵坐标的 $0$ 与 $2\pi$ 是圆周上的同一点. 右侧各圆以最右点为角度零点. 两个临界圆中的两点均为半稳定点, 中间圆的实心点吸引, 空心点排斥.}\label{fig:synth-doublebott}
+\end{figure}
+
+\emph{(b) 从展开到精确代换.} 写 $u=\theta-\theta_*$. 两类临界点分别给出
+\[
+\begin{aligned}
+ \theta_*=0,\pi:&\qquad \dot u=a+u^2+O(u^4),\\
+ \theta_*=\pi/2,3\pi/2:&\qquad \dot u=(a+1)-u^2+O(u^4).
+\end{aligned}
+\]
+在各碰撞点, 场关于 $a$ 的偏导为 $1$, 关于角度的二阶导为 $2$ 或 $-2$, 因此均为非退化鞍结. 按第~\ref{sec:normal-recipe}~节的系数匹配法选取方向, 再利用 $\sin^2 u$ 的平方结构. 在 $|u|<\pi/2$ 令 $\dd\tau/\dd t=\cos u>0$, 则
+\[
+ \begin{array}{c|cc|c}
+ \theta_* & y & \mu & \dd y/\dd\tau\\ \hline
+ 0,\pi &-\sin u&-a &\mu-y^2\\
+ \pi/2,3\pi/2 &\sin u&a+1 &\mu-y^2
+ \end{array}
+\]
+两行均在 $\mu>0$ 有一对平衡, 即分别在 $a<0$ 与 $a>-1$ 的邻近一侧. 第一行反转角坐标并保持时间方向, 所以 $y>0$ 的吸引支对应 $u<0$.
+
+\emph{(c) 两个瓶颈的通过时间.} 由式~\eqref{eq:turn-period} 和四分之一周的对称性, 置 $s=\tan\theta$, 得
+\[
+\begin{aligned}
+ T(a)&=4\int_0^{\pi/2}\frac{\dd\theta}{a+\sin^2\theta}
+      =4\int_0^\infty\frac{\dd s}{a+(a+1)s^2}\\
+     &=\frac{2\pi}{\sqrt{a(a+1)}}\sim\frac{2\pi}{\sqrt a}.
+\end{aligned}
+\]
+以 $0$ 和 $\pi$ 为中心的两个半圆各贡献 $T(a)/2$. 每个半圆中, 去掉中心的任意固定小邻域后, 余下区间上的速度有一致正下界, 通过时间为 $O(1)$. 因此两个瓶颈各贡献首项 $\pi/\sqrt a$.
+
+\FloatBarrier
+\Solution{ex:synth-well}
+\emph{(a) 平衡分类.} 按式~\eqref{eq:4characteristic} 计算线性化的迹和行列式. 令 $g(x)=x(x+2)(x-1)$. 平衡点为 $(x_*,0)$, 其中 $x_*=-2,0,1$. 在任一平衡点,
+\[
+ \left.\frac{\partial(\dot x,\dot y)}{\partial(x,y)}\right|_{(x_*,0)}
+ =\begin{pmatrix}0&1\\-\left.\dfrac{\dd g}{\dd x}\right|_{x_*}&-2\end{pmatrix},
+ \qquad
+ \lambda^2+2\lambda+\left.\frac{\dd g}{\dd x}\right|_{x_*}=0 .
+\]
+$g$ 在 $-2,0,1$ 处的斜率依次是 $6,-2,3$. 左右两点是稳定焦点, 谱分别为 $-1\pm i\sqrt5$ 与 $-1\pm i\sqrt2$. 在每个焦点右侧的水平轴上, $\dot y=-g(x_*+h)<0$ 对充分小的 $h>0$ 成立, 故均顺时针旋转. 原点的两个实根为 $-1\pm\sqrt3$. 第一行特征方程给 $v_y=\lambda v_x$, 故鞍点入、出分离轨的切线依次为
+\[
+ y=(-1-\sqrt3)x,\qquad y=(-1+\sqrt3)x.
+\]
+
+\emph{(b) 势与机械能.} 由 $\dd V/\dd x=g$, $V(0)=0$, 得
+\[
+ V(x)=\frac{x^4}{4}+\frac{x^3}{3}-x^2,\qquad
+ \dot E=y[-2y-g(x)]+g(x)y=-2y^2 .
+\]
+把势写成 $V(x)=x^2(3x^2+4x-12)/12$, 另两个零点为 $b_\pm=(-2\pm2\sqrt{10})/3$. 因而图~\ref{fig:synth-well-energy} 中两片负能量区为
+\[
+  b_-<x<0\quad\text{或}\quad 0<x<b_+,\qquad
+  |y|<\sqrt{-2V(x)} .
+\]
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1.15cm,y=.74cm,>=stealth,font=\small]
+\draw[->] (-2.95,0)--(2.14,0) node[right] {$x$};
+\draw[->] (0,-3.1)--(0,1.78) node[above] {$V$};
+\draw[blue!65!black,very thick,domain=-2.92:1.82,samples=100] plot (\x,{pow(\x,4)/4+pow(\x,3)/3-pow(\x,2)});
+\fill (-2,-2.6667) circle (1.4pt) node[below] {$(-2,-8/3)$};
+\fill (0,0) circle (1.4pt) node[above left] {$(0,0)$};
+\fill (1,-.41667) circle (1.4pt) node[below right] {$(1,-5/12)$};
+\begin{scope}[xshift=7.3cm,x=1.15cm,y=.74cm,yshift=-.51cm]
+\foreach \a/\b/\c in {-2.77485/0/bookblue,0/1.44152/bookteal}{
+ \path[fill=\c!17,draw=\c,line width=.8pt]
+  plot[variable=\t,domain=0:180,samples=93]
+  ({(\a+\b)/2+(\b-\a)*cos(\t)/2},
+   {abs((\a+\b)/2+(\b-\a)*cos(\t)/2)*sqrt(max(0,2-2*((\a+\b)/2+(\b-\a)*cos(\t)/2)/3-((\a+\b)/2+(\b-\a)*cos(\t)/2)^2/2))})
+  plot[variable=\t,domain=180:0,samples=93]
+  ({(\a+\b)/2+(\b-\a)*cos(\t)/2},
+   {-abs((\a+\b)/2+(\b-\a)*cos(\t)/2)*sqrt(max(0,2-2*((\a+\b)/2+(\b-\a)*cos(\t)/2)/3-((\a+\b)/2+(\b-\a)*cos(\t)/2)^2/2))})
+  --cycle;}
+\draw[->](-3.05,0)--(1.95,0) node[right] {$x$};
+\draw[->](0,-2.58)--(0,2.53) node[above] {$y$};
+\foreach \z in {-2,1}{\fill (\z,0) circle (1.5pt) node[below] {$\z$};}
+\fill (0,0) circle (1.3pt);
+\node[below left] at (-2.775,0) {$b_-$};
+\node[below right] at (1.442,0) {$b_+$};
+\node[booknavy] at (-1.64,1.07) {$E<0$};
+\end{scope}
+\end{tikzpicture}
+\caption{左图给出非对称双阱的势能. 右图中两条 $E=0$ 的边界在鞍点相接, 两片阴影分别包含一个焦点.}\label{fig:synth-well-energy}
+\end{figure}
+
+\emph{(c) 单条轨道的归宿.} 当 $|x|\to\infty$ 时 $V(x)\to+\infty$. 因此 $E$ 的次水平集紧且正向不变, 正向解全局存在. 由定理~\ref{thm:invariance}, $\omega$ 极限集落在 $\dot E=0$ 中的最大不变集. 其中的整轨道满足
+\[
+ \dot E=0\quad\Longrightarrow\quad y\equiv0
+ \quad\Longrightarrow\quad 0=\dot y=-g(x).
+\]
+三个平衡的能量各异, 而 $E$ 在极限集上恒取单个极限值, 故极限集恰含一点. 由预紧性, 整条正向轨道收敛于该点.
+
+当 $E(0)<0$ 时, 轨道始终停留在初始一侧, 因为 $x=0$ 上有 $E=y^2/2\ge0$. 因此 $x(0)<0$ 的归宿是 $(-2,0)$, $x(0)>0$ 的归宿是 $(1,0)$.
+
+\FloatBarrier
+\Solution{ex:synth-ann}
+\emph{(a) 俘获环域.} 在 $r=1/2$ 上有 $2+\cos\theta-r^2\ge3/4$, 在 $r=2$ 上有 $2+\cos\theta-r^2\le-1$. 两个边界均严格指向闭环域内部. 角速度恒为 $1$, 故场在环域中处处正则. 任取环域中的初值, 正半轨留在该紧集内, 根据 Poincaré--Bendixson 定理~\ref{thm:pb}, 其 $\omega$ 极限集是一条周期轨道.
+
+\emph{(b) 一次回归.} 径向方程中线性项与三次项相差两阶. 仿照例~\ref{eg:cycle-angular}, 取 $u=r^{-2}$, 则 $\dot u=-2r^{-3}\dot r$ 将三次项化为常数. 在 $\theta(0)=0$ 的截面上,
+\[
+ \dot u=-(4+2\cos t)u+2,\qquad A(t)=\int_0^t(4+2\cos s)\,\dd s=4t+2\sin t .
+\]
+积分因子给出 $(e^{A(t)}u(t))'=2e^{A(t)}$, 故
+\[
+ u(t)=e^{-A(t)}\left[u(0)+2\int_0^t e^{A(s)}\dd s\right].
+\]
+由 $A(2\pi)=8\pi$, 首次返回映射为
+\[
+ P(u)=m u+c,\qquad m=e^{-8\pi},\qquad
+ c=2e^{-8\pi}\int_0^{2\pi} e^{4t+2\sin t}\,\dd t>0.
+\]
+唯一不动点为 $u_*=c/(1-m)>0$. 因为 $P^k(u)-u_*=m^k(u-u_*)$, 全部截面周期点都等于 $u_*$. 故平面上恰有一条周期轨道, 其角度第一次回到截面需要 $2\pi$, 即为最小周期.
+
+\emph{(c) 收缩与切向.} 截面上 $u=r^{-2}$ 为光滑可逆坐标, 不动点的横向 Floquet 乘子等于 $m$. 两个初始角均为 $\theta_0$ 的解满足
+\begin{equation}\label{eq:ann-gap}
+ u_1(t)-u_2(t)=
+ e^{-4t-2[\sin(\theta_0+t)-\sin\theta_0]}\,[u_1(0)-u_2(0)] .
+\end{equation}
+积分因子公式给出所有正初值在有限时间上保持正且有限. 取 $u_2$ 为周期解, 在一周上的最小值记为 $d>0$. 式~\eqref{eq:ann-gap} 给 $|u_1-u_2|\le e^{4-4t}|u_1(0)-u_2(0)|$, 故充分晚时二者均大于 $d/2$. 此时 $u^{-1/2}$ 的导数有界, 半径差也以 $O(e^{-4t})$ 衰减. 吸引域为整个去心平面.
+
+还可从原平面的散度复核乘子. 写 $b(\theta)=2+\cos\theta$, 则 $\dot r=r(b-r^2)$. 沿周期解 $r_*(t)$ 积分 $\dd(\log r_*)/\dd t=b-r_*^2$, 得
+\[
+ \int_0^{2\pi}r_*^2\,\dd t=\int_0^{2\pi}b\,\dd t=4\pi .
+\]
+极坐标面积元为 $r\,\dd r\,\dd\theta$. 因为 $\dot\theta=1$, 平面散度为 $r^{-1}\partial_r(r\dot r)+\partial_\theta\dot\theta=2b-4r^2$. 于是式~\eqref{eq:cycle-mult} 给出
+\[
+ \exp\!\int_0^{2\pi}\operatorname{div}F\,\dd t
+ =\exp(2\cdot4\pi-4\cdot4\pi)=e^{-8\pi}.
+\]
+
+令 $r_0(\theta)=\sqrt{2+\cos\theta}$. 场在这条曲线上的径向速度为零, 而沿曲线以 $\dot\theta=1$ 运动时,
+\[
+ \frac{\dd r_0}{\dd t}=-\frac{\sin\theta}{2r_0(\theta)}.
+\]
+两者仅在 $\theta=0,\pi\pmod{2\pi}$ 处相等. 其余点的向量场横穿这条曲线, 所以它是一条径向零倾线. 图~\ref{fig:synth-ann-cycle} 左图在正半轴截取一次回归, 右图将周期轨与 $r=r_0(\theta)$ 按角度展开. 周期轨的径向极值出现在两者的交点.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1.05cm,y=2.95cm,>=stealth,font=\small]
+\begin{scope}[xshift=-3.45cm,yshift=3.68cm,x=.93cm,y=.93cm]
+ \fill[bookteal!8,even odd rule] (0,0)circle[radius=2] (0,0)circle[radius=.5];
+ \draw[booknavy!40] (0,0)circle[radius=2] (0,0)circle[radius=.5];
+ \draw[booknavy!55,->](-2.12,0)--(2.32,0)node[right]{$x$};
+ \draw[booknavy!55,->](0,-2.15)--(0,2.20)node[above]{$y$};
+ \draw[booknavy,densely dotted,thick](.5,0)--(2,0) node[below right]{$\Sigma$};
+ \draw[blue!65!black,very thick] plot[smooth cycle] coordinates {(1.72347,0.00000) (1.71389,0.21658) (1.67265,0.42941) (1.60077,0.63381) (1.50024,0.82485) (1.37386,0.99813) (1.22481,1.15021) (1.05721,1.27782) (0.87511,1.37892) (0.68318,1.45193) (0.48619,1.49617) (0.28841,1.51192) (0.09432,1.50007) (-0.09196,1.46228) (-0.26722,1.40078) (-0.42840,1.31827) (-0.57305,1.21786) (-0.69982,1.10270) (-0.80748,0.97617) (-0.89592,0.84134) (-0.96523,0.70124) (-1.01607,0.55864) (-1.04962,0.41558) (-1.06715,0.27396) (-1.07004,0.13521) (-1.05978,-0.00001) (-1.03765,-0.13113) (-1.00473,-0.25795) (-0.96175,-0.38080) (-0.90917,-0.49976) (-0.84689,-0.61529) (-0.77455,-0.72738) (-0.69145,-0.83576) (-0.59646,-0.93987) (-0.48855,-1.03831) (-0.36689,-1.12905) (-0.23070,-1.20940) (-0.08023,-1.27605) (0.08336,-1.32534) (0.25824,-1.35361) (0.44104,-1.35760) (0.62803,-1.33466) (0.81441,-1.28323) (0.99504,-1.20290) (1.16511,-1.09412) (1.31960,-0.95868) (1.45393,-0.79936) (1.56436,-0.61936) (1.64758,-0.42295) (1.70112,-0.21494)};
+ \draw[blue!65!black,->,very thick] plot coordinates {(0.87511,1.37892) (0.68318,1.45193) (0.48619,1.49617) (0.28841,1.51192)};
+ \draw[blue!65!black,->,very thick] plot coordinates {(-0.36689,-1.12905) (-0.23070,-1.20940) (-0.08023,-1.27605) (0.08336,-1.32534)};
+ \draw[bookteal,thick] plot coordinates {(0.48319,0.12854) (0.50719,0.14584) (0.53176,0.16449) (0.55685,0.18454) (0.58238,0.20601) (0.60824,0.22894) (0.63433,0.25336) (0.66054,0.27927) (0.68671,0.30666) (0.71270,0.33552) (0.73835,0.36581) (0.76349,0.39748) (0.78793,0.43045) (0.81149,0.46463) (0.83399,0.49992) (0.85522,0.53618) (0.87503,0.57329) (0.89321,0.61108) (0.90963,0.64939) (0.92413,0.68805) (0.93658,0.72688) (0.94689,0.76571) (0.95496,0.80436) (0.96076,0.84265) (0.96424,0.88044) (0.96541,0.91757) (0.96427,0.95392) (0.96087,0.98935) (0.95526,1.02376) (0.94752,1.05708) (0.93773,1.08922) (0.92599,1.12014) (0.91240,1.14977) (0.89708,1.17811) (0.88014,1.20512) (0.86169,1.23080) (0.84184,1.25515) (0.82071,1.27818) (0.79840,1.29990) (0.77501,1.32032) (0.75065,1.33948) (0.72540,1.35739) (0.69936,1.37408) (0.67260,1.38957) (0.64521,1.40390) (0.61726,1.41709) (0.58880,1.42918) (0.55991,1.44018) (0.53065,1.45013) (0.50106,1.45905) (0.47120,1.46696) (0.44111,1.47390) (0.41084,1.47988) (0.38043,1.48494) (0.34991,1.48908) (0.31932,1.49233) (0.28870,1.49471) (0.25807,1.49624) (0.22746,1.49693) (0.19690,1.49682) (0.16642,1.49591) (0.13604,1.49421) (0.10579,1.49176) (0.07568,1.48856) (0.04574,1.48462) (0.01598,1.47998) (-0.01357,1.47463) (-0.04290,1.46859) (-0.07199,1.46188) (-0.10082,1.45452) (-0.12938,1.44651) (-0.15765,1.43788) (-0.18562,1.42863) (-0.21327,1.41879) (-0.24060,1.40835) (-0.26758,1.39735) (-0.29422,1.38579) (-0.32049,1.37369) (-0.34638,1.36106) (-0.37189,1.34791) (-0.39700,1.33426)}; \draw[bookteal,->,thick] plot coordinates {(0.55685,0.18454) (0.58238,0.20601) (0.60824,0.22894) (0.63433,0.25336) (0.66054,0.27927) (0.68671,0.30666) (0.71270,0.33552) (0.73835,0.36581) (0.76349,0.39748)}; \fill[bookteal] (0.48319,0.12854)circle[radius=1.65pt];
+\draw[bookteal,thick] plot coordinates {(-1.27185,1.54351) (-1.24019,1.44520) (-1.21588,1.36083) (-1.19701,1.28695) (-1.18224,1.22117) (-1.17066,1.16178) (-1.16156,1.10753) (-1.15443,1.05747) (-1.14887,1.01087) (-1.14456,0.96717) (-1.14127,0.92591) (-1.13879,0.88673) (-1.13696,0.84934) (-1.13565,0.81349) (-1.13475,0.77898) (-1.13415,0.74565) (-1.13379,0.71335) (-1.13361,0.68197) (-1.13353,0.65142) (-1.13352,0.62159) (-1.13353,0.59243) (-1.13353,0.56386) (-1.13349,0.53583) (-1.13338,0.50830) (-1.13317,0.48123) (-1.13285,0.45457) (-1.13240,0.42830) (-1.13181,0.40239) (-1.13106,0.37682) (-1.13014,0.35157) (-1.12904,0.32661) (-1.12776,0.30193) (-1.12628,0.27752) (-1.12460,0.25336) (-1.12271,0.22945) (-1.12062,0.20576) (-1.11832,0.18230) (-1.11580,0.15905) (-1.11306,0.13601) (-1.11011,0.11317) (-1.10693,0.09052) (-1.10353,0.06806) (-1.09992,0.04577) (-1.09608,0.02367) (-1.09202,0.00174) (-1.08774,-0.02002) (-1.08324,-0.04162) (-1.07852,-0.06307) (-1.07358,-0.08435) (-1.06842,-0.10548) (-1.06304,-0.12646) (-1.05745,-0.14730) (-1.05164,-0.16799) (-1.04561,-0.18855) (-1.03937,-0.20897) (-1.03292,-0.22925) (-1.02625,-0.24941) (-1.01936,-0.26944) (-1.01227,-0.28934) (-1.00496,-0.30912) (-0.99744,-0.32878) (-0.98971,-0.34832) (-0.98176,-0.36775) (-0.97360,-0.38707) (-0.96523,-0.40628) (-0.95664,-0.42538) (-0.94783,-0.44438) (-0.93881,-0.46327) (-0.92957,-0.48207) (-0.92012,-0.50076) (-0.91044,-0.51936) (-0.90053,-0.53786) (-0.89041,-0.55627) (-0.88005,-0.57458) (-0.86947,-0.59280) (-0.85865,-0.61093) (-0.84759,-0.62897) (-0.83630,-0.64692) (-0.82476,-0.66478) (-0.81298,-0.68255) (-0.80095,-0.70023)}; \draw[bookteal,->,thick] plot coordinates {(-1.19701,1.28695) (-1.18224,1.22117) (-1.17066,1.16178) (-1.16156,1.10753) (-1.15443,1.05747) (-1.14887,1.01087) (-1.14456,0.96717) (-1.14127,0.92591) (-1.13879,0.88673)}; \fill[bookteal] (-1.27185,1.54351)circle[radius=1.65pt];
+ \fill[bookblue](1.72347,0)circle[radius=1.9pt];
+\end{scope}
+
+\draw[->] (0,.95)--(6.68,.95) node[right] {$\theta$};
+\draw[->] (0,.95)--(0,1.84) node[above] {$r$};
+\foreach \t/\q in {0/0,1.5708/{\pi/2},3.1416/\pi,4.7124/{3\pi/2},6.2832/{2\pi}}
+ {\draw (\t,.95)--++(0,-.024) node[below] {$\q$};}
+\foreach \r in {1,1.4,1.7} {\draw (0,\r)--++(-.08,0) node[left] {$\r$};}
+\draw[thick,dashed,orange!75!black,domain=0:6.2832,samples=90] plot (\x,{sqrt(2+cos(\x r))});
+\draw[blue!65!black,very thick] plot[smooth] coordinates {(0.0000,1.72347) (0.1257,1.72752) (0.2513,1.72689) (0.3770,1.72168) (0.5027,1.71205) (0.6283,1.69816) (0.7540,1.68022) (0.8796,1.65847) (1.0053,1.63317) (1.1310,1.60463) (1.2566,1.57318) (1.3823,1.53918) (1.5080,1.50303) (1.6336,1.46517) (1.7593,1.42604) (1.8850,1.38613) (2.0106,1.34595) (2.1363,1.30602) (2.2619,1.26686) (2.3876,1.22903) (2.5133,1.19307) (2.6389,1.15952) (2.7646,1.12890) (2.8903,1.10175) (3.0159,1.07855) (3.1416,1.05978) (3.2673,1.04590) (3.3929,1.03731) (3.5186,1.03439) (3.6442,1.03747) (3.7699,1.04681) (3.8956,1.06255) (4.0212,1.08471) (4.1469,1.11316) (4.2726,1.14751) (4.3982,1.18716) (4.5239,1.23121) (4.6496,1.27857) (4.7752,1.32796) (4.9009,1.37802) (5.0265,1.42744) (5.1522,1.47504) (5.2779,1.51985) (5.4035,1.56111) (5.5292,1.59831) (5.6549,1.63107) (5.7805,1.65918) (5.9062,1.68251) (6.0319,1.70100) (6.1575,1.71465) (6.2832,1.72347)};
+\draw[blue!65!black,very thick] (.4,.67)--(.85,.67) node[right,black] {周期轨道};
+\draw[orange!75!black,thick,dashed] (3.25,.67)--(3.7,.67) node[right,black] {径向零倾线};
+\end{tikzpicture}
+\caption{左图从俘获环域的两个边界各取一个初值, 青色轨道趋向蓝色周期轨, $\Sigma$ 为 $\theta=0$ 的截面. 右图中蓝线的径向极值落在实线与虚线的交点. 两图的周期解均由 (b) 给出.}\label{fig:synth-ann-cycle}
+\end{figure}
+
+
+\FloatBarrier
+\Solution{ex:synth-shear}
+\emph{(a) 按时序合成.} 在单个时段内, 以 $h$ 记从段首起的时间. 两矩阵都满足 $N_j^2=0$. 由式~\eqref{eq:4jordanlaw} 的重根公式,
+\[
+ U_j(h)=e^{-\gamma h}(I+h N_j),\qquad 0\le h\le1 .
+\]
+简记 $U_j=U_j(1)$. 先水平剪切, 再竖直剪切, 两次均伴随等比收缩. 依次作用于列向量得
+\[
+ U_1=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ U_2=\frac{1}{\sqrt2}\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ M=U_2U_1=\frac12\begin{pmatrix}1&1\\1&2\end{pmatrix}.
+\]
+
+\emph{(b) 截面上的鞍点.} $M$ 的迹为 $3/2$, 行列式为 $1/4$. 其特征多项式和乘子为
+\[
+ m^2-\frac32m+\frac14=0,\qquad m_\pm=\frac{3\pm\sqrt5}{4},
+ \qquad 0<m_-<1<m_+ .
+\]
+第一行给出特征直线 $y=(2m_\pm-1)x=(1\pm\sqrt5)x/2$. 两线正交, 负斜率线上朝原点收缩, 正斜率线上向外伸长, 如图~\ref{fig:synth-shear-lines}. 时钟方向的乘子为 $1$. 在增广系统中, $z=0$ 为鞍型双曲周期轨道.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=.97cm,y=.97cm,>=stealth,font=\small]
+\draw[->] (-2.05,0)--(2.22,0) node[right] {$x$};
+\draw[->] (0,-1.74)--(0,1.86) node[above] {$y$};
+\draw[blue!65!black,thick] (-1.02,-1.6504)--(1.02,1.6504) node[right] {$m_+$};
+\draw[orange!80!black,thick,dashed] (-1.91,1.1804)--(1.91,-1.1804) node[right] {$m_-$};
+\foreach \s in {-1,1}{
+ \draw[->,blue!65!black,very thick] ({.38*\s},{.61485*\s})--({.72*\s},{1.16499*\s});
+ \draw[->,orange!80!black,very thick] ({1.44*\s},{-.88997*\s})--({.81*\s},{-.50061*\s});
+}
+\fill (0,0) circle (1.35pt);
+\begin{scope}[xshift=7.15cm,x=1.18cm,y=1.18cm]
+\draw[->] (-1.46,0)--(1.66,0) node[right] {$x$};
+\draw[->] (0,-1.42)--(0,1.58) node[above] {$y$};
+\draw[gray!85!black,dotted,very thick] (0,0) circle[radius=1];
+\draw[bookteal,thick,dashed,variable=\t,domain=0:360,samples=100]
+ plot ({(cos(\t)+sin(\t))/sqrt(2)},{sin(\t)/sqrt(2)});
+\draw[bookblue,very thick,variable=\t,domain=0:360,samples=100]
+ plot ({(cos(\t)+sin(\t))/2},{cos(\t)/2+sin(\t)});
+\draw[gray!85!black,dotted,very thick] (1.55,1.04)--++(.47,0) node[right,black] {$t=0$};
+\draw[bookteal,dashed,thick] (1.55,.59)--++(.47,0) node[right,black] {$t=1$};
+\draw[bookblue,very thick] (1.55,.14)--++(.47,0) node[right,black] {$t=2$};
+\end{scope}
+\end{tikzpicture}
+\caption{左图的正斜率直线沿每次返回向外伸长, 负斜率直线向原点收缩. 右图将初始单位圆依次按 $U_1$ 和 $U_2$ 变形, 第二步的长轴沿扩张特征直线.}\label{fig:synth-shear-lines}
+\end{figure}
+\FloatBarrier
+\emph{(c) 连续时间指数.} 每段生成矩阵的重特征值为 $-\gamma$. 取扩张特征向量 $v_+$ 为截面初值, 逐周期有 $z(2k)=m_+^k v_+$, 故增长率为 $\tfrac12\log m_+>0$. 每段剪切先改变另一段所用的分量. 例如取 $z_0=(0,1)^{\mathsf T}$, 一周后得到 $Mz_0=(1/2,1)^{\mathsf T}$, 再次返回得到 $M^2z_0=(3/4,5/4)^{\mathsf T}$.
+
+任一横向扰动沿两个特征方向分解, 长时间增长率由具有非零分量的最大乘子决定. 写 $t=2k+h$, $0\le h<2$. 由 (a) 的分段公式, 剩余时段的矩阵 $U(h)$ 及其逆在一周内一致有界. 因而
+\[
+  z(t)=U(h)M^kz_0,\qquad
+  \log\|z(t)\|=\log\|M^k z_0\|+O(1).
+\]
+除以 $t$ 并取极限, 由 $k/t\to1/2$ 得连续时间指数. 在 $z=0$ 上, 平移初始时钟只改变相位, 对应指数为零. 三个指数按降序为
+\[
+ \lambda_1=\tfrac12\log m_+,\qquad\lambda_2=0,\qquad
+ \lambda_3=\tfrac12\log m_- .
+\]
+每经过两个时间单位, 截面面积就乘以 $\det M=1/4$. 单位时间的对数面积变化率为 $\tfrac12\log(1/4)=-\log2$, 恰等于三个指数之和.
+
+\FloatBarrier
+\Solution{ex:synth-cascade}
+\emph{(a) 比较时间尺度.} 沿用例~\ref{eg:10landau} 的量纲平衡, 传输时间为 $\varepsilon^{-1/3}\ell^{2/3}$. 由 $\ell^{2p}/\nu_p$ 的量纲为时间, $\nu_p$ 的量纲为长度的 $2p$ 次方除以时间. 在截止尺度令两种时间相等, 得
+\[
+ \eta_p^{\,2p-2/3}=\nu_p\varepsilon^{-1/3},\qquad
+ \eta_p=\left(\frac{\nu_p^3}{\varepsilon}\right)^{1/(6p-2)} .
+\]
+代入 $\varepsilon=U^3/L$ 和 $\nu_p=UL^{2p-1}/R_p$, 得 $L/\eta_p=R_p^{3/(6p-2)}$.
+
+\emph{(b) 等尺度覆盖.} 第 $n$ 层有 $6^n$ 个边长 $\ell_n=L2^{-n}$ 的闭立方体. 每个保留块都有无穷嵌套后代, 因而含有极限集的点. 设 $N(\ell)$ 为以轴平行边长 $\ell$ 立方体覆盖极限集所需的最少个数. 图~\ref{fig:synth-cascade-cover} 中的格区间相接说明, 一个边长 $\ell_n$ 的闭覆盖盒至多接触 $3^3=27$ 个同级块. 于是
+\[
+  \frac{6^n}{27}\le N(\ell_n)\le6^n .
+\]
+两端取对数并除以 $\log(L/\ell_n)=n\log 2$, 再由命题~\ref{prop:09squeeze} 对 $\ell_{n+1}<\ell\le\ell_n$ 夹逼,
+\[
+  \frac{n\log6-\log27}{(n+1)\log2}
+  \le\frac{\log N(\ell)}{\log(L/\ell)}
+  \le\frac{(n+1)\log6}{n\log2}
+  \quad(n\ge2),\qquad D=\frac{\log6}{\log2}.
+\]
+常数 $27$ 在取对数时只贡献一个有界项, 故公共面接触保持同一维数.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=.75cm,y=.75cm,font=\small]
+\begin{scope}
+\foreach \i/\j in {0/0,1/0,0/1}{\fill[blue!22] (\i,\j) rectangle +(1,1);}
+\draw[step=1] (0,0) grid (2,2);
+\foreach \i/\j in {1/0,0/1,1/1}{\fill[blue!22] (\i+3,\j) rectangle +(1,1);}
+\draw[step=1] (3,0) grid (5,2);
+\node at (1,-.6) {$z< L/2$}; \node at (4,-.6) {$z>L/2$};
+\end{scope}
+\begin{scope}[shift={(9,.62)}]
+\fill[orange!25] (1,0) rectangle (2,1);
+\draw[step=1] (0,-1) grid (3,2);
+\draw[thick] (1,0) rectangle (2,1);
+\draw[<->,thick,bookteal] (0,-1.30)--(3,-1.30) node[midway,below] {$3\ell_n$};
+\end{scope}
+\end{tikzpicture}
+\caption{左图以沿 $z$ 分层的两张截面表示一种六块选择, 着色小方格各对应一个保留块. 右图中央闭方格与周边八个闭方格相接. 沿每个轴至多接触三个格区间, 在三维即给出 $3^3$ 的界.}\label{fig:synth-cascade-cover}
+\end{figure}
+
+
+\emph{(c) 截止层及幂次.} 第一层满足 $\ell_n\le\eta_p$ 的层号为 $n=\lceil\log_2(L/\eta_p)\rceil$. 所以
+\[
+ \frac{L}{\eta_p}\le2^n<\frac{2L}{\eta_p},\qquad
+ \left(\frac{L}{\eta_p}\right)^D\le6^n<6\left(\frac{L}{\eta_p}\right)^D .
+\]
+由 (a), 活动块数与 $R_p^{3D/(6p-2)}$ 同阶. $p=1,2$ 时的幂依次为 $3D/4,3D/10$. 若每轮保留八块, 则 $8^n=2^{3n}$, 即取 $D=3$, 相应的幂为 $9/4,9/10$.
+
+\FloatBarrier
+\Solution{ex:synth-pair}
+\emph{(a) 对称性与相差.} 任意交换同组两个振子, 方程和初值保持不变. 光滑向量场的解唯一, 所以交换后的轨道逐时刻重合. 组内相差恒为零, 在组内同步子空间上, 同组的正弦耦合项为零. 另一组的 $m$ 个相同贡献各带权重 $K/(2m)$. 因此
+\[
+ \dot\alpha=\nu-\tfrac K2\sin\delta,\qquad
+ \dot\beta=-\nu+\tfrac K2\sin\delta,\qquad
+ \boxed{\dot\delta=2\nu-K\sin\delta}.
+\]
+在实数提升中, $\chi=(\alpha+\beta)/2$ 恒定. 按式~\eqref{eq:kura-order}, 等权序参量恰为两组单位向量的中点,
+\[
+ e^{-\mathrm i\Omega_0 t}Z=\frac{e^{\mathrm i\alpha}+e^{\mathrm i\beta}}2
+ =e^{\mathrm i\chi}\cos(\delta/2),\qquad r=|\cos(\delta/2)|.
+\]
+
+\emph{(b) 圆周上的折叠.} 当 $K>2\nu$ 时, 每周有两根
+\[
+ \delta_s=\arcsin(2\nu/K),\qquad \delta_u=\pi-\delta_s .
+\]
+相差扰动的增长率为 $-K\cos\delta$. 第一根吸引, 第二根排斥. 在吸引支上,
+\[
+ r(K)=\sqrt{\frac{1+\sqrt{1-(2\nu/K)^2}}{2}}.
+\]
+当 $K=K_c=2\nu$, 两根在 $\pi/2$ 合并. 写 $u=\delta-\pi/2$, 则 $\dot u=2\nu-K+2K\sin^2(u/2)$. 在 $|u|<\pi$ 上, 用平方项选择状态, 以其导数的绝对值调整时间,
+\[
+ y=-\sqrt{2K}\sin(u/2),\quad
+ \frac{\dd\tau}{\dd t}=\sqrt{K/2}\cos(u/2)>0,\quad
+ \frac{\dd y}{\dd\tau}=(K-2\nu)-y^2.
+\]
+因此这里发生鞍结分岔. 临界时 $\dot u=\nu u^2+O(u^4)$, 左侧吸引、右侧排斥. 当 $0<K<2\nu$ 时, 由式~\eqref{eq:sine-period} 或直接以半角正切 $s=\tan((\delta-\pi/2)/2)$ 覆盖一周, 得
+\[
+ T=\int_{-\infty}^{\infty}
+ \frac{2\,\dd s}{2\nu-K+(2\nu+K)s^2}
+ =\frac{2\pi}{\sqrt{4\nu^2-K^2}} .
+\]
+这里 $T$ 衡量相对滑移. 由 $\alpha=\chi+\delta/2$, $\beta=\chi-\delta/2$, 一个 $T$ 内两组分别前进和后退 $\pi$. 相差严格递增, 完整相位构型首次复原要求相差累积 $4\pi$, 故最小周期是 $2T$.
+
+图~\ref{fig:pair-lock} 把锁定状态的质心和相差方程的两个零点放在同一参数下比较.
+\input{diagrams/pair-lock}
+\FloatBarrier
+\Needspace{13\baselineskip}
+\emph{(c) 全空间扰动.} 记两组相位扰动为 $u_i,v_i$, 组平均为 $\bar u,\bar v$, 记 $c=\cos\delta_*$. 在锁定相差 $\delta_*$ 处线性化,
+\[
+ \dot u_i=\tfrac K2[(\bar u-u_i)+c(\bar v-u_i)],\qquad
+ \dot v_i=\tfrac K2[(\bar v-v_i)+c(\bar u-v_i)].
+\]
+对每组取平均再相减, 得 $(\bar u-\bar v)'=-Kc(\bar u-\bar v)$. 单个扰动减去本组平均后, 来自另一组的平均项相消. 例如
+\[
+ \dot u_i-\dot{\bar u}=-\frac K2(1+c)(u_i-\bar u).
+\]
+两组各有 $m-1$ 个独立的零和方向, 因而全谱为
+\[
+ \begin{array}{c|c|c}
+ \text{分量}&\text{特征值}&\text{维数}\\ \hline
+ \bar u+\bar v&0&1\\
+ \bar u-\bar v&-Kc&1\\
+ (u_i-\bar u)_i,\ (v_i-\bar v)_i&-K(1+c)/2&2m-2
+ \end{array}
+\]
+因 $\nu>0$, 每条锁相支都满足 $c>-1$, 组内离差衰减. 去掉共同相位, $\delta_s$ 渐近稳定, $\delta_u$ 为有一个扩张方向的鞍点. 临界时, 去掉共同相位后只剩一个零特征值. 组内同步子空间是一条沿该方向相切的不变曲线, 其上的二次项给出相差方向的单侧吸引, 其余 $2m-2$ 个横向方向的线性率均为 $-K/2$.
+
+\Needspace{17\baselineskip}
+\emph{(d) 漂移周期内的伸缩.} 图~\ref{fig:12return} 按相差每增加 $2\pi$ 记录一次构型. 取完整构型的最小周期 $P=2T$, 记 $c(t)=\cos\delta(t)$.
+\par\input{diagrams/ch12-return}
+\par (c) 中的分组仍逐时成立. 相差扰动 $\xi=\bar u-\bar v$ 与任一组内零和分量 $w$ 满足
+\[
+ \dot\xi=-K c(t)\xi,\qquad
+ \dot w=-\frac K2[1+c(t)]w .
+\]
+由 $\dot\delta=2\nu-K\sin\delta>0$, 余弦项的整周期积分可化为端点之差,
+\[
+ \int_0^P Kc(t)\,\dd t
+ =\int_{\delta(0)}^{\delta(0)+4\pi}
+   \frac{K\cos s}{2\nu-K\sin s}\,\dd s
+ =-\left[\log(2\nu-K\sin s)\right]_{\delta(0)}^{\delta(0)+4\pi}=0.
+\]
+共同转动保持不变, 相差方向的整周期伸缩也为一. 每个组内零和方向在一个构型周期内收缩为原长的 $e^{-KP/2}$ 倍, 因而全部乘子为
+\[
+ \boxed{\quad 1\ \text{（重数 $2$）},\qquad
+ e^{-KT}\ \text{（重数 $2m-2$）}.\quad}
+\]
+这两个中性方向分别来自整体旋转对称性与周期轨道上的时间平移.

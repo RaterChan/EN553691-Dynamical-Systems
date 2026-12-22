@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small,>=Stealth,x=.90cm,y=.70cm]
+\draw (0,0)--(0,1.15) (0,1.42)--(0,2.5)--(1.06,2.5);
+\draw[very thick] (-.42,1.15)--(.42,1.15) (-.42,1.42)--(.42,1.42);
+\draw (1.06,2.5)--(1.18,2.69)--(1.37,2.31)--(1.56,2.69)--(1.75,2.31)--(1.94,2.69)--(2.06,2.50)--(2.80,2.50);
+\draw (2.80,2.5) \foreach \j in {1,...,4}{arc[start angle=180,end angle=0,radius=.155cm]} --(4.55,2.5)--(4.55,0)--(0,0);
+\node[left] at (-.32,1.30) {$C$};\node[left] at (-.42,1.80) {$+$};\node[left] at (-.42,.75) {$-$};
+\node at (1.58,3.12) {$V_R=f(I)$};
+\node at (3.45,3.12) {$L$};
+\draw[->,thick] (.25,2.5)--(.92,2.5) node[midway,below] {$I$};
+\node at (2.1,-.48) {$V=V_{\text{上}}-V_{\text{下}}$};
+\end{tikzpicture}

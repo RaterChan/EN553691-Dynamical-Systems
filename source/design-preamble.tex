@@ -1,0 +1,39 @@
+\usepackage[most]{tcolorbox}
+\definecolor{booknavy}{HTML}{18354B}
+\definecolor{bookblue}{HTML}{346787}
+\definecolor{bookteal}{HTML}{23736F}
+\tcbset{bookstatement/.style={enhanced,breakable,sharp corners,frame hidden,
+  boxrule=0pt,boxsep=0pt,left=8pt,right=7pt,top=5pt,bottom=4pt,
+  before skip=8pt plus 2pt minus 2pt,after skip=5pt plus 1pt,
+  borderline west={1.25pt}{0pt}{#1},colback=#1!4!white,
+  before upper={\setlength{\parindent}{2\ccwd}}}}
+\tcolorboxenvironment{definition}{bookstatement=bookteal}
+\tcolorboxenvironment{theorem}{bookstatement=booknavy}
+\tcolorboxenvironment{proposition}{bookstatement=booknavy}
+\tcolorboxenvironment{lemma}{bookstatement=booknavy}
+\tcolorboxenvironment{corollary}{bookstatement=booknavy}
+\renewcommand{\qedsymbol}{\textcolor{bookteal}{\rule{.48em}{.48em}}}
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep5pt plus 2pt\relax\trivlist\item[\hskip\labelsep
+  {\sffamily\bfseries\color{bookteal}#1}]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+\captionsetup{font=small,labelfont={bf,color=booknavy},labelsep=quad,
+  justification=justified,singlelinecheck=false,skip=5pt}
+\setlength{\textfloatsep}{12pt plus 4pt minus 3pt}
+\setlength{\intextsep}{10pt plus 3pt minus 2pt}
+\setlength{\floatsep}{8pt plus 3pt minus 2pt}
+\setlength{\@fptop}{0pt plus 0.1fil}
+\setlength{\@fpsep}{14pt plus 2pt minus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setcounter{tocdepth}{2}
+\renewcommand{\topfraction}{.86}\renewcommand{\bottomfraction}{.72}
+\renewcommand{\textfraction}{.09}\renewcommand{\floatpagefraction}{.7}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7.5pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{7.5pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{4pt plus 2pt}
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
+\ctexset{subsection={format=\large\bfseries\color{bookteal},beforeskip=10pt,afterskip=4pt}}
+
+% A caption placed in an inline minipage anchors itself at the caption.
+\AddToHook{begindocument/end}{\let\BookInlineCaption\captionof
+\renewcommand{\captionof}{\captionsetup{hypcap=false}\BookInlineCaption}}

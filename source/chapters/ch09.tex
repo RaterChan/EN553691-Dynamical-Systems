@@ -1,0 +1,569 @@
+\chapter{分形集合与维数}\label{ch:09}
+轨道所在的集合可以具有零体积, 同时在不同方向上保留丰富的细层结构. 确定维数的方法从一个尺度问题开始: 把分辨率提高若干倍, 需要多少个小块才能覆盖几何形状? 当轨道在各小块中的访问频率也已知时, 概率给出了另一组尺度指数.
+
+\section{自相似构造与几何尺度}
+一条线段放大 $3$ 倍得到 $3$ 段原长的线段. 正方形和立方体各方向都放大 $3$ 倍, 相应得到 $3^2$ 个原正方形和 $3^3$ 个原立方体. 在同一放大规则下, 复制份数的对数与放大倍数的对数之比给出维数.
+
+\subsection{枚举与地址}
+能按正整数依次列出所有元素的无限集称为\term{可数无限集}{countably infinite set}. 以下将这类集合和有限集合合称可数集. 正偶数可按 $2n$ 排列, 整数可按 $0,1,-1,2,-2,\ldots$ 排列. 要枚举有理数, 先把正分母 $b$ 和整数分子 $a$ 按 $|a|+b$ 递增分组, 每组只有有限项, 每个值保留第一次出现的位置. 同理, 第 $j$ 个可数集的第 $k$ 个元素可按 $j+k$ 递增排列, 所以可数个可数集的并仍可数.
+
+在无限数字串的空间中, 另一个问题是如何构造一条给定列表遗漏的串. 下述三分构造让不同的串表示不同的点, 因而能用数字直接判定集合的大小.
+
+\begin{definition}[三分构造与地址]\label{def:09triadic}
+从 $S_0=[0,1]$ 出发, 每次在各保留闭区间中删去开中间三分之一. 逐层取交得到\term{三分 Cantor 集}{middle-thirds Cantor set} $C=\bigcap_{n\ge0}S_n$. 各层所选的左、右分支分别记为数字 $0,2$, 这串数字称为点的地址.
+\end{definition}
+第 $n$ 层由 $2^n$ 个长度 $3^{-n}$ 的区间组成, 故总长 $(2/3)^n\to0$. 每串地址确定一列嵌套区间, 它们的左端点恰为相应三进制展开的部分和, 公共点即为该和的极限. 因此
+\begin{equation}\label{eq:09cantor}
+ C=\left\{\sum_{j=1}^\infty a_j3^{-j}:a_j\in\{0,2\}\right\}
+   =\tfrac13 C\ \cup\ \tfrac13(C+2).
+\end{equation}
+例如 $1/3=(0.1)_3=(0.0222\ldots)_3$, 后一种展开给出保留分支的地址. 对于 $0<x<1$, 两种三进制展开恰出现在有限三进制小数处. 事实上若第 $k$ 位首次不同, 其差至少为 $3^{-k}$, 而所有后续位的差至多为 $\sum_{j>k}2\cdot3^{-j}=3^{-k}$. 两数相等要求第 $k$ 位相差 $1$, 较小一方的后缀全是 $2$, 另一方全是 $0$. 在 $0,2$ 两种数字构成的地址中, 首次不同就产生 $2\cdot3^{-k}$ 的差, 所以每个地址对应唯一的点, 不同地址对应不同点.
+
+\begin{proposition}[零长度与不可数性]\label{prop:09uncount}
+$C$ 的长度为零, 且 $C$ 不可数.
+\end{proposition}
+\begin{proof}
+除了逐层覆盖给出的上界, 由式~\eqref{eq:09cantor} 的两份不交副本亦得 $|C|=2|C|/3$, 故 $|C|=0$. 对任一候选枚举 $(a_j^{(k)})_{j\ge1}$, $k=1,2,\ldots$, 逐行取对角数字再翻转,
+\[
+ b_k=2-a_k^{(k)}\in\{0,2\},\qquad x_*=\sum_{k\ge1}b_k3^{-k}.
+\]
+$x_*$ 的地址与第 $k$ 行在第 $k$ 位不同, 因此 $x_*\in C$ 且在整张表之外.
+\end{proof}
+
+\begin{example}[从数字串读出区间与点]\label{eg:09addresses}
+前 $n$ 位为 $a_1,\dots,a_n$ 的点位于
+\[
+ I_{a_1\ldots a_n}=[s_n,s_n+3^{-n}],\qquad
+ s_n=\sum_{j=1}^n a_j3^{-j}.
+\]
+例如 $I_{02}=[2/9,1/3]$. 无限交替的地址 $0202\cdots$ 对应
+\[
+ x=\sum_{j\ge1}2\cdot3^{-2j}=\frac14.
+\]
+每个构造端点的地址终以全 $0$ 或全 $2$ 结尾, 故 $1/4$ 是端点以外的保留点. 相比之下, $1/2=(0.111\ldots)_3$ 位于首个删去的开间隔.
+
+对每个 $x\in[0,1)$, 取含无限多个零的二进制展开, 即在双表示时取末尾全零者. 对 $1$ 取全一串. 逐位把二进制数字 $0,1$ 换成三进制数字 $0,2$, 由地址唯一性得从 $[0,1]$ 到 $C$ 的单射. 记此单射为 $f$. 还可以直接构造双射. 令 $A_0=[0,1]\setminus C$, $A_{j+1}=f(A_j)$, $A=\bigcup_{j\ge0} A_j$. 在 $A$ 上用 $f$, 在其余点上用恒等映射. 前一部分恰好映到 $A\cap C=\bigcup_{j\ge1}A_j$, 后一部分恰好映到 $C\setminus A$, 合并即得所求双射.
+\end{example}
+
+\begin{definition}[拓扑 Cantor 集]\label{def:09topcantor}
+闭集的每一点都是它的聚点时, 称其为\term{完美集}{perfect set}. 一个空间的每个非空连通子集均为单点时, 称其为\term{全不连通}{totally disconnected}. 非空、紧、完美且全不连通的度量空间称为\term{拓扑 Cantor 集}{topological Cantor set}.
+\end{definition}
+$C$ 是闭区间中闭集的交, 因而紧. 改变任意靠后的单个数字会得到任意近的相异点, 故它完美. 两个相异点在首次分支不同时就被删去的开区间分开, 故它全不连通.
+
+\subsection{相似压缩与曲线测长}
+初级图形的缩小副本确定一组压缩比. 在相同的缩尺下, 覆盖数由副本数控制. 当各支的压缩比各异时, 可以把每支对总覆盖的贡献分别计入.
+
+\begin{proposition}[由压缩族生成极限集合]\label{prop:09ifs}
+设 $S_i:\R^d\to\R^d$ 满足 $\|S_i(x)-S_i(y)\|=a_i\|x-y\|$, $0<a_i<1$, $1\le i\le m$. 则存在唯一非空紧集 $K$ 满足
+\[
+ K=\bigcup_{i=1}^m S_i(K).
+\]
+\end{proposition}
+\begin{proof}
+记 $a=\max_i a_i$. 先取半径 $R\ge\max_i\|S_i(0)\|/(1-a)$ 的闭球 $K_0$ 并以原点为球心, 则 $\|S_i(x)\|\le aR+(1-a)R=R$ 对球内点成立. 令 $K_{n+1}=\bigcup_i S_i(K_n)$, 得递降紧集列, 其交 $K$ 非空. 每个 $S_i(K)$ 包含在所有 $K_{n+1}$ 中. 反过来, 对 $x\in K$, 至少有一个 $i$ 使 $x\in S_i(K_n)$ 对无穷多个 $n$ 成立. 由嵌套性, 唯一原像 $S_i^{-1}(x)$ 属于每个 $K_n$, 故 $x\in S_i(K)$.
+
+对任一满足同一等式的非空紧集 $L$, 取 $\delta=\max_{x\in K}d(x,L)$. 写 $x=S_i(y)$, $y\in K$, 利用 $S_i(L)\subset L$, 得 $d(x,L)\le a_i d(y,L)\le a\delta$. 因而 $\delta\le a\delta$, 即 $\delta=0$, 由闭性有 $K\subset L$. 交换二者即得相等.
+\end{proof}
+
+\begin{definition}[相似维数]\label{def:09similar}
+设非空紧集 $E\subset\mathbb R^d$ 由相似比 $0<a_i<1$ 的 $m\ge2$ 个自身副本组成. \term{相似维数}{similarity dimension}是方程 $\sum_{i=1}^m a_i^s=1$ 的唯一正根. 各比率均为 $a$ 时 $s=\log m/\log(1/a)$.
+\end{definition}
+函数 $\sum a_i^s$ 从 $s=0$ 的 $m$ 严格递减到零. 设生成该集合的相似压缩为 $S_1,\ldots,S_m$. 若存在非空有界开集 $O$ 使 $S_i(O)\subset O$ 且这些像两两不交, 称满足\term{开集条件}{open set condition}. 自相似集维数定理（Moran--Hutchinson）给出此时相似维数, Hausdorff 维数和盒维数相等. 证明见附录~\ref{app:selfsimilar}.
+
+\begin{example}[Cantor、Koch 与变尺度测长]\label{eg:09koch}
+式~\eqref{eq:09cantor} 给 $s=\log2/\log3\simeq0.631$. 将区间五等分并保留第 $1,3,5$ 段, 则 $s=\log3/\log5$. 图~\ref{diag:09koch} 的 Koch 生成元把一条单位长线段替为四条长度 $1/3$ 的折线段, 故 $s=\log4/\log3\simeq1.262$. 从左到右, 四条有向子边的角度为 $0,\pi/3,-\pi/3,0$. 逐级替换后, 第 $n$ 层有 $4^n$ 条长为 $3^{-n}$ 的子边.
+\end{example}
+\input{diagrams/chaos_new_koch}
+
+\begin{proposition}[Koch 极限曲线与弧长]\label{prop:09kocharc}
+在每一级折线上按等长时间依次走完各段, 时间区间取 $[0,1]$. 得到的参数曲线 $\gamma_n$ 一致收敛到连续曲线 $\gamma$, 且 $\gamma$ 在每个非退化子区间上的弧长均为无穷.
+\end{proposition}
+\begin{proof}
+一次替换保留各母段的端点与对应时刻. 在每个长 $4^{-n}$ 的时间区间上, $\gamma_n$ 与 $\gamma_{n+1}$ 都位于以该母段为边的闭等边三角形中, 故
+\[
+ \sup_{0\le t\le1}\|\gamma_{n+1}(t)-\gamma_n(t)\|\le3^{-n}.
+\]
+将右端求和可知序列一致 Cauchy, 其极限连续. 连续曲线的弧长是对所有有序分割取折线长的上确界,
+\[
+ \ell(\gamma)=\sup_{0=t_0<\cdots<t_N=1}
+             \sum_{i=1}^N\|\gamma(t_i)-\gamma(t_{i-1})\|.
+\]
+取 $t_i=i4^{-n}$, 对应顶点一直保留到极限, 得 $\ell(\gamma)\ge(4/3)^n$. 任一非退化时间区间都含某个完整的四进子区间, 其上是 $\gamma$ 的相似缩小副本, 亦有无穷弧长.
+\end{proof}
+取初始线段上方的开等边三角形作为 $O$. 每个子段沿前进方向左侧的开等边三角形都是 $O$ 的相似像, 四个像都在 $O$ 中且两两分离. 由开集条件, Koch 曲线的盒维数与 Hausdorff 维数均为 $\log4/\log3$.
+
+一般地, $m$ 个比例为 $1/r$ 的副本在第 $n$ 层给出 $m^n$ 段长 $r^{-n}$ 的小段. 由 $m=r^s$ 可得总长 $r^{n(s-1)}$, 其变化方向取决于 $s-1$ 的符号.
+
+以长度 $\varepsilon$ 的标尺作 $N(\varepsilon)$ 次测量, 若 $N(\varepsilon)\asymp\varepsilon^{-s}$, 则 $L(\varepsilon)=\varepsilon N(\varepsilon)\asymp\varepsilon^{1-s}$. 写成双对数坐标即为
+\[
+ \log L(\varepsilon)=(1-s)\log\varepsilon+O(1).
+\]
+以 $\log\varepsilon$ 为横坐标的\term{Richardson 图}{Richardson plot}因而具有渐近标度指数 $1-s$. 图~\ref{fig:fractal} 展示缩尺时分支数的增长.
+\input{diagrams/ch09-levels}
+
+\subsection{由实测斜率反推尺度指数}
+Richardson 的地理测量用公里计等长折线段及其总长. Mandelbrot (1967) 从各对象观测尺度窗内的双对数斜率得到表~\ref{tab:09coast} 的经验维数. 标尺缩至原来的十分之一时, 测长按幂律变为原来的 $10^{d-1}$ 倍. 英国西岸给 $10^{0.25}\simeq1.78$, 南非海岸给 $10^{0.02}\simeq1.05$. 用圆作对照. 半径 $R$ 的内接正 $N$ 边形取 $\varepsilon_N=2R\sin(\pi/N)$, 总长 $N\varepsilon_N\to2\pi R$, 小标尺端的斜率趋零.
+
+\begin{table}[htbp]\centering
+\caption{Richardson 地理测长的双对数斜率与 Mandelbrot 的维数估计. 德国陆界采用约 1900 年的边界.}\label{tab:09coast}
+\begin{tabular}{lrr@{\qquad}lrr}\toprule
+地理边界 & 斜率 & $d$ & 地理边界 & 斜率 & $d$\\\midrule
+英国西岸 & $-0.25$ & 1.25 & 澳大利亚海岸 & $-0.13$ & 1.13\\
+德国陆界 & $-0.15$ & 1.15 & 南非海岸 & $-0.02$ & 1.02\\
+葡萄牙与西班牙陆界 & $-0.14$ & 1.14 & & &\\\bottomrule
+\end{tabular}\end{table}
+
+图~\ref{fig:measurements} 将五组归一化测长与单位圆的折线测长并列.
+\BookFig{measurements}
+
+\section{等尺度计数与变尺度覆盖}
+自相似等式直接给出每一层的尺度和数量. 同样的计数思想也适用于各分支形状不同的集合.
+\begin{definition}[盒维数]\label{def:09dims}
+设 $E\subset\mathbb R^m$ 非空有界. 记 $N_E(\varepsilon)$ 为覆盖 $E$ 所需的边长 $\varepsilon$ 的闭立方体的最少个数. 各边平行于坐标轴. 下盒维数和上盒维数分别是
+\[
+ \underline d_{\mathrm B}(E)=\liminf_{\varepsilon\downarrow0}
+       \frac{\log N_E(\varepsilon)}{\log(1/\varepsilon)},
+ \qquad
+ \overline d_{\mathrm B}(E)=\limsup_{\varepsilon\downarrow0}
+       \frac{\log N_E(\varepsilon)}{\log(1/\varepsilon)}.
+\]
+二者相等时, 公共值称为\term{盒维数}{box-counting dimension}, 记为 $d_{\mathrm B}(E)$.
+\end{definition}
+
+\begin{definition}[Hausdorff 测度与维数]\label{def:09hausdorff}
+设 $E\subset\mathbb R^m$, $s,\delta>0$. 用直径至多 $\delta$ 的可数集族覆盖 $E$, 取总 $s$ 次代价的下确界,
+\[
+ \mathcal H^s_\delta(E)=
+ \inf_{\substack{E\subset\bigcup_j U_j\\ \operatorname{diam}U_j\le\delta}}
+         \sum_j(\operatorname{diam}U_j)^s .
+\]
+随 $\delta$ 减小, 允许的覆盖减少. 单调极限
+$\mathcal H^s(E)=\lim_{\delta\downarrow0}\mathcal H^s_\delta(E)$
+称为\term{Hausdorff 测度}{Hausdorff measure}, 此处取无归一化常数的约定.
+当 $s=0$ 时每个非空覆盖片的代价置为 $1$, 相应的测度为计数测度.
+\term{Hausdorff 维数}{Hausdorff dimension}为
+\[
+ \dim_{\mathrm H}(E)=\inf\{s\ge0:\mathcal H^s(E)=0\}.
+\]
+\end{definition}
+
+若 $0\le s<t$, 在直径至多 $\delta$ 的覆盖中, 每片的 $t$ 次代价至多是其 $s$ 次代价的 $\delta^{t-s}$ 倍. 因而
+\[
+ \mathcal H_\delta^t(E)\le\delta^{t-s}\mathcal H_\delta^s(E).
+\]
+只要 $\mathcal H^s(E)<\infty$, 就有 $\mathcal H^t(E)=0$. 这解释了维数为何由从无穷到零的临界幂刻画. 例如证出 $0<\mathcal H^s(E)<\infty$ 就同时给出两侧的界.
+
+图~\ref{diag:09cover} 用同一条折线说明两种覆盖. 盒计数先指定网格并数被集合占据的盒子. Hausdorff 构造允许各片尺度相异, 以直径的幂次为每片分配代价.
+\begingroup\let\epsilon\varepsilon\input{diagrams/chaos-cover}\endgroup
+
+\begin{proposition}[尺度夹逼与维数比较]\label{prop:09squeeze}
+对非空有界集 $E\subset\R^m$, 以固定网格中被占据的盒数计算, 得到同一对上、下盒维数. 取递减至零的尺度列 $\varepsilon_n$ 且
+$\log(1/\varepsilon_{n+1})/\log(1/\varepsilon_n)\to1$, 只沿此列取上、下极限也给出同一对维数. 此外
+\[
+ \dim_{\mathrm H}E\le\underline d_{\mathrm B}(E)
+ \le\overline d_{\mathrm B}(E).
+\]
+\end{proposition}
+\begin{proof}
+任一等边覆盖盒至多遇到同边长网格的 $3^m$ 个闭格, 故占据数夹在 $N_E(\varepsilon)$ 与 $3^mN_E(\varepsilon)$ 之间. 令 $0<\varepsilon_{n+1}<\varepsilon\le\varepsilon_n<1$, 则
+\[
+ \frac{\log N_E(\varepsilon_n)}{\log(1/\varepsilon_{n+1})}
+ \le\frac{\log N_E(\varepsilon)}{\log(1/\varepsilon)}
+ \le\frac{\log N_E(\varepsilon_{n+1})}{\log(1/\varepsilon_n)}.
+\]
+相邻对数分母之比趋于 $1$, 两端有相同的上极限, 也有相同的下极限.
+
+若 $s>\underline d_{\mathrm B}(E)$, 可选趋零尺度 $\varepsilon_j$ 和 $\eta>0$ 使 $N_E(\varepsilon_j)\le\varepsilon_j^{-s+\eta}$. 每个覆盖盒直径为 $\sqrt m\,\varepsilon_j$, 总 $s$ 次代价至多 $m^{s/2}\varepsilon_j^\eta\to0$. 故 $\mathcal H^s(E)=0$.
+\end{proof}
+
+\begin{corollary}[双 Lipschitz 坐标变换]\label{cor:09bilip}
+对非空有界集 $E\subset\R^m$, 若 $f:E\to\R^k$ 满足
+\[
+ c\|x-y\|\le\|f(x)-f(y)\|\le C\|x-y\|,\qquad 0<c\le C,
+\]
+则 $f(E)$ 与 $E$ 的上、下盒维数和 Hausdorff 维数分别相同.
+\end{corollary}
+\begin{proof}
+将任一覆盖片先与 $E$ 取交再取像, 直径至多乘以 $C$. 每个边长 $\varepsilon$ 的盒子截出的像可放入一个边长 $C\sqrt m\,\varepsilon$ 的盒子, 所以
+\[
+ N_{f(E)}(C\sqrt m\,\varepsilon)\le N_E(\varepsilon),
+ \qquad \mathcal H^s_{C\delta}(f(E))\le C^s\mathcal H^s_\delta(E).
+\]
+盒数估计中的固定尺度倍数只改变对数分母中的常数项. 覆盖代价估计将零测度结论传给像集. 故三种维数均至多为原值. 对 $f^{-1}$ 用常数 $1/c$ 重复上述估计, 即得相等.
+\end{proof}
+
+\begin{example}[从三进网格到最小覆盖数]\label{eg:09boxcount}
+在图~\ref{fig:fractal} 中取 $\varepsilon_n=3^{-n}$. 保留的 $2^n$ 个闭区间给出覆盖, 每个区间的左端点都属于 $C$. 任意两左端点至少相距 $2\varepsilon_n$, 所以长 $\varepsilon_n$ 的一个覆盖区间至多包含其中一个. 上下界相合, 从而
+\[
+ N_C(3^{-n})=2^n,\qquad
+ d_{\mathrm B}(C)=\lim_{n\to\infty}\frac{n\log2}{n\log3}=\frac{\log2}{\log3}.
+\]
+计算中用到的两步是先找一个覆盖, 再找一批彼此分开的点. 在平面构造中, 可以用一个盒子最多接触多少个保留格来替代第二步.
+\end{example}
+
+\begin{example}[随机地毯]\label{eg:09carpet}
+将每个正方形三等分成 $3\times3$ 方格, 逐块任选一个删除, 保留另外八个闭方格并递归. 第 $n$ 层有 $8^n$ 个三进网格方块, 各含极限集合的点. 边长 $3^{-n}$ 的任一覆盖盒至多接触 $9$ 个此层网格方块. 因而图~\ref{diag:09carpet} 的两种选择以及各层独立删格的任一结果均满足
+\[
+ \frac{8^n}{9}\le N_E(3^{-n})\le8^n,\qquad d_{\mathrm B}(E)=\frac{\log8}{\log3}.
+\]
+\end{example}
+对每个结果, 第 $n$ 层面积均为 $(8/9)^n$, 所以极限集的面积为零. 每次都删正中心时得到标准的\term{谢尔宾斯基地毯}{Sierpiński carpet}. 取单位正方形内部作开集, 可知此时 Hausdorff 维数也为 $\log8/\log3$.
+\input{diagrams/chaos_new_carpet}
+
+\begin{example}[稠密点集的两种维数]\label{eg:09rational}
+$Q=\mathbb Q\cap[0,1]$ 稠密, 有限闭盒覆盖 $Q$ 也覆盖闭包 $[0,1]$, 故 $d_{\mathrm B}(Q)=1$. 将有理数依分母递增排列, 同分母按分子递增排列, 重复值只取首次, 得枚举 $q_1,q_2,\ldots$. 对任给 $s>0$, 用直径 $\delta\,2^{-j/s}$ 的区间覆盖 $q_j$, 总 $s$ 次代价至多为 $\delta^s\sum_{j\ge1}2^{-j}=\delta^s$. 故 $\dim_{\mathrm H}(Q)=0$.
+\end{example}
+
+同一个覆盖还给出一般结论. 将任意可数集的第 $j$ 个点放入直径 $\delta\,2^{-j/s}$ 的球中, 即使点集无界, 总代价仍至多为 $\delta^s$. 因此每个非空可数集的 Hausdorff 维数为零. 在实线上取 $s=1$ 就得到零长度.
+
+\begin{example}[两种缩比给出不同的上、下极限]\label{eg:09alt}
+从 $[0,1]$ 出发, 每步在各母段两端各保留长度比例 $1/b_j$ 的子段. 把步骤分块, 第 $k$ 块长 $2^{2^k}$, 奇数块取 $b_j=3$, 偶数块取 $b_j=9$. 第 $n$ 步共有 $2^n$ 段, 长 $\varepsilon_n=(b_1\cdots b_n)^{-1}$, 间隙至少为 $\varepsilon_n$. 由例~\ref{eg:09boxcount} 的左端点估计, $N_E(\varepsilon_n)=2^n$. 因而
+\[
+ \frac{\log N_E(\varepsilon_n)}{\log(1/\varepsilon_n)}
+ =\frac{n\log2}{\sum_{j=1}^n\log b_j}.
+\]
+图~\ref{fig:09alt} 显示前四块的交替变化. 每块末尾, 前面所有块的总长占比趋零. 分母的逐步平均介于 $\log3$ 与 $\log9$ 之间, 在两类块末分别逼近端值. 由命题~\ref{prop:09squeeze}, 下盒维数为 $\log2/\log9$, 上盒维数为 $\log2/\log3$.
+\end{example}
+\input{diagrams/ch09-alt}
+
+\begin{example}[删去比例与剩余长度]\label{eg:09fat}
+从单位区间出发, 每步在各母段中删去相对长度 $a\in(0,1)$ 的开中段. 两支相似比为 $(1-a)/2$, 故维数为 $\log2/\log(2/(1-a))$, 总长 $(1-a)^n$ 趋于零.
+
+改在第 $j$ 步删去比例 $2^{-j}$. 每层区间长度至多 $2^{-n}$, 各点都有任意近的异点, 任意两异点在有限层由间隙分开. 因而极限集 $F$ 仍是拓扑 Cantor 集. 从第一级起逐次乘以保留比例, 再用测度对递降集合列的上连续性,
+\[
+ |F|=\prod_{j\ge1}(1-2^{-j})
+ \ge\frac12\left(1-\sum_{j\ge2}2^{-j}\right)=\frac14.
+\]
+这里用到 $(1-u)(1-v)\ge1-u-v$ 对 $u,v\in[0,1]$ 成立. 用长度 $\varepsilon$ 的区间覆盖, 得
+\[
+ \frac{|F|}{\varepsilon}\le N_F(\varepsilon)\le\lceil1/\varepsilon\rceil.
+\]
+故 $d_{\mathrm B}(F)=1$. 任意变尺度覆盖的总直径也至少为 $|F|$, 得 $\mathcal H^1(F)>0$, 结合命题~\ref{prop:09squeeze} 有 $\dim_{\mathrm H}F=1$.
+\end{example}
+
+\begin{proposition}[三分 Cantor 集的 Hausdorff 维数]\label{prop:09cantord}
+取 $s=\log2/\log3$, 则 $0<\mathcal H^s(C)<\infty$.
+\end{proposition}
+\begin{proof}
+第 $n$ 层覆盖的代价为 $2^n3^{-ns}=1$. 求下界时赋每个第 $n$ 层基本区间概率 $2^{-n}$, 这定义了独立等概率数字的概率测度 $\mu$. 若 $3^{-(n+1)}<d\le3^{-n}$, 任一直径为 $d$ 的集合 $U$ 被同长度区间包住, 至多接触两个第 $n$ 层基本区间. 因此 $\mu^*(U)\le2\cdot2^{-n}\le2\cdot3^s d^s$, 其中 $\mu^*$ 为外测度. 直径为零时, 点质量至多 $2^{-n}$ 对每个 $n$ 成立, 估计同样成立. 对任何覆盖求和即有 $1\le2\cdot3^s\sum_j(\operatorname{diam} U_j)^s$.
+\end{proof}
+
+\section{自然测度、访问频率与多重分形}
+前两节每个小块都计一次. 在轨道记录里, 常被访问的区域占据更多样本. 先由访问频率构造概率, 再研究概率随尺度的变化.
+\begin{definition}[概率的支撑]\label{def:09support}
+在度量空间中, 由开集生成的 $\sigma$ 代数上的概率称为\term{Borel 概率测度}{Borel probability measure}. 记 $B(x,\varepsilon)$ 为半径 $\varepsilon$ 的开球. 概率 $\mu$ 的\term{支撑}{support}为
+\[
+ \operatorname{supp}\mu=\{x:\mu(B(x,\varepsilon))>0\ \text{对每个 }\varepsilon>0\}.
+\]
+\end{definition}
+在欧氏空间中, 支撑的补集可由可数个零质量开球覆盖. 事实上对补集中的每一点, 在其零质量邻域内取包含该点且球心坐标和半径均为有理数的球即可. 因此支撑是满测度闭集.
+
+\begin{definition}[自然不变测度]\label{def:09phys}
+在紧状态空间上, 以欧氏域的体积或流形上的光滑体积衡量初值集. 对 Borel 可测自映射 $T$ 或连续流 $\Phi_t$, 轨道的经验测度分别是
+\[
+ \mu_N^x=\frac1N\sum_{j=0}^{N-1}\delta_{T^jx},\qquad
+ \mu_t^x=\frac1t\int_0^t\delta_{\Phi_s(x)}\,\mathrm ds.
+\]
+这里 $\delta_y$ 为集中在 $y$ 的单位点质量. 弱收敛到概率 $\mu$ 指每个连续实值观测 $h$ 的平均值都收敛到 $\int h\,\dd\mu$. 例如在连续时间,
+\[
+ \int h\,\dd\mu_t^x=\frac1t\int_0^t h(\Phi_s(x))\,\dd s
+ \xrightarrow[t\to\infty]{}\int h\,\dd\mu.
+\]
+若一个正体积初值集中的经验测度都弱收敛到同一不变概率 $\mu$, 则称 $\mu$ 为\term{自然不变测度}{natural invariant measure}, 亦称\term{物理测度}{physical measure}.
+\end{definition}
+把起始时刻推迟一个固定时长, 任意连续观测量的时间平均之差只含首尾两段, 并在时间趋于无穷时趋零. 在离散时间, 平移一步给
+\[
+ \int(h\circ T-h)\,\dd\mu_N^x
+ =\frac{h(T^Nx)-h(x)}N\longrightarrow0 .
+\]
+ 当 $T$ 连续时, $h\circ T$ 也连续, 取弱极限即得 $\mu$ 的不变性. 连续流可对每个固定时移作同样的推导. 对分段连续的面包师映射, 习题~\ref{ex:dec4} 的\hyperref[ans:ex:dec4]{解答}用分支编码证明不变性.
+
+\begin{example}[单位圆上的均匀访问]\label{eg:09unif}
+在例~\ref{eg:08disk} 中, $\rho(0)>0$ 时 $\rho(t)\to1$ 且 $\theta(t)=\theta(0)+t$. 对连续函数 $h$, 轨道最终位于紧环带内, 一致连续性给
+\[
+ h(\rho(t)\cos\theta(t),\rho(t)\sin\theta(t))
+ -h(\cos\theta(t),\sin\theta(t))\ \longrightarrow\ 0.
+\]
+取时间平均后此差仍趋于零. 把圆周运动的观测时间分为若干整周与末尾不足一周的余段, 余段积分有界, 所以
+\[
+ \lim_{T\to\infty}\frac1T\int_0^T h(\Phi_t(q))\,\dd t
+   =\frac1{2\pi}\int_0^{2\pi}h(\cos\theta,\sin\theta)\,\dd\theta.
+\]
+右端给出单位圆上的均匀物理测度. 原点初值则给出点质量 $\delta_0$.
+\end{example}
+
+\begin{definition}[局部维数]\label{def:09local}
+在 $\mu$ 的支撑中取 $x$. 若下式的极限存在, 它称为 $\mu$ 在 $x$ 处的\term{局部维数}{pointwise dimension},
+\begin{equation}\label{eq:09local}
+ d_\mu(x)=\lim_{\varepsilon\downarrow0}
+        \frac{\log\mu(B(x,\varepsilon))}{\log\varepsilon}.
+\end{equation}
+\end{definition}
+
+例如在例~\ref{eg:09unif} 的单位圆上, 以 $x$ 为中心的圆弧半角由弦长公式给出. 当 $0<\varepsilon\le2$ 时
+\[
+ \mu(B(x,\varepsilon))=\frac2\pi\arcsin(\varepsilon/2)
+   \sim\frac{\varepsilon}{\pi},\qquad d_\mu(x)=1 .
+\]
+若 $x$ 处有质量 $p>0$ 的原子, 则小球质量介于 $p$ 与 $1$ 之间, $d_\mu(x)=0$. 若在 $\R^m$ 中有连续密度 $f$ 且 $f(x)>0$, 则小球质量渐近于 $f(x)|B(0,1)|\varepsilon^m$, 从而 $d_\mu(x)=m$.
+
+\Needspace{8\baselineskip}
+\begin{definition}[信息维数]\label{def:09info}
+在边长 $\varepsilon$ 的半开立方网格上, 记各盒质量为 $p_i$, 约定 $0\log0=0$. 辨认所在盒所需的平均信息为 $-\sum_i p_i\log p_i$. 其尺度增长率在极限存在时称为\term{信息维数}{information dimension},
+\begin{equation}\label{eq:09information}
+ D_1=\lim_{\varepsilon\downarrow0}
+        \frac{-\sum_i p_i\log p_i}{\log(1/\varepsilon)} .
+\end{equation}
+\end{definition}
+
+\begin{definition}[相关和与相关维数]\label{def:09correlation}
+设 $X,Y$ 是从 $\mu$ 独立抽取的两个状态. 相关和 $C(\varepsilon)$ 是它们相距至多 $\varepsilon$ 的概率. 其幂次极限存在时称为\term{相关维数}{correlation dimension},
+\begin{equation}\label{eq:09corr}
+ \begin{aligned}
+ C(\varepsilon)&=\Pr\big(\|X-Y\|\le\varepsilon\big)
+       =\iint\mathbf1_{\{\|x-y\|\le\varepsilon\}}\,
+                         \mathrm d\mu(x)\,\mathrm d\mu(y),\\
+ D_2&=\lim_{\varepsilon\downarrow0}\frac{\log C(\varepsilon)}{\log\varepsilon}.
+ \end{aligned}
+\end{equation}
+\end{definition}
+
+先对 $y$ 积分给出 $C(\varepsilon)=\int\mu(\overline B(x,\varepsilon))\,\dd\mu(x)$. 因而相关和取的是邻域质量的平均. 局部维数先固定中心, 相关维数则先将所有中心的质量平均再取对数.
+
+\subsection{由一条轨道估计点对概率}
+实际轨道中可用间隔超过固定时间窗的点对估计 $C$, 再在双对数图的近线性尺度段求斜率. 极小尺度缺少近邻对, 超过集合直径后 $C=1$.
+具体地, 给定同一时间网格上的 $N$ 个状态 $q_0,\ldots,q_{N-1}$ 和整数 $0\le w<N-1$, 保留 $j-i>w$ 的无序样本对. 令 $M=(N-w)(N-w-1)/2$, 定义
+\begin{equation}\label{eq:09samplecorr}
+ \widehat C_w(\varepsilon)=\frac1M
+       \sum_{\substack{0\le i<j<N\\j-i>w}}
+       \mathbf1_{\{\|q_i-q_j\|\le\varepsilon\}}.
+\end{equation}
+分母来自各时差的配对数 $\sum_{k=w+1}^{N-1}(N-k)$. 由同一条光滑轨道取得的相邻样本在短时内本来就接近. 窗口 $w$ 先剔除这批由时间邻近产生的点对. 在固定 $\varepsilon$ 下, 若经验分布弱收敛到 $\mu$, 且 $(\mu\otimes\mu)\{(u,v):\|u-v\|=\varepsilon\}=0$, 包含所有有序样本对的比例趋于式~\eqref{eq:09corr} 的 $C(\varepsilon)$: 经验分布的乘积弱收敛到 $\mu\otimes\mu$, 该距离事件是极限测度的连续集. 对角和满足 $|i-j|\le w$ 的配对占比至多 $(2w+1)/N$. 因此当 $w/N\to0$ 时, 式~\eqref{eq:09samplecorr} 有相同的固定尺度极限.
+
+\begin{proposition}[信息量、配对概率与覆盖数]\label{prop:09ordering}
+设概率测度 $\mu$ 支撑在 $\mathbb R^m$ 中的有界集 $E$ 上. 当信息维数与相关维数存在时,
+\[
+ D_2\le D_1\le\underline d_{\mathrm B}(E)\le\overline d_{\mathrm B}(E).
+\]
+\end{proposition}
+\begin{proof}
+在边长 $\varepsilon$ 的半开方格中, 记正质量为 $p_i$, 格子数为 $N$, 两次独立取样落在同一格的概率为 $Q=\sum_i p_i^2$. 函数 $-\log t$ 的凸性与熵的极大值给
+\[
+ -\log Q
+ \le-\sum_i p_i\log p_i
+ \le\log N.
+\]
+后一式也可由 $\log$ 的凹性应用于权 $p_i$ 与值 $1/p_i$ 得到. 同格点对相距至多 $\sqrt m\,\varepsilon$; 相距至多 $\varepsilon$ 的两点只会落在同格或相邻格. 每格至多有 $3^m$ 个这样的格（含自身）. 对邻格对用 $2p_ip_j\le p_i^2+p_j^2$, 因而
+\[
+ C(\varepsilon)\le3^mQ,\qquad Q\le C(\sqrt m\,\varepsilon).
+\]
+取对数后除以 $\log(1/\varepsilon)$, 固定的尺度倍数和乘法常数对极限的贡献为零. 再用 $E$ 占据的网格总数控制 $N$, 对上界取下极限即得所求.
+\end{proof}
+
+\subsection{同一几何集合上的不同概率}
+一列嵌套区间既能表示位置, 也能记录概率. 改变各步向左右分配的质量, 可以单独考察访问频率对维数的影响.
+\begin{example}[Cantor 测度的分布函数]\label{eg:09stair}
+在三分 Cantor 集上取等概率的左右分支, 令 $F(x)=\mu([0,x])$, $0\le x\le1$. 每次缩放后两侧各保留一半概率, 因而
+\[
+ F(x)=
+ \begin{cases}
+ \tfrac12 F(3x),&0\le x<1/3,\\
+ \tfrac12,&1/3\le x\le2/3,\\
+ \tfrac12+\tfrac12 F(3x-2),&2/3<x\le1 .
+ \end{cases}
+\]
+该测度的每个单点质量至多为 $2^{-n}$ 对一切 $n$ 成立, 所以 $F$ 连续. 它在每个删去的开区间上为常数. 这些区间的总长度为 $1$, 故 $F'(x)=0$ 对几乎所有 $x$ 成立, 而 $F(1)-F(0)=1$. 图~\ref{diag:09stair} 将每个第 $n$ 级基本区间的质量 $2^{-n}$ 均匀铺开; 这一分布的累积函数与 $F$ 在每个基本区间端点相同, 整段的最大差至多为 $2^{-n}$.
+\end{example}
+\input{diagrams/chaos-stair}
+
+等权情形还给出直接的读图方法. 每进一次右支, 有一半母质量完整落在当前点左侧. 地址 $a_1a_2\ldots$ 对应的函数值就是将 $0,2$ 改为二进制的 $0,1$,
+\[
+ F\left(\sum_{j\ge1}a_j3^{-j}\right)
+   =\sum_{j\ge1}(a_j/2)\,2^{-j}.
+\]
+在 $x=1/4$ 处地址交替, 故 $F(1/4)=1/3$. 在间隙中任取一点, 可用相邻任一端点的地址求值.
+
+\begin{example}[带权 Cantor 集]\label{eg:09weighted}
+各步以概率 $p,1-p$ 独立选左右分支, $0<p<1$. 第 $n$ 层的几何仍如式~\eqref{eq:09cantor}. 长度为 $n$ 的地址标定一个基本区间, 其质量为这 $n$ 个分支概率的积. 记 $h(p)=-p\log p-(1-p)\log(1-p)$. 对质量为 $m$ 的母段, 两个子段给出
+\[
+ \begin{aligned}
+ -mp\log(mp)-m(1-p)\log(m(1-p))&=-m\log m+m h(p),\\
+ (mp)^2+[m(1-p)]^2&=m^2[p^2+(1-p)^2].
+ \end{aligned}
+\]
+对母段求和, 每步熵增加 $h(p)$, 质量平方和乘以 $p^2+(1-p)^2$. 因此第 $n$ 步的熵为 $nh(p)$, 质量平方和为 $[p^2+(1-p)^2]^n$. 尺度 $3^{-n}$ 的两点相关概率等于同一区间的概率 (异区间相距至少此尺度, 边界等距事件为零). 故
+\[
+ D_1=\frac{-p\log p-(1-p)\log(1-p)}{\log3},\qquad
+ D_2=\frac{-\log[p^2+(1-p)^2]}{\log3}.
+\]
+这里的离散尺度足以决定全尺度极限. 相关和只需在相邻三进尺度间单调夹逼. 对网格熵, 把两种划分细分成所有两两交集. 若一个原块被分成至多 $k$ 片, 条件比例为 $q_i$, 则增加的熵为原块质量乘以 $-\sum q_i\log q_i\le\log k$. 若 $3^{-(n+1)}<\varepsilon\le3^{-n}$, 一个区间至多交四个新盒, 一个新盒至多交两个基本区间. 已知一方位置时, 辨认另一方所需的额外平均信息至多为 $\log4$. 因而两种划分的熵差有统一上界.
+\end{example}
+
+\begin{proposition}[由分支频率求局部维数和水平集维数]\label{prop:09multifractal}
+设 $E_q\subset C$ 为左分支频率趋于 $q\in[0,1]$ 的地址所对应的点集. 置 $h(q)=-q\log q-(1-q)\log(1-q)$, 端点由连续延拓取值. 例~\ref{eg:09weighted} 的概率 $\mu_p$ 满足
+\begin{equation}\label{eq:09spectrum}
+ d_{\mu_p}(x)=\alpha(q)
+ =-\frac{q\log p+(1-q)\log(1-p)}{\log3}\quad(x\in E_q),
+ \qquad \dim_{\mathrm H}E_q=\frac{h(q)}{\log3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+设 $x$ 的前 $n$ 步向左 $k_n$ 次, 所在区间为 $I_n(x)$. 则
+\[
+ \mu_p(I_n(x))=p^{k_n}(1-p)^{n-k_n}.
+\]
+若 $3^{-(n+1)}<\varepsilon\le3^{-n}$, 球 $B(x,\varepsilon)$ 包含本点的 $I_{n+1}(x)$, 除零质量端点外只在 $I_n(x)$ 中遇到支撑集. 对两层质量取对数, 用 $k_n/n\to q$ 得局部维数.
+
+对上界, 固定 $\eta>0$. 当 $|k/n-q|\le\eta$ 时, 有 $\binom nk\le e^{nh(k/n)}$, 这由参数为 $k/n$ 的二项分布在 $k$ 处的概率至多为 $1$ 得到. 每一层相应的地址数至多为
+\[
+ (n+1)\exp\!\Big(n\!\!\max_{\substack{0\le t\le1\\|t-q|\le\eta}}\!\! h(t)\Big).
+\]
+$E_q$ 中每一点都被任意靠后的这类区间覆盖. 若 $s\log3$ 大于式中的最大值, 各层覆盖的 $s$ 次代价乘以多项式因子后仍按几何级数衰减. 从第 $N$ 层起求和再令 $N\to\infty$, 得 $\mathcal H^s(E_q)=0$. 取 $\eta\downarrow0$ 即给上界.
+
+对下界, 端点 $q=0,1$ 已由非空性得到. 若 $0<q<1$, 取左分支概率为 $q$ 的测度 $\mu_q$. 独立数字的强大数定律给 $\mu_q(E_q)=1$. 对 $0<s<h(q)/\log3$, 第一部分给出 $\mu_q$ 几乎处处的局部维数为 $h(q)/\log3$. 因而存在 $N$ 和正测度子集 $F\subset E_q$, 对 $x\in F$ 与所有 $n\ge N$ 都有
+\[
+ \mu_q(B(x,3^{-n}))\le3^{-ns}.
+\]
+这是因为随 $N$ 增大, 满足条件的点集的并具有满测度. 对与 $F$ 相交、直径 $0<d\le3^{-N}$ 的覆盖片, 在交中取球心, 向上选最近的三进半径, 得外测度至多 $(3d)^s$. 球面端点质量为零. 对覆盖求和, 有 $\mathcal H^s(E_q)\ge3^{-s}\mu_q(F)>0$. 令 $s$ 趋近上界即得结论.
+\end{proof}
+
+按局部指数 $\alpha$ 对水平集 $\{x:d_{\mu_p}(x)=\alpha\}$ 的 Hausdorff 维数作图, 所得是\term{多重分形谱}{multifractal spectrum}. 当 $p\ne1/2$ 时, $\alpha(q)$ 是斜率非零的一次函数, 由区间质量的夹逼可反求频率, 故式~\eqref{eq:09spectrum} 逐点给出整条谱. 当 $p=1/2$ 时所有地址有相同的局部维数 $\log2/\log3$.
+
+对于 $p=2/3$, 图~\ref{diag:09weight} 将覆盖和概率的差别落实到同一层构造. 长度 $1/9$ 的四个基本区间在盒计数中各贡献 $1$, 在信息熵中分别贡献 $-\mu(I)\log\mu(I)$, 在两点配对中分别贡献 $\mu(I)^2$. 两点落入同一二级基本区间的概率为 $25/81$, 恰是一级同盒概率 $(2/3)^2+(1/3)^2=5/9$ 的平方.
+\par\input{diagrams/chaos-weight}
+\par 手绘谱线时, 先以 $q=1,0$ 定位左右端点 $\alpha(1)=\log(3/2)/\log3$ 与 $\alpha(0)=1$. 函数 $h(q)$ 在 $q=1/2$ 取最大值 $\log2$, 所以谱顶的高度为 $\dim_{\mathrm H} C$. 由大数定律, 几乎每个地址都有 $q=p=2/3$, 对应橙点的纵、横坐标均为 $h(p)/\log3$. 谱顶给出维数最大的频率层, 橙点给出质量集中的频率层.
+\FloatBarrier
+
+\begin{example}[Lorenz 轨道的相关和]\label{eg:09corrsample}
+对式~\eqref{eq:08lorenz} 取 $(\sigma,r,b)=(10,28,8/3)$, 从 $(1,1,1)$ 用步长 $0.005$ 的经典四阶 Runge--Kutta 法积分. 在 $t=10,10.05,\ldots,510$ 取 $10001$ 个三维状态, 以欧氏距离计数. 令 $w=40$, 排除时间间距至多 $2$ 的观测, 得到 $M=49\,605\,780$ 对. 表~\ref{tab:09corrsample} 列出一次双精度计算的近邻对数、相关和及相邻尺度的斜率. 每个子步用 $\dot y=x(28-z)-y$, $\dot z=xy-8z/3$, 四个斜率按 $q\leftarrow q+h(k_1+2k_2+2k_3+k_4)/6$ 的次序求值. 例如从 $\varepsilon=0.5$ 到 $1$, 斜率为 $\log(109081/26012)/\log2\simeq2.07$. 从首个尺度到末个尺度的割线给 $\log_2(1871002/5921)/4\simeq2.076$. Grassberger 与 Procaccia 对标准 Lorenz 吸引子得到的相关斜率约为 $2.05$.
+\end{example}
+\begin{table}[!htbp]\centering\small
+\caption{同一轨道在五个欧氏距离阈值处的点对计数. 最后一行取当前阈值到下一阈值的双对数割线斜率.}\label{tab:09corrsample}
+\begin{tabular}{lrrrrr}\toprule
+$\varepsilon$ & $0.25$ & $0.5$ & $1$ & $2$ & $4$\\\midrule
+保留点对中的近邻数 & $5921$ & $26012$ & $109081$ & $457764$ & $1871002$\\
+$\widehat C_{40}(\varepsilon)$ & $0.000119$ & $0.000524$ & $0.002199$ & $0.009228$ & $0.037717$\\
+相邻尺度斜率 & $2.14$ & $2.07$ & $2.07$ & $2.03$ & \\
+\bottomrule\end{tabular}
+\end{table}
+
+图~\ref{diag:09corr} 按同一尺度标记表中的五组数据. 从第二点到第三点, 横坐标增加 $1$, 纵坐标增加约 $2.07$.
+\begingroup\let\epsilon\varepsilon\input{diagrams/chaos-corr}\endgroup
+
+按表中数据取 $u_i=\log_2\varepsilon_i=-2,-1,0,1,2$, $v_i=\log_2\widehat C_{40}(\varepsilon_i)$. 由于横坐标平均为零, 五点最小二乘斜率等于
+\[
+ \widehat D_2=\frac{-2v_1-v_2+v_4+2v_5}{10}\simeq2.0745.
+\]
+若将 $r$ 改为 $100$, 保持积分、采样与点对筛选的所有步骤相同, 由小尺度向大尺度得到近邻数
+\[
+ 59\,775,\qquad130\,744,\qquad274\,531,\qquad563\,122,\qquad1\,140\,003.
+\]
+五点斜率为 $1.0613$, 最后两个尺度之间的斜率为 $1.0175$. 这与图~\ref{diag:08regimes} 中一维的周期运动相符. 在光滑周期轨道上, 一个小球内的弧长与半径同阶, 速度又有正的上下界, 所以按时间采样的邻域质量与半径同阶.
+\FloatBarrier
+
+\subsection{超稳定轨道与多尺度收缩}
+
+离散族 $T_r(x)=rx(1-x)$ 在 $0\le r\le4$ 时把单位区间映入自身. 在主倍周期序列中, 超稳定 $2^n$ 周期由 $T_r^{\,2^n}(1/2)=1/2$ 及最小正周期筛选, 导数乘积因轨道经过 $1/2$ 为零. 例如 $n=0$ 给 $r=2$. 对 $n=1$,
+\[
+ T_r^{\,2}(1/2)=\frac12
+ \quad\Longleftrightarrow\quad
+ (r-2)(r^2-2r-4)=0.
+\]
+取最小周期恰为二的根 $r=1+\sqrt5$. 此后沿主倍周期序列继续求根, 参数趋于 $r_\infty\simeq3.569945672$. 以下给出逐级定位的计算方法. 令 $x_0=1/2$, 以 $u_j$ 表示 $x_j$ 对 $r$ 的导数. 从 $u_0=0$ 出发, 同时递推
+\[
+ x_{j+1}=rx_j(1-x_j),\qquad
+ u_{j+1}=x_j(1-x_j)+r(1-2x_j)u_j .
+\]
+在前一个主序列根右侧, 从小到大寻找下一个变号区间, 用二分法收缩区间. 当 $u_{2^n}\ne0$ 时还可试用 Newton 步
+\[
+ r_{\rm new}=r-\frac{x_{2^n}-1/2}{u_{2^n}},
+\]
+取落在当前区间内的迭代值. 因 $2^n$ 的所有真因数都整除 $2^{n-1}$, 检验 $x_{2^{n-1}}\ne1/2$ 就能确定最小周期. 周期 $4,8,16$ 的参数依次约为 $3.49856170,3.55464086,3.56666738$.
+
+图~\ref{fig:09super} 将周期点按空间次序标出. 周期 $4$ 的轨道分为左右两对,
+\[
+ (0.38360,0.50000),\qquad(0.82724,0.87464).
+\]
+两对点的间距依次为 $0.11640$ 与 $0.04740$, 分支宽度已经呈现差异.
+\input{chapters/ch09super}
+
+\BookFig{maps}
+图~\ref{fig:maps} 中有限周期逐级分裂, 极限吸引集的不同区域具有不同的局部缩放率. 在 $r_\infty$ 处, Grassberger 与 Procaccia 用 $x_0=1/2$ 的 $30\,000$ 个迭代点测得 $D_2\simeq0.500\pm0.005$, 这一临界集的盒维数估计约为 $0.538$ (Strogatz, \S11.5). 两种统计分别按点对频率与占据盒数加权. 习题~\ref{ex:09lag} 用可精确求解的移位模型说明相邻观测对这一估计的影响.
+
+\section{切向体积谱与有效维数}
+几何覆盖需在许多尺度计算, 切向演化则可沿同一轨道积累. 由第~\ref{sec:volume}~节, 最大的 $j$ 维体积伸长率等于前 $j$ 个奇异值的乘积. 取长期对数平均便是前 $j$ 个 Lyapunov 指数的和.
+记变分矩阵的奇异值为 $s_1(t)\ge\cdots\ge s_n(t)>0$. 对 $0\le j<n$ 和 $0\le\theta\le1$, 取两种相邻维数体积倍率的加权几何平均,
+\[
+ V_{j+\theta}(t)
+   =\left(\prod_{i=1}^j s_i(t)\right)^{1-\theta}
+    \left(\prod_{i=1}^{j+1}s_i(t)\right)^\theta
+   =s_1(t)\cdots s_j(t)\,s_{j+1}(t)^\theta .
+\]
+空积取 $1$. 由定义~\ref{def:08lyap}, 取对数再除以时间的极限是 $\sum_{i=1}^j\lambda_i+\theta\lambda_{j+1}$. 从长度到体积之间, 这个增长率转为负值的位置给出了有效维数.
+
+\begin{definition}[Kaplan--Yorke 维数]\label{def:09ky}
+对有序有限谱 $\lambda_1\ge\cdots\ge\lambda_n$, 令 $L_0=0,\ L_j=\sum_{i=1}^j\lambda_i$. 在相邻整数间令 $L(j+\theta)=L_j+\theta\lambda_{j+1}$, $0\le\theta\le1$. 若 $L_n\ge0$, 置 $D_{\rm KY}=n$. 否则取最大的 $j<n$ 满足 $L_j\ge0$. \term{Kaplan--Yorke 维数}{Kaplan--Yorke dimension}为
+\begin{equation}\label{eq:09ky}
+ D_{\rm KY}=j+\frac{L_j}{|\lambda_{j+1}|}.
+\end{equation}
+\end{definition}
+折线的斜率依次为 $\lambda_1,\ldots,\lambda_n$, 按降序排列, 所以它是凹函数. 当 $L_n<0$ 时, 最后一段从非负到负的跨越满足
+\[
+ L_j\ge0>L_{j+1},\qquad
+ \lambda_{j+1}=L_{j+1}-L_j<0,\qquad
+ L_j+\theta\lambda_{j+1}=0 .
+\]
+解得式~\eqref{eq:09ky} 中的分数 $\theta=L_j/|\lambda_{j+1}|\in[0,1)$. 对全负谱, 取 $j=0$ 给维数 $0$. 对 $(2,-2,-3)$, 部分和为 $2,0,-3$, 零点落在 $j=2$ 上. 对 $(2,1,-1)$, 末项部分和为 $2$, 维数取环境维数 $3$.
+
+ 例~\ref{eg:08sensitive} 的标准 Lorenz 谱中, 长度, 最大面积和体积指数分别为 $0.906,0.906,-13.666$ 左右. 故 $D_{\rm KY}\simeq2+0.906/14.572\simeq2.062$, 它是由切向谱得到的有效维数. 图~\ref{fig:ky} 给出的累计谱折线中, 第二段保持水平, 第三段与零轴相交. 第~\ref{ch:10}~章的命题~\ref{prop:10baker} 将从几何覆盖验证乘积层模型的同一公式.
+\BookFig{ky}
+
+\term{Kaplan--Yorke 猜想}{Kaplan--Yorke conjecture}的检验等式为 $D_1(\mu)=D_{\rm KY}$, 左侧取自然测度 $\mu$ 的信息维数, 右侧取 $\mu$ 典型轨道的谱维数. 前者统计网格中的访问频率, 后者沿轨道累计切向伸长. 对给定的动力系统, 还可分别求支撑集的几何维数和测度维数, 检查它们何时一致. 例如在例~\ref{eg:09weighted} 中, $p=1/2$ 时 $D_1=D_2=\dim_{\mathrm H}C$, $p\ne1/2$ 时由熵的严格凹性得 $D_1<\dim_{\mathrm H}C$.
+
+\subsection{轨道记录的熵与测度维数}
+几何覆盖可以只针对承载全部质量的集合. 将这些集合的 Hausdorff 维数取下确界, 得到\term{测度的 Hausdorff 维数}{Hausdorff dimension of a measure}. 对概率 $\mu$ 记
+\[
+ \dim_{\mathrm H}\mu=\inf\{\dim_{\mathrm H}E:E\text{ 为 Borel 集},\ \mu(E)=1\}.
+\]
+例如带权 Cantor 测度 $\mu_p$ 满足 $\mu_p(E_p)=1$. 命题~\ref{prop:09multifractal} 的下界论证也适用于任意满测集与 $E_p$ 的交, 因为交仍有满测度. 于是
+\[
+ \dim_{\mathrm H}\mu_p=\frac{h(p)}{\log3}=D_1,
+ \qquad\dim_{\mathrm H}(\operatorname{supp}\mu_p)=\frac{\log2}{\log3}.
+\]
+
+\begin{definition}[轨道记录的熵率]\label{def:09ks}
+设 $T$ 保持概率 $\mu$, $\mathcal P$ 为有限可测分割. 用一个符号记录点所在的分块. 连续 $n$ 次观测得到一个字, 每个字对应联合分割
+\[
+ \mathcal P^{(n)}=\bigvee_{j=0}^{n-1}T^{-j}\mathcal P
+\]
+中的一块, 即所有形如 $P_0\cap T^{-1}P_1\cap\cdots\cap T^{-(n-1)}P_{n-1}$ 的非空交集, $P_j\in\mathcal P$. 置 $H_\mu(\mathcal Q)=-\sum_{Q\in\mathcal Q}\mu(Q)\log\mu(Q)$. \term{Kolmogorov--Sinai 熵}{Kolmogorov--Sinai entropy}定义为
+\[
+ h_\mu(T)=\sup_{\mathcal P}\lim_{n\to\infty}\frac{H_\mu(\mathcal P^{(n)})}{n}.
+\]
+\end{definition}
+写 $a_n=H_\mu(\mathcal P^{(n)})$. 将首 $m$ 个符号与后 $n$ 个符号分开, 联合熵至多为两段的熵之和. 这是因为后一段的条件分布按前一段概率加权后恰为边际分布, 而熵是凹函数. 由不变性, 后一段的熵仍是 $a_n$, 故 $a_{m+n}\le a_m+a_n$. 写 $n=km+r$, $0\le r<m$, 取 $a_0=0$, 则 $a_n\le k a_m+a_r$. 除以 $n$ 后取上极限得 $\limsup a_n/n\le a_m/m$. 对 $m$ 取下确界便得到极限存在.
+
+\begin{theorem}[Young 的曲面维数公式]\label{thm:09young}
+设 $T$ 是紧致二维 Riemann 流形上的 $C^{1+\alpha}$ 微分同胚 ($\alpha>0$), $\mu$ 为 $T$ 不变的遍历 Borel 概率测度, 即每个不变可测集的概率均为 $0$ 或 $1$. 若 $\mu$ 的两个 Lyapunov 指数为 $\lambda_+>0>\lambda_-$, 则
+\[
+ \dim_{\mathrm H}\mu=h_\mu(T)\left(\frac1{\lambda_+}+\frac1{|\lambda_-|}\right).
+\]
+\end{theorem}
+这里 $C^{1+\alpha}$ 表示一阶导数具有指数 $\alpha$ 的 Hölder 连续性. 公式取自 \href{https://doi.org/10.1017/S0143385700009615}{Young (1982), 第 115 页定理 3.1} 的双曲情形. 若另有 $h_\mu(T)=\lambda_+$ 且 $\lambda_++\lambda_-<0$, 代入即得
+\[
+ \dim_{\mathrm H}\mu=1+\frac{\lambda_+}{|\lambda_-|}=D_{\rm KY}.
+\]
+由此在曲面模型中, 每步增加的信息量与两个方向的伸缩率共同确定测度的维数.
+
+\section{习题}
+逆分支给出能长期留下的点, 地址计数决定集合在小尺度下的几何和质量分布. 时间采样与测长题将这些尺度律用于观测.
+\begin{exercise}\label{ex:09escape}设 $T_r(x)=r\min(x,1-x)$, $r>2$. 仅保留所有正向迭代均在 $[0,1]$ 的点. 求第一步与第二步首次逃逸的区间, 幸存集的两个相似比及其维数, 并求幸存轨道的 Lyapunov 指数. \end{exercise}
+\begin{exercise}\label{ex:09product}以三分 Cantor 集 $C$ 构造平面点集 $C\times C$. 用方格覆盖求其维数, 再将单位立方体沿三个方向各三等分, 每轮删除中心块和六个面中央块. 求所得标准 Menger 海绵的维数. 推广到 $m\ge2$ 维, 每轮只保留至多有一个坐标位于中间格的子块, 求维数. \end{exercise}
+\begin{exercise}\label{ex:09lag}在三分 Cantor 集上以概率 $p=3/4$ 选左支, 以 $q=1/4$ 选右支, 各位独立. 映射 $T$ 删去地址首位. 固定整数 $n\ge1$, 取 $X$ 服从此分布. 求两个独立样本落在同一个第 $n$ 层基本区间的概率, 再求 $X,T^k X$ 落在同一区间的概率, 分别取 $k=1$ 和 $k\ge n$. 据此说明在分辨率 $3^{-n}$ 下如何选取样间隔以复现独立点对的同盒概率, 并给出式~\eqref{eq:09corr} 的相关维数.\end{exercise}
+
+\begin{exercise}[数字移位与周期初值]\label{ex:09decimal}
+在 $[0,1)$ 上令 $T(x)=10x-\lfloor10x\rfloor$, 并将端点按模 $1$ 的圆周坐标理解. 证明所有周期点组成可数集且每条周期轨道排斥. 求经过有限次迭代后落在某个不动点的初值集合, 判定其可数性. 再判断从未进入周期轨道的初值和相应轨道的基数.
+\end{exercise}
+
+\input{synthesis/quiz10}
+\input{synthesis/tasks09}

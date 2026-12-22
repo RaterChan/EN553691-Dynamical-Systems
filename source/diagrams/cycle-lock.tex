@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=.67cm,y=.85cm]
+\draw[->,gray] (-.30,0)--(6.77,0) node[right] {$\phi$};
+\draw[->,gray] (0,-1.1)--(0,2.25) node[above] {$\dot\phi$};
+\draw[teal!65!black,very thick,domain=0:6.2832,samples=85] plot (\x,{.5-sin(\x r)});
+\draw[thick,dashed,domain=0:6.2832,samples=85] plot (\x,{1.2-sin(\x r)});
+\fill (.5236,0) circle(2pt);
+\draw[fill=white] (2.618,0) circle(2pt);
+\node at (3.2,-1.0) {$\dot\phi=d-\sin\phi$};
+\end{scope}
+\begin{scope}[xshift=8.0cm,x=1.65cm,y=1.0cm]
+\draw[->,gray] (-1.65,0)--(1.77,0) node[right] {$d/K$};
+\draw[->,gray] (0,-1.50)--(0,1.60) node[above] {$v/K$};
+\draw[teal!65!black,very thick] (-1,0)--(1,0);
+\draw[teal!65!black,very thick,domain=0:1.25,samples=60,variable=\z]
+ plot ({sqrt(1+\z^2)},\z);
+\draw[teal!65!black,very thick,domain=0:1.25,samples=60,variable=\z]
+ plot ({-sqrt(1+\z^2)},-\z);
+\node[below right,inner sep=1.2pt] at (-1,-.03) {$-1$}; \node[below] at (1,0) {$1$};
+\node at (-.41,.58) {锁相};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,145 @@
+\Solution{ex:5null}
+第一个系统的零倾线 $y=x^3$, $y=-x$ 相交于原点. 在三次曲线下方向右, 上方向左, 直线上方向上, 下方向下. 在 $y=x^3$ 上速度为 $(0,x+x^3)$, 在 $y=-x$ 上为 $(x+x^3,0)$. 在原点处,
+\[
+ \left.\frac{\partial(f,g)}{\partial(x,y)}\right|_{(0,0)}=
+ \left.\begin{pmatrix}3x^2&-1\\1&1\end{pmatrix}\right|_{(0,0)}
+ =\begin{pmatrix}0&-1\\1&1\end{pmatrix},\qquad
+ \lambda_\pm=\frac{1\pm i\sqrt3}{2}.
+\]
+ 由式~\eqref{eq:5polar}, 在 $r>0$ 时
+\[
+ r^2\dot\theta=x^2+xy+y^2-x^3y\ge\tfrac12r^2-r^4.
+\]
+因此 $0<r<1/\sqrt2$ 时角速度为正, 局部为逆时针旋出的焦点. 每条非恒定解满足
+\[
+\tfrac{d}{dt}(x^2+y^2)=2(x^4+y^2)>0 .
+\]
+若轨道有界, 有界延拓给出全时存在, 且轨道被夹在 $0<r_0\le r\le R$ 的紧环中, 导数因而有正下界. 积分将超过 $R^2$. 故半径在正向最大存在区间的右端趋于无穷. 图~\ref{diag:5nullfields} 左图的每条实线均沿正向穿过半径依次增大的同心圆.
+
+第二个系统的零倾线 $y=x^3,\ y=4+x^2$ 满足 $x^3-x^2-4=(x-2)(x^2+x+2)$. 唯一平衡为 $(2,8)$. 线性化给出
+\[
+ \left.\frac{\partial(f,g)}{\partial(x,y)}\right|_{(2,8)}=
+ \left.\begin{pmatrix}-3x^2&1\\2x&-1\end{pmatrix}\right|_{(2,8)}
+ =\begin{pmatrix}-12&1\\4&-1\end{pmatrix},\qquad
+ \lambda_\pm=\frac{-13\pm\sqrt{137}}2.
+\]
+由 $\tau=-13,\ \Delta=8,\ D=137$, 两个特征值均为负, 平衡为稳定结点. 令 $\xi=x-2,\ \eta=y-8$. 线性部分与余项可直接分开,
+\[
+ \binom{\dot\xi}{\dot\eta}
+ =\begin{pmatrix}-12&1\\4&-1\end{pmatrix}\binom{\xi}{\eta}
+   +\binom{-6\xi^2-\xi^3}{\xi^2}.
+\]
+从特征方程第一行 $(-12-\lambda)\xi+\eta=0$ 得两条特征切线为 $y-8=(12+\lambda_\pm)(x-2)$, 均指向平衡. 在特征坐标 $(u,w)$ 中, 两根按 $\lambda_+,\lambda_-$ 排列. 由强稳定流形定理, 切于快方向的强稳定曲线可写为 $u=k(w)$, $k(0)=k'(0)=0$. 沿该曲线的轨道以快方向汇入. 对曲线外的轨道令 $U=u-k(w)$, $R=|U|+|w|$. 由曲线不变性和余项的二阶消失,
+\[
+ \dot U=(\lambda_++O(R))U,\qquad
+ \dot w=\lambda_- w+O(R^2).
+\]
+把 $\dot w$ 方程的余项按 $U,w$ 提出一次因子, 系数均为 $O(R)$. 因此 $q=w/U$ 满足 $\dot q=(\lambda_- -\lambda_++O(R))q+O(R)$. 由于 $R\to0$ 且 $\lambda_- -\lambda_+<0$, 积分因子公式给出 $q\to0$. 再由 $k(w)=o(w)$ 得 $w/u\to0$, 即一般轨道沿慢方向汇入.
+
+ 三次曲线上方 $\dot x>0$, 抛物线下方 $\dot y>0$, 另两半区域的对应分量分别为负. 手绘时先标这两条曲线和切线, 再按各区域符号连接. 在 $y=x^3$ 上, $\dot y=4+x^2-x^3$. 在 $y=4+x^2$ 上, $\dot x=4+x^2-x^3$. 二者均为 $-(x-2)(x^2+x+2)$, 故两线的 $x<2$ 段分别向上、向右, $x>2$ 段分别向下、向左, 如图~\ref{diag:5nullfields} 中图所示. 右图以 $(2,8)$ 为原点, 标出快慢两条特征切线.
+
+求全局吸引域时, 消去 $y$ 可把系统写成带阻尼的粒子方程. 取 $v=y-x^3$, 得
+\[
+ \dot x=v,\qquad
+ \dot v=-(1+3x^2)v-(x-2)(x^2+x+2).
+\]
+这里 $\dot v=\dot y-3x^2\dot x=4-(v+x^3)+x^2-3x^2v$. 取 $U'(x)=(x-2)(x^2+x+2)$ 配平仅含位置的项, 令
+\[
+ U(x)=\int_2^x(s-2)(s^2+s+2)\,\mathrm ds,\qquad E=\tfrac12v^2+U(x).
+\]
+ $U$ 在 $x=2$ 达到唯一最小值, 在两端趋于无穷, 且 $\dot E=-(1+3x^2)v^2$. 能量次水平集紧, 保持 $v=0$ 的唯一轨道为 $(x,v)=(2,0)$. 定理~\ref{thm:invariance} 给出原坐标中全平面趋于 $(2,8)$.
+
+图~\ref{fig:sol5energy} 将势能 $U(x)=x^4/4-x^3/3-4x+20/3$ 的各高度转成 $(x,v)$ 平面上的等能线. 轨道在 $v\ne0$ 处穿向低能侧, 向井底收敛.
+\input{diagrams/sol5energy}
+
+\Solution{ex:5slow}
+由 $\dot r=-r$ 得 $\log r(t)=\log r_0-t$. 在 $\log r(t)$ 与 $\log r_0$ 同号的时间区间内, 将角速度 $1/(\log r_0-t)$ 从 $0$ 积到 $t$, 得
+\begin{equation}\label{eq:5slow}
+ r(t)=r_0e^{-t},\qquad
+ \theta(t)=\theta_0-\log\!\left(1-\frac{t}{\log r_0}\right).
+\end{equation}
+单位圆 $r=1$ 是角速度的奇异边界, 对应时刻 $t_*=\log r_0$. 若 $r_0>1$, 最大区间为 $(-\infty,t_*)$. 当 $t\uparrow t_*$ 时, $r(t)\downarrow1$, $\theta(t)\to+\infty$, 轨迹从外侧逆时针绕向单位圆.
+
+若 $0<r_0<1$, 最大区间为 $(t_*,\infty)$. 当 $t\to\infty$ 时, 半径指数下降, $\theta(t)\to-\infty$. 图~\ref{diag:5slow} 中顺时针累计转角为 $\log(1+t/|\log r_0|)$, 转完第一圈所需时间为 $(e^{2\pi}-1)|\log r_0|$.
+\input{diagrams/plane-slow}
+
+对 $(x,y)=r(\cos\theta,\sin\theta)$ 求导, 径向与切向两项分别为 $(\dot r/r)(x,y)$ 与 $\dot\theta(-y,x)$. 以 $r=\sqrt{x^2+y^2}$ 在 $0<r<1$ 上写成
+\[
+ F(x,y)=-\binom{x}{y}+\frac1{\log r}\binom{-y}{x},\qquad F(0,0)=0 .
+\]
+余项范数除以 $r$ 等于 $1/|\log r|\to0$, 故原点处的 Fréchet 导数为 $-I$. 线性流沿每条射线趋于原点. 原系统沿曲线趋于同一渐近稳定平衡, 并积累无穷转角.
+
+可显式写出原系统与星形汇之间的共轭. 由式~\eqref{eq:5slow} 可知
+\[
+ \theta(t)+\log|\log r(t)|=\theta_0+\log|\log r_0|.
+\]
+故在去心单位圆盘上取 $G(r,\theta)=(r,\theta+\log|\log r|)$, 角度按 $2\pi$ 识别. 它把每条轨道转到一条射线上, 且 $G(\Phi_t(z))=e^{-t}G(z)$. 逆映射只需减去同一角度. 两映射均保持半径, 补上 $G(0)=G^{-1}(0)=0$ 后连续, 从而给出同胚. 此例还满足定理~\ref{thm:linearization} 的 $C^1$ 条件. 将 $90^\circ$ 逆时针转动记作 $J_0$, 余项 $J_0z/\log r$ 的导数范数至多为 $1/|\log r|+1/|\log r|^2$, 在原点处连续趋于零.
+
+\Solution{ex:5pred}
+$a$ 是无捕食时的单位猎物增长率, $c$ 是无食物时的单位捕食者死亡率. 质量作用近似令相遇频率正比于 $RF$, $b$ 表示单位相遇强度的猎物损失, $d$ 表示对应的捕食者增长. 该模型假设均匀混合和恒定率系数. 在 $F=0$ 时猎物按 $R_0e^{at}$ 增长, 有限资源可用 $aR(1-R/K)$ 引入容量 $K$. 在 $R$ 很大时每只捕食者的捕食率为 $bR$, 考虑处理猎物所需时间可改取 $bR/(1+\kappa R)$, $\kappa>0$, 同时按捕食量调整捕食者的增长项.
+
+用正平衡密度分别作种群单位, 用猎物的增长时间作时间单位. 取
+\[
+ x=\frac{dR}{c},\qquad y=\frac{bF}{a},\qquad s=at,\qquad\mu=\frac ca .
+\]
+正平衡满足 $a-bF_*=dR_*-c=0$, 所以上述 $x,y$ 分别为 $R/R_*$ 与 $F/F_*$. 由链式法则,
+\[
+ \begin{aligned}
+ x'&=\frac{d}{ac}\dot R=\frac{x}{a}(a-bF)=x(1-y),\\
+ y'&=\frac{b}{a^2}\dot F=\frac{y}{a}(dR-c)=\mu y(x-1).
+ \end{aligned}
+\]
+在式~\eqref{eq:5seppred} 中取 $B(x)=\mu(x-1),\ A(y)=1-y$. 积分因子分别为 $\mu(1-1/x)$ 和 $1-1/y$, 相应的第一积分为
+\[
+H(x,y)=\mu(x-1-\log x)+y-1-\log y.
+\]
+则 $H'=\mu(x-1)(1-y)+\mu(y-1)(x-1)=0$. 由 $\nabla^2 H=\diag(\mu/x^2,1/y^2)$ 正定, 函数 $H$ 在正象限严格凸, 接近坐标边界或无穷远时趋于无穷, 其唯一临界点与最小点均为 $(1,1)$. 从该点出的每条射线和任意 $h>0$ 的水平集相交一次, 因而 $H=h$ 为一条正则简单闭曲线. 命题~\ref{prop:5level} 给出全部正非平衡初值的周期性. 
+
+两个种群的最小周期也相同. 沿正轨道, 两个对数增长率给出
+\[
+ y=1-\frac{\mathrm d}{\mathrm ds}\log x,\qquad
+ x=1+\frac1\mu\frac{\mathrm d}{\mathrm ds}\log y .
+\]
+任一分量的周期因此也是另一分量的周期, 二者均与整条轨道的最小周期一致. 在轴上, $x=0$ 给出 $y=y_0e^{-\mu s}$, $y=0$ 给出 $x=x_0e^s$, 原点为静止解.
+
+写 $\xi=x-1,\eta=y-1$, 则
+\[
+ H=\tfrac12(\mu\xi^2+\eta^2)+O((|\xi|+|\eta|)^3),\qquad
+ \left.\frac{\partial(f,g)}{\partial(x,y)}\right|_{(1,1)}
+ =\begin{pmatrix}0&-1\\\mu&0\end{pmatrix}.
+\]
+因而正平衡附近的轨道近似为椭圆 $\mu\xi^2+\eta^2=2h$. 矩阵的根为 $\pm i\sqrt\mu$, 对应线性中心. 其几何类型由第一积分的闭能级延续到原系统. 若按原时间计算, 线性小振动周期为 $2\pi/(a\sqrt\mu)=2\pi/\sqrt{ac}$. 在任一周期上平均 $(\log x)'=1-y$ 与 $(\log y)'=\mu(x-1)$, 还得到两个种群的无量纲时间平均均为 $1$.
+
+图~\ref{fig:sol5levels} 中, 给定从 $(1,1)$ 发出的射线, 沿射线求严格递增方程 $H=h$ 的正根, 就能逐方向描出闭能级. 二次近似的半轴分别为 $\sqrt{2h/\mu}$ 和 $\sqrt{2h}$.
+\input{diagrams/sol5levels}
+
+\Solution{ex:5degree}
+(i) 第一场的零点满足 $y^3=x=0$, 第二场在 $z=x+iy$ 下为 $z^3$, 故两场的平衡集均为 $\{(0,0)\}$. 对 $F=(y^3,x)$, 沿单位圆的同伦 $((1-s)y^3+sy,x)$, $0\le s\le1$, 处处非零. 若 $x=0$, 则 $y=\pm1$, 第一分量为 $y$. 故指标等于 $(y,x)$ 的指标 $-1$. 第二场沿逆时针测试圆满足 $F(e^{i\theta})=e^{3i\theta}$. 速度总转角为 $6\pi$, 指标 $+3$. 两个速度场的取样箭头见图~\ref{diag:5windings}.
+
+\noindent(ii) 将三条边界各自按逆时针方向计算, 周期轨指标均为 $+1$. 取区域在行进者左手边的边界定向, 外边界 $C_3$ 沿逆时针, 两个内边界 $C_1,C_2$ 沿顺时针, 见图~\ref{diag:5threeboundaries}.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[teal!7] (0,0) ellipse (2.05 and .94);
+\draw[teal,thick] (0,0) ellipse (2.05 and .94);
+\draw[teal,thick,->] (0,.94) arc[start angle=90,end angle=115,x radius=2.05,y radius=.94];
+\foreach \x/\j in {-.78/1,.78/2}{
+\filldraw[fill=white,draw=teal,thick] (\x,0) ellipse(.47 and .37);
+\draw[teal,thick,->] (\x,.37) arc[start angle=90,end angle=53,x radius=.47,y radius=.37];
+\node at (\x,0) {$C_\j$};}
+\node[above] at (0,.96) {$C_3$};
+\end{tikzpicture}
+\captionof{figure}{三条周期轨道之间的区域及其边界定向. 箭头按涂色区域在左侧的约定绘制.}\label{diag:5threeboundaries}
+\end{minipage}\par\smallskip
+三条边界的定向绕数之和为 $1-1-1=-1$. 若区域中处处速度非零, 则用命题~\ref{prop:5sum} 的切割法, 内部边相消给出的边界绕数之和为 $0$, 矛盾. 这就保证了平衡的存在. 进一步假设内部零点孤立, 区域闭包紧且边界场非零, 故只有有限个平衡, 其总指标正是 $-1$. 若均非退化, 命题~\ref{prop:5sum} 表明每点指标为 $\pm1$, 至少有一处 $-1$, 其行列式为负, 即鞍点.
+
+\noindent(iii) $\mu<0$ 时平衡为 $(\pm\sqrt{-\mu},0)$, 导数为 $\operatorname{diag}(2x,-1)$. 负支为稳定结点, 指标 $+1$, 正支为鞍点, 指标 $-1$. 两条竖直不变线上的轨道按 $y(t)=y_0e^{-t}$ 趋向各自的平衡. 两根之间 $\dot x<0$, 两侧 $\dot x>0$. $\mu=0$ 时原点左边沿 $x$ 方向靠近, 右边远离, 上下方向均衰减, 为鞍结, 指标 $0$. $\mu>0$ 时整个平面向右流动且无平衡, 总指标仍为 $0$. 在固定圆 $x^2+y^2=R^2$ 上取 $|\mu|<R^2$. 竖直分量为零要求 $y=0$, 此时水平分量为 $\mu+R^2>0$. 因而边界速度连续且处处非零, 由式~\eqref{eq:5index} 的同伦不变性即得总指标恒定, 这同时证明临界点的指标.
+
+图~\ref{diag:5saddleindex} 标出三个参数值处的平衡、竖直不变直线与横向通过方向.
+\input{diagrams/plane-saddleindex}
+
+一般地, 设 $U$ 是有界平面区域, 其边界由有限条分段光滑 Jordan 曲线组成, 外边界逆时针、各内边界顺时针. 对参数区间 $J$ 设
+\[
+ F:\overline U\times J\longrightarrow\mathbb R^2
+ \quad\text{连续},\qquad F(z,a)\ne0\quad ((z,a)\in\partial U\times J).
+\]
+若各参数下 $U$ 内部的平衡均孤立, 则各点的指标之和恒定. 事实上, 在每条边界曲线上, 单位向量 $F(z,a)/\|F(z,a)\|$ 随 $a$ 变化给出圆值映射的同伦, 各条边界的绕数因而保持. 命题~\ref{prop:5sum} 的切割论证将定向边界各绕数之和写为内部孤立点的指标之和.

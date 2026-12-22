@@ -1,0 +1,25 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,x=1.56cm,y=.39cm]
+\draw[gray,->] (-3.36,0)--(.56,0) node[right] {$t$};
+\draw[gray,->] (0,-.5)--(0,10.3) node[above] {$h$};
+\foreach \i/\c/\st in {0/bookteal/solid,-1/bookblue/dashed,-2/orange!82!black/densely dotted}{
+ \draw[very thick,\c,\st,domain=-3:\i,samples=39] plot (\x,{(\x-\i)^2});
+ \fill[\c] (\i,0) circle(2.1pt);
+ \node[below] at (\i,-.1) {$\i$};}
+\draw[very thick,booknavy] (-2,0)--(0,0);
+\node[booknavy] at (-1.4,10.1){重力出流};
+\foreach \a in {1,4,9}{\draw[gray] (0,\a)--(.06,\a) node[right] {$\a$};}
+\begin{scope}[shift={(5.2,0)}]
+\draw[gray,->] (-3.36,0)--(.56,0) node[right] {$t$};
+\draw[gray,->] (0,-.5)--(0,10.3) node[above] {$\sqrt h$};
+\foreach \i/\c/\st in {0/bookteal/solid,-1/bookblue/dashed,-2/orange!82!black/densely dotted}{
+ \draw[very thick,\c,\st] (-3,{3*(3+\i)})--(\i,0);
+ \fill[\c] (\i,0) circle(2.1pt);
+ \node[below] at (\i,-.1) {$\i$};}
+\draw[very thick,booknavy] (-2,0)--(0,0);
+\foreach \a in {1,2,3}{\draw[gray] (0,{3*\a})--(.06,{3*\a}) node[right] {$\a$};}
+\node[booknavy] at (-1.4,10.1){开方后的轨道};
+\end{scope}
+\end{tikzpicture}
+\caption{从空箱反推过去, 取 $C=2$. 三条曲线首次到达零水位的时刻分别为 $0,-1,-2$, 此后与水平轴重合. 右图的斜直线段斜率都是 $-1$, 横截距就是首次排空时刻.}\label{fig:scalar-empty}
+\end{figure}

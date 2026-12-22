@@ -1,0 +1,16 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},font=\small,>=stealth,x=1.65cm,y=.73cm]
+\draw[gray,->] (-2.53,0)--(2.74,0) node[right] {$i=I/I_c$};
+\draw[gray,->] (0,-2.47)--(0,2.61) node[above] {$\langle V\rangle/(R I_c)$};
+\draw[gray,dashed] (-2.32,-2.32)--(2.32,2.32);
+\draw[blue!75!black,very thick] (-1,0)--(1,0);
+\foreach \s in {-1,1}{
+\draw[blue!75!black,very thick,domain=0:2.06,samples=90,variable=\u] plot ({\s*sqrt(1+\u^2)},{\s*\u});}
+\fill (-1,0) circle(1.6pt) node[below right] {$-1$};
+\fill (1,0) circle(1.6pt) node[below] {$1$};
+\node[below right] at (.02,0) {$0$};
+\end{tikzpicture}
+\caption{过阻尼 Josephson 结的平均伏安特性. 中央平台对应锁定相位, 两端电流阈值是 $\pm I_c$. 旋转支给出带符号的平均电压, 大电流时趋近欧姆直线 (虚线).}
+\label{fig:early-iv}
+\end{figure}

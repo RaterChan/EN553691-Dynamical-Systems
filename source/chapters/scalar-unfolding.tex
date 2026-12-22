@@ -1,0 +1,29 @@
+\subsection{从扰动多项式求出两个有效参数}\label{sec:depress}
+平移状态可以消去二次项, 从而把带有多个系数的三次场归入例~\ref{eg:cusp} 的参数图中. 设
+\[
+ \dot x=c_0+c_1x+c_2x^2-x^3 .
+\]
+令 $x=y+d$. 二次项系数为 $c_2-3d$, 由此解得 $d=c_2/3$. 保留常数项和线性项的全部贡献, 有
+\begin{equation}\label{eq:depress-cubic}
+ \dot y=h+ry-y^3,\qquad
+ r=c_1+\frac{c_2^2}{3},\qquad
+ h=c_0+\frac{c_1c_2}{3}+\frac{2c_2^3}{27}.
+\end{equation}
+给定 $c_2$, 从 $(c_0,c_1)$ 到 $(h,r)$ 的导数矩阵为上三角阵, 对角元都是 $1$. 若三个系数都变化, 则保留 $c_2$ 作为第三坐标. 类似地, 把 $h+rx-x^2$ 配方时, 可取 $(h,r)\mapsto(h+r^2/4,r)$. 新参数中第一项决定根数, 第二项定位原坐标中的顶点.
+
+在根的附近讨论\term{展开}{unfolding}时, 允许的小扰动决定了要记录哪些参数. 例如奇对称保持中央支, 常值偏置则移动整条速度曲线. 从 $h+rx-x^3$ 的双根条件出发, 固定 $h\ne0$ 解得
+\[
+ x_c=\sqrt[3]{-h/2},\qquad r_c=3(|h|/2)^{2/3}.
+\]
+在双根处 $f_r=x_c\ne0$, $f_{xx}=-6x_c\ne0$, 所以当 $r$ 增大穿过 $r_c$ 时, 在偏置所选的主支之外又生成一对平衡. 第三根是 $-2x_c$, 由三根之和为零立即得到.
+
+\begin{example}[三次与五次两种尺度]\label{eg:quintic-scale}
+在 $\dot x=\lambda x+b x^3-cx^5$ 中设 $b,c>0$. 用 $x=L y$, $\tau=Ct$ 匹配两个非线性系数, 得
+\[
+ \frac{bL^2}{C}=\frac{cL^4}{C}=1
+ \quad\Longrightarrow\quad
+ L=\sqrt{b/c},\qquad C=b^2/c,\qquad
+ \frac{\dd y}{\dd\tau}=\frac{c\lambda}{b^2}y+y^3-y^5 .
+\]
+于是原参数的折叠阈值为 $\lambda=-b^2/(4c)$, 折叠振幅为 $|x|=\sqrt{b/(2c)}$. 两个量分别以 $b^2$ 和 $\sqrt b$ 的尺度趋于零. 在 $b=0$ 的截面回到例~\ref{eg:higher-pitch}, 分支宽度随 $\lambda^{1/4}$ 变化.
+\end{example}

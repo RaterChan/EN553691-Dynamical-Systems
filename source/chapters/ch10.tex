@@ -1,0 +1,500 @@
+\chapter{奇异吸引子与活动自由度}\label{ch:10}
+在有界区域内持续拉伸的材料可以通过折回或分层重新进入同一区域. 一个分段仿射映射把这些操作化为精确公式. 光滑折回、三维流的返回截面、单通道观测与流体模态则把同一思想推广到不同的状态空间.
+
+\section{伸缩、分层与符号动力学}
+将一条薄带折成两层并放回原区域, 再对每一层重复同一操作, 横截线上就依次出现 $2,4,8,\ldots$ 段. 折带若有一部分越出区域, 则每次保留区域内的两支, 可得到 Smale 马蹄中的鞍型几何. 这里先把整条带放回, 计算每个初值到最终层集的距离.
+
+\term{面包师映射}{baker map}先把单位正方形水平伸长两倍, 竖直压缩为原来的 $a$ 倍, 再将右半块放在上方. 为确定切口归属, 取 $Q=[0,1)\times[0,1]$, $0<a\le1/2$, 令
+\begin{equation}\label{eq:10baker}
+ B_a(x,y)=(2x-s,ay+s/2),\qquad s=\lfloor2x\rfloor\in\{0,1\}.
+\end{equation}
+习题~\ref{ex:dec4} 将定义域扩展到闭方块, 由逆像追踪右边界上的竖直截面. 固定 $a$, 一次作用将任一可测材料集的面积乘以 $2a$, 因为两支内部像不交, 每支行列式为 $2a$. 对于避开切口及其逆像的轨道, 变分矩阵每步为 $\operatorname{diag}(2,a)$, 指数恰为 $\log2,\log a$.
+
+图~\ref{diag:10stack} 把分支的选择保存在高度里. 手绘时对整条带先左右平分, 再把两半各拉到单位宽度. 第二轮中, 原高度先乘以 $a$, 最近一次选右支带来的位移仍是 $1/2$.
+\input{diagrams/chaos_new_baker}
+
+\begin{proposition}[条带吸引与维数]\label{prop:10baker}
+若 $0<a<1/2$, 层集 $\bigcap_{n\ge0}\overline{B_a^n(Q)}=[0,1]\times C_a$, 其中
+\[
+ C_a=\left\{\frac12\sum_{j=0}^\infty a^j\eta_j:\eta_j\in\{0,1\}\right\}.
+\]
+任一初值的第 $n$ 步到层集的距离至多 $a^n$. 层集的盒维数为 $1+\log2/|\log a|$, 面积为零.
+\end{proposition}
+\begin{proof}
+记 $s_j=\lfloor2x_j\rfloor$. 依次使用分支 $s_0,\ldots,s_{n-1}$ 后,
+\begin{equation}\label{eq:10iterates}
+ x_n=2^n x_0-\sum_{j=0}^{n-1}2^{n-1-j}s_j,\qquad
+ y_n=a^ny_0+\frac12\sum_{j=0}^{n-1}a^j s_{n-1-j}.
+\end{equation}
+各长度 $n$ 的分支字都可通过初值 $x_0$ 的二进制前 $n$ 位实现, 其后的数字决定 $x_n$ 并填满 $[0,1)$. 故像的闭包有 $2^n$ 条长 $1$, 高 $a^n$ 的水平带. 对固定的纵向地址, 对应的高度区间逐层嵌套, 直径趋零. 其交点正由无穷分支串给出. 取已选的前 $n$ 位, 其后续零, 便得到属于层集的条带下边界, 故距离至多为 $a^n$. 第 $n$ 层总面积 $(2a)^n\to0$.
+
+以边长 $a^n$ 的方格覆盖, 横向需 $\asymp a^{-n}$ 个. 纵向每盒只与有统一上界的条带相交, 因为最细间隙至少为 $(1/2-a)a^{n-1}$. 每条带都有一条属于层集的完整水平线段, 故由命题~\ref{prop:09squeeze},
+\[
+ N(a^n)\asymp 2^na^{-n},\qquad
+ d_{\mathrm B}=\lim_{n\to\infty}\frac{n\log2-n\log a+O(1)}{-n\log a}
+             =1+\frac{\log2}{|\log a|}.
+\]
+\end{proof}
+图~\ref{fig:baker} 中横向的线段给一个整维, 纵截面的 Cantor 集增加 $\log2/|\log a|$ 维. 代入式~\eqref{eq:09ky}, 谱插值也给 $1+\log2/|\log a|$. Lorenz 轨道附近的薄层可作类似的几何解释. 沿流和沿展开方向形成二维薄页, 横过薄页可以分辨多层返回.
+\BookFig{baker}
+
+高度坐标满足 $C_a=aC_a\cup(\tfrac12+aC_a)$. 当 $0<a<1/2$, 这两个子集由正间隔隔开. 给定集合中两点, 在地址首个不同位就有一个间隙将两点分开. 反过来, 把地址任意远处的一位翻转, 得到任意接近的另一点. 因此 $C_a$ 处处为聚点且每个连通分支都是单点, 直积 $[0,1]\times C_a$ 呈\term{Cantor 梳}{Cantor comb}的形状. 习题~\ref{ex:10gaps} 计算各代间隙的精确宽度.
+
+\subsection{分支访问与双向移位}
+式~\eqref{eq:10iterates} 表明, 横坐标决定以后会访问的分支, 纵坐标保存已经访问过的分支. \term{符号动力学}{symbolic dynamics}把这两段记录连成一条双向串. 对 $(s_j)_{j\in\mathbb Z}\in\{0,1\}^{\mathbb Z}$, 令
+\[
+ x=\sum_{j\ge0}s_j2^{-(j+1)},\qquad
+ y=\frac12\sum_{j\ge0}a^j s_{-1-j}.
+\]
+取未来部分含无穷多个 $0$ 的串, 以二进制有限小数的末尾续零. 则 $\lfloor 2x\rfloor=s_0$. 式~\eqref{eq:10baker} 恰把 $s_0$ 从未来移至过去的首位, 对应于左移 $(\mathcal S s)_j=s_{j+1}$.
+
+\begin{definition}[柱集与拓扑混合]\label{def:10mixing}
+在双向串空间中, 固定有限个位置的数字得到一个\term{柱集}{cylinder set}. 以这些柱集为拓扑基, 两条串在原点附近一致的窗口越大便越接近. 若任意非空开集 $U,V$ 在所有充分大的 $n$ 下满足 $\mathcal S^n(U)\cap V\ne\varnothing$, 则称 $\mathcal S$ 具有\term{拓扑混合性}{topological mixing}.
+\end{definition}
+任取 $U,V$ 中各一个柱集. 把后者指定的数字位置平移至足够远的未来, 两组有限约束就能在同一条串上同时实现. 因而全移位拓扑混合. 取覆盖所有约束位置的一个有限字, 周期延拓便得到柱集中的周期串, 故周期串稠密. 改变远处的一个未来数字, 左移会把差异带到原点, 这就给出了敏感依赖.
+
+\begin{example}[显式构造一条稠密正轨道]\label{eg:10dense}
+依长度从小到大逐批列出所有有限二进制字, 每批按字典序排列. 将
+\[
+ 0,\ 1,\ 00,\ 01,\ 10,\ 11,\ 000,\ 001,\ldots
+\]
+串联为未来数字, 过去数字全取零. 要使轨道靠近一个目标点, 先指定它横向的前 $m$ 位和纵向的前 $m$ 位, 将过去的 $m$ 位倒排, 再接上未来的 $m$ 位. 所得长 $2m$ 的字在列表中出现. 当切口移到该字中央时, 横向误差至多 $2^{-m}$, 纵向误差至多 $a^m/[2(1-a)]$. 令 $m\to\infty$, 即得正轨道在闭层集中稠密. 每个有限字都能在任意长的字中再次出现, 故每个这样的邻域会被访问无穷多次.
+
+周期整除 $p$ 的点至多有 $2^p$ 个, 因为分支字确定 $x_0$, 而纵向的 $p$ 步仿射映射斜率为 $a^p<1$, 恰有一个不动点. 对 $p\ge2$, 重复字 $0^{p-1}1$ 给出最小周期 $p$. 故周期轨道恰有可数无限条. 层集中的非周期点不可数, 每条前向轨道至多可数, 因而非周期轨道也有不可数多条.
+\end{example}
+
+\subsection{保面积端点的访问频率}
+当 $a=1/2$, 两条像带恰好铺满整个方块. 要计算材料混合到何种程度, 考察一列初值中经过 $n$ 步落入给定区域的比例.
+
+\begin{definition}[测度混合与遍历性]\label{def:10ergodic}
+设 $T$ 保持概率 $\mu$. 若对任意可测集 $U,V$ 都有
+\[
+ \mu(U\cap T^{-n}V)\longrightarrow\mu(U)\mu(V),
+\]
+就称它具有\term{混合性}{mixing}. 若每个模零不变的可测集的概率均为 $0$ 或 $1$, 则称其具有\term{遍历性}{ergodicity}. 模零不变指 $U$ 与 $T^{-1}U$ 仅相差零测集.
+\end{definition}
+
+\begin{proposition}[保面积端点的访问频率]\label{prop:10areamix}
+$a=1/2$ 时, 对单位正方形内每个固定的可测区域 $R$, 面积几乎处处的初值 $q$ 满足
+\[
+ \lim_{n\to\infty}\frac1n\sum_{j=0}^{n-1}\mathbf1_R(B_{1/2}^{\,j}q)=|R|.
+\]
+\end{proposition}
+\begin{proof}
+此时 $x,y$ 是以公平数字分别给出的未来与过去, 两坐标独立且均匀. 区间端点的双重表示只涉及零测集. 在乘积概率下, 相距足够远的有限柱事件相互独立. 对有限个柱集的并亦然. 因为柱集生成可测结构, 每个可测集都能以此类有限并在对称差测度下任意逼近, 原像又保测度, 所以极限给出混合性. 对模零不变集取 $U=V$, 就有 $\mu(U)=\mu(U)^2$, 得遍历性. 最后对可积函数 $\mathbf1_R$ 应用 Birkhoff 遍历定理, 时间均值几乎处处等于其积分 $|R|$.
+\end{proof}
+
+例如指定 $x$ 的前两位为 $01$, $y$ 的首位为 $1$, 就得到面积为 $1/8$ 的矩形. 典型轨道在该区域的访问频率为 $1/8$. 对均匀分布的初值, 这个结论还能排除吸引开区域的真闭子集. 事实上, 将命题同时应用于可数多个有理端点矩形, 可知几乎每条轨道都无限次进入每个非空开集. 若某真闭子集吸引一个开区域, 在它的补集中取一个与之距离为正的开矩形, 该区域中的典型轨道便同时满足最终避开和无限次进入此矩形, 矛盾.
+
+\section{光滑折回与连续流的返回截面}
+\term{Hénon 映射}{Hénon map}将切叠换成连续的二次折回,
+\begin{equation}\label{eq:10henon}
+ H_{a,b}(x,y)=(1-ax^2+y,bx).
+\end{equation}
+依次施行三步坐标变换, 即可追踪光滑折回,
+\[
+ (x,y)\longmapsto(x,1-ax^2+y)
+ \longmapsto(bx,1-ax^2+y)
+ \longmapsto(1-ax^2+y,bx).
+\]
+给定像点 $(u,v)$, 当 $b\ne0$ 时可逐步求出原像,
+\[
+ H_{a,b}^{-1}(u,v)=\left(\frac vb,\ u-1+a\frac{v^2}{b^2}\right).
+\]
+三步的有向面积倍率依次为 $1,b,-1$, 合成为 $-b$, 故任一有限面积区域的面积倍率为 $|b|$. 当 $b=0$, 一步后所有点落在 $y=0$ 上, 随后只需迭代 $x\mapsto1-ax^2$. 在不动点处有 $y=bx$, 故其横坐标及线性化矩阵为
+\[
+ ax^2+(1-b)x-1=0,\qquad
+ \left.\frac{\partial(H_1,H_2)}{\partial(x,y)}\right|_{(x,bx)}
+ =\begin{pmatrix}-2ax&1\\ b&0\end{pmatrix}.
+\]
+当 $a\ne0$ 且 $(1-b)^2+4a\ge0$, 横坐标为
+\[
+ x_\pm=\frac{b-1\pm\sqrt{(1-b)^2+4a}}{2a}.
+\]
+矩阵的迹、行列式分别是 $\tau=-2ax$ 和 $\Delta=-b$. 它们在下述判据中给出不动点的吸引条件.
+
+
+
+\subsection{单位圆内的乘子与稳定区}
+沿特征方向, 迭代 $n$ 次的线性伸缩因子为 $|\lambda|^n$. 要把两个乘子都限制在开单位圆内, 可直接在迹与行列式平面中划出相应的区域.
+
+\begin{proposition}[二阶\term{Jury 稳定性判据}{Jury stability criterion}]\label{prop:10jury}
+实二阶矩阵的两个特征值均在开单位圆内的充要条件为 $1-\tau+\Delta>0,\ 1+\tau+\Delta>0,\ 1-\Delta>0$, 其中 $\tau$ 为迹, $\Delta$ 为行列式.
+\end{proposition}
+\begin{proof}
+设 $p(\lambda)=\lambda^2-\tau\lambda+\Delta$. 若两根 $\lambda_1,\lambda_2$ 在开单位圆内, 则 $|\Delta|=|\lambda_1\lambda_2|<1$. 且 $p(\pm1)=(\pm1-\lambda_1)(\pm1-\lambda_2)>0$. 实根时两因子同号, 共轭根时两因子之积为正的模平方. 反过来, 令 $\lambda=(1+z)/(1-z)$, 开左半平面对应开单位圆. 清分母得到 $(1+\tau+\Delta)z^2+2(1-\Delta)z+(1-\tau+\Delta)$, 三个系数为正, 因此两根实部均负.
+\end{proof}
+图~\ref{diag:10jury} 将三个严格不等式画为三条边的内侧. 三角形内的实矩阵均有谱半径小于 $1$.
+\input{diagrams/chaos-jury}
+
+为把线性判据用于光滑映射 $F$, 设 $p$ 为不动点, $A$ 为该处导数. 若全部乘子模小于 $1$, Jordan 形给出 $A^n\to0$. 选 $m$ 使 $\|A^m\|<1/2$, 则 $F^m$ 在 $p$ 的一个小球内导数范数小于 $3/4$, 由均值估计将该球压缩到自身, 且 $F^{jm}(q)\to p$. 再对 $0\le k<m$ 用 $F^k$ 的连续性, 得到整个迭代序列收敛. 对最小周期 $m_0$ 的轨道, 在其中一点对 $F^{m_0}$ 重复这个论证即可.
+
+在 $-1<b<1$ 时, 令 $d=\sqrt{(1-b)^2+4a}$, 两分支给 $\tau_\pm=1-b\mp d$, $\Delta=-b$. 判据等价于 $|\tau|<1-b$. 因此能满足判据的是 $x_+$ 分支, 且
+\[
+ 0<d<2(1-b)
+ \quad\Longleftrightarrow\quad
+ -\frac{(1-b)^2}{4}<a<\frac{3(1-b)^2}{4}.
+\]
+$a=0$ 时取连续延拓 $x_+=1/(1-b)$. 下端有乘子 $1$, 两个不动点合并. 上端乘子为 $-1$, 随后出现二周期. 例如 $b=0.3$ 时, 代入习题~\ref{ex:10henon} 的两步矩阵, 二周期的乘子在 $0.3675<a<0.9125$ 时均位于开单位圆内.
+
+\subsection{从乘子到折回细层}
+画不稳定方向时, 先找鞍点, 再沿切线取短段向前迭代. 在不动点处, 求解特征方程并由第二行得到特征向量,
+\[
+ \lambda_\pm=-ax\pm\sqrt{a^2x^2+b},\qquad
+ v_\lambda=(\lambda,b)^{\mathsf T}\quad(b\ne0).
+\]
+标准参数 $a=1.4,b=0.3$ 下, 第一象限鞍点约为 $(0.63135,0.18941)$, 两乘子约为 $0.15595,-1.92374$. 沿后者的方向取以鞍点为中心的小线段, 一步后端点换侧并拉开. 每次迭代都对伸长段细分, 可追踪向外伸展的折回细层. 局部不稳定流形在鞍点处与所取线段相切. 对固定迭代次数, 缩小初始线段可使这个切线近似的偏差趋于零.
+
+对于标准参数 $a=1.4,b=0.3$, 图~\ref{fig:henon} 显示不稳定方向的展开和反复折回后的细层. 远处区域 $x\le-2,\ y\le0$ 则向左逃逸, 因为 $1-1.4x^2+y\le x-1$, $0.3x<0$. 因此同一组参数既有在分层集合上运动的有界轨道, 也有持续向左的逃逸轨道.
+图~\ref{diag:10henonfold} 取 $Q=[-1,1]\times[-0.1,0.1]$, 逐点追踪 $Q$ 的像, 将一次映射的抛物折回与长期迭代的层纹相联系.
+\input{diagrams/chaos-henon}
+
+\BookFig{henon}
+
+取 $p=(x_+,bx_+)$, 映射的不稳定流形由 $W^u(p)=\{q:H^{-n}(q)\to p\}$ 给出. 为比较局部切线与长期轨道, 从 $(0,0)$ 出发舍去前 $1000$ 步, 再取 $600000$ 个迭代点. 图~\ref{fig:10zoom} 放大鞍点附近的细束, 并在左上端另取一窗观察多层折回. 手绘先标橙框的中心, 将横纵坐标同时放大十倍, 再沿不稳定切向铺开相邻细层.
+\input{diagrams/ch10-zoom}
+\FloatBarrier
+
+\begin{example}[沿参数追踪倍周期与周期窗]\label{eg:10henonscan}
+固定 $b=0.3$, 每换一个 $a$ 都重新从原点出发. 把单位初向量 $v_0=(1,0)^{\mathsf T}$ 同步向前推进, 每步记下长度后归一化,
+\[
+ w_n=\begin{pmatrix}-2ax_n&1\\ b&0\end{pmatrix}v_n,\qquad
+ \ell_n=\log\|w_n\|,\qquad v_{n+1}=w_n/\|w_n\|.
+\]
+舍去前 $3000$ 步, 取后 $20000$ 步的 $\ell_n$ 均值 $\bar\ell$. 在最后 $100$ 个横坐标上检验 $|x_n-x_{n-p}|<10^{-8}$, 取 $1\le p\le64$ 内首个满足条件的整数. 横线表示搜索到 $64$ 步时误差仍超过容差.
+\begin{center}
+\begin{tabular}{crrrrrrr}\toprule
+ $a$ & $0.30$ & $0.60$ & $1.00$ & $1.04$ & $1.06$ & $1.30$ & $1.40$\\\midrule
+ $p$ & $1$ & $2$ & $4$ & $8$ & --- & $7$ & ---\\
+ $\bar\ell$ & $-0.079$ & $-0.602$ & $-0.161$ & $-0.313$ & $0.048$ & $-0.237$ & $0.421$\\\bottomrule
+\end{tabular}
+\end{center}
+前四列显示沿倍周期序列的变化. 在 $a=1.30$ 处出现周期七的窗口, 一周横坐标依次约为 $1.227,-1.031,-0.014,0.690,0.376,1.023,-0.248$.
+\end{example}
+
+\subsection{从捕获区域得到一致吸引}
+要控制整片初值, 可以把逐点迭代改成紧集的嵌套. 设 $T$ 非空紧, $H$ 连续, $H(T)\subset\operatorname{int}T$. 置 $T_n=H^n(T)$, 则 $T_n$ 递减, 交集 $A$ 非空且紧, 并有 $H(A)\subset A$. 反向包含可由逐层取原像证明. 任取 $p\in A$, 每个 $T_n\cap H^{-1}(\{p\})$ 都非空紧, 取交就得到 $A$ 中的原像. 故 $H(A)=A$.
+
+若某个 $\varepsilon>0$ 使任意晚的 $T_n$ 中都能选出到 $A$ 距离至少为 $\varepsilon$ 的点, 这些点在 $T$ 内有收敛子列. 由嵌套性, 极限点落入所有 $T_n$, 因而属于 $A$, 矛盾. 这就给出一致吸引
+\[
+ \sup_{q\in T}\operatorname{dist}(H^n(q),A)\longrightarrow0.
+\]
+
+\begin{example}[Hénon 映射的正向俘获四边形]\label{eg:10trap}
+取 $H(x,y)=(1-1.4x^2+y,\,0.3x)$, 令 $T$ 为依下列顺序连接四点所得的闭凸四边形,
+\[
+ A=(-1.33,0.42),\ B=(1.32,0.133),\ 
+ C=(1.245,-0.14),\ D=(-1.06,-0.50).
+\]
+图~\ref{diag:10trap} 画出 $T$ 与其边界的像. 将 $A,B,C,D$ 编为 $P_j=(x_j,y_j)$, 下标按模 $4$ 循环. 设 $P_{j+1}-P_j=(d_j,e_j)$. 顶点按顺时针排列, 因而内部是四个严格半平面的交,
+\[
+ L_j(u,v)=e_j(u-x_j)-d_j(v-y_j)>0,\qquad j=1,\ldots,4 .
+\]
+在第 $i$ 边上取 $x=x_i+t d_i$, $y=y_i+t e_i$, $0\le t\le1$. $q_{ij}(t)=L_j(H(x,y))$ 为二次多项式. 若其二次项为正且顶点落在 $[0,1]$, 将该顶点和两个端点一同代入. 其余情形取两个端点的较小值. 表~\ref{tab:10trap} 列出 $\lfloor10^5\min_{[0,1]}q_{ij}\rfloor$, 行为原边, 列为检验的半平面.
+\begin{center}\begin{minipage}{.85\linewidth}
+\centering
+\captionsetup{hypcap=false}\captionof{table}{四条边的像在各个半平面内的最小余量, 放大 $10^5$ 倍后向下取整.}\label{tab:10trap}
+\begin{tabular}{crrrr}\toprule
+   &AB&BC&CD&DA\\\midrule
+ AB&199&27&4686&1526\\
+ BC&5681&73578&210343&581\\
+ CD&10143&16842&33111&581\\
+ DA&188195&60620&23153&3052\\\bottomrule
+ \end{tabular}
+\end{minipage}\end{center}
+例如第 $AB$ 边对 $BC$ 的检验给
+\[
+ q_{12}(t)=2.6839995\,t^2-2.5561518\,t+0.60887358.
+\]
+其最小值在 $t\simeq0.47618$ 处, $q_{12}\simeq0.0002751$.
+由于 $H$ 的导数处处可逆, 仿射函数 $L_j$ 与 $H$ 的复合在 $T$ 内部处处具有非零梯度. 因此其在 $T$ 上的最小值取在边界. 表~\ref{tab:10trap} 的四列下界均为正, 故 $H(T)\subset\operatorname{int}T$. 紧集 $H^n(T)$ 逐级嵌套, 其交是 $T$ 的紧吸引集合.
+\end{example}
+\input{diagrams/chaos-henontrap}
+
+一个有关层集内部运动的存在性结果来自 Benedicks 与 Carleson (1991). 按 Benedicks 与 Palmisano (2023, \S1.1) 的表述, 对充分小的固定 $b>0$, 存在正 Lebesgue 测度的参数集 $E_b\subset(0,2)$, 使 $a\in E_b$ 时某个捕获区域生成的吸引集等于第一象限鞍点的不稳定流形的闭包, 且其中有稠密正轨道.
+
+\subsection{空间流与有向截面}
+
+\term{Rössler 系统}{Rössler system}以三个连续分量产生旋转、抬升和折回,
+\[
+ \dot x=-y-z,\qquad \dot y=x+ay,\qquad \dot z=b+z(x-c).
+\]
+在 $a=b=0.2,c=5.7$ 处, $z$ 较小时轨道主要绕 $xy$ 平面旋转. 当 $x>c$ 且 $z>0$ 时, $z$ 上升, 反过来由 $-z$ 将轨道推往较小的 $x$. 求平衡时由前两式得 $y=-z$, $x=az$. 代入第三式, 得
+\[
+ az^2-cz+b=0,\qquad z_\pm=\frac{c\pm\sqrt{c^2-4ab}}{2a}
+ \quad(a\ne0,\ c^2\ge4ab).
+\]
+两根在判别式为零时相遇. 若 $a=0$, 平衡由 $cz=b$ 决定. 令 $d=c-az$ 表示平衡点到平面 $x=c$ 的有向距离. 展开特征行列式得
+\[
+ \begin{vmatrix}\lambda&1&1\\-1&\lambda-a&0\\-z&0&\lambda+d\end{vmatrix}
+ =(\lambda+d)(\lambda^2-a\lambda+1)+z(\lambda-a).
+\]
+例如固定 $b=2,c=4$, 在较小根上取 $z=4/(4+\sqrt{16-8a})$. 按第~\ref{ch:08} 章的三次式判据, 计算
+\[
+ A=d-a,\qquad B=1-ad+z,\qquad C=d-az .
+\]
+在 $0.12\le a\le0.13$ 上三个系数都为正. 二分求解 $AB-C=0$, 得 $a\simeq0.12496748$. 此时多项式分解为 $(\lambda+A)(\lambda^2+B)$, 纯虚根的角频率约为 $1.008$.
+
+在 $x=0$ 平面, 正向穿越等价于 $y+z<0$. 设数值解的相邻时刻 $t_i,t_{i+1}$ 满足 $x_i<0\le x_{i+1}$. 取
+\[
+ \alpha=\frac{-x_i}{x_{i+1}-x_i},\qquad
+ (y_*,z_*)\simeq(1-\alpha)(y_i,z_i)+\alpha(y_{i+1},z_{i+1}),
+\]
+对该交点检验 $y_*+z_*<0$, 即得到一次有向穿越的近似位置. 依次记录相邻两次同向穿越给二维返回 $(y_n,z_n)\mapsto(y_{n+1},z_{n+1})$. 按 $y_n$ 等单一标量投影得到薄的返回图. 固定 $a,b$ 而改变 $c$, 返回周期可依次倍增. 图~\ref{fig:rossler} 并列给出三维原轨道与同一信号的三维延迟轨道.
+\BookFig{rossler}
+
+要把图~\ref{fig:rossler} 的空间运动画在纸上, 先沿 $xy$ 平面画出向外的逆时针绕行, 在 $x$ 较大处将带子抬高后折回内圈, 用前后遮挡画出高度差. 返回时, 受压的横向使两层带很薄, 带内的展开则拉长截线. 重复折叠的几何模型便在横截面上依次给出 $2,4,8$ 束细线.
+
+\begin{example}[同一次穿越的两种配对]\label{eg:10roreturn}
+取 $(x_0,y_0,z_0)=(1,0,0)$, 以步长 $0.01$ 用四阶 Runge--Kutta 积分到 $t=1400$, 从 $t=300$ 开始记录. 对 $a=b=0.2,c=5.7$, 上述有向截面给出 $188$ 个交点. 取 $u_n=-y_n$, 前三个记录为
+\[
+ (t_n,u_n,10^3z_n)\simeq
+ (304.497,8.785,29.410),\ (310.251,7.363,30.068),\ (316.374,10.243,28.795).
+\]
+图~\ref{fig:10roreturn} 左图前三个点取各组三元数的后两个分量, 右图前两个点取 $(8.785,7.363)$ 和 $(7.363,10.243)$. 右图的上升与下降两支展示了折回.
+\end{example}
+\input{diagrams/ch10-return}
+固定 $b=2,c=4$ 时可照此扫参. $a=0.30$ 的后段穿越都给 $u_n\simeq4.018$, $a=0.35$ 的后段在 $4.505$ 和 $3.442$ 间交替. 由此可把周期一次与两次返回的变化定位在这两个参数之间.
+
+\section{延迟坐标、实验振荡与频闪观测}
+真实系统中常能连续读出一个标量. 取样间隔 $\tau$, 观测函数 $h$, 取样映射 $T=\Phi_\tau$, 通过
+\begin{equation}\label{eq:10delay}
+ \Psi_m(q)=(h(q),h(Tq),\ldots,h(T^{m-1}q))
+\end{equation}
+将连续 $m$ 次观测组成一个状态, 称\term{延迟坐标}{delay coordinates}. 图~\ref{fig:rossler} 从最近时刻向过去读数, 相当于对式~\eqref{eq:10delay} 的向量倒排分量.
+\begin{theorem}[\term{Takens 嵌入定理}{Takens embedding theorem}]\label{thm:10takens}
+设 $M$ 为紧光滑无边界 $d$ 维流形. 在 $C^2$ 拓扑下, 对 $M$ 的 $C^2$ 微分同胚 $T$ 与 $C^2$ 实值观测函数 $h$ 构成的开稠密一族配对, $\Psi_{2d+1}$ 为嵌入.
+\end{theorem}
+嵌入指单射、微分逐点单射且到像为同胚. 因此在像空间上, 演化由 $\Psi_{2d+1}\circ T\circ\Psi_{2d+1}^{-1}$ 给出. 对具体模型还可以直接检验延迟观测是否足以恢复状态. 例如圆周上的等速旋转 $\theta(t)=\theta_0+\omega t$ 只观测 $\cos\theta$, 记 $\phi=\omega\tau$. 两个延迟值满足
+\[
+ \begin{pmatrix}h(t)\\ h(t+\tau)\end{pmatrix}
+ =
+ \begin{pmatrix}1&0\\ \cos\phi&-\sin\phi\end{pmatrix}
+ \begin{pmatrix}\cos\theta(t)\\ \sin\theta(t)\end{pmatrix}.
+\]
+当 $\sin\phi\ne0$, 两个值便可恢复圆周状态. 在 $\phi\in\pi\Z$ 处秩降为一, 输出像退化成线段. 习题~\ref{ex:10delay} 计算整个椭圆族.
+
+\subsection{从一列电位观测到返回曲线}
+在 Belousov--Zhabotinsky 反应中, 搅拌使物料混合, 连续进出料使系统处于开放条件. Roux 等 (1983) 记录溴离子电极电位 $B(t)$, 以毫伏为单位. 由 Strogatz 图 12.4.1--4 中的实验记录可依次提取三类信息.
+\begin{enumerate}
+\item 将每次局部极大值按时间排列. 若峰高依次为 $H,L,H,L,\ldots$, 最短重复块有两峰. Coffman 等 (1987) 随流量变化观察到一峰、两峰和四峰的重复块.
+\item 取 $\tau=8.8$ 秒, 画 $(B(t),B(t+\tau))$, 再加入 $B(t+2\tau)$, 在三维延迟空间中选择一个横截面. 以同一方向穿越的时刻 $t_n$ 编号, 取 $X_n=B(t_n+\tau)$, 画出 $(X_n,X_{n+1})$. 数据集中为狭窄的单峰曲线. 周期二在返回图上给出关于对角线对称的两个点.
+\item 以曲线峰顶对应的横坐标为界, 标记每个 $X_n$ 位于左支或右支. 沿参数轴记录周期窗口中重复的符号字, 就可将实验中的窗口顺序与单峰映射的窗口顺序相比较.
+\end{enumerate}
+
+怎样从有噪声的记录选取 $\tau$ 和 $m$? 对近似单频的信号, 取相位差 $\phi=\omega\tau$ 的两次余弦观测, 对应矩阵为 $\bigl(\begin{smallmatrix}1&0\\ \cos\phi&-\sin\phi\end{smallmatrix}\bigr)$. 其两个奇异值为 $\sqrt{1\pm|\cos\phi|}$, 因为矩阵与转置的乘积对角为 $1$, 非对角为 $\cos\phi$. 取四分之一周期时二者相等, 反演对两方向的误差放大相同. 对多频信号, 先从峰间距估计典型周期 $T$, 在 $0.1T$ 至 $0.5T$ 间试取若干延迟, 再用式~\eqref{eq:09samplecorr} 比较不同重建维数的点对统计.
+
+\begin{example}[延迟点对的尺度律]\label{eg:10corr}
+取 $h(t)=A\cos\omega t$, $A,\omega>0$, $\tau=\pi/(2\omega)$, 相位均匀. 两个延迟向量在半径 $A$ 的圆周上独立均匀抽取, 则较小圆心角 $\alpha$ 均匀分布于 $[0,\pi]$, 弦长为 $2A\sin(\alpha/2)$. 当 $\varepsilon\ge 2A$ 时 $C(\varepsilon)=1$. 对 $0\le\varepsilon\le2A$,
+\[
+ C(\varepsilon)=\frac2\pi\arcsin\frac{\varepsilon}{2A}
+ \sim\frac{\varepsilon}{\pi A}\qquad(\varepsilon\downarrow0).
+\]
+每多加一个延迟, 就多加一个已有坐标或它的相反数. 固定 $m\ge2$, 新距离介于原距离和 $\sqrt m$ 倍原距离之间, 因而相关维数始终为 $1$. 对实验记录, 在不同 $m$ 下都能取得足够点对的共同尺度段, 作 $\log\widehat C$ 对 $\log\varepsilon$ 的拟合. 比较所得斜率随 $m$ 的变化, 就能寻找类似的稳定区间.
+\end{example}
+
+\subsection{周期驱动的频闪截面}
+
+当外力的相位可以直接读出时, 每次回到同一驱动相位就提供了天然的采样时刻. 在磁弹性梁实验中, 梁端可偏向左右两块磁铁中的任一块, 框架作周期振动. 以相对中线的位移 $x$ 为坐标, 最简单的偶对称双阱势由负二次项和正四次项组成. 将质量、长度和时间归一化, 加入线性阻尼及简谐驱动, 得\term{受迫 Duffing 振子}{forced Duffing oscillator}
+\begin{equation}\label{eq:10duffing}
+ \ddot x+\delta\dot x-x+x^3=F\cos(\omega t),\qquad
+ U(x)=-x^2/2+x^4/4.
+\end{equation}
+无驱动时 $x=\pm1$ 为势阱极小点, $x=0$ 为势垒. 令 $\delta,\omega>0$, 取 $v=\dot x$, $T=2\pi/\omega$. 引入 $\phi=\omega t\bmod 2\pi$, 则状态为 $(x,v,\phi)$, 运动方程为
+\[
+ \dot x=v,\qquad \dot v=x-x^3-\delta v+F\cos\phi,\qquad \dot\phi=\omega.
+\]
+连续轨迹在 $(x,v)$ 投影中的交叉可以对应不同的驱动相位. 在 $\phi=0$ 处每隔 $T$ 采样 $(x,v)$, 得到\term{频闪映射}{stroboscopic map} $P$. 最小周期为 $m$ 的频闪轨道对应扩展空间中最小周期为 $mT$ 的轨道.
+
+\begin{proposition}[有限时间能量界]\label{prop:10duffglobal}
+式~\eqref{eq:10duffing} 的每条解可向正负时间延拓, $P$ 为平面上的光滑微分同胚.
+\end{proposition}
+\begin{proof}
+把势能零点移到阱底, 令 $E=v^2/2+(x^2-1)^2/4$. 沿解有
+\[
+ \dot E=-\delta v^2+Fv\cos\phi,\qquad
+ |\dot E|\le(\delta+1/2)v^2+F^2/2\le(2\delta+1)E+F^2/2 .
+\]
+向两个时间方向分别应用 Gronwall 不等式, 每个有限时间窗内 $E$ 都有界. 由 $E$ 的表达式, $x,v$ 也有界, 故可继续延拓. 解对初值光滑依赖, 从相位零反向积分一周期即给出光滑逆.
+\end{proof}
+
+对状态变量求微分, 沿轨道有
+\[
+ \dot Y(t)=\begin{pmatrix}0&1\\1-3x(t)^2&-\delta\end{pmatrix}Y(t),
+ \qquad Y(0)=I .
+\]
+系数矩阵的迹恒为 $-\delta$. 由 Liouville 公式~\eqref{eq:liouville}, 单周期面积倍率为 $|Y(T)|=e^{-\delta T}$. 对 $\delta=0.25,\omega=1$, 它等于 $e^{-\pi/2}$. 频闪点是否吸引还取决于两个乘子各自的模.
+
+\begin{example}[四个周期态及其乘子]\label{eg:10duff}
+取 $F=0.18$. 先从两阱内外取多组初值, 对每组连续作用 $P$, 用后段相邻两点接近的记录作为周期一轨道的初猜. 为解 $P(q)-q=0$, 每步同步积分原方程与变分方程, 再解线性系统
+\[
+ [Y_j(T)-I]\Delta q_j=q_j-P(q_j),\qquad q_{j+1}=q_j+\Delta q_j.
+\]
+这里 $Y_j$ 沿从 $q_j$ 出发的轨道计算. 将终点残差和乘子分开记录, 前者检验返回位置, 后者给出局部稳定性. 对四个不同的数值根, 表~\ref{tab:10duff} 列出相位零处的位置、速度与 $Y(T)$ 的特征值. 积分采用 DOP853 法, 相对、绝对容差分别为 $2\cdot10^{-13},10^{-15}$, 最大步长 $0.04$. 四个根在舍入前的最大分量残差均小于 $10^{-11}$.
+\end{example}
+\begin{table}[!htbp]\centering
+\caption{式~\eqref{eq:10duffing} 的数值周期态. 同一对的乘子相同, 由半周期平移与取负的对称性相联.}\label{tab:10duff}
+\begin{tabular}{crrl}\toprule
+ 点&$x$&$v$&一周乘子\\\midrule
+ $A$&$1.17545$&$0.06871$&$-0.23228\pm0.39233i$\\
+ $B$&$-0.81614$&$0.03862$&$-0.23228\pm0.39233i$\\
+ $C$&$-0.79055$&$0.59692$&$-0.83694,\ -0.24838$\\
+ $D$&$0.38398$&$0.36823$&$-0.83694,\ -0.24838$\\\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:10duff} 中每对乘子均在开单位圆内, 故这四个周期态各自局部吸引. 图~\ref{diag:10duffpoints} 左图的每个点代表整条受迫周期运动. 右图把 $F$ 调为 $0.25$, 两初值相差 $0.005$. 按 $x_n$ 的正负可以读出跨阱暂态. 到第 $60$ 个周期, 两个频闪状态分别约为 $(1.258,0.158)$ 与 $(-0.700,0.061)$. 这里采用 DOP853 法, 相对与绝对容差为 $10^{-11},10^{-13}$, 最大步长 $0.2$.
+
+\input{diagrams/chaos_new_duff}
+
+当 $F=0.40$ 时, 图~\ref{fig:duffing} 记录了更复杂的跨阱运动. 连续相图保留每段运动的经过位置, 频闪图只画驱动相位为零时的点. 反复折回的薄层在后者中分离出来.
+\BookFig{duffing}
+
+\subsection{暂态运动与吸引盆切片}
+要将两个近初值的长期去向放回整个初值平面, 固定驱动相位并按后段频闪点分类. 图~\ref{fig:10duffbasin} 对 $F=0.25$ 在 $[-1.6,1.6]^2$ 上等距取 $45\times45$ 个初值. 每个周期用 $150$ 步四阶 Runge--Kutta 积分, 共走 $180$ 周期. 最后十个频闪横坐标的极差小于 $0.01$ 时, 按均值正负标记归宿. 此网格有 $986$ 点归入左阱, $1039$ 点归入右阱. 加密两色相邻的格子, 可逐步分辨盆边界附近的带状结构.
+
+\input{diagrams/ch10-basins}
+
+对照 Strogatz 图 12.5.7 中的梁端位移与模型记录, 可逐段统计过零时刻和相邻过零之间的驻留时间. 若一条轨道先在混沌鞍附近长时间跨阱, 随后离开并趋向周期态, 则前一段属于暂态混沌. 频闪图给出这段运动在每个驱动周期结束时的位置, 吸引盆图给出产生各类归宿的初值分布.
+
+\section{无限维流、模态耦合与活动尺度}
+流体的状态是整个速度场. 取周期盒 $\Lambda=[0,2\pi]^3$, 速度 $\bm u$, 压力 $p$, 黏度 $\nu>0$, 单位质量外力 $\bm f$. 不可压 Navier--Stokes 方程为
+\begin{equation}\label{eq:10ns}
+ \partial_t\bm u+(\bm u\cdot\nabla)\bm u=-\nabla p+\nu\Delta\bm u+\bm f,\qquad \nabla\cdot\bm u=0 .
+\end{equation}
+在固定时刻, $x\mapsto\bm u(x,t)$ 是一个向量值函数. 例如周期平方可积、弱散度为零且空间平均为零的向量场在 $L^2$ 范数下构成一个 Hilbert 空间. 其中 $(0,\cos nx_1,0)$ ($n=1,2,\ldots$) 两两正交, 给出无限多个独立方向.
+
+\subsection{压力投影和模态传输}
+要把演化写成常微分方程组, 先取每个波数的系数, 再利用不可压条件消去压力. 实值场的 Fourier 系数 $\bm u_k=(2\pi)^{-3}\int_\Lambda e^{-ik\cdot x}\bm u(x)\,\mathrm dx$ 满足 $\bm u_{-k}=\overline{\bm u_k}$, $k\cdot\bm u_k=0$. 对光滑解, 写 $\bm u=\sum_{k\in\mathbb Z^3}\bm u_k e^{ik\cdot x}$. 求导只作用在被输运的第二个因子上,
+\[
+ (\bm u\cdot\nabla)\bm u
+ =\sum_{p,q\in\Z^3} i(\bm u_p\cdot q)\bm u_q e^{i(p+q)\cdot x}.
+\]
+因压力梯度的 Fourier 系数 $ikp_k$ 沿 $k$, 将方程投影到 $k^\perp$ 即得光滑解的模态方程. 对 $k\ne0$ 取 $P_k=I-kk^{\mathsf T}/|k|^2$, 则
+\begin{equation}\label{eq:10four}
+ \dot{\bm u}_k=-i\sum_{p+q=k}(\bm u_p\cdot q)P_k\bm u_q
+              -\nu|k|^2\bm u_k+P_k\bm f_k .
+\end{equation}
+也可以直接求出压力. 设投影前的对流贡献为 $\bm B_k=-\mathrm i\sum_{p+q=k}(\bm u_p\cdot q)\bm u_q$. 因 $k\cdot\dot{\bm u}_k=0$, 将模态方程与 $k$ 点乘得
+\[
+ \mathrm i |k|^2p_k=k\cdot(\bm B_k+\bm f_k),\qquad
+ \bm B_k+\bm f_k-\mathrm i kp_k=P_k(\bm B_k+\bm f_k).
+\]
+在 $k=0$ 处, 每个配对满足 $q=-p$, 故 $\bm u_p\cdot q=0$, 从而 $\dot{\bm u}_0=\bm f_0$. 压力的空间均值可取零. 图~\ref{diag:10fourier} 把波数的相加和振幅的投影分开绘制. 具体取
+\[
+ p=(2,0,0),\quad q=(0,2,0),\quad
+ k=(2,2,0),\qquad
+ \bm u_{p}=(0,1,0),\quad \bm u_{q}=(0,0,1).
+\]
+这两个振幅分别垂直于各自波数. 有序对 $(p,q)$ 对 $\dot{\bm u}_{k}$ 的卷积贡献是
+$-i(\bm u_{p}\cdot q)P_{k}\bm u_{q}=-2i(0,0,1)$.
+反序对的点积 $\bm u_{q}\cdot p$ 为零. 在截断半径 $K=2.5$ 时, 两个输入波数均长 $2$, 合成波数长 $2\sqrt2$. 对实值场, 负波数系数同时由共轭关系确定.
+\input{diagrams/chaos-fourier}
+
+每个波数对 $(p,q)$ 满足相位叠加 $p+q=k$. 先将 $\bm u_p$ 与 $q$ 点乘, 乘上投影后的 $\bm u_q$, 再汇集所有配对, 即得非线性传输. 高波数的黏性衰减随 $|k|^2$ 加强. 对式~\eqref{eq:10ns} 与 $\bm u$ 取内积, 利用不可压条件可写成
+\[
+ \bm u\cdot\nabla p=\nabla\cdot(p\bm u),\qquad
+ \bm u\cdot(\bm u\cdot\nabla)\bm u
+   =\nabla\cdot\left(\tfrac12|\bm u|^2\bm u\right).
+\]
+在周期盒上积分, 各对面上的通量相消. 黏性项分部积分, 得到
+\[
+ \tfrac12\frac{\mathrm d}{\mathrm dt}\int_\Lambda|\bm u|^2\,\dd x
+ =\int_\Lambda\bm f\cdot\bm u\,\dd x-\nu\int_\Lambda|\nabla\bm u|^2\,\dd x .
+\]
+因此对流在模态间分配能量, 外力输入能量, 黏性耗散能量. 为量化穿过某一波数的能量, 对 $0<|k|\le K$ 定义低波数动能 $E_{\le K}=\tfrac12\sum_{0<|k|\le K}|\bm u_k|^2$, 并取零平均速度、零平均外力. 令 $\bm N_k$ 为式~\eqref{eq:10four} 右侧的卷积项（含 $-i$）. 逐项用 $\overline{\bm u_k}$ 作内积并取实部, 得
+\begin{equation}\label{eq:10flux}
+ \begin{aligned}
+ \frac{\mathrm d E_{\le K}}{\mathrm dt}
+ &=\sum_{0<|k|\le K}\operatorname{Re}(\overline{\bm u_k}\cdot\bm f_k)
+   -\nu\sum_{0<|k|\le K}|k|^2|\bm u_k|^2-\Pi(K),\\
+ \Pi(K)&=-\sum_{0<|k|\le K}\operatorname{Re}(\overline{\bm u_k}\cdot\bm N_k).
+ \end{aligned}
+\end{equation}
+所取 Fourier 归一化下 $E_{\le K}$ 是单位体积动能的低波数部分. 当 $\Pi(K)>0$ 时, 低波数因对流失去能量, 高于 $K$ 的模态通过同一项获得能量. 光滑解的全谱对流贡献相加为零, 因为物理空间中 $\int_{\Lambda}\bm u\cdot(\bm u\cdot\nabla)\bm u=0$.
+
+将速度场限制到 $0<|k|\le K$ 的无散度 Fourier 模态, 再把方程右端正交投影回该空间, 称为\term{Galerkin 截断}{Galerkin truncation}. 结果是有限维常微分方程组. 它的能量界可取为与截止波数 $K$ 无关.
+
+\begin{proposition}[耗散与有限截断的吸收球]\label{prop:10nsball}
+在周期盒上取零均值速度与外力. 记 $X(t)=\sum_{k\ne0}|\bm u_k|^2$, 设外力连续且满足 $\sum_{k\ne0}|\bm f_k(t)|^2\le F_*^2$. 对光滑解及各正交 Galerkin 截断解, 在其存在区间内的 $t\ge0$ 有
+\[
+ X(t)\le e^{-\nu t}X(0)+\frac{F_*^2}{\nu^2}(1-e^{-\nu t}).
+\]
+当 $\bm f=0$ 时, 更有 $X(t)\le e^{-2\nu t}X(0)$.
+\end{proposition}
+\begin{proof}
+由 Parseval 等式, 单位体积动能为 $X/2$. 对截断解, 正交投影在内积中可移到已截断的 $\bm u$ 上, 对流的总贡献仍为零. 因 $|k|\ge1$, 有
+\[
+ \tfrac12\dot X\le F_*\sqrt X-\nu X
+ \le F_*^2/(2\nu)-\nu X/2.
+\]
+乘 $2e^{\nu t}$ 后积分得受迫能量界. 零外力时用 $\dot X\le-2\nu X$ 积分得指数衰减界.
+\end{proof}
+对有限截断, 命题~\ref{prop:10nsball} 的能量界还给出正时间全局延拓, 以及任意半径 $R>F_*/\nu$ 的吸收球. 对恒定外力, 该球严格向内, 应用命题~\ref{prop:08trap} 的紧捕获区构造, 可得到紧吸引集合. 研究统计稳态湍流时, 以持续输入的外力补充黏性耗散.
+
+\subsection{从能量通量到耗散长度}
+三维湍流中, 这种跨尺度传递使注入大尺度的能量平均向更小尺度转移, 称为\term{正向能量级联}{forward energy cascade}. 在三维周期盒, 零外力和光滑无散度初值下, 方程具有局部唯一光滑解. 若初值为平方可积的无散度周期场, Leray--Hopf 理论给出全局弱解, 满足积分形式的方程与能量不等式. 在固定 Galerkin 截断下, 可沿有限维流计算切向增长率.
+
+\begin{example}[Landau 自由度估计]\label{eg:10landau}
+以 $U=\langle|\bm u'|^2\rangle^{1/2}$ 为脉动均方根速度, $L$ 为能量注入或相关长度, \term{Reynolds 数}{Reynolds number}为 $\mathrm{Re}=UL/\nu$. 例如对全空间中均匀的速度统计, 沿单位方向 $e$ 取 $R(s)=\langle\bm u'(x)\cdot\bm u'(x+se)\rangle$, 其中 $R(0)=U^2$. 当 $R$ 在正半轴可积且积分为正时, 该方向的积分长度为 $L=U^{-2}\int_0^\infty R(s)\,\mathrm ds$. 对各向同性统计, 此长度与 $e$ 的选取无关. 注入尺度与黏性耗散尺度之间, 以近似恒定通量跨尺度传递能量的范围称为\term{惯性区}{inertial range}. 设尺度 $\ell$ 上的典型速度差为 $u_\ell$. 一个涡的周转时间约为 $\ell/u_\ell$, 单位质量动能量级为 $u_\ell^2$. 以 $\varepsilon$ 记统计稳态下单位质量的平均动能耗散率. 在高 Reynolds 数、局部均匀各向同性的尺度假设下, 用单位质量动能除以周转时间, 得 Kolmogorov 尺度估计,
+\[
+ \varepsilon\asymp\frac{u_\ell^3}{\ell}\asymp\frac{U^3}{L},
+ \qquad
+ \frac{u_\ell\ell}{\nu}\asymp\frac{\varepsilon^{1/3}\ell^{4/3}}{\nu}.
+\]
+当局部 Reynolds 数降至 $1$ 的量级, 黏性时间与涡周转时间相当. 由此定义\term{Kolmogorov 长度}{Kolmogorov length scale},
+\[
+ \eta=\left(\frac{\nu^3}{\varepsilon}\right)^{1/4},\qquad
+ \frac{\eta}{L}\asymp
+ \left(\frac{\nu}{UL}\right)^{3/4}=\mathrm{Re}^{-3/4}.
+\]
+以 $\eta$ 为分辨尺度, 三维区域中的\term{活动自由度}{active degrees of freedom}估计为
+\[
+ N_{\rm active}\asymp (L/\eta)^3\asymp \mathrm{Re}^{9/4}.
+\]
+$\mathrm{Re}=10^4$ 即给约 $10^9$ 个尺度单元. 生物游动的 $\mathrm{Re}$ 可低至 $10^{-2}$, 大尺度海流可达 $10^{11}$, 因而同一无量纲参数跨越众多尺度. 用有限个波数壳代表每一尺度的壳模型中, 依式~\eqref{eq:09ky} 累加有序谱, 可从累计增长率的零点读出有效方向数. 高波数的耗散使累计谱末端下降. 增大 $\mathrm{Re}$ 会扩大活跃尺度范围. 这将无限维速度场的模态方程与有限尺度分辨下的自由度估计联系起来.
+\end{example}
+在惯性区, 若单位质量的能量谱密度 $E(k)$ 由通量 $\varepsilon$ 与波数 $k$ 决定, 量纲 $[E]=L^3T^{-2}$, $[\varepsilon]=L^2T^{-3}$, $[k]=L^{-1}$ 给出 $E(k)=C_K\varepsilon^{2/3}k^{-5/3}$. 图~\ref{fig:activescales} 在 $k\eta=1$ 处标出耗散尺度, 并将同一尺度换算为三维尺度单元数.
+\BookFig{activescales}
+
+\subsection{壳模型的指数累计}
+
+壳模型以按固定比例增长的波数对模态分组. Yamada 与 Ohkitani (1998) 在一类三维湍流壳模型的正指数惯性区给出下列大维数标度. 记 $H=\sum_{\lambda_i>0}\lambda_i$, $L_j=\sum_{i=1}^j\lambda_i$, 则
+\begin{equation}\label{eq:10shell}
+ \frac{\lambda_j}{H}\simeq(2^{2/3}-1)\,2^{-2j/3},
+ \qquad \frac{L_j}{H}\simeq 1-2^{-2j/3}.
+\end{equation}
+将式~\eqref{eq:10shell} 中单项贡献的近似值写成 $2^{-2(j-1)/3}-2^{-2j/3}$, 逐项求和即得累计比例. $H>0$ 把累计增长率的最大值归一化为 $1$, 因此归一化保持累计谱过零位置. 前 $1,3,6$ 项的预测累计比例分别约为 $37.0\%,75.0\%,93.8\%$. 图~\ref{fig:shellspectrum} 展示这些增量及其部分和. 加入负指数后, 实际累计谱离开正支的参考曲线并下降. 由零点插值可读取相应模型轨道的 Kaplan--Yorke 维数. \href{https://doi.org/10.1103/PhysRevE.57.R6257}{Yamada 与 Ohkitani (1998, 图 3)} 给出四组数值谱. 对最早过零的一组, 读图得 $L_{19}/H\approx0.244$, $L_{20}/H\approx-0.043$. 用相邻两个部分和的差恢复 $\lambda_{20}/H$, 插值得
+\[
+ D_{\rm KY}=19+\frac{L_{19}}{L_{19}-L_{20}}
+ \approx19+\frac{0.244}{0.244+0.043}\approx19.85 .
+\]
+该文第 R6258 页列出 $19,22,24,27$ 个壳时的谱维数估计, 依次为 $19.8,25.4,30.2,35.0$. 在地球物理和生态模型中, 也可用累计谱随分辨率的变化研究高维运动的活动方向数.
+\BookFig{shellspectrum}
+
+同一尺度换算可用于实际速度和长度. 表~\ref{tab:10re} 列出各类流动的典型 Reynolds 数.
+\begin{table}[htbp]\centering
+\caption{典型流动的 Reynolds 数量级. 阈值与各自几何, 边界及速度尺度相关.}\label{tab:10re}
+\begin{tabular}{lrlr}\toprule
+流动 & $\mathrm{Re}$ & 流动 & $\mathrm{Re}$\\\midrule
+精子游动 & $10^{-2}$ & 脑部血流 & $10^2$\\
+心脏血流 & $10^3$ & 若干内流的转捩范围 & $10^3$--$10^4$\\
+棒球投球 & $2\times10^5$ & 人游泳 & $4\times10^6$\\
+商用飞机 (选定特征长度)  & $10^6$ & 蓝鲸游动 & $3\times10^8$\\
+外海大尺度流动 & $10^{11}$ & &\\\bottomrule
+\end{tabular}\end{table}
+
+
+\section{习题}
+分支编码、二次返回与延迟观测把长期轨道化为可计算的数据. 频带积分和模态能量收支则从流体方程中提取可以直接比较的量.
+\begin{exercise}\label{ex:10baker}在 $a=1/2$ 的面包师映射中求一个最小二周期. 对一般 $0<a<1/2$, 求其左右相间分支下的二周期, 并计算一周的横、纵乘子. \end{exercise}
+\begin{exercise}\label{ex:10henon}对式~\eqref{eq:10henon} 取 $-1<b<1,a>0$. 求 Hénon 映射的最小二周期, 确定其产生阈值和两步乘子均在开单位圆内的参数区间. \end{exercise}
+\begin{exercise}\label{ex:10delay}设 $s(t)=A\cos(\omega t)$, $A,\omega>0$. 求 $(s(t),s(t+\tau))$ 的轨迹与主轴方向, 给出圆和线段出现的延迟. \end{exercise}
+\begin{exercise}\label{ex:10mode}在式~\eqref{eq:10ns} 的周期盒中取 $k=(1,1,0)$, $e=(1,0,1)$, 常外力振幅 $g>0$, $\bm f(x)=g e\cos(k\cdot x)$. 设 $v=P_ke$, 初值 $\bm u(x,0)=a_0v\cos(k\cdot x)$. 求 $v$, 构造形如 $\bm u(x,t)=a(t)v\cos(k\cdot x)$ 的精确解及空间均值为零的压力. 再求单位体积动能、外力功率及黏性耗散率, 验证能量平衡与稳态振幅.\end{exercise}
+\begin{exercise}\label{ex:10inertial}
+设均匀流场沿一条射线的两点相关满足 $R(s)=U^2\exp[-(s/\ell)^2]$, $\ell>0$. 一次观测给出 $R(0)=9$、$R(2)=9/e$. 求均方根速度 $U$、参数 $\ell$ 与积分长度 $L$. 若空间记录仅延伸到 $s=2\ell$, 求截断值 $L_{\mathrm{obs}}=U^{-2}\int_0^{2\ell}R(s)\,\mathrm ds$ 对 $L$ 的相对误差, 并以 $\int_2^\infty e^{-u^2}\,\mathrm du\le\int_2^\infty(u/2)e^{-u^2}\,\mathrm du$ 给出数值上界. 给定相同的 $U$ 和 $\nu$, 说明该误差怎样传递到 $\mathrm{Re}=UL/\nu$ 和活动自由度的 $9/4$ 次幂估计.
+\end{exercise}
+
+\input{synthesis/tasks10}
+
+\input{synthesis/real4}

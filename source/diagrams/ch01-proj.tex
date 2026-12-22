@@ -1,0 +1,36 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x={(-1.25cm,-.60cm)},y={(1.63cm,-.53cm)},z={(0cm,1.56cm)}]
+ \coordinate (O) at (0,0,0);
+ \coordinate (U) at (1,0,1);
+ \coordinate (V) at (0,1,1);
+ \coordinate (W) at (1,1,2);
+ \fill[bookblue!11] (O)--(1,0,0)--(1,1,0)--(0,1,0)--cycle;
+ \draw[gray,->] (O)--(1.42,0,0) node[below left,text=black] {$x$};
+ \draw[gray,->] (O)--(0,1.42,0) node[below right,text=black] {$y$};
+ \draw[gray,->] (O)--(0,0,1.65) node[above,text=black] {$z$};
+ \draw[densely dashed,bookblue] (1,0,0)--(1,1,0)--(0,1,0);
+ \draw[densely dotted,gray,thick] (U)--(1,0,0) (V)--(0,1,0) (W)--(1,1,0);
+ \fill[bookteal,opacity=.15] (O)--(U)--(W)--(V)--cycle;
+ \draw[bookteal,thick] (U)--(W)--(V);
+ \draw[bookteal,->,very thick] (O)--(U) node[above left] {$u$};
+ \draw[bookteal,->,very thick] (O)--(V) node[above right] {$v$};
+ \node[below] at (1,1,0) {$xy$ 投影};
+\end{scope}
+\foreach \d/\i/\j/\a/\b/\m/\n/\sg in {
+ 3.7/x/y/1/0/0/1/1,
+ 6.8/x/z/1/1/0/1/1,
+ 9.9/y/z/0/1/1/1/{-1}}{
+\begin{scope}[xshift=\d cm,yshift=-.68cm,x=1.34cm,y=1.34cm]
+ \fill[bookblue!11] (0,0)--(\a,\b)--(1,{\b+\n})--(\m,\n)--cycle;
+ \draw[gray,->] (-.16,0)--(1.49,0) node[right,text=black] {$\i$};
+ \draw[gray,->] (0,-.1)--(0,2.31) node[above,text=black] {$\j$};
+ \draw[bookblue,thick] (\a,\b)--(1,{\b+\n})--(\m,\n);
+ \draw[bookteal,very thick,->] (0,0)--(\a,\b);
+ \draw[orange!82!black,very thick,->] (0,0)--(\m,\n);
+ \node at (.55,-.45) {$\i\j:\ \sg$};
+\end{scope}}
+\end{tikzpicture}
+\caption{面积与投影. 左图将 $u,v$ 张成的平行四边形投向 $xy$ 平面. 右侧三个投影中, 青色、橙色箭头依次为 $u,v$ 的投影, 下方数字为有向面积.}
+\label{fig:ch01-proj}
+\end{figure}

@@ -1,0 +1,22 @@
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=1.53cm,y=1.04cm]
+\draw[gray,->](-1.94,0)--(2.04,0)node[right,ink]{$x$};
+\draw[gray,->](0,-2.55)--(0,2.6)node[above,ink]{$y$};
+\foreach \x in {-1,1}{\draw[gray](\x,.07)--(\x,-.07)node[below,black,font=\scriptsize]{$\x$};}
+\foreach \y in {-2,2}{\draw[gray](.045,\y)--(-.045,\y)node[left,black,font=\scriptsize]{$\y$};}
+\input{diagrams/dec2-phase}
+\fill[orange!85!black](1.5,0)circle[radius=2pt]node[above right,black]{$P$};
+\end{scope}
+\begin{scope}[xshift=4.6cm,yshift=-2.20cm,x=.40cm,y=1.80cm]
+\foreach \h in {1,2}{\draw[gray!45,dotted](0,\h)--(16,\h);}
+\draw[gray,->](0,0)--(17.15,0)node[right,ink]{$t$};
+\draw[gray,->](0,0)--(0,2.72)node[above,ink]{$H(x(t),y(t))$};
+\foreach \t in {0,4,8,12,16}{\draw[gray](\t,0)--(\t,-.045)node[below,black,font=\scriptsize]{$\t$};}
+\foreach \h in {1,2}{\draw[gray](0,\h)--(-.17,\h)node[left,black,font=\scriptsize]{$\h$};}
+\input{diagrams/dec2-energy}
+\fill[orange!85!black](0,2.390625)circle[radius=2pt]node[right,black]{$H(P)=153/64$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{单阱振子从 $P=(3/2,0)$ 出发, $\gamma=1/2$. 左图虚线为三条等能线, 实线按箭头向内旋转. 右图的能量在每次 $y=0$ 时出现水平切线. 两图共用步长 $0.005$ 的四阶 Runge--Kutta 解, $0\le t\le16$.}\label{fig:dec2}
+\end{minipage}\par

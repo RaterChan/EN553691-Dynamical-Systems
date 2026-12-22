@@ -1,0 +1,87 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=1.8cm,y=3.8cm]
+ \draw[gray,->](-1.42,0)--(1.49,0) node[right]{$x$};
+ \draw[gray,->](0,-.09)--(0,.84) node[above]{$v$};
+ \foreach \a in {-1,1}{\draw[gray](\a,0)--(\a,-.02) node[below]{$\a$};}
+ \foreach \b in {.3,.6}{\draw[gray](0,\b)--(-.035,\b) node[left]{$\b$};}
+\fill[teal] (1.1754513,0.0687113) circle [radius=2pt] node[above]{$A$};
+\fill[teal] (-0.8161444,0.0386191) circle [radius=2pt] node[above]{$B$};
+\fill[orange!85!black] (-0.7905458,0.5969198) circle [radius=2pt] node[above]{$C$};
+\fill[orange!85!black] (0.3839803,0.3682287) circle [radius=2pt] node[above]{$D$};
+\node at(0,-.23){$F=0.18$};
+\end{scope}
+\begin{scope}[shift={(4.65,1.33)},x=.235cm,y=1.13cm]
+ \draw[gray,->](0,-1.5)--(0,1.62)node[above]{$x_n$};
+ \draw[gray,->](0,-1.5)--(31.5,-1.5)node[right]{$n$};
+ \foreach \a in {0,10,20,30}{\draw[gray](\a,-1.5)--(\a,-1.57)node[below]{$\a$};}
+ \foreach \b in {-1,0,1}{\draw[gray!40](30,\b)--(0,\b)node[left,ink]{$\b$};}
+\draw[teal,thick] plot coordinates {(0.0000,0.2000) (1.0000,0.6058) (2.0000,-0.8168) (3.0000,-0.7816) (4.0000,-0.5094) (5.0000,-0.4150) (6.0000,-0.6036) (7.0000,0.9337) (8.0000,1.1135) (9.0000,0.6287) (10.0000,-1.1081) (11.0000,-0.6329) (12.0000,-0.3884) (13.0000,1.0448) (14.0000,1.2020) (15.0000,1.2637) (16.0000,1.2723) (17.0000,1.2761) (18.0000,1.2811) (19.0000,1.2869) (20.0000,1.2878) (21.0000,1.2770) (22.0000,1.2615) (23.0000,1.2552) (24.0000,1.2564) (25.0000,1.2580) (26.0000,1.2582) (27.0000,1.2580) (28.0000,1.2579) (29.0000,1.2579) (30.0000,1.2579)};
+\fill[teal] (0,0.20000) circle[radius=.78pt];
+\fill[teal] (1,0.60582) circle[radius=.78pt];
+\fill[teal] (2,-0.81678) circle[radius=.78pt];
+\fill[teal] (3,-0.78163) circle[radius=.78pt];
+\fill[teal] (4,-0.50942) circle[radius=.78pt];
+\fill[teal] (5,-0.41496) circle[radius=.78pt];
+\fill[teal] (6,-0.60359) circle[radius=.78pt];
+\fill[teal] (7,0.93371) circle[radius=.78pt];
+\fill[teal] (8,1.11349) circle[radius=.78pt];
+\fill[teal] (9,0.62874) circle[radius=.78pt];
+\fill[teal] (10,-1.10814) circle[radius=.78pt];
+\fill[teal] (11,-0.63292) circle[radius=.78pt];
+\fill[teal] (12,-0.38842) circle[radius=.78pt];
+\fill[teal] (13,1.04485) circle[radius=.78pt];
+\fill[teal] (14,1.20197) circle[radius=.78pt];
+\fill[teal] (15,1.26369) circle[radius=.78pt];
+\fill[teal] (16,1.27228) circle[radius=.78pt];
+\fill[teal] (17,1.27605) circle[radius=.78pt];
+\fill[teal] (18,1.28114) circle[radius=.78pt];
+\fill[teal] (19,1.28694) circle[radius=.78pt];
+\fill[teal] (20,1.28781) circle[radius=.78pt];
+\fill[teal] (21,1.27697) circle[radius=.78pt];
+\fill[teal] (22,1.26149) circle[radius=.78pt];
+\fill[teal] (23,1.25520) circle[radius=.78pt];
+\fill[teal] (24,1.25639) circle[radius=.78pt];
+\fill[teal] (25,1.25801) circle[radius=.78pt];
+\fill[teal] (26,1.25825) circle[radius=.78pt];
+\fill[teal] (27,1.25798) circle[radius=.78pt];
+\fill[teal] (28,1.25785) circle[radius=.78pt];
+\fill[teal] (29,1.25787) circle[radius=.78pt];
+\fill[teal] (30,1.25790) circle[radius=.78pt];
+\draw[orange!85!black,densely dashed,thick] plot coordinates {(0.0000,0.1950) (1.0000,0.6141) (2.0000,-0.8095) (3.0000,-0.7853) (4.0000,-0.5131) (5.0000,-0.4216) (6.0000,-0.5066) (7.0000,0.9053) (8.0000,0.9703) (9.0000,-0.4399) (10.0000,-0.8576) (11.0000,-0.7076) (12.0000,-0.6551) (13.0000,-0.6743) (14.0000,-0.6976) (15.0000,-0.7042) (16.0000,-0.7016) (17.0000,-0.6995) (18.0000,-0.6994) (19.0000,-0.6998) (20.0000,-0.6999) (21.0000,-0.6999) (22.0000,-0.6998) (23.0000,-0.6998) (24.0000,-0.6998) (25.0000,-0.6998) (26.0000,-0.6998) (27.0000,-0.6998) (28.0000,-0.6998) (29.0000,-0.6998) (30.0000,-0.6998)};
+\fill[orange!85!black] (0,0.19500) circle[radius=.78pt];
+\fill[orange!85!black] (1,0.61414) circle[radius=.78pt];
+\fill[orange!85!black] (2,-0.80951) circle[radius=.78pt];
+\fill[orange!85!black] (3,-0.78532) circle[radius=.78pt];
+\fill[orange!85!black] (4,-0.51309) circle[radius=.78pt];
+\fill[orange!85!black] (5,-0.42160) circle[radius=.78pt];
+\fill[orange!85!black] (6,-0.50663) circle[radius=.78pt];
+\fill[orange!85!black] (7,0.90527) circle[radius=.78pt];
+\fill[orange!85!black] (8,0.97029) circle[radius=.78pt];
+\fill[orange!85!black] (9,-0.43991) circle[radius=.78pt];
+\fill[orange!85!black] (10,-0.85763) circle[radius=.78pt];
+\fill[orange!85!black] (11,-0.70759) circle[radius=.78pt];
+\fill[orange!85!black] (12,-0.65507) circle[radius=.78pt];
+\fill[orange!85!black] (13,-0.67433) circle[radius=.78pt];
+\fill[orange!85!black] (14,-0.69757) circle[radius=.78pt];
+\fill[orange!85!black] (15,-0.70421) circle[radius=.78pt];
+\fill[orange!85!black] (16,-0.70158) circle[radius=.78pt];
+\fill[orange!85!black] (17,-0.69945) circle[radius=.78pt];
+\fill[orange!85!black] (18,-0.69936) circle[radius=.78pt];
+\fill[orange!85!black] (19,-0.69977) circle[radius=.78pt];
+\fill[orange!85!black] (20,-0.69992) circle[radius=.78pt];
+\fill[orange!85!black] (21,-0.69988) circle[radius=.78pt];
+\fill[orange!85!black] (22,-0.69984) circle[radius=.78pt];
+\fill[orange!85!black] (23,-0.69983) circle[radius=.78pt];
+\fill[orange!85!black] (24,-0.69984) circle[radius=.78pt];
+\fill[orange!85!black] (25,-0.69984) circle[radius=.78pt];
+\fill[orange!85!black] (26,-0.69984) circle[radius=.78pt];
+\fill[orange!85!black] (27,-0.69984) circle[radius=.78pt];
+\fill[orange!85!black] (28,-0.69984) circle[radius=.78pt];
+\fill[orange!85!black] (29,-0.69984) circle[radius=.78pt];
+\fill[orange!85!black] (30,-0.69984) circle[radius=.78pt];
+\node at(15,-1.96){$F=0.25$};
+\end{scope}
+\end{tikzpicture}
+\caption{Duffing 振子的同相位观测, $\omega=1,\delta=0.25$. 左图 $A,B,C,D$ 为四个数值频闪不动点. 右图 $x_n=x(2\pi n)$, 实线与虚线分别连接初值 $(0.2,0.1)$ 和 $(0.195,0.1)$ 的频闪样本.}\label{diag:10duffpoints}
+\end{figure}

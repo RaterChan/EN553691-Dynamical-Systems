@@ -1,0 +1,604 @@
+\chapter{非线性相平面的局部与整体结构}\label{ch:05}
+解的唯一性决定相遇的轨道如何衔接. 零倾线给出速度方向, 线性化决定双曲平衡附近的进入与离开方式. 离开平衡邻域以后, 守恒量、耗散关系与闭曲线的指标继续约束轨道, 将局部信息连成全局相图.
+
+\section{零倾线、线性化与双曲分支}
+\begin{proposition}[轨道的相遇与延拓]\label{prop:5uniqueness}
+设 $U\subset\mathbb R^n$ 开, 向量场 $F:U\to\mathbb R^n$ 连续且局部 Lipschitz. 每个 $p\in U$ 决定一条唯一最大解 $z:I_p\to U$ 满足 $\dot z=F(z),\,z(0)=p$. 两条最大轨道若有公共点, 便是同一集合. 留在 $U$ 的某个紧子集内的正向轨道可以一直向前延拓.
+\end{proposition}
+\begin{proof}
+Picard--Lindelöf 定理给出局部存在唯一性. 局部解在重合区间上一致, 取并得到最大解. 若 $z_1(t_1)=z_2(t_2)$, 则 $z_1(t_1+s)$ 和 $z_2(t_2+s)$ 满足同一初值问题, 唯一性和最大性给出相同的定义区间和相同的值. 若最大右端点 $T$ 有限且轨道包含在紧集 $K\subset U$ 中, 则 $\|\dot z\|\le\max_K\|F\|$. 因而 $z(t)$ 在 $t\uparrow T$ 时收敛至 $K$ 中一点, 从该点出发的局部解将原解延拓到 $T$ 之后.
+\end{proof}
+连续性本身已由 Peano 定理保证局部存在. 在本章的平面系统中通常取 $F=(f,g)^{\mathsf T}\in C^1(U,\R^2)$, 连续偏导数给出小闭球上的 Lipschitz 界. 平衡点是常值解的像. 若某解在有限时刻到达平衡点, 命题~\ref{prop:5uniqueness} 表明它在整个定义域上恒定. 例如 $\dot x=-x,\ \dot y=-2y$ 中从 $(1,1)$ 出发的正向轨道为 $\{(x,x^2):0<x\le1\}$. 原点属于这段轨道的闭包, 是 $t\to\infty$ 时的极限.
+
+\begin{definition}[零倾线]\label{def:5null}
+对 $\dot x=f(x,y),\ \dot y=g(x,y)$, 称 $f=0$ 和 $g=0$ 的点集分别为 $x$ 与 $y$ 分量的\term{零倾线}{nullcline}. 两者的交集为平衡集. 在其余点上, 前者给出竖直速度, 后者给出水平速度.
+\end{definition}
+\subsection{沿曲线的速度分解}\label{sec:5along}
+一条曲线在相图中可能是轨道、水平或竖直切点的集合, 也可能是轨道单向穿过的边界. 沿曲线求一个标量导数就可判断穿越方向.
+
+\begin{proposition}[正则曲线的穿越与相切]\label{prop:5cross}
+设 $F$ 为 $C^1$ 场, $H\in C^1(U)$, 在曲线 $H=0$ 上 $\nabla H\ne0$. 沿解令
+\begin{equation}\label{eq:5cross}
+ L_FH=\frac{\partial H}{\partial x}f+\frac{\partial H}{\partial y}g .
+\end{equation}
+若在曲线上某点 $L_FH>0$, 则轨道从 $H<0$ 一侧穿到 $H>0$ 一侧, 负号时反向. 若沿整条曲线 $L_FH=0$, 则曲线在流的定义时间内不变.
+\end{proposition}
+\begin{proof}
+由链式法则, 沿轨道 $\dd H/\dd t=L_FH$. 严格符号由连续性在短时间内保持. 若处处相切, 在 $\partial H/\partial y\ne0$ 的邻域将曲线写成 $y=h(x)$. 由隐函数求导与相切关系得
+\[
+ h'(x)f(x,h(x))=g(x,h(x)).
+\]
+先解标量方程 $\dot x=f(x,h(x))$, 再令 $y=h(x)$, 即得到原方程的局部解. 交换坐标可覆盖其余点. 故 $H(\bm z(t))=0$ 成立的时刻在解的时间区间中构成开集. 由连续性, 这也是闭集. 区间的连通性给出不变性.
+\end{proof}
+因此对 $x$ 分量零倾线 $f=0$, 可用 $L_F f=(\partial f/\partial y)g$ 判定横向速度怎样变号. 对 $g=0$ 则用 $L_Fg=(\partial g/\partial x)f$. 沿任一边界曲线也可直接计算式~\eqref{eq:5cross}, 以确定一个区域的进入与离开方向.
+
+\subsection{从方向场到数值轨道}
+在零倾线的交点处先标出平衡, 再在其余各区域按 $(\operatorname{sgn} f,\operatorname{sgn} g)$ 布置箭头. 若要追踪穿过给定点的轨道, 可在时间上逐步积分. 经典四阶 Runge--Kutta 法以当前状态 $z_n$ 和步长 $h$ 在一步内计算四个速度,
+\begin{equation}\label{eq:5rk4}
+ \begin{aligned}
+ k_1&=F(z_n),&
+ k_2&=F(z_n+\tfrac12 h k_1),\\
+ k_3&=F(z_n+\tfrac12 h k_2),&
+ k_4&=F(z_n+h k_3),\\
+ z_{n+1}&=z_n+\tfrac h6(k_1+2k_2+2k_3+k_4).
+ \end{aligned}
+\end{equation}
+例如 $F(x,y)=(-y,x)$, 从 $(1,0)$ 起步得到 $(1-h^2/2+h^4/24,\ h-h^3/6)$. 这正是精确轨道 $(\cos h,\sin h)$ 在该阶的展开. 在固定的紧时间区间内, 若轨道附近的场充分光滑且导数有界, 该法的全局误差为 $O(h^4)$.
+
+长时间作图时, 还可检查离散映射怎样改变原方程的第一积分. 对同一个场, 记 $J_0(x,y)^{\mathsf T}=(-y,x)^{\mathsf T}$, $r_n=\|\bm z_n\|$. 显式 Euler 格式与隐式 Euler 格式分别给出
+\[
+ \bm z_{n+1}=(I+hJ_0)\bm z_n,\qquad
+ \bm z_{n+1}=(I-hJ_0)^{-1}\bm z_n .
+\]
+由于 $J_0^{\mathsf T}=-J_0$, $J_0^2=-I$, 两种方法每步使 $r_n^2$ 分别乘以 $1+h^2$ 和 $(1+h^2)^{-1}$. \term{隐式中点法}{implicit midpoint method}取
+\[
+ \bm z_{n+1}-\bm z_n=\tfrac h2 J_0(\bm z_{n+1}+\bm z_n).
+\]
+两边与 $\bm z_{n+1}+\bm z_n$ 作内积, 得 $r_{n+1}^2-r_n^2=0$. 这三种离散轨道分别旋出、旋入、沿圆周运动. 对式~\eqref{eq:5rk4} 也可将步长减半, 在同一时间窗口比较轨迹交点、零倾线上的速度和能量变化.
+
+\subsection{线性化、谱子空间与不变流形}
+局部运动的首阶近似来自平衡点处的导数. 在平面上, 两个特征值给出趋近与离开的维数, 特征方向给出鞍点分支的切线.
+\begin{definition}[平衡点的双曲性]\label{def:5hyper}
+设 $F(p)=0$, $\bm z=(x,y)^{\mathsf T}$, $F=(f,g)^{\mathsf T}$. 记
+\[
+ A=\left.\frac{\partial(f,g)}{\partial(x,y)}\right|_p
+ =\left.\begin{pmatrix}
+ \dfrac{\partial f}{\partial x}&\dfrac{\partial f}{\partial y}\\[4pt]
+ \dfrac{\partial g}{\partial x}&\dfrac{\partial g}{\partial y}
+ \end{pmatrix}\right|_p.
+\]
+当 $A$ 的每一个特征值实部均非零时, 称 $p$ 为\term{双曲平衡点}{hyperbolic equilibrium}. 将实部为负、为正的广义特征空间分别作直和, 再取其中的实向量, 得到稳定谱子空间 $E^s$ 与不稳定谱子空间 $E^u$.
+\end{definition}
+\begin{theorem}[双曲平衡的局部线性化]\label{thm:linearization}
+设 $F$ 为 $C^1$ 场, $p$ 为双曲平衡. 平移 $h=\bm z-p$ 后有
+\begin{equation}\label{eq:5frechet}
+ \dot h=Ah+R(h),\qquad
+ \lim_{h\to0}\frac{\|R(h)\|}{\|h\|}=0.
+\end{equation}
+\term{Hartman--Grobman 定理}{Hartman--Grobman theorem}给出原点邻域与 $p$ 邻域之间的同胚 $H$, 将线性轨道及时间对应到非线性轨道. 在两段轨道留于这些邻域的时间内,
+\[
+ \Phi_t\!\bigl(H(h)\bigr)=H(e^{tA}h).
+\]
+经过 $p$ 的局部\term{稳定流形}{stable manifold} $W^s_{\rm loc}$ 与局部\term{不稳定流形}{unstable manifold} $W^u_{\rm loc}$ 在 $p$ 的切空间分别为 $E^s,E^u$. 前者的轨道在正时间留在邻域并趋于 $p$, 后者在负时间有同样的性质.
+\end{theorem}
+式~\eqref{eq:5frechet} 是 Fréchet 可微性的直接展开. 具体地, 沿 $p$ 到 $p+h$ 的线段积分,
+\[
+ R(h)=\int_0^1\left(
+ \left.\frac{\partial F}{\partial z}\right|_{p+sh}-
+ \left.\frac{\partial F}{\partial z}\right|_p\right)h\,\mathrm ds .
+\]
+由导数连续性, 括号中矩阵的范数对 $0\le s\le1$ 一致趋于零. 若导数局部 Lipschitz, 常数为 $L$, 则 $\|R(h)\|\le L\|h\|^2/2$.
+
+ 定理~\ref{thm:linearization} 的共轭与切空间结论分别使用 Hartman--Grobman 定理和稳定流形定理. 左半平面谱给出渐近稳定汇, 右半平面谱给出源, 异号实根给出鞍点的稳定与不稳定流形, 二者横截于鞍点, 各有两条半分支. 平面焦点的旋向可由一个坐标轴上的速度直接判定. 对 $C^1$ 参数族, 双曲点具有可逆 $A$, 隐函数定理给出随参数连续可微变化的平衡分支, 谱实部的符号在充分小的摄动下保持. 这给出平衡附近的\term{结构稳定性}{structural stability}. 按稳定与不稳定方向的维数分类, 小的 $C^1$ 摄动保持局部轨道的拓扑类型. 习题~\ref{ex:5slow} 将用一个显式同胚说明, 当线性化为星形汇时, 同一拓扑类型也容纳无限旋转.
+
+\subsection{从切线求稳定流形}\label{sec:5stablecurve}
+给定双曲鞍点, 若稳定特征向量的第二分量非零, 可在平衡附近以 $y$ 为参数写 $x=h(y)$. 由命题~\ref{prop:5cross}, 未知函数满足
+\begin{equation}\label{eq:5invariantgraph}
+ h'(y)g(h(y),y)=f(h(y),y),\qquad
+ h(y_*)=x_*,\qquad h'(y_*)=v_x^s/v_y^s .
+\end{equation}
+曲线的位置与斜率来自平衡和稳定特征向量. 若向量场为 $C^k$, 稳定流形也为 $C^k$, 可在式~\eqref{eq:5invariantgraph} 中逐次比较同次幂求出直至 $k$ 阶的 Taylor 系数. 在 $v_y^s=0$ 的情形改以 $x$ 为参数.
+
+\begin{example}[零倾线与稳定分支]\label{exm:5exactbranch}
+设 $\dot x=x+e^{-y},\ \dot y=-y$. 两条零倾线 $x=-e^{-y}$ 与 $y=0$ 交于 $p=(-1,0)$. 在该点,
+\[
+ A=\left.\frac{\partial(x+e^{-y},-y)}{\partial(x,y)}\right|_p
+   =\begin{pmatrix}1&-1\\0&-1\end{pmatrix}.
+\]
+特征值 $1,-1$ 分别给出方向 $(1,0)$ 与 $(1,2)$. 横轴上的方程 $\dot x=x+1$ 给出两条离鞍分支. 对稳定分支, 式~\eqref{eq:5invariantgraph} 恰好化成乘积导数,
+\[
+ -yh'(y)=h(y)+e^{-y}
+ \quad\Longrightarrow\quad
+ (yh)'=-e^{-y}
+ \quad\Longrightarrow\quad
+ h(y)=\frac{e^{-y}-1}{y}=-1+\frac y2-\frac{y^2}6+O(y^3).
+\]
+积分常数由 $yh(y)\to0$ 确定, 补上 $h(0)=-1$. 沿任一解令 $w=x-h(y)$, 则 $\dot w=w$, 从而
+\begin{equation}\label{eq:5branchlaw}
+ y=y_0e^{-t},\qquad x=h(y_0e^{-t})+[x_0-h(y_0)]e^t .
+\end{equation}
+趋于 $p$ 的充要条件恰为 $x_0=h(y_0)$. 在图~\ref{diag:5exactbranch} 左图中, 零倾线上速度竖直, 稳定分支上速度与曲线相切, 二者在鞍点处的 $\dd x/\dd y$ 分别为 $1$ 和 $1/2$.
+\end{example}
+
+\begin{example}[两条竖直分界与有限时间逃逸]\label{exm:5strip}
+对 $\dot x=x(x^2-1),\ \dot y=-2y$, 导数矩阵 $\diag(3x^2-1,-2)$ 给出原点的稳定结点及 $(\pm1,0)$ 的两个鞍点. 对 $x\ne0$ 令 $u=x^{-2}$, 得 $\dot u=2u-2$. 解出后连同 $x_0=0$ 的情形可统一写成
+\[
+ x(t)=\frac{x_0}{\sqrt{x_0^2+(1-x_0^2)e^{2t}}},\qquad
+ y(t)=y_0e^{-2t}.
+\]
+如图~\ref{diag:5exactbranch} 右图, 原点的吸引域是 $|x_0|<1$, $x_0=\pm1$ 的初值趋于相应鞍点. 若 $|x_0|>1$, 分母在
+$T=\tfrac12\log\!\bigl[x_0^2/(x_0^2-1)\bigr]$ 趋于零, 轨道在有限时间逃向外侧.
+\end{example}
+\input{diagrams/ch05-branch}
+\FloatBarrier
+\subsection{从局部分支到完整轨道}
+跟踪鞍点分支时, 先求切向, 再沿原方程延伸. 下面两个模型分别给出回到同一鞍点的分支与趋向周期轨道的分支.
+\begin{example}[三平衡与一条同宿环]\label{exm:5loop}
+取 $f=y-y^3,\ g=x-y^2$. 三条水平线 $y=0,\pm1$ 与抛物线 $x=y^2$ 给出 $p_0=(0,0),\ p_\pm=(1,\pm1)$. 因
+\[
+\frac{\partial(f,g)}{\partial(x,y)}
+=\begin{pmatrix}0&1-3y^2\\1&-2y\end{pmatrix},
+\]
+$p_0$ 有特征根 $\pm1$, 对应方向 $(1,\pm1)$, $p_+$ 的根为 $-1\pm i$, $p_-$ 的根为 $1\pm i$. 两焦点右侧的竖直分量均为正, 因此上方焦点逆时针吸入, 下方焦点逆时针排出. 各水平带以 $y(1-y^2)$ 定左右, 抛物线右侧向上, 左侧向下. 图~\ref{fig:nullcline} 将这些条件同时画在原坐标中.
+\end{example}
+\input{diagrams/ch05-velocity}
+\FloatBarrier\Needspace{5\baselineskip}
+\begin{definition}\label{def:connection}
+一条完整非恒定轨道在 $t\to-\infty$ 与 $t\to+\infty$ 趋于同一平衡时称为\term{同宿轨道}{homoclinic orbit}, 趋于两个不同平衡时称为\term{异宿轨道}{heteroclinic orbit}. 同宿轨道与其平衡的并集称为\term{同宿环}{homoclinic loop}.
+\end{definition}
+例~\ref{exm:5loop} 的第一分量含 $y(1-y^2)$, 第二分量可写成 $(x-1)+(1-y^2)$. 取 $q=x-1,\ u=1-y^2$ 后, 两个导数便有公因子 $y$,
+\[
+ \binom{\dot q}{\dot u}=\begin{pmatrix}1&0\\0&-2y\end{pmatrix}
+ \binom{y(1-y^2)}{x-y^2}=y\binom{u}{-2q-2u}.
+\]
+在上、下半平面中分别以 $y=\pm\sqrt{1-u}$ 还原原坐标. 令 $\dd\sigma=y\,\dd t$ 换时, 得
+\[
+ \frac{\mathrm dq}{\mathrm d\sigma}=u,\qquad
+ \frac{\mathrm du}{\mathrm d\sigma}=-2q-2u.
+\]
+取反向参数 $s=-\sigma$, 以 $(q,u)=(-1,1)$ 为辅助线性系统的初值. 式~\eqref{eq:4prop} 导出
+\begin{equation}\label{eq:5hom}
+x=1-e^s\cos s,\qquad y_\pm=\pm\sqrt{1-e^s(\cos s-\sin s)},\quad 0<s\le a .
+\end{equation}
+$a\in(5\pi/4,3\pi/2)$ 是 $e^a(\cos a-\sin a)=1$ 的唯一根. 左边导数是 $-2e^s\sin s$, 从 $s=0$ 先降后升, 根号内的函数在 $a$ 处有简单零点, 故抵达 $a$ 的时间积分 $\int_{a-\varepsilon}^a\dd s/|y|$ 有限, 两支在正 $x$ 轴以向上速度相接. 当 $s\downarrow0$ 时 $|y|\sim s$, 时间积分发散. 于是下支离鞍, 上支归鞍, 图~\ref{fig:homorbit} 由式~\eqref{eq:5hom} 绘出上下分支及鞍点处的切向.
+\SetBookCaption{homorbit}{式~\eqref{eq:5hom} 给出的同宿环. 蓝色下支离鞍, 橙色上支归鞍, 绿点为两个焦点. 左图横纵刻度不同. 右图等比例放大鞍点邻域, 虚线为特征切线 $y=\pm x$.}
+\BookFig{homorbit}
+
+\subsection{同宿环内的吸引域与环外周期族}
+同宿环是一条分界. 为确定其两侧的运动, 可将辅助线性系统的各段轨道逐段还原到原平面.
+
+\begin{proposition}\label{prop:5homglobal}
+记式~\eqref{eq:5hom} 与鞍点 $p_0$ 组成的环为 $\Gamma$, 内部为 $\Omega$. 则趋于上方焦点 $p_+$ 的初值恰为
+\begin{equation}\label{eq:5hombasin}
+ \boxed{\Omega\setminus\bigl(W^s(p_0)\cup\{p_-\}\bigr).}
+\end{equation}
+这里 $W^s(p_0)$ 表示全部正向趋于 $p_0$ 的点. 环外轨道均为周期轨道.
+\end{proposition}
+\begin{proof}
+由式~\eqref{eq:5hom}, 环与 $x=1$ 的交点为 $(1,\pm\sqrt{1+e^{\pi/2}})$, 两个焦点都在内部. 由唯一性, 环的内外各自不变. 内部与横轴相交处满足 $0<x<1-e^a\cos a$, 在此 $\dot y=x>0$. 所以每条内部轨道最终保持在一个半平面中.
+
+先用消元法得到 $\ddot y+2y\dot y=y-y^3$. 乘以 $\dot y=x-y^2$, 得
+\[
+ E=\tfrac12(x-y^2)^2-\tfrac12y^2+\tfrac14y^4,\qquad
+ \dot E=-2y(x-y^2)^2 .
+\]
+在上半平面取 $E$, 下半平面取 $-E$, 各自沿留在该半平面内的轨道单调下降. 轨道尾部的闭包紧且前向不变, 由定理~\ref{thm:invariance}, 极限集位于 $\{y=0\}\cup\{x=y^2\}$ 的最大不变部分. 在横轴上保持 $y=0$ 要求 $x=0$, 在抛物线上保持 $\dot y=0$ 则要求 $y-y^3=0$. 因而极限只能是平衡, 同一半平面闭包内的两种平衡能量分别是 $0,-1/4$. 上半平面中鞍点的局部稳定支已在环上, 下半平面中的 $p_-$ 为源. 因此, 环内除 $p_-$ 及趋于鞍点的初值外, 其余初值都趋于 $p_+$, 得式~\eqref{eq:5hombasin}.
+
+再看环外. 由式~\eqref{eq:4prop}, 对任意辅助初值有
+\[
+ u(\sigma)=e^{-\sigma}\bigl[u_0\cos\sigma-(2q_0+u_0)\sin\sigma\bigr].
+\]
+每条非零辅助解的这一分量在 $\sigma\to-\infty$ 时反复越过 $1$, 在 $\sigma\to+\infty$ 时趋于 $0$. 原坐标中 $y\ne0$ 对应 $u<1$. 将此不等式成立的时间集分成连通区间.
+\begin{enumerate}
+\item 延伸到 $+\infty$ 的末区间还原后有一端趋于焦点, 因而位于环内.
+\item 在 $u=1$ 上相切要求 $u_\sigma=-2(q+1)=0$, 即 $(q,u)=(-1,1)$. 此切点一侧给出式~\eqref{eq:5hom}, 另一侧有 $u=e^{-\sigma}(\cos\sigma+\sin\sigma)<1$ 对 $\sigma>0$ 成立, 对应上一项.
+\item 其余区间 $(\alpha,\beta)$ 两端均横截 $u=1$. 在上半平面中 $\sigma$ 递增, 下半平面中 $\sigma$ 递减, 对应的两段在横轴平滑接合. 两端 $1-u$ 都是到端点距离的一次量, 所以一周时间
+\[
+ T=2\int_\alpha^\beta\frac{\dd\sigma}{\sqrt{1-u(\sigma)}}<\infty .
+\]
+\end{enumerate}
+环外各点都落在第三类轨道上.
+\end{proof}
+
+\begin{example}[鞍点、源焦点与俘获环域]\label{exm:5trap}
+设 $z=(x,y)^{\mathsf T}$, $r=\|z\|$. 将速度分成径向和切向两部分,
+\begin{equation}\label{eq:5trapsys}
+ \dot z=(1-r^2)(2-x)\binom{x}{y}+(2-x-y)\binom{-y}{x}.
+\end{equation}
+在 $r>0$ 处有 $\dot r=r(1-r^2)(2-x)$, $\dot\theta=2-x-y$. 单位圆上 $\dot\theta\ge2-\sqrt2>0$, 因而它是一条逆时针周期轨道 $C$. 原点 $B$ 的线性谱为 $2\pm2i$, 是源焦点. 另一个平衡是 $A=(2,0)$, 在 $(r,\theta)=(2,0)$ 附近线性化为
+\[
+ \begin{pmatrix}\frac{\mathrm d}{\mathrm dt}\delta r\\ \frac{\mathrm d}{\mathrm dt}\delta\theta\end{pmatrix}
+ =
+ \begin{pmatrix}6&0\\-1&-2\end{pmatrix}
+ \binom{\delta r}{\delta\theta}.
+\]
+故 $A$ 是鞍点, 它的不稳定方向满足 $\delta\theta=-\delta r/8$. 取进入 $r<2$ 的那一支, 则 $1<r<2$ 时半径递减. 取分支上一点, 设其半径为 $r_0<2$. 若半径的正向极限大于 $1$, 由 $2-x\ge2-r_0>0$ 得 $\dot r$ 有严格负的上界, 与收敛矛盾. 因此它趋向 $C$. 在 $0<r<1$ 中同理得到半径递增至 $1$.
+
+图~\ref{diag:5trap} 中取 $0<r_-<1<r_+<2$. 在两条边界上, 速度都指向闭环域 $r_-\le r\le r_+$ 内部, 且其间处处速度非零. 对一般平面场, 这两项检查就能用定理~\ref{thm:pb} 保证该环域中存在周期轨道.
+\end{example}
+\input{diagrams/plane_new_trap}
+\subsection{线性化边界上的高阶项}
+当线性化具有纯虚根或零根, 选取沿流便于求导的标量函数, 就能看出半径或能量在一圈中的变化.
+以平衡点为原点, 将 $x=r\cos\theta,\ y=r\sin\theta$ 对时间求导. 分别把速度投影到径向和切向, 得
+\begin{equation}\label{eq:5polar}
+ \boxed{\dot r=\frac{xf+yg}{r},\qquad
+ \dot\theta=\frac{xg-yf}{r^2}}\quad (r>0).
+\end{equation}
+例如 $F=(-y,x)^{\mathsf T}+a r^2(x,y)^{\mathsf T}$ 的线性谱恒为 $\pm i$, 而 $\dot r=ar^3$, $\dot\theta=1$. 从 $\dd(r^{-2})/\dd t=-2a$ 得
+\[
+ r(t)=r_0(1-2ar_0^2t)^{-1/2},\qquad \theta(t)=\theta_0+t.
+\]
+$a<0$ 时轨道旋入, $a=0$ 时为圆周, $a>0$ 时旋出并在有限时间逃逸. 下一例中径向收缩还随角度改变.
+
+\begin{example}[纯虚谱的非线性径向漂移]\label{exm:5weak}
+对 $\dot x=-y-x^3,\ \dot y=x$, 原点的线性谱为 $\pm i$. 取 $r^2=x^2+y^2$, 极角连续提升为 $\theta$. 有
+\[
+r\dot r=x\dot x+y\dot y=-x^4,\qquad
+\dot\theta=(x\dot y-y\dot x)/r^2=1+r^2\cos^3\theta\sin\theta .
+\]
+初值 $0<r_0<1$ 给出 $r(t)\le r_0$, $\dot\theta\ge1-r_0^2>0$. 若 $r(t)$ 有正极限, 角速度有正的上、下界, 每圈在 $|\cos\theta|\ge1/2$ 的扇区内停留的时间有统一正下界, $\dot r=-r^3\cos^4\theta$ 的累计损耗将超过 $r_0$. 因而 $r(t)\to0$, 轨道持续逆时针缠绕, 原点为\term{弱焦点}{weak focus}.
+图~\ref{diag:5oscfields} 左图同时标出初始半径与两条轨道. 对图示半径 $1.18$, 由 $|\cos^3\theta\sin\theta|\le3\sqrt{3}/16$ 亦得角速度为正.
+\end{example}
+
+\begin{example}[退化线性化与能量增减]\label{exm:5degenosc}
+取 $\dot x=y^3,\ \dot y=-x+y(1-x^4)$. 原点是唯一平衡, 且
+\[
+ \left.\frac{\partial(f,g)}{\partial(x,y)}\right|_{(0,0)}
+ =\left.\begin{pmatrix}0&3y^2\\-1-4x^3y&1-x^4\end{pmatrix}\right|_{(0,0)}
+ =\begin{pmatrix}0&0\\-1&1\end{pmatrix}.
+\]
+线性谱为 $0,1$. 在正 $x$ 半轴速度向下, 在正 $y$ 半轴速度向右上. 水平切线满足 $y=x/(1-x^4)$, $x\ne\pm1$. 在 $x=\pm1$ 上第二分量分别为 $\mp1$. 速度中的 $y^3$ 和 $-x$ 可配成转动项. 分别乘以 $x$ 和 $y^3$ 相加, 交叉项抵消, 于是取
+\begin{equation}\label{eq:5degenenergy}
+ E=\frac{x^2}{2}+\frac{y^4}{4},\qquad
+ \dot E=x y^3+y^3[-x+y(1-x^4)]=y^4(1-x^4).
+\end{equation}
+当 $y\ne0$ 时, 轨道在 $|x|<1$ 积累能量, 在 $|x|>1$ 损耗能量. 取 $0<h<1/2$, 则紧集 $\{E\le h\}$ 完全位于 $|x|<1$. 反向流使 $E$ 下降, 轨道保留在该集合内. 它的极限集上的完整轨道必须始终保持 $E$ 恒定, 因此位于 $y=0$. 此轴上 $\dot y=-x$, 只有原点可以一直停留. 由定理~\ref{thm:invariance} 应用于反向流, 小次水平集上的反向轨道趋于原点, 正时间下原点为排斥平衡. 图~\ref{diag:5oscfields} 中图给出能量增长区两侧的边界.
+\end{example}
+\begin{example}[穿过整条水平线的速度]\label{exm:5polycross}
+再考察
+\[
+ \dot x=y(1+y),\qquad
+ \dot y=-(1+y)x+\tfrac15y(1+6y).
+\]
+由 $\dot x=0$ 得 $y=0,-1$. 在这两条水平线上分别有
+\[
+ F(x,0)=(0,-x),\qquad F(x,-1)=(0,1).
+\]
+因此唯一平衡为原点. 线性化与半径变化分别满足
+\[
+ \left.\frac{\partial(f,g)}{\partial(x,y)}\right|_{(0,0)}
+ =\begin{pmatrix}0&1\\-1&1/5\end{pmatrix},\quad
+ \lambda_\pm=\frac{1\pm i\sqrt{99}}{10},\qquad
+ \frac{\dd}{\dd t}(x^2+y^2)=\tfrac25y^2(1+6y).
+\]
+局部为顺时针不稳定焦点. 在 $y<-1/6$ 的半平面内, 半径沿流递减. 水平切线所在的曲线
+\[
+ x=\frac{y(1+6y)}{5(1+y)},\qquad y\ne-1
+\]
+划分轨道上升与下降的区域. 当 $-1<y<0$ 时 $\dot x<0$, 当 $y>0$ 或 $y<-1$ 时 $\dot x>0$. 图~\ref{diag:5oscfields} 右图中的每条轨道穿过 $y=-1$ 时都竖直向上.
+\end{example}
+\input{diagrams/plane-oscfields}
+扩大图~\ref{diag:5oscfields} 中间和右侧的取景范围, 得到图~\ref{diag:5outer}. 在例~\ref{exm:5degenosc} 中, 若出现非常值周期解, 式~\eqref{eq:5degenenergy} 积分一周给出
+\[
+ \int_{|x|<1} y^4(1-x^4)\,\mathrm dt
+ =\int_{|x|>1} y^4(x^4-1)\,\mathrm dt .
+\]
+若两侧都为零, 则整条轨道在 $\{y=0\}\cup\{x=\pm1\}$ 上. 由 $\dot x=y^3$ 得 $y$ 必须恒为零, 进而 $x=0$. 故对非常值周期解, 两侧都严格为正, 轨道必须跨越能量收支的分界. 在例~\ref{exm:5polycross} 中, $y=-1$ 上只可向上穿越, 进入 $-1<y<0$ 后 $\dot x<0$. 所以右图上方的大弧向右伸展, 下方轨道穿过虚线后折向左方.
+\input{diagrams/plane_new_outer}
+\FloatBarrier
+
+\subsection{从局部手绘到全局收敛}
+从两条零倾线到完整相图, 有三个不同尺度的计算.
+\begin{enumerate}
+\item 先定状态区域, 求零倾线的全部分支与交点. 在零倾线上代入余下分量, 在区域内按两速度的符号定箭头. 式~\eqref{eq:5cross} 决定轨道怎样穿越边界.
+\item 在每个平衡点 $p$ 写 $\bm z=p+h$, 由式~\eqref{eq:5frechet} 求局部类型. 实方向 $\bm v$ 给出切线 $p+s\bm v$, 焦点旋向可在 $p+(\varepsilon,0)^{\mathsf T}$ 检查. 鞍点的不稳定支向前积分, 稳定支反向积分, 初值取为 $p\pm\varepsilon\bm v$, 并逐次缩小到 $p$ 的距离.
+\item 选择穿过各区域的初值, 沿式~\eqref{eq:5rk4} 追踪代表轨道. 用不变集、能量或单调量确定长时间去向. 例如当 $\dot x=f(x,y)$ 可解成 $y=Y(x,\dot x)$ 时, 取 $v=f(x,y)$ 得
+\[
+ \dot x=v,\qquad \dot v=\left.L_Ff\right|_{y=Y(x,v)} .
+\]
+若右端为 $-b(x)v-U'(x)$, 则能量 $v^2/2+U(x)$ 的导数为 $-b(x)v^2$. 这将全局收敛问题化为能量次水平集和零耗散集的检查.
+\end{enumerate}
+图~\ref{diag:5nullfields} 对应习题~\ref{ex:5null} 的两个系统, 左图确定旋出方向, 中图给出全局走向, 右图放大结点邻域以读出入射切向.
+
+\input{diagrams/ch05-localnode}
+
+\section{竞争系统与吸引域的分界}
+两个物种各自对稀少竞争者的抑制强度, 决定它们能否共存. 从正象限中的初值出发, 可以用两条零倾线的位置和鞍点的稳定流形将不同的长期结果划分开来.
+\begin{definition}\label{def:basin}
+设 $A$ 为流 $\Phi_t$ 的非空紧不变集. 它的\term{吸引域}{basin of attraction}为全部满足 $\Phi_t(q)$ 对所有 $t\ge0$ 存在且 $\lim_{t\to\infty}d(\Phi_t(q),A)=0$ 的初值 $q$ 构成的集合. 特别地, $A=\{p\}$ 时, 吸引域中的轨道恰好趋于平衡 $p$.
+\end{definition}
+考察\term{二种群竞争模型}{two-species competition model}
+\begin{equation}\label{eq:5comp}
+\dot x=x(a-x-cy),\qquad \dot y=y(b-dx-y),\qquad a,b,c,d>0 .
+\end{equation}
+两种群的单位个体增长率分别为 $a-x-cy$ 与 $b-dx-y$. 其中 $a,b$ 是低密度增长率, $x,y$ 项给出各自的种内竞争, $cy,dx$ 衡量另一种群的影响. 沿解有
+\[
+ x(t)=x_0\exp\!\int_0^t(a-x(s)-cy(s))\,\dd s .
+\]
+$y(t)$ 有同样形式. 因而坐标轴为不变集, 正初值保持正值. 标量比较给出 $x(t)\le\max(x_0,a)$, $y(t)\le\max(y_0,b)$. 对轴上平衡 $X=(a,0),Y=(0,b)$, 稀少种群的净增长率分别为 $\beta=b-da,\ \alpha=a-cb$. 用 $A_Z$ 表示平衡 $Z$ 处的导数矩阵. 在原点 $O$ 与两轴上的平衡,
+\[
+ A_O=\diag(a,b),\qquad
+ A_X=\begin{pmatrix}-a&-ca\\0&\beta\end{pmatrix},\qquad
+ A_Y=\begin{pmatrix}\alpha&0\\-db&-b\end{pmatrix}.
+\]
+因此 $\beta$ 是稀少的第二种群进入 $X$ 附近时的增长指数, $\alpha$ 在 $Y$ 附近起对称的作用. 当 $cd\ne1$ 时, 两条斜零倾线的交点为
+\[
+P=(x_*,y_*)=\frac{1}{1-cd}(\alpha,\beta).
+\]
+在正共存点处, 导数矩阵为 $\left(\begin{smallmatrix}-x_*&-cx_*\\-dy_*&-y_*\end{smallmatrix}\right)$, 迹负, 行列式为 $x_*y_*(1-cd)$, 判别式为 $(x_*-y_*)^2+4cdx_*y_*>0$.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+入侵率 & 正初值的极限\\ \midrule
+$\alpha>0,\ \beta>0$ & 轴上平衡均为鞍, 全部正初值趋于稳定共存结点 $P$. \\
+$\alpha<0,\ \beta<0$ & $P$ 是鞍点. 它的稳定流形将趋于 $X$ 与趋于 $Y$ 的两个吸引域分开. \\
+$\alpha\ge0,\ \beta\le0$ (至少一项严格)  & 全部趋于 $X$. \\
+$\alpha\le0,\ \beta\ge0$ (至少一项严格)  & 全部趋于 $Y$. \\
+$\alpha=\beta=0$ & 平衡线段 $x+cy=a$ 与 $y=(y_0/x_0^d)x^d$ 在正象限内的唯一交点为极限. \\\bottomrule
+\end{tabularx}
+\end{center}
+这些结论可由零倾线上的速度变号方向证明. 沿正轨道令 $u=\dot x,\ v=\dot y$, 则
+\[
+ \dot u=(a-2x-cy)u-cxv,\qquad
+ \dot v=-dyu+(b-dx-2y)v .
+\]
+在 $u=0,v<0$ 处 $\dot u>0$, 在 $u>0,v=0$ 处 $\dot v<0$. 对偶的边界由变号得到, 而速度为零的轨道静止. 所以两个闭锥 $u\ge0,v\le0$ 和 $u\le0,v\ge0$ 前向不变. 轨道若始终处在同号区域, 两坐标均单调, 一旦离开就进入异号锥, 两坐标此后同样单调. 有界性遂给出极限, 该极限是平衡. 在原点的一个充分小正象限邻域内有 $a-x-cy>0$ 和 $b-dx-y>0$, 两坐标同时增长, 故正轨道的极限为非零平衡. 正入侵率排除相应轴上平衡作为正轨道极限. 双负时, $P$ 的两个稳定分支给出吸引域的公共边界. 除稳定流形外, 正象限分为趋于两个吸引结点的开集, 而鞍点邻域在稳定流形两侧进入不同的吸引域 (两条不稳定支的坐标分别单调向 $X,Y$).
+
+为处理单种群占优的等号, 对 $\alpha\ge0,\beta\le0$ 取 $p=b/a$. 比值满足
+\[
+\frac{d}{dt}\log(y/x^p)=(p-d)x+(pc-1)y\le0 .
+\]
+若极限为 $Y$, 则 $y/x^p\to\infty$, 与此上界冲突, 而孤立内部平衡只在两入侵率同号时存在. 至少一个严格不等式时只余 $X$. 交换种群得到另一行. 当两率同为零, 两零倾线重合, $\dot y/y=d\dot x/x$ 使比值 $y/x^d$ 恒定. 于是极限横坐标是
+\[
+ x+c\,(y_0/x_0^d)x^d=a
+\]
+在 $(0,a)$ 中的唯一根, 因为左边关于 $x$ 严格递增且在两端分别小于和大于 $a$.
+
+对 $(a,b,c,d)=(3,2,2,1)$, 两条零倾线分别连接轴截距 $(3,0),(0,3/2)$ 和 $(2,0),(0,2)$. 两条线的下方分别有 $\dot x>0,\dot y>0$. 由 $\alpha=\beta=-1$ 知原点是源, $X=(3,0),Y=(0,2)$ 为汇. 在 $P=(1,1)$ 处,
+\[
+ A_P=\begin{pmatrix}-1&-2\\-1&-1\end{pmatrix},\quad
+ \lambda_\pm=-1\pm\sqrt2,\qquad
+ y-1=\mp\frac{x-1}{\sqrt2}.
+\]
+负根给正斜率的稳定切线, 正根给负斜率的不稳定切线. 从 $P\pm\varepsilon(\sqrt2,1)$ 向后追踪就得到两段分界的近似, 如图~\ref{diag:5dualbasins} 左图. 从 $P$ 向右下的离鞍分支进入 $u>0,v<0$ 的锥, 通向 $X$. 另一支通向 $Y$. 图~\ref{diag:5dualbasins} 右图把分界两侧的种群差 $x-y$ 画在同一时间轴上.
+\input{diagrams/ch05-basins}
+
+ 图~\ref{fig:competition} 取 $(a,b,c,d)=(1,1,0.7,0.8)$, 两条斜零倾线相交于稳定共存点 $P=(15/22,5/11)$.
+\SetBookCaption{competition}{取 $c=0.7$, $d=0.8$. 左图绿色、橙色直线分别为 $x+cy=1$ 与 $dx+y=1$. 右图从 $(0.35,0.25)$ 出发, 蓝线 $x(t)$ 与橙线 $y(t)$ 分别趋向 $15/22$ 与 $5/11$.}
+\BookFig{competition}
+
+图~\ref{diag:5compregimes} 比较对称情形 $a=b=1,\ c=d=k$. 对正初值, 方程相减与相除分别给出
+\begin{equation}\label{eq:5compratio}
+ \frac{\mathrm d}{\mathrm dt}(x-y)=(x-y)(1-x-y),\qquad
+ \frac{\mathrm d}{\mathrm dt}\log\frac{x}{y}=(k-1)(x-y).
+\end{equation}
+由式~\eqref{eq:5compratio}, $x-y$ 满足齐次线性方程, 故保持初始符号. 在 $k>1$ 且 $x_0>y_0$ 时, 对数比的正导数使 $x/y$ 从大于 $1$ 的数继续增加. 此时两种入侵率均为 $1-k<0$, 极限为 $(1,0)$、$(0,1)$ 或共存鞍点. 三者中只有 $(1,0)$ 对应持续增大的比值 $x/y>1$. 将两物种对调给出对角线另一侧的归宿. 在 $k=1$ 时, 比值固定, 原点发出的各条射线把初值带到 $x+y=1$ 上相应的点.
+\input{diagrams/plane-competition}
+
+\section{第一积分、能量面与耗散}
+对平面向量场 $F$, 若标量函数沿每条轨道恒定, 轨道就被限制在较低维的水平集内. 平面上分开两类不同轨道行为的边界轨道称为\term{分离轨}{separatrix}. 第一积分将周期轨道及分离轨的定位化为等值线几何.
+\begin{definition}[第一积分]\label{def:first-int}
+在一个开区域上, 设连续函数 $H$ 在每个非空开子集上非常数. 若对流定义域内的所有 $(t,z)$ 均有
+\[
+ H(\Phi_t(z))=H(z),
+\]
+称 $H$ 为\term{第一积分}{first integral}或守恒量. 若 $H$ 可微且沿每条解可用链式法则, 这一条件等价于 $\nabla H\cdot F=0$.
+\end{definition}
+\begin{definition}[平面 Hamilton 系统]\label{def:5ham}
+设 $H\in C^2$, 取正则坐标 $(q,p)$. 由下式确定的平面流称为\term{Hamilton 系统}{Hamiltonian system},
+\begin{equation}\label{eq:5ham}
+ \dot q=\frac{\partial H}{\partial p},\qquad
+ \dot p=-\frac{\partial H}{\partial q}.
+\end{equation}
+\end{definition}
+沿式~\eqref{eq:5ham} 的解, 链式法则给出
+\[
+ \frac{\mathrm dH}{\mathrm dt}
+ =\frac{\partial H}{\partial q}\frac{\partial H}{\partial p}
+ -\frac{\partial H}{\partial p}\frac{\partial H}{\partial q}=0.
+\]
+
+由向量场反求 $H$ 时, 先检验式~\eqref{eq:5ham} 中两个混合偏导相等的条件. 若 $\dot q=f,\ \dot p=g$, 则该条件为 $\partial f/\partial q+\partial g/\partial p=0$. 在一个坐标矩形内固定 $(q_0,p_0)$, 先沿水平方向积分 $-g$, 再沿竖直方向积分 $f$, 得
+\begin{equation}\label{eq:5recover}
+ H(q,p)=-\int_{q_0}^q g(s,p_0)\,\dd s+
+          \int_{p_0}^{p} f(q,s)\,\dd s .
+\end{equation}
+对 $p$ 求偏导即得 $f$. 对 $q$ 求偏导, 第二项用 $\partial_q f=-\partial_p g$ 积分成 $g(q,p_0)-g(q,p)$, 和第一项相加恰为 $-g(q,p)$.
+
+例如质量 $m>0$ 的粒子在势 $V(q)$ 中满足 $m\ddot q=-\dd V/\dd q$. 写 $p=m\dot q$, 可将动能与势能组成同一 Hamilton 量,
+\[
+ H(q,p)=\frac{p^2}{2m}+V(q),\qquad
+ \dot q=\frac{p}{m},\quad \dot p=-\frac{\dd V}{\dd q},\qquad
+ \dot H=\frac{\dd V}{\dd q}\dot q+\frac{p}{m}\dot p=0 .
+\]
+设一个开集内的全部初值都趋于 $p$. 连续性与守恒性给出全开集上 $H(z)=H(p)$, 与定义~\ref{def:first-int} 中的非平凡性矛盾. 因而守恒系统的吸引平衡和排斥平衡均被这个等值约束排除.
+
+\begin{definition}[非线性中心]\label{def:5center}
+平衡点 $p$ 若有一个去心邻域由围绕它的周期轨道填满, 则称 $p$ 为\term{非线性中心}{nonlinear center}. 这些轨道的周期可以随轨道改变.
+\end{definition}
+\begin{proposition}[闭能级与中心]\label{prop:5level}
+设 $H\in C^2$ 是平面 $C^1$ 流的第一积分. 若 $H^{-1}(h)$ 的一个紧连通分支 $\Gamma$ 为正则且速度处处非零, 则 $\Gamma$ 是周期轨道. 其最小正周期为
+\begin{equation}\label{eq:5levelperiod}
+ T=\oint_\Gamma\frac{\mathrm ds}{\|F\|}.
+\end{equation}
+若孤立平衡 $p$ 是 $H$ 的非退化极小点或极大点, 则 $p$ 为非线性中心.
+\end{proposition}
+\begin{proof}
+紧连通正则分支是无边界的一维流形, 因而是一条圆. $F$ 与能级相切, 沿弧长的速度符号固定, 且由紧性有 $\min_\Gamma\|F\|>0$. 积分一周的运行时间即式~\eqref{eq:5levelperiod}.
+
+在非退化极值附近, Morse 引理给出局部坐标,
+\[
+ H=H(p)\pm(u^2+v^2).
+\]
+围绕 $p$ 的充分小正则能级因此都是圆的像. 由平衡的孤立性, 这些圆上的速度处处非零, 每一层均为周期轨道.
+\end{proof}
+更一般地, 若 $p$ 为严格局部极值, 且在去心邻域 $\nabla H\ne0$, $F\ne0$, 则靠近极值的轨道也沿简单闭曲线运行. 以极小为例, 在小圆周上取 $H$ 的最小值 $m>H(p)$. 对 $H(p)<h<m$, 圆内的 $h$ 水平集紧而正则, 每个分支按命题~\ref{prop:5level} 周期运行. 由第一积分的非平凡性, 每条闭曲线的内部都有函数值异于 $h$ 的点. 由于边界取常值 $h$, 围域内必有内点达到极值. 唯一的临界点是 $p$, 所以每条曲线都围住 $p$.
+
+\subsection{双井势能与鞍点分支}
+在保守系统中, 经过鞍点的临界能级划分相平面. 加入阻尼后, 通过记录能量的下降可以确定每条轨道的最终去向.
+\begin{example}[双井势能]\label{exm:5duff}
+对 $\ddot x=x-x^3-b\dot x$ ($b\ge0$), 设 $v=\dot x$,
+\[
+H(x,v)=\tfrac12v^2+\tfrac14x^4-\tfrac12x^2,\qquad
+\dot H=-bv^2.
+\]
+当 $b=0$, 式~\eqref{eq:5recover} 在 $(q,p)=(x,v)$ 下给出上述能量. 对 $v=0,\ x=x_*$ 的三个平衡, 流的导数矩阵与能量的 Hessian 矩阵分别是
+\[
+ \begin{pmatrix}0&1\\1-3x_*^2&0\end{pmatrix},\qquad
+ \begin{pmatrix}3x_*^2-1&0\\0&1\end{pmatrix}.
+\]
+原点是鞍点. $(\pm1,0)$ 处 Hessian 正定, 两点由命题~\ref{prop:5level} 成为非线性中心. 由 $4H=2v^2+(x^2-1)^2-1$, 井底能量为 $-1/4$, 转向点满足 $x^2=1\pm\sqrt{1+4h}$, 取其中所有非负值. 在 $-1/4<h<0$ 时, $v=\pm\sqrt{2h+x^2-x^4/2}$ 分成左右两条闭曲线, 在 $h=0$ 时两条同宿轨道的闭包均含原点, 在 $h>0$ 时一条闭曲线围住两井. 由 $\dot x=v$ 定向, 上支向右, 下支向左. 图~\ref{fig:energy} 取 $b=0$ 和初值 $(-1,0.7)$, 橙色轨道位于 $h=-0.005$ 的左井闭合分支上.
+
+在井底取 $x=\sigma+\xi,\ v=\eta$, $\sigma=\pm1$. 原能量在该点的精确展开为
+\[
+ H(\sigma+\xi,\eta)=-\tfrac14+\xi^2+\tfrac12\eta^2
+                     +\sigma\xi^3+\tfrac14\xi^4 .
+\]
+因此井底附近的小幅闭能级由椭圆 $\xi^2+\eta^2/2=h+1/4$ 给出二阶近似. 在零能级上, 以最远转向点的时刻为 $t=0$, 两个同宿支有显式参数式
+\[
+ x(t)=\pm\sqrt2\,\operatorname{sech} t,\qquad v(t)=-x(t)\tanh t .
+\]
+这对函数满足 $\dot x=v$, $\dot v=x(2\tanh^2 t-1)=x-x^3$, 且在两个时间方向都趋于原点.
+\end{example}
+\SetBookCaption{energy}{双井能量面与相平面的对应. 取 $b=0$, 橙线从 $(-1,0.7)$ 出发, 能量为 $-0.005$. 右图绿色虚线给出经过鞍点的零能级, 将两井内的闭轨与包围双井的闭轨分开.}
+\BookFig{energy}
+\FloatBarrier\Needspace{12\baselineskip}
+
+\begin{theorem}[\term{LaSalle 不变性原理}{LaSalle invariance principle}]\label{thm:invariance}
+设 $C^1$ 向量场的正轨道包含在紧的正向不变集 $K$ 中, $V\in C^1$ 沿流满足 $\dot V\le0$. 设 $M$ 为 $K\cap\{\dot V=0\}$ 中的最大不变集. 则轨道到 $M$ 的距离趋于零.
+\end{theorem}
+\begin{proof}
+沿轨道 $V$ 单调有下界, 设极限为 $L$. 取任意聚点 $z=\lim \Phi_{t_n}(z_0)$, $t_n\to\infty$. 对任意 $a>0$, 从 $t_n\ge a$ 的各项 $\Phi_{t_n-a}(z_0)\in K$ 中抽取收敛子列, 记极限为 $y$. 连续依赖给出 $\Phi_a(y)=z$, 由唯一性, $\Phi_{-a}(z)=y$. 因而过 $z$ 的轨道可向前、向后任意延拓, 且每个固定 $s\in\mathbb R$ 都满足
+\[
+ \Phi_s(z)=\lim_{n\to\infty}\Phi_{t_n+s}(z_0)\in K,\qquad
+ V(\Phi_s(z))=L .
+\]
+这条完整轨道包含在 $K\cap\{\dot V=0\}$ 中, 于是 $z\in M$. 若有一列晚时刻与 $M$ 的距离大于某一正常数, 紧性将给出同样远离 $M$ 的聚点, 矛盾.
+\end{proof}
+在例~\ref{exm:5duff} 中取 $b>0$, 能量次水平集紧致, $\dot H=0$ 要求 $v=0$, 保持 $v=0$ 还须 $x-x^3=0$. 每个轨道尾段的闭包均为非空紧连通集, 它们的嵌套交集连通, 所以有限个平衡中仅有一个是该轨道的极限. 原点仍为鞍点, 其稳定流形分隔两井的吸引域, 井底的根由 $\lambda^2+b\lambda+2=0$ 给出, $0<b<\sqrt8$ 为焦点, $b=\sqrt8$ 为退化结点, $b>\sqrt8$ 为实异根结点.
+
+从鞍点沿不稳定分支正向出发, 每一有限时刻的能量都严格小于鞍点能量 $0$. 在 $x=0$ 上却有 $H=v^2/2\ge0$. 因而这两支分别留在左、右半平面, 各自进入一口势井. 鞍点附近, 稳定流形两侧的初值分别从两条不稳定支附近离开, 由连续依赖可知两侧归宿不同.
+
+和图~\ref{diag:5dualbasins} 中的竞争系统一样, 稳定分支定位吸引域的分界, 不稳定分支确定两侧的归宿.
+\FloatBarrier
+
+\subsection{摆动、整周旋转与阻尼}
+单摆的角度按 $2\pi$ 识别. 将平面能级图接成圆柱后, 一条整周旋转轨道也会闭合.
+\begin{example}[圆柱上的单摆]\label{exm:5pend}
+长度 $\ell$ 的无阻尼摆满足 $\ddot\theta+(g/\ell)\sin\theta=0$. 令 $\omega=\sqrt{g/\ell}$, $s=\omega t$, $v=\dd\theta/\dd s$. 状态为 $(\theta\bmod 2\pi,v)$, 原方程与能量化为
+\[
+ \frac{\dd\theta}{\dd s}=v,\qquad
+ \frac{\dd v}{\dd s}=-\sin\theta,\qquad
+ H=\frac{v^2}{2}-\cos\theta .
+\]
+在平衡处 $v=0,\ \sin\theta_*=0$, 线性化矩阵的两行是 $(0,1)$ 与 $(-\cos\theta_*,0)$. 下垂平衡 $(0,0)$ 是能量非退化极小点, 因而为中心. 倒立平衡 $(\pi,0)$ 为鞍点, 稳定及不稳定切线分别为 $v=\mp(\theta-\pi)$. 解出 $v=\pm\sqrt{2(h+\cos\theta)}$, 由根号内的符号划分运动. $-1<h<1$ 给出往复摆动, $h=1$ 给出鞍点的两条同宿分离轨, $h>1$ 对应正转与负转两条绕柱闭轨. 在展开平面中分离轨连接相邻倒立点, 将横坐标对 $2\pi$ 取商使两端重合.
+
+图~\ref{diag:5pendstrip} 按 $v=\pm\sqrt{2(h+\cos\theta)}$ 绘出三个能级. 在摆动轨道上, 速度关于时间反演的对称性将两个半周联系起来. 令 $S(\theta,v)=(\theta,-v)$, 则 $S\Phi_s=\Phi_{-s}S$. 若由转向点 $P$ 首次到达另一个转向点 $Q$ 耗时 $s_*$, 两点都在 $v=0$ 上, 故 $\Phi_{s_*}(Q)=S\Phi_{-s_*}(Q)=P$.
+\input{diagrams/plane-pendulum}
+
+\Needspace{6\baselineskip}
+上述反射给出一个直接的中心判据. 设 $C^1$ 场 $F$ 的定义域关于水平轴反射 $S(x,y)=(x,-y)$ 对称. 若 $F(Sz)=-SF(z)$, 则 $Sz(-s)$ 也为解, 称为\term{时间可逆性}{time reversibility}. 轴上平衡若有纯虚特征根 $\pm i\nu$, $\nu>0$, 就是中心. 事实上, 以平衡为原点, 水平分量关于 $y$ 为奇函数, 竖直分量为偶函数. 因而线性化矩阵为 $\left(\begin{smallmatrix}0&b\\c&0\end{smallmatrix}\right)$, $bc=-\nu^2$. 由式~\eqref{eq:5polar},
+\[
+ \dot\theta=\frac{cx^2-by^2}{x^2+y^2}+o(1).
+\]
+在充分小的去心邻域中, 角速度同号且绝对值有正下界 $m$. 在 $2\pi/m$ 的固定时间内, 由连续依赖, 充分靠近平衡的初值均保持在该邻域内并先后到达反射轴的两侧. 从第一次交点走到第二次交点的弧段反射并倒转时间后恰为回程. 由唯一性, 这些初值均在闭轨上.
+
+还可把圆柱按能量弯成图~\ref{diag:5bent} 右侧的曲面. 取空间坐标
+\[
+ (X,Y,Z)=(v,\sin\theta,H),\qquad
+ Y^2+(X^2/2-Z)^2=1.
+\]
+给定曲面上的点, 由 $\sin\theta=Y,\ \cos\theta=X^2/2-Z$ 恢复角度, $X$ 恢复速度. $Z>1$ 的每个水平截面分成两支, 两臂上的运动满足 $\dd X/\dd s=-Y$, $\dd Y/\dd s=X\cos\theta$, 因而两支在各自最右点都向上行进.
+\input{diagrams/ch05-pendulum}
+
+令 $K(k)=\int_0^{\pi/2}(1-k^2\sin^2 u)^{-1/2}\,\dd u$. 振幅 $A\in(0,\pi)$ 时, $h=-\cos A$. 写 $k=\sin(A/2)$, 在 $\theta$ 从 $0$ 到 $A$ 的四分之一周期上有
+\[
+ v=2\sqrt{k^2-\sin^2(\theta/2)},\qquad
+ \sin(\theta/2)=k\sin u,\qquad
+ \frac{\dd\theta}{v}=\frac{\dd u}{\sqrt{1-k^2\sin^2u}}.
+\]
+将无量纲时间除以 $\omega$ 还原为物理时间, 得
+\[
+T_{\rm lib}=\tfrac4\omega K(\sin(A/2)).
+\]
+对 $h>1$, 取 $v$ 的绝对值, 一整转的时间为
+\[
+T_{\rm rot}=\tfrac1\omega\int_0^{2\pi}
+\frac{d\theta}{\sqrt{2(h+\cos\theta)}}=
+\frac4{\omega\sqrt{2(h+1)}}K\left(\sqrt{\frac2{h+1}}\right).
+\]
+两种周期在分离能量附近均发散. 事实上, 当 $k\uparrow1$, $K(k)$ 的被积函数递增至 $1/\cos u$, 其在 $\pi/2$ 附近的积分发散. 当 $A\downarrow0$ 时 $K(0)=\pi/2$, 摆动周期趋于 $2\pi/\omega$.
+
+在圆柱上, $-1<h<1$ 时的每个能级有一个闭合分支, $h>1$ 时则有正转和反转两个分支. 加入无量纲阻尼 $\gamma v$ 后 $dH/ds=-\gamma v^2$, $\gamma>0$. 能量次水平集在柱面紧致, 定理~\ref{thm:invariance} 给出收敛至静止, 倒立鞍点的稳定流形以外均趋于下垂位置. 下垂点的特征方程为 $\lambda^2+\gamma\lambda+1=0$, 按式~\eqref{eq:4rlcroots} 中的方法比较判别式的符号, $0<\gamma<2$ 为稳定焦点, $\gamma=2$ 为退化稳定结点, $\gamma>2$ 为异根稳定结点. 从 $H=2.38$ 出发的旋转解, 在能量降到 $1$ 以下时进入摆动区, 此后振幅逐渐减小.
+\end{example}
+
+图~\ref{diag:5friction} 比较两种阻尼运动. 左图中, 例~\ref{exm:5duff} 的离鞍分支进入负能区后各自在一口井内旋转. 右图中, 单摆的能量降过分离能级时, 同一条轨道从连续旋转转入往复摆动.
+\input{diagrams/plane_new_friction}
+
+\FloatBarrier\Needspace{14\baselineskip}
+\section{平面向量场的指标}
+忽略场的大小, 沿一条闭曲线观察箭头方向转了几圈, 便可从边界数据恢复内部平衡点的总指标. 曲线始终按平面正向 (逆时针) 遍历.
+\begin{definition}\label{def:index}
+设 $U$ 为平面开集, $F=(f,g):U\to\mathbb R^2$ 连续, $C\subset U$ 为分段光滑简单闭曲线, 且 $F$ 在 $C$ 上非零. 取逆时针参数化 $C:[0,1]\to U$, 沿曲线连续提升方向角 $\varphi=\arg(f+ig)$. \term{Poincaré 指标}{Poincaré index}是方向角的净增量除以 $2\pi$. 当 $F$ 连续可微时还可用积分计算,
+\begin{equation}\label{eq:5index}
+I_C(F)=\frac{\varphi(1)-\varphi(0)}{2\pi}
+=\frac1{2\pi}\oint_C\frac{f\,\dd g-g\,\dd f}{f^2+g^2}.
+\end{equation}
+事实上, 代入 $(f,g)=\rho(\cos\varphi,\sin\varphi)$ 得 $f\,\dd g-g\,\dd f=\rho^2\dd\varphi$. 围住孤立零点 $p$ 的充分小正向圆给出该点的指标 $I(p)$.
+\end{definition}
+任一方向提升绕一周的总增量均为 $2\pi$ 的整数倍. 曲线或场的连续变形只要保持边界场非零, 该整数即由连续性保持. 将场反向使角度加 $\pi$, 其总增量保持. 图~\ref{fig:index} 将动点与速度方向分别记录.
+\SetBookCaption{index}{取 $F=(x,y)$, 测试圆为 $(1/4+\cos\theta,\sin\theta)$. 左图箭头沿场方向, 圆内橙点为原点. 右图的纵坐标是从 $\theta=0$ 起累计的转角除以 $2\pi$. 一周后读得 $I_C(F)=1$.}
+\BookFig{index}
+
+\begin{example}[方向角的回摆]\label{exm:5zeroindex}
+取 $F=(x^2y,x^2-y^2)$, 唯一平衡为原点. 在逆时针单位圆上, 速度为 $(\cos^2\theta\sin\theta,\cos2\theta)$. 先按分量为零的位置划分圆弧, 每段上两分量各自定号, 再将方向角连续接续. 以 $\pi/2$ 为角度单位, 有
+\[
+ \begin{array}{c|rrrrrrrrr}
+ 4\theta/\pi &0&1&2&3&4&5&6&7&8\\ \hline
+ 2\varphi/\pi &1&0&-1&0&1&2&3&2&1
+ \end{array}
+\]
+上半圆的速度总在右半平面, 下半圆的速度总在左半平面, 所选连续角分别落在 $[-\pi/2,\pi/2]$ 与 $[\pi/2,3\pi/2]$. 首尾角度相同, 因而该孤立平衡的指标为零. 图~\ref{diag:5windings} 并列给出三个退化平衡的速度方向.
+\end{example}
+\input{diagrams/ch05-indices}
+
+\begin{proposition}[指标加法与闭轨]\label{prop:5sum}
+设定义于 $C$ 所围闭区域邻域的连续向量场 $F$ 在边界 $C$ 上处处非零, 在内部仅有有限个孤立平衡 $p_i$. 则 $I_C(F)=\sum_i I(p_i)$. 若 $F$ 为 $C^1$ 场且 $C$ 是周期轨道, 则 $I_C(F)=1$. 对导数可逆的孤立平衡 $p$, $I(p)=\operatorname{sgn}\det\left.\frac{\partial\bm F}{\partial\bm z}\right|_p$.
+\end{proposition}
+\begin{proof}
+挖去各零点的小圆盘, 其余区域的单位场连续. 切割成各可提升辐角的小区域, 内部公共边反向抵消, 外边界角增量等于各小圆正向角增量之和. 对非常值周期轨道取最小周期, 若一周内有两次到达同一点, 则由命题~\ref{prop:5uniqueness} 两时刻之差也为周期. 故一周轨迹为正则简单闭曲线. 由平面简单闭曲线的切向转角定理, 正向单位切向量的转数为一, 速度方向为该切向或其反向, 转数相同. 在 $p$ 周围半径 $r$ 的小圆上, $F(p+h)=Ah+o(r)$, 其中 $\|Ah\|\ge c r$, $c>0$. 故场与 $Ah$ 的直线同伦保持非零, 线性像为椭圆, 定向由 $\det A$ 的符号给出.
+\end{proof}
+例如 $\dot x=xe^{-x},\ \dot y=1+x+y^2$ 中, $\dot x=0$ 要求 $x=0$, 此时 $\dot y=1+y^2>0$. 任一测试圈的指标均为零, 因而排除周期轨道.
+
+对式~\eqref{eq:5comp} 取 $(a,b,c,d)=(3,2,2,1)$. 轴不变, 正象限内的周期环所围的平衡至多为内鞍 $P$. 其总指标为 $0$ 或 $-1$, 与命题~\ref{prop:5sum} 的 $+1$ 相矛盾. 若考虑全平面, 其余三个开象限中均无平衡, 而坐标轴为不变集, 故全平面也无周期轨道. 参数族的边界总指标还可在平衡点产生或消失的瞬间保持, 习题~\ref{ex:5degree} 给出具体计算.
+
+\subsection{捕食模型的闭能级与种群峰值}
+正平衡的指标为 $+1$ 时, 周期轨道与指标约束相容. 对单位个体增长率只依赖另一种群的模型, 可以直接构造第一积分. 设正象限上
+\[
+ \dot x=xA(y),\qquad \dot y=yB(x).
+\]
+两式分别乘以 $B(x)/x$ 和 $-A(y)/y$ 后相加, 右侧两项恰好抵消. 从正平衡 $(x_*,y_*)$ 起积分, 得
+\begin{equation}\label{eq:5seppred}
+ H(x,y)=\int_{x_*}^x\frac{B(u)}u\,\dd u
+          -\int_{y_*}^y\frac{A(v)}v\,\dd v,\qquad \dot H=0 .
+\end{equation}
+若 $B$ 严格递增、$A$ 严格递减, 则 $H$ 沿从正平衡出发的每条射线严格递增. 再验证 $H$ 趋近边界和无穷远时趋于无穷, 就得到围绕平衡的紧正则闭能级. 习题~\ref{ex:5pred} 用严格凸的第一积分确定正象限中的全部闭轨. 图~\ref{fig:fieldapps} 将捕食模型的闭轨与两个种群的时间曲线逐点对应. 由 $\dot x=x(1-y)$ 知, 轨道从下向上穿过 $y=1$ 时, 猎物 $x$ 达到峰值. 此后轨道从右向左穿过 $x=1$, 使 $\dot y=\mu y(x-1)$ 由正变负, 捕食者 $y$ 随后达到峰值.
+\SetBookCaption{fieldapps}{捕食模型取 $\mu=1$, 初值 $(0.65,1.35)$. 左图虚线为零倾线 $x=1$ 与 $y=1$, 闭轨逆时针行进. 右图蓝线 $x(t)$ 的峰值先于橙线 $y(t)$ 的峰值.}
+\BookFig{fieldapps}
+
+\section{习题}
+以下问题分别用零倾线, 径向恒等式, 守恒能级与边界转数求全局信息.
+\begin{exercise}\label{ex:5null}
+对 $\dot x=x^3-y,\ \dot y=x+y$ 求平衡, 画零倾线与区域方向, 判断原点附近的旋转以及各非常值解在正向最大存在区间右端的半径极限. 再分析 $\dot x=y-x^3,\ \dot y=4-y+x^2$ 的平衡, 入射切向和全局吸引域.
+\end{exercise}
+\begin{exercise}\label{ex:5slow}
+设 $\dot r=-r,\ \dot\theta=1/\log r$. 分别在 $0<r_0<1$ 与 $r_0>1$ 时求从 $(r_0,\theta_0)$ 出发的解及其最大时间区间, 描述正向轨迹. 在单位圆内画出半径与累计转角随时间的变化. 转写为直角坐标, 将原点延拓为平衡并求向量场在原点的 Fréchet 导数.
+\end{exercise}
+\begin{exercise}\label{ex:5pred}
+捕食模型为 $\dot R=aR-bRF,\ \dot F=-cF+dRF$, $a,b,c,d>0$. 解释参数及双线性作用的建模假设, 并说明资源与捕食能力的限制会怎样改变增长律. 无量纲化为 $x'=x(1-y),\ y'=\mu y(x-1)$, 求正象限上的第一积分, 确定闭轨与轴上轨道, 证明每条非恒定正轨道上两个种群具有相同的最小周期. 在正平衡写出小振幅能级的二次近似, 并确定线性化的类型.
+\end{exercise}
+\begin{exercise}\label{ex:5degree}
+(i) 分别求平面场 $(y^3,x)$ 与 $(x^3-3xy^2,3x^2y-y^3)$ 的全部平衡点与各点指标.
+\par\noindent(ii) 设 $C^1$ 平面场定义在一条周期轨道及其内部的邻域上, 内部还有两条彼此分离、互不包含的周期轨道. 画出三条曲线的位置, 证明其间的区域必含平衡. 若这些平衡均孤立, 求总指标. 若又均非退化, 证明至少有一个鞍点.
+\par\noindent(iii) 对 $\dot x=\mu+x^2,\ \dot y=-y$ 在 $\mu<0,\mu=0,\mu>0$ 三种情形画局部相图并求平衡指标. 对一般含参平面场, 陈述并证明固定区域内总指标在参数变化中保持的充分条件.
+\end{exercise}

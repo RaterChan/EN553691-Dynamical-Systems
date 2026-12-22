@@ -1,0 +1,692 @@
+\chapter{周期轨道与自激振荡}\label{ch:06}
+自激振子由自身的动力规律选出振幅和周期. 从局部阻尼走到整周振荡, 可从三个问题入手. 哪些机制能排除周期运动? 周期轨道在哪里? 邻近的解在一周后移向哪一侧? 本章将三个问题分别化为通量, 捕获区域和截面上的计算, 再由这些计算解释振荡随阻尼强弱的变化.
+
+\section{径向动力学与轨道稳定性}
+心搏和电路振荡都可产生持续的周期信号. 例如 $x(t)=\cos t$ 每隔 $2\pi$ 重复, $e^{-ct}\cos t$ 在 $c>0$ 时反复过零且振幅渐减, $e^{-ct}$ 则单调趋于零. 在相平面上, 频率取决于沿轨道运动的速度, 振幅的选择则由邻近轨道的横向运动决定.
+
+\begin{definition}[周期轨道与孤立性]\label{def:cyisolated}
+设 $\Phi_t$ 为光滑自治流. 若非常值解 $z$ 满足
+\[
+ z(t+T)=z(t)\qquad(t\in\mathbb R)
+\]
+对某个 $T>0$ 成立, 则其像 $\Gamma$ 称为\term{周期轨道}{periodic orbit}. 最小正周期记为 $T_0$.
+若存在 $\Gamma$ 的一个开邻域, 其中的完整周期轨道仅有 $\Gamma$, 则 $\Gamma$ 是\term{极限环}{limit cycle}.
+\end{definition}
+\begin{definition}[轨道稳定性]\label{def:c6orbital}
+记 $d(z,\Gamma)=\inf_{p\in\Gamma}\|z-p\|$.
+$\Gamma$ 的\term{轨道稳定性}{orbital stability}指对每个 $\varepsilon>0$ 存在 $\delta>0$, 使
+\[
+ d(z_0,\Gamma)<\delta\ \Longrightarrow\
+      d(\Phi_t z_0,\Gamma)<\varepsilon\qquad(t\ge0).
+\]
+若还存在 $\eta>0$, 使
+\[
+ d(z_0,\Gamma)<\eta\ \Longrightarrow\
+ \lim_{t\to\infty}d(\Phi_t z_0,\Gamma)=0 ,
+\]
+则称 $\Gamma$ 为轨道渐近稳定的周期轨道. 若在反向时间下轨道渐近稳定, 则称其为排斥环.
+平面上, 一侧吸引, 另一侧排斥的极限环称为\term{半稳定极限环}{semistable limit cycle}.
+\end{definition}
+最小周期来自周期组成的闭加法子群. 若正周期任意小, 用整数倍逼近任意时间差并取连续极限, 则解为常值. 因此该子群为 $T_0\mathbb Z$. 解的唯一性使单周参数在 $[0,T_0)$ 上单射, 其像在平面上是一条简单闭曲线.
+
+比较两条解时, 从同一时刻两点的距离转到点与轨道的距离, 可以分离相位和振幅. 对圆 $r=R$, 取解的当前极角为 $\theta(t)$, 另取圆上参考点的极角为 $\vartheta(t)$. 余弦定理给
+\[
+ \|z(t)-R(\cos\vartheta,\sin\vartheta)\|^2
+ =(r(t)-R)^2+4r(t)R\sin^2\frac{\theta(t)-\vartheta(t)}2 .
+\]
+对 $\vartheta$ 取最小值便得到 $d(z(t),\Gamma)=|r(t)-R|$. 例如 $\dot x=-y,\ \dot y=x$ 的每个同心圆都轨道稳定, 扰动后的半径由新初值决定. 自激振荡的吸引环则使邻近初值回到共同的振幅.
+
+\subsection{从速度分量重建相图}
+写 $e_r=(\cos\theta,\sin\theta)$, $e_\theta=(-\sin\theta,\cos\theta)$. 在 $r>0$ 上, 速度 $\dot z=\dot r e_r+r\dot\theta e_\theta$ 的两个投影给出互逆公式
+\begin{equation}\label{eq:c6polar}
+ \begin{aligned}
+ r\dot r&=x\dot x+y\dot y,&\dot x&=\dot r\cos\theta-r\dot\theta\sin\theta,\\
+ r^2\dot\theta&=x\dot y-y\dot x,&\dot y&=\dot r\sin\theta+r\dot\theta\cos\theta .
+ \end{aligned}
+\end{equation}
+原点的速度由直角坐标场给出. 作图时先用 $\dot r=0$ 描出速度纯切向的位置, 再用 $\dot\theta=0$ 描出速度纯径向的位置. 在两族曲线划分的每块区域内把径向与切向箭头相加, 即可接出轨道弧.
+\begin{proposition}[径向模型]\label{prop:c6rad}
+在穿孔平面 $r>0$ 上考察 $C^1$ 系统 $\dot r=h(r),\ \dot\theta=w(r,\theta)$, 其中 $w$ 对 $\theta$ 为 $2\pi$ 周期且在 $r=R$ 处处严格同号. 若 $h(R)=0$, 则圆 $r=R$ 为周期轨道, 周期为 $T=\int_0^{2\pi}|w(R,\theta)|^{-1}\,d\theta$. 若 $R$ 为孤立零点, 其两侧 $h$ 的符号给出吸引, 排斥或半稳定类型.
+\end{proposition}
+\begin{proof}
+标量方程的唯一性保持 $r=R$. 积分 $dt=d\theta/w$ 即得一圈所需时间. 相邻无零点区间内半径严格单调, 相线箭头决定横向稳定性.
+\end{proof}
+例如 $\dot r=r(1-r),\ \dot\theta=1$ 在 $r>0$ 上令 $u=1/r$, 得 $\dot u=1-u$. 还原正半径解, 在 $t\ge0$ 有
+\[
+ r(t)=\frac{1}{1+(r_0^{-1}-1)e^{-t}},\qquad
+ (x(t),y(t))=r(t)\bigl(\cos(t+\theta_0),\sin(t+\theta_0)\bigr).
+\]
+单位圆两侧的轨道都趋向这个周期为 $2\pi$ 的环. 两个不同的初相之差恒定, 而点到圆的距离 $|r(t)-1|$ 衰减至零. 改用 $\dot r=r(1-r^2)$ 后径向箭头相同, 在环上对半径线性化得到的衰减率从 $1$ 增至 $2$.
+图~\ref{fig:cycle-radial} 将圆上的行进方向和环两侧的横向行为分别标出.
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-radial.tex}
+\captionof{figure}{圆上按 $\dot\theta=1$ 逆时针运行. 径向箭头依次显示吸引、排斥与单侧吸引.}\label{fig:cycle-radial}
+\end{minipage}
+\end{center}
+
+\section{单调函数与通量判据}
+闭轨要求单值状态函数一周后回到初值, 也要求沿曲线的法向通量处处为零. 两个约束各自产生一类可手算的排除判据.
+
+\subsection{势降与等势线}
+从向量场恢复单值势, 就能把整段运动化为端点势差.
+
+\begin{definition}[梯度场与正积分因子]\label{def:c6gradient}
+在开集 $U\subset\mathbb R^n$ 中, 设 $\dot z=F(z)$, $F\in C^1$. 当存在 $V\in C^2(U)$ 使 $F=-\nabla V$ 时, 称之为\term{梯度系统}{gradient system}, $V$ 为势函数. 若正的 $C^1$ 函数 $B$ 满足 $BF=-\nabla V$, 称 $B$ 为该势表示的\term{积分因子}{integrating factor}.
+\end{definition}
+在单连通平面区域中, $F=(f,g)\in C^1$ 可写成 $F=-\nabla V$ 的充要条件是 $f_y=g_x$. 混合偏导相等给出必要性. 反过来, Green 公式保证从固定点 $z_0$ 积分得到单值势函数
+\[
+ V(z)=V(z_0)-\int_{z_0}^{z}(f\,\mathrm dx+g\,\mathrm dy).
+\]
+实际计算可从一个分量积分, 用另一个分量确定积分函数. 如 $F=(\sin y,x\cos y)$ 满足 $f_y=g_x=\cos y$, 积分 $V_x=-\sin y$ 得 $V=-x\sin y+C(y)$. 由 $V_y=-x\cos y$ 知 $C'(y)=0$.
+
+一般地, 若 $BF=-\nabla V$ 且 $B>0$, 则原速度为 $F=-\nabla V/B$, 沿原轨道有
+\[
+ \dot V=\nabla V\mathbin{\cdot}F=-B\|F\|^2.
+\]
+若解以 $T$ 为周期, 则 $\int_0^T B(z(t))\|F(z(t))\|^2\,\dd t=0$, 故解为常值.
+
+\Needspace{6\baselineskip}
+\begin{proposition}[正则等势线上的速度]\label{prop:c6orth}
+在 $BF=-\nabla V$, $B>0$ 的平面系统中, 轨道每次遇到正则等势线时都垂直穿过它, 速度指向低势侧.
+\end{proposition}
+\begin{proof}
+正则等势线 $V(\gamma(s))=c$ 的切向量满足 $\nabla V(\gamma(s))\cdot\gamma'(s)=0$, 故速度沿法向指向低势侧.
+\end{proof}
+在临界点, 速度和梯度同时为零. 该点本身是一条常值解, 等势集的局部几何由势的二阶及更高阶项决定. 例如在 $V=x^2-y^2$ 的原点, 零等势集由两条相交的直线构成. 对另一组常见的多项式场,
+$F=(-2x+6x^2y^2,-3y^2+4x^3y)$ 对应 $V=x^2+y^3-2x^3y^2$.
+
+\subsection{沿轨道单调的函数}
+用一个标量函数将轨道限制在紧集内, 再研究函数停止下降的集合, 可以判定吸引域.
+
+\begin{definition}[Lyapunov 函数]\label{def:c6lyap}
+设 $p$ 是平衡点. 若 $C^1$ 函数 $V$ 在 $p$ 的某个邻域内满足
+\[
+ V(p)=0,\qquad V(z)>0\ (z\ne p),\qquad \nabla V\cdot F\le0 ,
+\]
+则称 $V$ 为 $p$ 的\term{李雅普诺夫函数}{Lyapunov function}. 在去心邻域内有 $\dot V<0$ 时称为严格 Lyapunov 函数.
+\end{definition}
+对以 $p$ 为心的充分小的闭球, 在球面取 $V$ 的最小值 $m>0$. 球内充分靠近 $p$ 的点满足 $V<m$, 沿正轨道保持这个严格不等式, 因而轨道始终留在球内. 这就得到 Lyapunov 稳定性. 若 $V$ 严格, 取 $0<c<m$ 在球内的紧子水平集 $V\le c$ 上应用定理~\ref{thm:invariance}, 得局部渐近稳定性.
+
+构造 $V$ 时可让待定权重消去混合项. 例如
+\[
+ \dot x=-x+4y,\qquad \dot y=-x-y^3,\qquad V=x^2+ay^2
+\]
+给出 $\dot V=-2x^2+(8-2a)xy-2ay^4$. 取 $a=4$, 得到一族严格向内穿过的椭圆, 每条非平衡轨道都在其初始椭圆内向原点收敛. 习题~\ref{ex:c6energy} 还需先配平混合项的次数.
+
+更一般地, $\dot V\le0$ 使任何周期轨道都落在 $\{\dot V=0\}$ 内. 因而可以先找这个集合所含的最大不变集.
+设 $T>0$ 且 $\ddot x+\gamma\dot x+U'(x)=0$ 的解在 $[0,T]$ 上存在. 记 $y=\dot x$, 将方程乘以 $y$ 后积分, 得到机械能的耗散恒等式
+\begin{equation}\label{eq:dec-diss}
+ H(x,y)=U(x)+y^2/2,\qquad H(x(T),y(T))-H(x(0),y(0))=-\gamma\int_0^T y(t)^2\,\dd t .
+\end{equation}
+当 $U\in C^2$ 且 $\gamma>0$ 时, 两端能量相等迫使整段速度恒为零, 此时位置停在 $U$ 的驻点. 习题~\ref{ex:dec2} 用这一判据分析带三次回复力的振子.
+
+为判定例~\ref{exm:5weak} 的弱焦点在全平面的吸引域, 令 $u=y+x^3$, 则 $\dot u=x-3x^2u$,
+\[
+ V=x^2+u^2,\qquad \dot V=-6x^2u^2 .
+\]
+在 $x=0,u\ne0$ 时 $\dot x=-u$, 在 $u=0,x\ne0$ 时 $\dot u=x$. 因而零导数集内仅原点能容纳完整轨道. 紧的子水平集与不变性原理~\ref{thm:invariance} 给出原点的全局渐近稳定性.
+
+\subsection{加权散度}
+在单连通区域内, 法向通量有面积积分表示. 在原场上乘一个标量函数可改变散度, 同时保留沿轨道的切向性.
+
+\begin{theorem}[\term{Bendixson--Dulac 判据}{Bendixson--Dulac criterion}]\label{thm:c6dulac}
+设 $U\subset\mathbb R^2$ 单连通, $F=(f,g)$ 与标量函数 $B$ 在 $U$ 上为 $C^1$. 若
+$\operatorname{div}(BF)=\partial_x(Bf)+\partial_y(Bg)$ 在 $U$ 上恒非负或恒非正, 并在每个非空开子集内至少有一处严格同号, 则 $U$ 中所有非常值轨道均非周期.
+\end{theorem}
+\begin{proof}
+一条周期轨道 $C$ 与其 Jordan 内部 $A$ 组成的闭区域包含于 $U$. 场 $BF$ 沿 $C$ 切向, 故
+\[
+  0=\oint_C BF\cdot n\,\mathrm ds
+   =\iint_A\operatorname{div}(BF)\,\mathrm dx\,\mathrm dy .
+\] 连续性和符号条件使右端严格同号, 得到矛盾.
+\end{proof}
+求正乘子时可先对 $\log B$ 试探线性函数或对数函数, 用
+\[
+ \frac{\operatorname{div}(BF)}B
+ =\operatorname{div}F+F\cdot\nabla\log B
+\]
+消去变号项. 对于 $\dot x=y,\dot y=-x-y+x^2+y^2$, 原散度 $-1+2y$ 中的 $2y$ 可由 $B=e^{-2x}$ 的对数导数抵消, 得 $\operatorname{div}(BF)=-e^{-2x}$. 对于正象限中的 $\dot x=x(2-x-y),\dot y=y(4x-x^2-3)$, 取 $B=1/(xy)$ 得散度 $-1/y$. 在场定义于闭轨及其内部时, 还可用定义~\ref{def:index} 的指标. 沿周期轨道的正定向绕行一周, 向量场方向的指标为 $+1$, 因此内部必须含平衡点.
+
+\begin{example}[内边界的通量]\label{eg:c6flux}
+取 $\dot r=r(1-r^2),\ \dot\theta=1$, 加权函数 $B=r^{-2}$ 的定义域为穿孔平面. 加权场的径向分量为 $1/r-r$, 角向分量为 $1/r$, 故
+\[
+ \operatorname{div}(BF)=\frac1r\frac{\partial}{\partial r}(1-r^2)=-2 .
+\]
+在 $a\le r\le1$ 上应用 Green 公式. 外圆是周期轨, 内圆的外法向量为 $-e_r$. 两个边界分量的通量之和为
+\[
+ 0-2\pi a(1/a-a)=-2\pi(1-a^2)=\iint_{a\le r\le1}(-2)\,\dd x\,\dd y .
+\]
+当 $a\downarrow0$ 时, 内圆长度趋于零, 其通量却趋于 $-2\pi$. 这正是定理~\ref{thm:c6dulac} 中单连通条件的作用. 若内外两条曲线均为周期轨, 两项通量就同时为零. 例~\ref{eg:c6trap} 将用这一点证明唯一性.
+\end{example}
+
+\begin{example}\label{eg:c6exp}
+对 $F=e^{-x}(-x+2y,\,2x-y)$, 判定梯度结构, 积分因子及周期性. 直接计算
+$f_y=2e^{-x},\ g_x=(2-2x+y)e^{-x}$, 在 $(1,0)$ 处两者分别为 $2/e$ 和 $0$, 因而原场不具有梯度表示. 寻找只依赖 $x$ 的正积分因子时, 由 $\partial_y(Bf)=\partial_x(Bg)$ 得
+\[
+ B'g=B(f_y-g_x),\qquad f_y-g_x=(2x-y)e^{-x}=g .
+\]
+方程 $B'=B$ 的正解在全平面满足该等式. 取 $B=e^x$ 后, $\partial_y(Bf)=\partial_x(Bg)=2$. 从原点先水平再竖直积分得到
+\[
+ V=\tfrac12(x^2+y^2)-2xy,\qquad BF=-\nabla V,\qquad
+ \operatorname{div}(BF)=-2 .
+\]
+沿原轨道的严格势降和定理~\ref{thm:c6dulac} 分别给出全平面闭轨的排除.
+\end{example}
+
+在例~\ref{eg:c6exp} 中取正交坐标 $u=(x+y)/\sqrt2,\ v=(x-y)/\sqrt2$. 在这些坐标下
+\[
+ V=-\frac{u^2}{2}+\frac{3v^2}{2},\qquad
+ (\dot u,\dot v)=e^{-x}(u,-3v).
+\]
+图~\ref{fig:cycle-potential} 中, 整条 $v$ 轴沿正时间趋向鞍点, $u$ 轴沿正时间远离它.
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-potential.tex}
+\captionof{figure}{势 $V=(-u^2+3v^2)/2$ 的等值线. 实线, 虚线和点线分别表示 $V=1/2,-1/2,0$. 箭头沿 $F$ 的方向正交穿越等势线.}\label{fig:cycle-potential}
+\end{minipage}
+\end{center}
+
+\section{捕获区域、极限集与返回}
+当流在外边界向内, 在内边界向外时, 有界运动被限制在环带. 平面轨道的有序性将这种几何约束转化为周期轨道的存在性. 再比较相邻解在截面上的连续返回, 就能判定稳定性.
+
+\subsection{极限集的横截次序}
+先提取一条轨道在任意晚时刻都还能接近的点, 再利用平面曲线的分离性描述这些点组成的集合.
+
+\begin{definition}[正极限集]\label{def:c6omega}
+若解 $z(t)$ 对一切 $t\ge0$ 存在, 其\term{正极限集}{omega-limit set}是尾轨道闭包的交,
+\[
+ \omega(z_0)=\bigcap_{s\ge0}\overline{\{z(t):t\ge s\}}.
+\]
+等价地, $p\in\omega(z_0)$ 当且仅当存在 $t_n\to+\infty$ 使 $z(t_n)\to p$.
+\end{definition}
+\begin{definition}[正向不变集与捕获区域]\label{def:c6trapping}
+若 $z_0\in K$ 蕴涵 $\Phi_t(z_0)\in K$ 对正向存在区间中的 $t$ 成立, 则称 $K$ 为\term{正向不变集}{positively invariant set}.
+本章以紧的正向不变区域作为\term{捕获区域}{trapping region}. 对分片光滑的区域
+$K=\{H_j\le0,\ 1\le j\le m\}$, 在每条正则边界面 $H_j=0$ 上检查
+\[
+ \dot H_j=\nabla H_j\cdot F\le0 .
+\]
+在角点同时检查相交各边. 上述切向条件适用于具有通常内锥条件的区域, 例如本章构造的多边形和环带.
+\end{definition}
+\begin{theorem}[\term{Poincaré--Bendixson 定理}{Poincaré--Bendixson theorem}]\label{thm:pb}
+设平面 $C^1$ 向量场定义在开集 $U$, 一条正半轨道包含于紧集 $K\subset U$. 若其正极限集内各点的速度均非零, 则该正极限集为一条周期轨道.
+\end{theorem}
+\begin{proof}
+记原正轨道为 $\gamma$, 正极限集为 $L$. 紧性使 $L$ 非空且紧, 尾轨道闭包是递降的连通紧集, 故其交 $L$ 连通. 对 $\gamma(t_j)\to p$, $t_j\to\infty$, 在任意固定的短时间 $s$ 上有
+\[
+ \Phi_s(p)=\lim_{j\to\infty}\gamma(t_j+s)\in L .
+\]
+在紧集上延拓, 得 $L$ 中每点的完整轨道仍在 $L$ 中. 原轨道若已周期, 结论即得. 以下设它无自交.
+
+在 $p\in L$ 处取一条短直线段 $\Sigma$ 横截于场, 使速度都指向直线的同一侧. 用 $s$ 参数化 $\Sigma$, 记为 $\sigma(s)$. 映射 $(s,t)\mapsto\Phi_t(\sigma(s))$ 的两个偏导在 $(s_p,0)$ 线性无关, 故由逆函数定理, 一小块邻域内每点都可沿短时间流回 $\Sigma$. 因而原轨道无限次经过 $\Sigma$, 且有交点趋于 $p$.
+
+沿 $\Sigma$ 规定方向, 使头两个交点依次为 $A<B$. 如图~\ref{fig:c6order}, 从 $A$ 到 $B$ 的轨道弧与直线段 $[A,B]$ 构成 Jordan 曲线. 在两端看横截方向, $B$ 后的轨道与 $B$ 右边的截线在曲线同侧, $A$ 左边的截线在另一侧. 场沿 $[A,B]$ 只指向前一侧, 而解的唯一性排除穿过原轨道弧. 故下一个交点必在 $B$ 右边. 逐次重复, 所有交点严格有序, 极限唯一. 于是 $\Sigma$ 相对内部与 $L$ 的交集只有 $p$.
+
+任取 $q\in L$. 它的正轨道在 $L$ 内有极限点, 过该点取一条与 $L$ 仅交于该点的短横截线. $q$ 的轨道无限次通过短截线, 且每次都是同一点, 所以它是周期轨道. 这条闭轨在 $L$ 中也相对开, 因为每点的短时间流坐标内, $L$ 只含过该点的一条弧. $L$ 连通, 故整个 $L$ 就是这条周期轨道.
+\end{proof}
+\begin{center}
+\begin{minipage}{.97\linewidth}\centering
+\input{diagrams/cycles_neworder.tex}
+\captionof{figure}{沿同一方向横穿短截线. 左图的轨道弧和 $[A,B]$ 围出有界侧, 在 $B$ 处弧向外延伸. 右图放大截线附近, 下次穿越点 $C$ 在 $B$ 的右边.}\label{fig:c6order}
+\end{minipage}
+\end{center}
+定理~\ref{thm:pb} 还给出 $d(\Phi_t z_0,L)\to0$. 若有一列趋于无穷的时刻使距离有正下界, 紧性给出子列极限, 该极限又属于 $L$. 当正极限集含有限个且至少一个平衡点时, 平面极限集分类定理给出其余两类可能, 即单个平衡点或平衡点与连接它们的轨道组成的集合. 连接的两端由定义~\ref{def:connection} 给出的负, 正时间极限确定. 三维流的截面为二维, 返回结构将在第~\ref{ch:08}~章中展开.
+
+\subsection{边界流向与首次返回}
+构造环带时, 用半径方向控制进出, 用角速度检查场是否处处非零. 若角速度保持严格同号, 还可以每转一圈记录半径.
+
+\begin{example}[各向异性的旋转场]\label{eg:c6ann}
+设 $0<a\le1,\ 0\le b<1/2$, 考虑
+\[
+ \dot x=y+ax(1-2b-x^2-y^2),\ \dot y=-x+ay(1-x^2-y^2)
+\]
+计算 $r\dot r=x\dot x+y\dot y$ 与 $r^2\dot\theta=x\dot y-y\dot x$, 得
+\[
+ \dot r=ar(1-r^2-2b\cos^2\theta),\qquad \dot\theta=-1+ab\sin2\theta<0.
+\]
+取 $b>0$ 时, 内圆 $r=\sqrt{1-2b}$ 有 $\dot r\ge0$, 外圆 $r=1$ 有 $\dot r\le0$. 环带紧, 正向不变且处处旋转, 由定理~\ref{thm:pb} 含周期轨道. $b=0$ 时 $\dot r=ar(1-r^2)$, 单位圆为周期 $2\pi$ 的顺时针稳定极限环.
+\end{example}
+
+对于例~\ref{eg:c6ann}, 一周的时间也能从原方程求得. 记 $\kappa=ab$, $0\le\kappa<1$. 角度单调递减, 用两倍角及式~\eqref{eq:sine-period} 得
+\[
+ T=\int_0^{2\pi}\frac{\dd\theta}{1-\kappa\sin2\theta}
+    =\frac{2\pi}{\sqrt{1-\kappa^2}} .
+\]
+取 $u=r^{-2}$, 则 $\dot u+2a(1-b-b\cos2\theta)u=2a$. 在同一条射线上出发的两解始终有共同极角. 一周后它们的 $u$ 差乘以
+\[
+ m=\exp\left(-2a\int_0^{2\pi}\frac{1-b-b\cos2\theta}{1-\kappa\sin2\theta}\,\dd\theta\right)
+   =e^{-2a(1-b)T}.
+\]
+这里 $\cos2\theta/(1-\kappa\sin2\theta)$ 的一周积分为零, $\kappa\ne0$ 时可取对数原函数. 因此 $u$ 的整周更新是斜率在 $(0,1)$ 内且截距为正的仿射函数, 唯一正不动点给出唯一吸引极限环.
+
+\subsection{从一次穿越到一周乘子}
+在平面内选定一个有向截面, 就可以把前面的射线计算推广到弯曲的周期轨道上.
+\begin{definition}[截面与首次返回]\label{def:c6section}
+设 $\Gamma$ 为周期轨道, $p\in\Gamma$. 通过 $p$ 且切线与 $F(p)$ 线性无关的短光滑曲线 $\Sigma$ 称为局部横截线.
+取参数化 $\gamma(s_*)=p$. 记邻点 $\gamma(s)$ 的下一次同向穿越时间为 $\tau(s)$.
+\term{首次返回映射}{first-return map}或\term{Poincaré 映射}{Poincaré map} $P$ 满足
+\[
+  \gamma(P(s))=\Phi_{\tau(s)}(\gamma(s)).
+\]
+周期轨道在截面上留下不动点 $P(s_*)=s_*$.
+\end{definition}
+具体取法是从 $p$ 沿向量 $(-g(p),f(p))$ 画一条短线段. 用
+\[
+ H(z)=F(p)\cdot(z-p),\qquad
+ \left.\frac{\dd H}{\dd t}\right|_p=\|F(p)\|^2>0
+\]
+记录 $H$ 从负到正的过零时刻, 并以线段内的交点位置作样本. 用多个相邻样本可同时得到首返位置 $P(s)$ 和飞行时间 $\tau(s)$. 在返回图中, $P(s)-s$ 的正负给出下一次交点沿截面移动的方向.
+\begin{proposition}[横向乘子]\label{prop:c6return}
+设 $z(t)$ 沿 $\Gamma$ 以最小周期 $T$ 运行. \term{横向乘子}{transverse multiplier} 为
+\begin{equation}\label{eq:cycle-mult}
+ \left.\frac{\dd P}{\dd s}\right|_{s_*}=\exp\left(\int_0^T\operatorname{div}F(z(t))\,\mathrm dt\right).
+\end{equation}
+乘子在 $(0,1)$ 内时周期轨道渐近稳定. 乘子大于 $1$ 时周期轨道排斥.
+\end{proposition}
+\begin{proof}
+隐函数定理将横截条件化为邻近截面点的光滑返回时间. 沿周期解 $z(t)$ 的\term{变分方程}{variational equation}为 $\dot Y=A(t)Y$, 其中 $A(t)$ 是场在 $z(t)$ 处的导数, 基本矩阵取 $Y(0)=I$. 流向 $F(p)$ 一周后固定, 故\term{单周期矩阵}{monodromy matrix} $Y(T)$ 有特征值 $1$. 该矩阵的特征值称为\term{Floquet 乘子}{Floquet multipliers}. 返回时间的导数补入流方向的位移, 商去该方向后 $Y(T)$ 的作用正是横向乘子 $m$. 由附录的截面公式~\eqref{eq:poincarefactor}, 在周期点初末法向速度相同. \term{Liouville 公式}{Liouville formula}~\eqref{eq:liouville} 给出 $\det Y(T)=\exp\int_0^T\operatorname{div}F(z(t))\,dt$, 等于两个乘子之积. 一维不动点判据给出稳定类型.
+\end{proof}
+
+\begin{example}[可显式计算的返回]\label{eg:c6exact}
+取 $\dot r=r(1-r^2),\ \dot\theta=1$, 在正 $x$ 半轴记录 $r>0$.
+把 $u=r^{-2}$ 代入径向方程, 得 $u'=-2(u-1)$. 每周耗时 $2\pi$, 因此
+\[
+ P(r)=\left[1+e^{-4\pi}(r^{-2}-1)\right]^{-1/2},\qquad
+ P(1)=1,\quad \left.\frac{\dd P}{\dd r}\right|_1=e^{-4\pi}.
+\]
+在 $r=1$ 的两侧, 返回迭代均单调趋向 $1$. 在横轴为 $r$, 纵轴为 $P(r)$ 的返回图上, 从初始半径竖直抵达 $P$ 的曲线, 再横移至对角线, 所得横坐标正是下一次迭代的输入.
+\end{example}
+
+\begin{example}[角向扰动与整周收缩]\label{eg:cycle-angular}
+考虑穿孔平面上的系统
+\[
+ \dot r=r(1-r^2+\kappa\cos\theta),\qquad \dot\theta=1 .
+\]
+当 $0<|\kappa|<1$, 半径 $\sqrt{1-|\kappa|}$ 和 $\sqrt{1+|\kappa|}$ 分别给出径向朝外的内边界与径向朝内的外边界.
+对于任意 $\kappa\in\mathbb R$, 取从同一条射线出发的两条解. 令 $u=r^{-2}$, 由共同的极角 $\theta=t+\theta_0$ 得
+\[
+ \dot u+2(1+\kappa\cos\theta)u=2,\qquad
+ u_1(t+2\pi)-u_2(t+2\pi)=e^{-4\pi}\,[u_1(t)-u_2(t)].
+\]
+一周返回为 $u\mapsto e^{-4\pi}u+c$. 常数 $c$ 是初值 $u=0$ 一周后的值, 积分因子公式给出 $c>0$.
+故唯一正不动点为 $c/(1-e^{-4\pi})$. 各正初值收敛到同一条最小周期 $2\pi$ 的极限环.
+例如将常数 $1$ 改为 $2$, 取角项 $0.2\sin\theta$, 同心捕获环域为 $\sqrt{1.8}\le r\le\sqrt{2.2}$, 同一射线上两初值的 $u$ 之差在一周后缩小为 $e^{-8\pi}$ 倍.
+习题~\ref{ex:synth-ann} 的解答图~\ref{fig:synth-ann-cycle} 展示同类方程的一周径向剖面与径向零倾线.
+\end{example}
+
+\subsection{周期轨的定位和唯一性}
+在环带上沿内外边界作一次通量比较, 可以把存在性加强为唯一性.
+
+\begin{example}[多项式振子的唯一闭轨]\label{eg:c6trap}
+对系统
+\begin{equation}\label{eq:c6trap}
+ \dot x=x-2y-3xy^2-x^3,\qquad \dot y=2x+y-y^3 ,
+\end{equation}
+恒等式 $x\dot x+y\dot y=r^2-r^4-x^2y^2$ 给出 $r(1-5r^2/4)\le\dot r\le r(1-r^2)$. 任意正半径轨道在半径的极值处满足
+\[
+ r^2=\frac{1}{1+\cos^2\theta\sin^2\theta},\qquad
+ \frac{2}{\sqrt5}\le r\le1 .
+\]
+在此环带上,
+\[
+ \dot\theta=2+r^2\cos\theta\sin\theta(1+\sin^2\theta)\ge1 .
+\]
+两圆各自将轨道引回此环带, 所以定理~\ref{thm:pb} 给出周期解. 每条非常值周期解的最小和最大半径都满足 $\dot r=0$, 故整条曲线都在此环带.
+各周期轨绕原点旋转且两两不交, 因而彼此嵌套. 环带中
+\[
+ \operatorname{div} F=2-3x^2-6y^2\le 2-3r^2\le-2/5 .
+\]
+若有两条周期轨, 它们之间的环域有严格负的散度积分, 而两个边界分量的法向通量各为零, 矛盾. 因而周期轨唯一. 由式~\eqref{eq:cycle-mult}, 它的横向乘子至多为 $e^{-2T/5}<1$.
+ 图~\ref{fig:cycles} 给出边界, 行进方向与回返位置. 在正 $x$ 半轴上以 $r$ 标记初值, 将下一次同向穿越的半径记作 $P(r)$. 由 $\dot\theta>0$, 可用角度作自变量, 同时积分
+\[
+ \begin{aligned}
+ \frac{\mathrm dr}{\mathrm d\theta}
+ &=\frac{r[1-r^2(1+\cos^2\theta\sin^2\theta)]}
+           {2+r^2\cos\theta\sin\theta(1+\sin^2\theta)},\\
+ \frac{\mathrm dt}{\mathrm d\theta}
+ &=\frac{1}{2+r^2\cos\theta\sin\theta(1+\sin^2\theta)},
+ \qquad 0\le\theta\le2\pi .
+ \end{aligned}
+\]
+标量方程 $P(r_*)=r_*$ 给出闭轨. 数值计算得 $r_*\simeq0.94298$, $T\simeq3.33706$, 一周内的半径范围约为 $[0.92401,0.95719]$.
+\end{example}
+\BookFig{cycles}
+图~\ref{fig:cycles} 的返回曲线在交点附近几乎水平. 将散度与时间同时积分, 一周的乘子约为 $0.001209$. 用 $r_*$ 作初值重算一周, 图~\ref{fig:c6closed} 给出闭轨全貌. 手绘时先画内外两圆, 再在每个象限标出半径达到极值的位置. 右图中, 实线低于虚线时半径增加, 穿到虚线上方后半径减小.
+\begin{center}
+\begin{minipage}{.97\linewidth}\centering
+\input{diagrams/cycles_neworbit.tex}
+\captionof{figure}{式~\eqref{eq:c6trap} 的稳定极限环与半径剖面. 阴影标出 $2/\sqrt5\le r\le1$. 左图从 $(r_*,0)$ 出发, 右图的虚线为径向零倾线 $r=(1+\cos^2\theta\sin^2\theta)^{-1/2}$.}\label{fig:c6closed}
+\end{minipage}
+\end{center}
+
+\begin{example}[正象限中的多边形捕获域]\label{eg:c6selkov}
+Selkov 方程与两条内点零倾线分别为
+\[
+ \begin{aligned}
+ \dot x&=-x+(a+x^2)y, & \dot x=0&\ \Longleftrightarrow\ y=\frac{x}{a+x^2},\\
+ \dot y&=b-(a+x^2)y, & \dot y=0&\ \Longleftrightarrow\ y=\frac{b}{a+x^2}.
+ \end{aligned}
+\]
+设 $a,b>0$, 则唯一正平衡为 $p=(b,b/(a+b^2))$.
+为控制上方边界, 先将 $\dot y$ 用 $b-ay$ 从上方估计. 右方边界的选择由反应项的符号决定. 两个分量中的 $(a+x^2)y$ 符号相反, 故取外法向量 $(1,1)$ 可得只含 $x$ 的法向速度. 据此取 $Y=b/a,\ C>b+Y$. 两坐标轴, 顶边 $y=Y$ 及斜边 $x+y=C$ 围成图~\ref{fig:cycle-selkov} 所示的梯形.
+在顶边上 $\dot y=-Yx^2\le0$, 在斜边上 $x\ge C-Y>b$, 故 $\dot x+\dot y=b-x<0$.
+在 $x=0$ 上 $\dot x=ay\ge0$, 在 $y=0$ 上 $\dot y=b>0$.
+还可取 $C=b+Y$, 选 $X\in(b,C)$ 满足 $X+X/(a+X^2)=C$. 由连续性和端点异号, 这样的 $X$ 存在.
+沿 $x=X$ 截去梯形右角, 剩下的竖直边在 $y\le X/(a+X^2)$ 上满足 $\dot x\le0$.
+在 $p$ 处, 行列式为 $a+b^2$, 迹为 $(b^2-a)/(a+b^2)-(a+b^2)$. 下列参数使迹为正, 此时 $p$ 是源,
+\[
+ 0<a<1/8,\qquad
+ \frac{1-2a-\sqrt{1-8a}}2<b^2<
+ \frac{1-2a+\sqrt{1-8a}}2 .
+\]
+令 $A$ 为该点线性化并取正定矩阵 $Q=\int_0^\infty e^{-A^{\mathsf T}t}e^{-At}\,dt$. 则 $A^{\mathsf T}Q+QA=I$, 故 $u=z-p$ 满足 $(u^{\mathsf T}Qu)'=\|u\|^2+o(\|u\|^2)$. 从多边形中去掉一个充分小的开椭圆 $u^{\mathsf T}Qu<\delta$, 得到含周期轨的紧环域.
+\end{example}
+
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-selkov.tex}
+\captionof{figure}{取 $a=1/12,\ b=1/2$. 左图的箭头标出四条边上指向内侧的法向. 右图两条零倾线相交于 $p=(1/2,3/2)$.}\label{fig:cycle-selkov}
+\end{minipage}
+\end{center}
+
+\subsection{源点附近的椭圆内边界}
+如何手算例~\ref{eg:c6selkov} 中的内边界? 取图~\ref{fig:cycle-selkov} 的参数, 置 $u=x-1/2$, $v=y-3/2$ 和 $z=(u,v)^{\mathsf T}$. 将原场按次数排列,
+\[
+ \dot z=Az+\binom{1}{-1}N,\qquad
+ A=\begin{pmatrix}1/2&1/3\\-3/2&-1/3\end{pmatrix},
+ \qquad N=\tfrac32u^2+uv+u^2v .
+\]
+线性部分在 $u$ 轴和 $v$ 轴上的径向速度异号. 令对称矩阵 $Q$ 的三项待定, 用 $A^{\mathsf T}Q+QA=I$ 把二次径向增长统一成 $r^2=u^2+v^2$, 解三个一次方程得
+\[
+ Q=\frac14\begin{pmatrix}97&31\\31&25\end{pmatrix},\qquad
+ V=z^{\mathsf T}Qz,\qquad
+ \dot V=r^2+(33u+3v)N .
+\]
+由 $Q-3I$ 正定, 在 $V=3\cdot10^{-4}$ 上有 $0<r<10^{-2}$. 此时
+\[
+ |(33u+3v)N|\le34(2+r)r^3<0.69r^2 .
+\]
+于是整条椭圆上的 $\dot V$ 为正. 删去其内部后, 留下的区域向外受多边形限制, 向内受椭圆限制. 图~\ref{fig:c6ellipse} 给出两种局部边界的几何比较.
+\begin{center}
+\begin{minipage}{.95\linewidth}\centering
+\input{diagrams/ch06-ellipse}
+\captionof{figure}{源点附近的径向检验. 横纵坐标为 $10^3u,10^3v$. 左图四个箭头给出 $r=0.006$ 的圆在轴端的场方向. 右图在椭圆上按外法向标注流出方向, 阴影为保留区域.}\label{fig:c6ellipse}
+\end{minipage}
+\end{center}
+\section{非线性阻尼与振幅选择}
+环域定位周期轨道. 对恢复力和阻尼分开的振子, 一个积分变换还可给出周期轨的唯一性, 并统一分析强弱阻尼的振幅和周期.
+
+\begin{theorem}[\term{Liénard 定理}{Liénard theorem}]\label{thm:c6lienard}
+设 $\ddot x+f(x)\dot x+g(x)=0$, $f,g\in C^1(\mathbb R)$, 并记
+\[
+ H(x)=\int_0^x f(s)\,\mathrm ds,\qquad G(x)=\int_0^x g(s)\,\mathrm ds .
+\]
+作如下假设,
+\begin{enumerate}
+\item $f$ 偶, $g$ 奇, 且 $x>0$ 时 $g(x)>0$, $G(x)\to+\infty$ 当 $x\to+\infty$.
+\item 存在 $c>0$ 使 $H(c)=0$, $H<0$ 于 $(0,c)$, 且 $H$ 在 $(c,+\infty)$ 上严格递增至 $+\infty$.
+\end{enumerate}
+系统有唯一周期轨道. 该轨道包围原点且轨道渐近稳定.
+\end{theorem}
+\begin{proof}
+令 $w=\dot x+H(x)$, 于是
+\[
+ \dot x=w-H(x),\qquad \dot w=-g(x),\qquad
+ E=\frac{w^2}2+G(x),\qquad \dot E=-g(x)H(x).
+\]
+右半平面上的 $w$ 严格递减, 且 $\dd E=H(x)\,\dd w$. 因此从 $w$ 轴出发再回到这条轴时, 可以把能量变化分成 $0<x<c$ 的增益和 $x>c$ 的损耗.
+
+\begin{enumerate}
+\item 从 $(0,b)$, $b>0$, 出发, 轨道必在有限时间横穿 $w$ 轴的负半轴. 事实上, 在右半平面有 $w\le b$, 而 $H(x)\to\infty$ 限制了 $x$ 的上界. 若 $w$ 降到 $\min_{x\ge0}H(x)-1$ 以下, 则 $\dot x<-1$, 必回到轴上. 若始终在右半平面, 则轨道有界且 $w$ 有极限. 其正极限集上 $w$ 恒定, 从 $\dot w=0$ 得 $x=0$, 再从 $\dot x=0$ 得 $w=0$. 这与靠近原点时正能量严格增加矛盾.
+
+记交点为 $(0,-h(b))$. 横截性给出 $h$ 连续, 轨道弧互不相交使 $h$ 严格递增. 由中心对称性, 一周返回为 $h\circ h$, 其不动点恰为 $h$ 的不动点. 闭轨必包围唯一平衡点原点, 从而都能由这个映射检出.
+
+\item 记半周能量差为 $D_E(b)=[h(b)^2-b^2]/2$. 若弧的最大横坐标至多为 $c$, 则 $D_E>0$. 若越过 $c$, 回程在 $x=c$ 处已至少有能量 $G(c)$, 此后能量继续增加. 故 $b^2<2G(c)$ 时总有 $D_E>0$.
+
+\item 比较两条越过 $c$ 的弧. 由于 $\dot x=0$ 时 $\ddot x=-g(x)<0$, 每条弧只有一个最右点. 在 $0<x<c$ 分别记去程与回程为 $w_+(x)$ 和 $w_-(x)$, 则总增益为
+\[
+ \int_0^c [-H(x)]g(x)
+ \left(\frac1{w_+(x)-H(x)}+\frac1{H(x)-w_-(x)}\right)\dd x .
+\]
+随 $b$ 增大, 外弧包住内弧, $w_+$ 升高, $w_-$ 降低, 所以增益严格减小. 在 $x>c$ 区段改以 $w$ 为变量, 损耗为
+\[
+ \int_{w_-(c)}^{w_+(c)}H(x(w))\,\dd w .
+\]
+外弧的积分区间更宽, 同一高度上 $x(w)$ 更大, 且此处 $H$ 严格递增. 故损耗严格增加.
+\item 固定 $A>c$. 当 $b\to\infty$, 去程达到 $x=A$ 且 $w_+(A)=b+O(1/b)$. 这是因为在 $0\le x\le A$ 且 $w\ge b/2$ 时, $\dd w/\dd x=-g(x)/(w-H(x))=O(1/b)$, 整段下降量至多 $O(1/b)$. 回程有 $w_-(A)<H(A)$, 所以仅 $x\ge A$ 上的损耗就至少为
+\[
+ H(A)\bigl[w_+(A)-H(A)\bigr]\longrightarrow+\infty .
+\]
+\end{enumerate}
+于是连续的 $D_E$ 由正变负, 且在越过 $c$ 的弧中严格递减, 故恰有一个零点 $b_*$. 对 $b<b_*$ 有 $b<h(b)<b_*$, 对 $b>b_*$ 有 $b_*<h(b)<b$. 两侧的半周迭代都单调趋向 $b_*$. 由截面附近解对初值的连续依赖, 闭轨轨道渐近稳定.
+\end{proof}
+
+\begin{example}\label{eg:c6vdp}
+\term{van der Pol 振子}{van der Pol oscillator} 满足
+\begin{equation}\label{eq:c6vdp}
+ \ddot x+\mu(x^2-1)\dot x+x=0,\qquad \mu>0 .
+\end{equation}
+物理能量 $E=(x^2+\dot x^2)/2$ 满足 $\dot E=\mu(1-x^2)\dot x^2$. $|x|<1$ 的运动获得能量, $|x|>1$ 的运动损失能量, 一周期两部分抵消, 即
+\[
+ \int_0^T\dot x^2\,\dd t=\int_0^T x^2\dot x^2\,\dd t .
+\]
+ $H=\mu(x^3/3-x)$ 在 $\sqrt3$ 穿零后严格增加, 定理~\ref{thm:c6lienard} 给出唯一稳定极限环. 在 $(x,\dot x)$ 相平面的正 $x$ 轴上速度向下, 因而振荡沿顺时针运行.
+\end{example}
+
+图~\ref{fig:c6damping} 从同一初值出发, 分别积分约一个极限环周期. 横过 $x=\pm1$ 的虚线时, 物理能量的变化率变号. 阻尼增大后, 在外侧接近横轴的弧段上 $|\dot x|$ 较小, 穿过中间条带时 $|\dot x|$ 迅速增大. 这给出了把快、慢两段分开计算周期的理由.
+\begin{center}
+\begin{minipage}{.97\linewidth}\centering
+\input{diagrams/ch06-damping}
+\captionof{figure}{从 $(x,\dot x)=(2,0)$ 出发的 van der Pol 振子. 纵轴为 $\dot x/\mu$, 虚线为 $x=\pm1$. 四阶 Runge--Kutta 法取步长 $0.001$, 左、右图分别画至 $t=6.663,19.078$.}\label{fig:c6damping}
+\end{minipage}
+\end{center}
+
+初值 $(2,0)$ 给出的下一次正峰值时刻分别约为 $6.652$ 和 $18.863$. 图~\ref{fig:c6lienard} 展示定理~\ref{thm:c6lienard} 的半周比较. 竖线 $x=\sqrt3$ 由辅助能量的导数确定, 物理能量的增减则以 $x=1$ 为正半轴界点.
+\begin{center}
+\begin{minipage}{.97\linewidth}\centering
+\input{diagrams/cycles_newlienard.tex}
+\captionof{figure}{取 $\mu=1$, $w=\dot x+x^3/3-x$. 左图从不同高度出发, 虚线 $w=H(x)$ 标出各弧最右点. 右图给出半周映射与对角线, 交点对应唯一周期轨道.}\label{fig:c6lienard}
+\end{minipage}
+\end{center}
+
+\subsection{大阻尼极限}
+\term{松弛振荡}{relaxation oscillation} 由缓慢沿支运动与快速跳跃组成. 对方程~\eqref{eq:c6vdp} 置 $h=x^3/3-x,\ w=h+\dot x/\mu$, 慢时间 $s=t/\mu$. 则
+\[
+ \varepsilon\frac{\dd x}{\dd s}=w-h(x),\qquad
+ \frac{\dd w}{\dd s}=-x,\qquad \varepsilon=\mu^{-2}.
+\]
+把时间再换成 $s/\varepsilon$, $w$ 的变化率降为 $-\varepsilon x$.
+取快方程的极限使 $w$ 固定, 外支 $|x|>1$ 上的导数 $-\dd h/\dd x=1-x^2<0$ 使其吸引. 沿外支, $h'(x)dx/ds=-x$. 抵达 $x=1$ 时 $h(1)=h(-2)$, 向对侧的 $x=-2$ 跳转. 另一半周由中心对称性得到. 慢支占据周期首项,
+\[
+ T\sim2\mu\int_1^2\frac{x^2-1}{x}\,dx=(3-2\log2)\mu .
+\]
+图~\ref{fig:cycle-slow} 将慢支与折点处的快跳画在 $(x,w)$ 平面.
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-slow.tex}
+\captionof{figure}{van der Pol 振子的慢曲线 $w=x^3/3-x$. 粗线为吸引外支, 虚线为排斥中支. 水平快跳连接同一 $w$ 的折点与对侧落点.}\label{fig:cycle-slow}
+\end{minipage}
+\end{center}
+
+折点有自己的尺度. 写 $x=1+\xi$, $w=-2/3+\zeta$,
+则 $w-h(x)=\zeta-\xi^2-\xi^3/3$. 令 $\varepsilon=\mu^{-2}$,
+慢方程近似为 $\varepsilon\,\mathrm d\xi/\mathrm ds=\zeta-\xi^2$, $\mathrm d\zeta/\mathrm ds=-1$.
+设折点附近穿越的慢时间为 $\Delta s$, 由 $\dd\zeta/\dd s\simeq-1$ 得 $\Delta s$ 与 $|\zeta|$ 同阶. 平衡 $\varepsilon\,\dd\xi/\dd s\simeq\zeta-\xi^2$ 的三项得 $\varepsilon|\xi|/|\zeta|\asymp|\zeta|\asymp \xi^2$, 所以 $\xi=O(\varepsilon^{1/3})$, $\zeta=O(\varepsilon^{2/3})$, 折点延迟在原时间中为 $O(\mu^{-1/3})$.
+匹配两端折点及两段慢流得到
+\[
+ T=(3-2\log 2)\mu+3\alpha\mu^{-1/3}
+       +O(\mu^{-1}\log\mu),\qquad \operatorname{Ai}(-\alpha)=0,
+ \quad \alpha\simeq2.338107 .
+\]
+这里 $\alpha$ 是 Airy 函数上述方程的最小正根. 它的来源可从折点的主部看出. 以 $\zeta=0$ 为慢时间原点, 取 $s=\varepsilon^{2/3}\sigma,\ \xi=\varepsilon^{1/3}X$. 于是 $\zeta\sim-\varepsilon^{2/3}\sigma$, 主部方程为
+\[
+ \frac{\dd X}{\dd\sigma}=-\sigma-X^2,\qquad
+ X=\frac{U'}{U}
+ \quad\Longrightarrow\quad U''+\sigma U=0 .
+\]
+与吸引外支 $X\sim\sqrt{-\sigma}$ 匹配的是 $U=\operatorname{Ai}(-\sigma)$. 当 $\sigma$ 增至 $\alpha$ 时, $U$ 首次过零, $X$ 出现极点, 对应慢段向快跳的过渡. 渐近系数见 Paolo Amore, John P. Boyd 与 Francisco M. Fernández, \emph{High order analysis of the limit cycle of the van der Pol oscillator}, 式 (3).
+
+固定初值 $(x,\dot x)=(2,0)$, 每次以 $\dot x$ 由正转负且 $x>0$ 记录峰值. 采用四阶 Runge--Kutta 法, 步长 $0.002$ 和 $0.001$ 分别积分至第八次记录 (含初值), 在步内线性插值. 两次计算的最后一个峰间距在下表所列精度一致.
+\[
+\begin{array}{c|ccc}
+ \mu & (3-2\log2)\mu & (3-2\log2)\mu+3\alpha\mu^{-1/3} & \text{峰间距}\\\hline
+ 3 & 4.841 & 9.705 & 8.859\\
+ 10 &16.137 &19.393 &19.078\\
+ 20 &32.274 &34.858 &34.682
+\end{array}
+\]
+两个慢支给出增长斜率, 两个折点的延迟解释了主项对有限阻尼周期的低估. 例如 $\mu=10$ 时, 峰值约 $2.0143$, 与慢曲线在跳跃后的落点 $x=2$ 对应.
+
+若要把数值曲线的微分残差换算为有限时间误差, 设 $\widetilde z$ 和真解 $z$ 所在区域中 $F$ 的 Lipschitz 常数为 $L>0$, 且 $\|\dot{\widetilde z}-F(\widetilde z)\|\le\delta$. 将两条积分方程相减并用 Gronwall 不等式, 得
+\[
+  \|\widetilde z(t)-z(t)\|\le e^{Lt}\|\widetilde z(0)-z(0)\|+\delta\frac{e^{Lt}-1}{L}.
+\]
+$L=0$ 时最后一项为 $\delta t$.
+
+图~\ref{fig:vdp} 取 $\mu=3$, 左图纵坐标为 $y=\dot x$. 右图波峰之后的缓降对应左图 $y$ 接近零的部分, 随后的陡降对应穿向负 $x$ 的快速运动.
+\BookFig{vdp}
+\FloatBarrier
+
+\subsection{弱非线性的整周平均}
+设 $\ddot x+x+\varepsilon h(x,\dot x)=0$, 取 $x=r\cos\psi,\dot x=-r\sin\psi$, $\psi=t+\phi$. 乘以 $\dot x$ 及作极角微分, 得
+\[
+ \dot r=\varepsilon h\sin\psi,\qquad
+ \dot\phi=\frac{\varepsilon h}r\cos\psi .
+\]
+ 以 $\langle k\rangle=(2\pi)^{-1}\int_0^{2\pi}k(u)\,du$ 记一圈平均, $s=\varepsilon t$ 为慢时间. \term{平均法}{averaging method} 的一阶方程为
+\begin{equation}\label{eq:c6av}
+ \frac{dr}{ds}=\langle h(r\cos u,-r\sin u)\sin u\rangle,\qquad
+ \frac{d\phi}{ds}=r^{-1}\langle h(r\cos u,-r\sin u)\cos u\rangle.
+\end{equation}
+\Needspace{8\baselineskip}
+\begin{proposition}[平均近似的时间窗]\label{prop:c6average}
+设 $h$ 光滑, $0<\varepsilon\ll1$. 固定 $L>0$. 若精确解与平均解的半径在 $0\le t\le L/\varepsilon$ 上均留在同一紧区间 $[r_-,r_+]\subset(0,\infty)$, 且两解初值相同, 则在此时间窗内, 半径和相位修正的误差一致为 $O(\varepsilon)$.
+\end{proposition}
+\begin{proof}
+记 $z=(r,\phi)$, 原方程写成 $\dot z=\varepsilon F(t,z)$, $F$ 对第一变量以 $2\pi$ 为周期. 记其时间平均为 $\overline F(z)$, 并令
+\[
+ U(t,z)=\int_0^t [F(u,z)-\overline F(z)]\,\dd u .
+\]
+被积函数每一周积分为零, 故 $U$ 以 $2\pi$ 为周期, 在所给半径范围内它和对 $z$ 的导数均有界. 沿真解用链式法则得
+\[
+ \begin{aligned}
+ \varepsilon\int_0^t [F(u,z(u))-\overline F(z(u))]\,\dd u
+ &=\varepsilon U(t,z(t))\\
+ &\quad-\varepsilon^2\int_0^t \frac{\partial U}{\partial z}\bigg|_{(u,z(u))}F(u,z(u))\,\dd u .
+ \end{aligned}
+\]
+右边为 $O(\varepsilon+\varepsilon^2t)=O(\varepsilon)$. 从真解的积分方程减去平均方程的积分形式, 对差的范数应用 Gronwall 不等式, 得上界 $C\varepsilon e^{M\varepsilon t}\le C\varepsilon e^{ML}$, 其中 $M$ 为平均场的 Lipschitz 常数.
+\end{proof}
+
+对 $\ddot x+\varepsilon\dot x+x=0$ 取 $x(0)=0,\dot x(0)=1$. 由特征根算出
+\[
+ x(t)=e^{-\varepsilon t/2}\frac{\sin(\omega t)}{\omega},
+ \qquad \omega=\sqrt{1-\varepsilon^2/4}.
+\]
+固定 $t$ 展开, 得 $x(t)=\sin t-\tfrac12\varepsilon t\sin t+O(\varepsilon^2)$. 随 $t$ 增大的系数称为\term{久期项}{secular term}. 取 $t=2/\varepsilon$, 线性包络 $1-\varepsilon t/2$ 降到零, 精确衰减因子则为 $e^{-1}$. 用式~\eqref{eq:c6av} 得 $\dd r/\dd s=-r/2$, 在整个慢时间窗内保留了指数包络.
+
+\subsection{从平均半径回到真实周期轨}
+
+方程~\eqref{eq:c6vdp} 在 $\mu=\varepsilon$ 时, 利用 $\langle\sin^2u\rangle=1/2,\ \langle\sin^2u\cos^2u\rangle=1/8$, 得到
+\[
+ A(r)=\frac{\dd r}{\dd s}=\frac r2-\frac{r^3}8,\qquad
+ \frac{\dd\phi}{\dd s}=0,\qquad
+ r(s)=\frac2{\sqrt{1+(4/r_0^2-1)e^{-s}}}.
+\]
+平均半径趋向 $2$. 要定位真实周期轨, 在 $r=2$ 附近用 $\psi$ 作时间. 在固定的一圈内, $r=r_0+O(\varepsilon)$ 且 $\dd t/\dd\psi=1+O(\varepsilon)$, 故
+\[
+ P_\varepsilon(r_0)-r_0=2\pi\varepsilon A(r_0)+O(\varepsilon^2).
+\]
+由光滑的初值和参数依赖, 左边除以 $2\pi\varepsilon$ 后光滑延拓至 $\varepsilon=0$. 由 $A(2)=0$ 和 $\left.\dd A/\dd r\right|_2=-1$, 隐函数定理给出吸引不动点 $2+O(\varepsilon)$, 其乘子为 $1-2\pi\varepsilon+O(\varepsilon^2)$.
+
+ 对 $\ddot x+x+\varepsilon x^3=0$ 的 \term{Duffing 振子}{Duffing oscillator}, 同样的计算给 $dr/ds=0,\ d\phi/ds=3r^2/8$. 因此转向幅值为 $A$ 的运动频率为 $1+3\varepsilon A^2/8+O(\varepsilon^2)$ (固定 $A$). 在这两个例子的一阶平均中, van der Pol 的非线性阻尼选择振幅, Duffing 的立方恢复力改变频率.
+
+还可从 Duffing 的精确能量检验这一频移. 对 $A>0,\ |\varepsilon| A^2\ll1$, 转向点 $(A,0)$ 所在的闭能级满足
+\[
+ \dot x^2=(A^2-x^2)\Bigl[1+\tfrac12\varepsilon(A^2+x^2)\Bigr].
+\]
+在四分之一周期内作代换 $x=A\sin u$, 于是
+\[
+ \begin{aligned}
+ T&=4\int_0^{\pi/2}
+   \frac{\dd u}{\sqrt{1+\frac12\varepsilon A^2(1+\sin^2u)}}\\
+ &=2\pi\Bigl[1-\frac38\varepsilon A^2+O(\varepsilon^2 A^4)\Bigr].
+ \end{aligned}
+\]
+正的三次系数使弹簧硬化, 增大幅度会缩短周期. 负的三次系数给出相反的幅频关系.
+
+周期振荡也能从浓度信号中逐周辨认. 图~\ref{fig:oscillatoratlas} 取例~\ref{eg:c6selkov} 的 $a=0.08,\ b=0.60$. 此时平衡点的迹为 $(0.36-0.08)/0.44-0.44>0$. 轨道绕源点向外旋转, 每次穿越 $\dot x=0$ 时, 右图的浓度信号达到一个极值.
+\BookFig{oscillatoratlas}
+
+\subsection{双时间展开与累积相位}
+在线性阻尼例 $\ddot x+\varepsilon\dot x+x=0$ 中, 取 $\tau=t,\ s=\varepsilon t$,
+写 $x=X_0(\tau,s)+\varepsilon X_1(\tau,s)+\cdots$. 沿 $(\tau,s)=(t,\varepsilon t)$,
+\[
+ \frac{\mathrm d^2}{\mathrm dt^2}
+ =\partial_{\tau\tau}+2\varepsilon\partial_{\tau s}
+       +\varepsilon^2\partial_{ss}.
+\]
+令 $X_0=A(s)\cos\tau+B(s)\sin\tau$. 一阶方程的共振项为
+\[
+ (\partial_{\tau\tau}+1)X_1
+ = \bigl(2A'+A\bigr)\sin\tau-\bigl(2B'+B\bigr)\cos\tau .
+\]
+两个共振系数置零后, 正弦与余弦分量以同一速率衰减,
+\[
+  2A'+A=2B'+B=0
+  \quad\Longrightarrow\quad
+  \bigl(A(s),B(s)\bigr)=e^{-s/2}\bigl(A(0),B(0)\bigr).
+\]
+衰减包络由慢时间决定. 若同一初相的两条近似波各有频率 $\omega$ 和 $\omega+\delta$,
+其未取模的相位差恰为 $\delta t$. 因此频率的一阶修正决定了许多次振荡后的极值时刻.
+
+对一般 $h$ 也可这样推导式~\eqref{eq:c6av}. 令 $X_0=r(s)\cos\psi$, $\psi=\tau+\phi(s)$, 并写
+\[
+ h(r\cos\psi,-r\sin\psi)=a_1\cos\psi+b_1\sin\psi+h_\perp(\psi),
+\]
+其中 $h_\perp$ 对这两个基频函数都正交. 一阶方程为
+\[
+ (\partial_{\tau\tau}+1)X_1
+ =(2r'-b_1)\sin\psi+(2r\phi'-a_1)\cos\psi-h_\perp(\psi).
+\]
+例如 $(\partial_{\tau\tau}+1)(\tau\sin\psi)=2\cos\psi$. 因而要求一阶修正关于快时间周期, 就需使两个基频系数同时为零. 由正交投影 $a_1=2\langle h\cos\psi\rangle$, $b_1=2\langle h\sin\psi\rangle$, 立即恢复两个平均方程.
+
+对弱阻尼 van der Pol 振子, $h=(r-r^3/4)\sin\psi-(r^3/4)\sin3\psi$. 消去共振项后, $X_1$ 有一个特解 $-r^3\sin(3\psi)/32$. 在平均半径 $2$ 处, 波形中出现系数 $-\varepsilon/4$ 的三次谐波, 这给出了从近正弦运动到非正弦振荡的第一项形状修正.
+
+\Needspace{.24\textheight}
+\section{习题}
+以下模型分别用半径、量纲、能量与不变直线分析周期振荡.
+
+\begin{exercise}\label{ex:c6radial}
+设 $\dot r=r(1-r^2)(4-r^2)$, $\dot\theta=2-r^2$. 在 $(x,y)$ 平面画出相图, 确定平衡, 极限环, 旋向和周期.
+\end{exercise}
+\begin{exercise}\label{ex:c6circuit}
+电感 $L$, 电容 $C$ 与伏安关系 $V_R=f(I)$ 的元件串联, 取正电流从电容正极流出. 建立电流与电容电压的方程. 取 $x=\sqrt L\,I,\ w=\sqrt C\,V,\ \tau=t/\sqrt{LC}$, 写出各量的单位, 推导元件特性的缩放公式及等价二阶方程. 给出 van der Pol 形式所对应的特性.
+\end{exercise}
+\begin{exercise}\label{ex:c6energy}
+对 $\dot x=-x-6y,\ \dot y=-y-4x^2y+4x^3$, 在 $x^n+ay^m$ 中求一个严格下降函数, 判定周期性及梯度结构.
+\end{exercise}
+\begin{exercise}\label{ex:c6invariant}
+设 $\dot x=x^2-y-1,\ \dot y=y(x-2)$. 分类全部平衡, 找出它们的特征方向与两两连线所确定的不变直线. 证明无周期轨, 并画出原坐标相图的骨架.
+\end{exercise}
+
+\Needspace{11\baselineskip}
+\begin{exercise}[振荡的三个判据]\label{ex:cycle-three-tests}
+分别考察临界返回、势降与弱非线性振荡.
+\begin{enumerate}
+\item 在 $\dot r=r(r^2-1)^2,\ \dot\theta=1$ 中, 求单位圆的周期和首次返回的二次项, 判断两侧的运动.
+\item 对 $\dot x=-2x+2xy,\ \dot y=x^2-2y$ 求势函数及全部平衡. 对 $\dot x=y,\ \dot y=-x-y^3$ 求沿轨道单调的能量及其极限集.
+\item 取 $a>0$, $b\in\mathbb R$ 和充分小的 $\varepsilon>0$. 对
+\[
+ \ddot x+x+\varepsilon[(x^2-a)\dot x+bx^3]=0
+\]
+用平均法求稳定周期振荡的振幅主项与角频率的一阶修正, 并讨论 $a=0$ 时的临界振幅方程.
+\end{enumerate}
+\end{exercise}
+
+\input{synthesis/real2}

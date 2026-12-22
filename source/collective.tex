@@ -1,0 +1,143 @@
+\chapter{从相位密度到同步振幅}\label{app:oa}
+第~\ref{ch:11} 章用自洽条件选出稳态. 对一族特殊的相位分布, 还可以求出质心从初态到稳态的整段运动. 关键是找到一个在演化下保持的关系, 用一阶矩确定全部高阶矩.
+
+\section{圆周上的矩方程}
+沿用式~\eqref{eq:kura-cont} 的旋转坐标. 联合密度 $f(\theta,\omega,t)=g(\omega)\rho(\theta,\omega,t)$ 在 $\theta$ 上积分得到频差密度 $g$. 给定 $\omega$, 取
+\begin{equation}\label{eq:oa-moment}
+ m_n(\omega,t)=\int_0^{2\pi}e^{\mathrm i n\theta}\rho(\theta,\omega,t)\,\dd\theta,
+ \qquad z(t)=\int_{\R}m_1(\omega,t)g(\omega)\,\dd\omega .
+\end{equation}
+其中 $m_0=1$, $m_{-n}=\overline{m_n}$. 一阶矩给出各频差对应的质心. 例如两个对径点等分质量时 $m_1=0$ 且 $|m_2|=1$, 均匀分布则对一切 $n\ge1$ 都有 $m_n=0$.
+
+\begin{proposition}[相邻阶的耦合]\label{prop:oa-hierarchy}
+对给定频差的圆周输运, 每个正整数 $n$ 满足
+\begin{equation}\label{eq:oa-hierarchy}
+ \dot m_n=\mathrm i n\omega m_n+
+ \frac{nK}{2}\bigl(zm_{n-1}-\bar z m_{n+1}\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+速度场的复数形式为
+\[
+ v(\theta,\omega,t)=\omega+
+ \frac{K}{2\mathrm i}\bigl(ze^{-\mathrm i\theta}-\bar z e^{\mathrm i\theta}\bigr).
+\]
+将连续性方程乘以 $e^{\mathrm i n\theta}$ 后在一周上积分. 分部积分的边界项由周期性抵消, 得
+\[
+ \dot m_n=\mathrm i n\int_0^{2\pi}e^{\mathrm i n\theta}v(\theta,\omega,t)
+             \rho(\theta,\omega,t)\,\dd\theta .
+\]
+两个指数因子分别将阶数减一与加一, 给出式~\eqref{eq:oa-hierarchy}. 对含点质量的条件分布, 取同一光滑周期函数作测试函数即得相同的弱形式.
+\end{proof}
+
+\subsection{均匀态的第一谐波}
+在均匀态附近, 可从整组矩方程中单独找出一个能增长的扰动. 写 $m_n=\varepsilon u_n+O(\varepsilon^2)$ ($n\ge1$), $z=\varepsilon Z_1+O(\varepsilon^2)$, 其中 $Z_1=\int u_1g\,\dd\omega$. 由于 $m_0=1$, 耦合项中只有 $n=1$ 的 $zm_0$ 属于一阶, 所以线性方程为
+\begin{equation}\label{eq:oa-linear}
+ \dot u_1=\mathrm i\omega u_1+\tfrac K2 Z_1,\qquad
+ \dot u_n=\mathrm i n\omega u_n\quad(n\ge2).
+\end{equation}
+
+\begin{proposition}[正实增长率]\label{prop:11growth}
+在命题~\ref{prop:kura-threshold} 的密度假设下, 第一谐波存在 $u_1(\omega,t)=U(\omega)e^{\lambda t}$、$\lambda>0$ 为实数、$Z_1\ne0$ 的增长模态, 当且仅当 $K>K_c$. 此时正实增长率唯一.
+\end{proposition}
+\begin{proof}
+把 $U$ 归一化为 $\int Ug\,\dd\omega=1$. 把增长模态代入式~\eqref{eq:oa-linear} 中的 $u_1$ 方程, 先得 $U=K/[2(\lambda-\mathrm i\omega)]$, 再对频差积分. 虚部因奇性消失. 由 $\omega=\lambda s$,
+\[
+ 1=\frac K2\int_\R\frac{\lambda g(\omega)}{\lambda^2+\omega^2}\,\dd\omega
+  =\frac K2\int_\R\frac{g(\lambda s)}{1+s^2}\,\dd s .
+\]
+当 $K>0$, 右端被积项由可积函数 $Kg(0)/[2(1+s^2)]$ 控制, 且随 $\lambda$ 增大在 $s\ne0$ 处逐点严格递减. 因此右端从 $K\pi g(0)/2$ 连续严格降至 $0$, 给出所求条件. $K=0$ 时右端恒为零.
+\end{proof}
+对式~\eqref{eq:kura-lorentz} 的密度, 将实部积分按 $\omega^2+\gamma^2$ 和 $\omega^2+\lambda^2$ 分解, 用 $\int_\R(\omega^2+c^2)^{-1}\dd\omega=\pi/c$ ($c>0$), 得 $1=K/[2(\lambda+\gamma)]$, 在 $\lambda=\gamma$ 处取连续延拓. 当 $K>2\gamma$, 正实增长率为 $K/2-\gamma$. 下一节将构造一个包含均匀态的分布族, 把这个增长过程追踪到非线性阶段.
+
+\section{Poisson 核与一阶矩}
+式~\eqref{eq:oa-hierarchy} 右端的公因子 $n$ 正好出现在幂函数的导数中. 令 $m_n=w^n$ ($n\ge1$), 即把条件分布限制在\term{Ott--Antonsen 流形}{Ott--Antonsen manifold}上. 第一阶方程成为
+\begin{equation}\label{eq:oa-w}
+ \dot w=\mathrm i\omega w+\tfrac K2(z-\bar z w^2),\qquad
+ z=\int_{\R}w(\omega,t)g(\omega)\,\dd\omega .
+\end{equation}
+将等式两边乘 $n w^{n-1}$ 就恢复第 $n$ 阶方程, 这一验证也适用于 $w=0$. 当 $|w|<1$ 时, 把共轭成对的 Fourier 项按几何级数求和, 得到圆周的\term{Poisson 核}{Poisson kernel}所给的概率密度
+\begin{equation}\label{eq:oa-poisson}
+ \rho(\theta,\omega,t)=\frac{1}{2\pi}
+  \left(1+2\operatorname{Re}\sum_{n=1}^\infty w^n e^{-\mathrm i n\theta}\right)
+  =\frac{1-|w|^2}{2\pi |e^{\mathrm i\theta}-w|^2}.
+\end{equation}
+此式非负, 积分为 $1$, 由正交性直接读得式~\eqref{eq:oa-moment} 的全部矩. 对固定实频差, 式~\eqref{eq:oa-w} 给出
+\[
+ \frac{\dd}{\dd t}(1-|w|^2)=-K\operatorname{Re}(\bar w z)(1-|w|^2).
+\]
+因此初值在开单位圆盘内时, 每个有限时刻仍在圆盘内. 在任一紧时间区间, 对这个频差的 Fourier 级数及其一阶导数一致收敛, 代入矩方程即验证连续性方程. 当 $w$ 沿半径趋向 $e^{\mathrm i\theta_0}$ 时, 任意包含 $\theta_0$ 的开弧外, 分母有一致正下界, 分子趋于零. 总质量为 $1$, 故弱极限为 $\theta_0$ 处的单位点质量.
+
+\section{Cauchy 频差下的约化}
+为求出平均场的时间演化, 还需对频差积分. 采用式~\eqref{eq:oa-moment} 的正指数约定时, 自由演化因子为 $e^{\mathrm i\omega t}$, 在上半平面的模为 $e^{-t\operatorname{Im}\omega}$. 若写 Fourier 展开 $\rho=(2\pi)^{-1}\sum_n\rho_n e^{\mathrm i n\theta}$, 则 $\rho_n=m_{-n}$, 实频差上 Strogatz 习题 13.6.5 的 $\alpha$ 等于 $\bar w$. 它在下半平面的延拓与 $w$ 的关系是 $\alpha(\zeta,t)=\overline{w(\bar\zeta,t)}$. 下面的解析性条件让这一步化为在一个复频率处取值.
+\begin{theorem}[序参量的闭合方程]\label{thm:oa-closed}
+取 $g(\omega)=\gamma/[\pi(\omega^2+\gamma^2)]$, $\gamma>0$. 设式~\eqref{eq:oa-w} 的解关于频差可有界全纯延拓至上半平面, 连续至实轴, 并在延拓域中满足同一演化方程. 则
+\begin{equation}\label{eq:oa-z}
+ z(t)=w(\mathrm i\gamma,t),\qquad
+ \dot z=\left(\frac K2-\gamma\right)z-\frac K2|z|^2z .
+\end{equation}
+\end{theorem}
+\begin{proof}
+先沿 $\operatorname{Im}\zeta=\varepsilon$, $0<\varepsilon<\gamma/2$, 在上方用正向半圆闭合. 半径 $R$ 的圆弧上 $g=O(R^{-2})$, 弧长为 $\pi R$, 故弧积分趋于零. 由
+\[
+ g(\zeta)=\frac{1}{2\pi\mathrm i}
+ \left(\frac{1}{\zeta-\mathrm i\gamma}-\frac{1}{\zeta+\mathrm i\gamma}\right),
+\]
+乘积 $w(\zeta,t)g(\zeta)$ 在 $\mathrm i\gamma$ 处的留数为 $w(\mathrm i\gamma,t)/(2\pi\mathrm i)$. 沿水平直线的被积函数由 $C/(1+|\operatorname{Re}\zeta|^2)$ 一致控制. 应用留数定理再令 $\varepsilon\downarrow0$, 由控制收敛定理得到式~\eqref{eq:oa-z} 的第一式. 将 $\omega=\mathrm i\gamma$ 代入式~\eqref{eq:oa-w}, 频差项化为 $-\gamma z$, 即得第二式.
+\end{proof}
+
+还可以把定理的延拓条件落实到初值上. 给定实轴解产生的连续 $z(t)$, 假设初值 $w_0$ 可全纯延拓到上半平面, 连续至边界, 且 $|w_0|\le1$. 在式~\eqref{eq:oa-w} 中将 $\omega$ 换成 $\zeta=\xi+\mathrm i\eta$, $\eta\ge0$, 则
+\[
+ \frac{\dd}{\dd t}(1-|w|^2)
+ =2\eta|w|^2-K\operatorname{Re}(\bar w z)(1-|w|^2).
+\]
+将 $1-|w|^2$ 看作未知量, 乘上正积分因子 $\exp\bigl(\int_0^t K\operatorname{Re}(\bar w z)\,\dd s\bigr)$, 所得乘积单调不减. 因此 $|w|\le1$, 解可延拓到任意有限正时间. 方程右端对 $\zeta,w$ 为多项式, 局部 Picard 迭代关于 $\zeta$ 全纯并在紧子集上一致收敛. 逐段接续即得上半平面的全纯性, 参数连续依赖给出实轴边值. 例如各频差共用同一初始 Poisson 核时, $w_0$ 是常数, 这些条件立即成立.
+
+\section{临界点两侧的松弛}
+若初值 $z(0)=0$, 式~\eqref{eq:oa-z} 的唯一解恒为零. 对 $r_0=|z(0)|>0$, 该式右端为 $z$ 的实数倍, 因而相角恒定. 令 $\beta=K-2\gamma$, 模长 $r$ 及其平方的倒数 $u=r^{-2}$ 满足
+\[
+ \dot r=\tfrac12(\beta r-Kr^3),\qquad \dot u=-\beta u+K .
+\]
+这与习题~\ref{ex:synth-ann} 的截面计算采用相同的线性化代换. 直接积分得
+\begin{equation}\label{eq:oa-decay}
+ r(t)=
+ \begin{cases}
+ [r_0^{-2}e^{-\beta t}+K(1-e^{-\beta t})/\beta]^{-1/2},&\beta\ne0,\\[2pt]
+ [r_0^{-2}+Kt]^{-1/2},&\beta=0.
+ \end{cases}
+\end{equation}
+
+在图~\ref{fig:oa-relax} 中, 同一初值在临界值两侧呈现不同的长期行为.
+\begin{enumerate}
+\item $0\le K<2\gamma$ 时, $r(t)\sim(r_0^{-2}-K/\beta)^{-1/2}e^{\beta t/2}$. 线性衰减率随 $K$ 增大而趋向零.
+\item $K=2\gamma$ 时, 三次项主导演化, $r(t)\sim (Kt)^{-1/2}$.
+\item $K>2\gamma$ 时, $u(t)-K/\beta=(r_0^{-2}-K/\beta)e^{-\beta t}$, 所以 $r(t)$ 指数趋于 $\sqrt{1-2\gamma/K}$. 这给出例~\ref{eg:kura-lorentz} 中相干支在上述分布族内的径向吸引性. 改变初始相角会选中同一圆周上的另一个极限点.
+\end{enumerate}
+\begin{figure}[!htbp]\centering
+\resizebox{.97\linewidth}{!}{\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=.94cm,y=2.95cm]
+\draw[->] (-3.38,0)--(3.55,0) node[right] {$\theta$};
+\draw[->] (0,0)--(0,1.23) node[above] {$\rho$};
+\foreach \x/\t in {-3.14159/-\pi,0/0,3.14159/\pi}{\draw (\x,0)--++(0,-.03) node[below] {$\t$};}
+\foreach \p/\col/\style in {0/bookblue/dashed,0.5/bookteal/densely dotted,0.75/orange!80!black/solid}{
+\draw[very thick,\col,\style,domain=-3.14159:3.14159,samples=161] plot (\x,{(1-\p*\p)/(2*pi*(1+\p*\p-2*\p*cos(deg(\x))))});}
+\node[bookblue,anchor=west] at (1.5,.25) {$w=0$};
+\node[bookteal,anchor=west] at (.58,.49) {$w=1/2$};
+\node[orange!80!black,anchor=west] at (.4,1.01) {$w=3/4$};
+\end{scope}
+\begin{scope}[shift={(8.1,0)},x=.54cm,y=5.2cm]
+\draw[->] (0,0)--(11.1,0) node[right] {$t$};
+\draw[->] (0,0)--(0,.71) node[above] {$r(t)$};
+\foreach \x in {0,5,10}{\draw (\x,0)--++(0,-.015) node[below] {$\x$};}
+\foreach \x in {.3,.6}{\draw (0,\x)--++(-.11,0) node[left] {$\x$};}
+\draw[thin,black!45,dashed] (0,.57735)--(10,.57735);
+\draw[bookblue,thick,dashed,domain=0:10,samples=91] plot(\x,{exp(-\x/2)/sqrt(100/9+1-exp(-\x))});
+\draw[bookteal,very thick,densely dotted,domain=0:10,samples=91] plot(\x,{1/sqrt(100/9+2*\x)});
+\draw[orange!80!black,very thick,domain=0:10,samples=91] plot(\x,{1/sqrt((100/9-3)*exp(-\x)+3)});
+\node[bookblue] at (3.9,.112) {$K=1$};
+\node[bookteal] at (7.9,.265) {$K=2$};
+\node[orange!80!black] at (7.9,.495) {$K=3$};
+\end{scope}
+\end{tikzpicture}}
+\caption{左图取实数 $w$, 按式~\eqref{eq:oa-poisson} 绘出三种条件密度. 右图固定 $\gamma=1$, $r_0=0.3$, 按式~\eqref{eq:oa-decay} 绘出演化. 灰色虚线为 $K=3$ 时的极限高度 $1/\sqrt3$.}\label{fig:oa-relax}
+\end{figure}

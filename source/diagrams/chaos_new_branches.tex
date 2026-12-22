@@ -1,0 +1,22 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=.355cm,y=.195cm,>=Stealth,font=\small]
+\fill[teal!11] (24.06,-10) rectangle (24.737,10);
+\draw[gray,->] (-2.5,0)--(32,0) node[right]{$r$};
+\draw[gray,->] (0,-10.5)--(0,11) node[above]{$x_*$};
+\draw[ink,very thick] (0,0)--(1,0);
+\draw[orange!85!black,thick,dashed] (1,0)--(31.5,0);
+\draw[teal,thick,domain=-7.956:7.956,samples=90,variable=\u] plot ({1+.375*\u*\u},\u);
+\foreach \sign in {-1,1}{
+  \draw[orange!85!black,dashed,thick,domain=7.956:8.944,samples=19,variable=\u] plot ({1+.375*\u*\u},{\sign*\u});
+  \fill[teal] (24.737,{\sign*7.956}) circle[radius=1.75pt];}
+\foreach \p in {13.926,24.06,24.737}{\draw[gray,densely dotted] (\p,-10)--(\p,10);}
+\node[anchor=north east,inner sep=.5pt] at (.95,-.4){$1$};
+\node[above] at (13.926,10){$13.9266$};
+\node[above left] at (24.06,10){$24.06$};
+\node[above right] at (24.737,10){$r_H$};
+\node[above] at (7.8,4.4){$C_+$};
+\node[below] at (7.8,-4.4){$C_-$};
+\node[above] at (19,0){$O$};
+\end{tikzpicture}
+\caption{取 $\sigma=10,b=8/3$. 平衡横坐标 $x_*$ 的实线为吸引支, 虚线为鞍型支. 以 $x_*$ 为参数画 $r=1+x_*^2/b$, 再在 $r_H$ 处切换线型. 左侧虚竖线标同宿连接, 窄色带标稳定平衡与混沌吸引子共存的参数区.}\label{diag:08branches}
+\end{figure}

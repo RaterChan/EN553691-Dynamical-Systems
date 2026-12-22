@@ -1,0 +1,125 @@
+\Solution{ex:kura-zeros}
+记 $w_j=e^{\mathrm i\Theta_j}$. 两点的和为零当且仅当它们互为对径点. 三点时, $w_1+w_2=-w_3$ 给出 $2+2\cos(\Theta_1-\Theta_2)=1$. 对其余两对同理, 故三点为正三角形的顶点. 反过来, 正三角形关于圆心的三重旋转对称性使其质心为零.
+
+四点时, 令 $s=w_1+w_2=-w_3-w_4$. 若 $s=0$, 已得到两对对径点. 若 $s\ne0$, 两个单位向量之和为 $s$ 时, 它们的端点是单位圆与直线
+\[
+ \operatorname{Re}(\overline s\,w)=|s|^2/2
+\]
+的交点, 相切时两点重合. 这是由 $|w|^2=|s-w|^2=1$ 相减得到的. 因而 $\{w_1,w_2\}=\{-w_3,-w_4\}$, 仍是两对对径点. 反过来, 两对对径点的和为零. 当四点互异时两条对角线都是直径, 所以四边形为矩形.
+
+图~\ref{fig:11phasors} 将四点问题化为两条中点互为相反数的弦.
+\input{diagrams/ch11-phasors}
+
+\Solution{ex:kura-flat}
+密度在 $[-1,1]$ 上为 $1/2$, 在区间外为零. 当 $0<a\le1$, 有 $H(a)=\pi/4$, 故 $K=4/\pi$, $r=\pi a/4$. 当 $a>1$, 令 $\alpha=\arcsin(1/a)$, 则
+\[
+ H(a)=\frac12\int_{-\alpha}^{\alpha}\cos^2\theta\,\dd\theta
+ =\frac12\left(\arcsin\frac1a+\frac{\sqrt{a^2-1}}{a^2}\right).
+\]
+由式~\eqref{eq:kura-param}, $K=1/H(a)$, $r=aH(a)$. 随 $a$ 从 $1$ 增到无穷, 积分区间严格缩小, $H$ 从 $\pi/4$ 降到零, 所以每个 $K>4/\pi$ 都对应唯一的正解, 全体振子锁定. 在 $K=4/\pi$ 处, 加上非相干态, 得全部 $0\le r\le\pi/4$. 从右侧逼近时 $a\downarrow1$, $r\to\pi/4$. 频差密度的平顶使临界处出现整段自洽解.
+
+\Solution{ex:kura-chain}
+对全链求和可消去每条边两端方向相反的作用, 得 $c=\overline\Omega=N^{-1}\sum_i\Omega_i$. 对前 $k$ 个振子求和则只剩跨过切口的那条边,
+\[
+ b\sin(\phi_{k+1}-\phi_k)
+   =\sum_{i=1}^{k}(\overline\Omega-\Omega_i)=:s_k,\qquad 1\le k<N.
+\]
+因此充要条件为 $\max_{1\le k<N}|s_k|\le b$. 充分性由依次选取相位差 $\arcsin(s_k/b)$ 得到, 对相邻两个部分和作差即恢复各点方程, 其中 $s_0=s_N=0$. 等差情形下 $\Omega_i=\Omega_1-(i-1)\delta$, 因此
+\[
+ s_k=-\frac{\delta}{2}k(N-k),\qquad
+ |\delta|_{\max}=\frac{2b}{\lfloor N^2/4\rfloor}.
+\]
+$N=6$ 时瓶颈在第 $3$ 与第 $4$ 个振子之间, $|\delta|_{\max}=2b/9$. 取 $\delta=2b/9$ 时, $(s_1,\ldots,s_5)/b=-(5,8,9,8,5)/9$, 见图~\ref{fig:11chain}.
+\input{diagrams/ch11-chain}
+
+\Solution{ex:kura-twist}
+写 $\eta=2\pi q/N$. 绕环一周的增量为 $2\pi q$, 每点左右的相位差分别为 $-\eta,\eta$ 模 $2\pi$, 两个正弦相消. 对扰动 $u_j$ 线性化, 得
+\[
+ \dot u_j=b\cos\eta\,(u_{j+1}-2u_j+u_{j-1}).
+\]
+下标按模 $N$ 取值. 代入 $u_j=e^{\lambda_m t}e^{2\pi\mathrm i mj/N}$ 即得
+\[
+ \lambda_m=2b\cos\eta\,(\cos(2\pi m/N)-1)
+          =-4b\cos\eta\,\sin^2(\pi m/N),\qquad 0\le m<N.
+\]
+这些空间向量两两正交, 因为任意两个不同频率的内积是公比为非平凡 $N$ 次单位根的几何和. 它们给出整个谱. $m=0$ 对应整体旋转. 当 $N=6,\ q=1$ 时, 正六边形的质心在原点, 故 $r=0$. 又 $\cos\eta=1/2$, 其余特征值均负, 故固定整体相位后局部指数渐近稳定.
+
+图~\ref{fig:11twist} 中两对等高的谱点分别来自 $m=1,5$ 和 $m=2,4$.
+\input{diagrams/ch11-twist}
+
+\Solution{ex:kura-power}
+在解保持正值的区间内, 对 $x^{-h}\dd x=A\dd t$ 积分. 两类原函数分别给出
+\[
+ \begin{aligned}
+ 0<h<1:\quad &\frac{x^{1-h}-x_0^{1-h}}{1-h}=At,
+ &x(t)&=\bigl[x_0^{1-h}+(1-h)At\bigr]^{1/(1-h)},\\
+ h=1:\quad &\log(x/x_0)=At,
+ &x(t)&=x_0e^{At}.
+ \end{aligned}
+\]
+线性解在全时间轴上为正. 对 $0<h<1$, 正解的最大时间区间由 $x_0^{1-h}+(1-h)At>0$ 给出. 特别地, $A<0$ 时到达零点的时刻为
+\[
+ t_*=\frac{x_0^{1-h}}{(1-h)|A|}\longrightarrow0\qquad(x_0\downarrow0).
+\]
+在闭半轴上, 此时解单调下降至零后保持为零. 因此固定 $t>0$ 时, 对充分小的 $x_0$, 观察时刻已在 $t_*$ 之后. 当 $A=0$ 时解恒为 $x_0$. 合并各情形可得
+\[
+ \lim_{x_0\downarrow0}x(t)=
+ \begin{cases}
+   [(1-h)At]^{1/(1-h)},&0<h<1,\quad A>0,\\
+   0,&h=1\ \text{或}\ A\le0 .
+ \end{cases}
+\]
+取 $A>0$. 由命题~\ref{prop:waiting}, 从零到正数 $\varepsilon$ 的最短通行时间为 $\int_0^\varepsilon\dd x/(Ax^h)$. 当 $h=1$, 积分发散, 从零出发的唯一解是恒零解. 当 $0<h<1$, 积分等于 $\varepsilon^{1-h}/[(1-h)A]$, 反解得等待任意时长 $\tau\ge0$ 后出发的解
+\[
+ x_\tau(t)=[(1-h)A(t-\tau)_+]^{1/(1-h)},\qquad s_+=\max(s,0).
+\]
+这些等待解与恒零解组成从零出发的全部非负正向解. 固定 $t$ 时, $(t-\tau)_+$ 在 $\tau=0$ 处取最大值, 故正初值极限选出立即启动的逐点最大解.
+
+图~\ref{fig:11positivelimit} 固定观察时刻, 比较正初值趋零时两族轨道的高度.
+\input{diagrams/ch11-positivelimit}
+
+\Solution{ex:11finitefull}
+\emph{(a) 从场强找最小耦合.} 对锁定解, 对全部方程求和即知共同频率是样本均值. 在旋转系中, 相位恒定. 因 $W>0$, 平衡要求场强 $a=Kr>0$. 选质心方向为实轴正向, 则
+\[
+ \sin\theta_i=\omega_i/a,\qquad a\ge W,\qquad
+ r=\frac1N\sum_i\cos\theta_i\le R_N(a).
+\]
+取主值 $\theta_i=\arcsin(\omega_i/a)$ 恰好达到上界. 因 $\sum_i\omega_i=0$, 质心虚部为零, 故对每个 $a>W$ 取 $K(a)=a/R_N(a)$ 都实现锁定. 任意锁定在同一 $a$ 下所需 $K$ 至少为 $K(a)$. 当 $a=W$ 且 $R_N(W)>0$ 时此论证同样成立, 当 $R_N(W)=0$ 时 $r>0$ 与上述上界矛盾. 又 $R_N(a)\to1$, 所以 $K(a)\to\infty$. 由下问所证的内部极小值和连续性, 可取的 $K$ 构成从最小值起的整条闭射线.
+
+\emph{(b) 极小值的唯一性.} 令 $c_i=\sqrt{1-\omega_i^2/a^2}$, 则 $ac_i'=1/c_i-c_i$. 求导得
+\[
+ K'(a)=\frac{R_N-aR_N'}{R_N^2},\qquad
+ R_N-aR_N'=\frac1N\sum_i(2c_i-1/c_i).
+\]
+每个非零频差给出一个严格递增项. 当 $a\downarrow W$, 至少一个 $c_i\downarrow0$, 故该和趋于 $-\infty$. 当 $a\to\infty$, 平均值趋于 $1$. 因而导数恰由负变正一次. 对两个频差 $\pm W$, 极小点满足 $c_i=1/\sqrt2$, 即 $a=\sqrt2 W$, 最小耦合为 $2W$. 正是方程 $\dot\phi=2W-K\sin\phi$ 的平衡产生阈值.
+
+\Solution{ex:11splay}
+等时间差的样本形成一周上的等距 Riemann 和, 因此
+\[
+ c=\Omega+\frac1T\int_0^T\sin\Phi(s)\,\dd s,\qquad
+ \dot\Phi=c+b\sin\Phi .
+\]
+正向轮转要求 $c>b$. 由式~\eqref{eq:sine-period} 平移或反射相位, 得 $T=2\pi/\sqrt{c^2-b^2}$. 对方程作一周平均可消去平均正弦, 得
+\[
+ \sqrt{c^2-b^2}=c+b(c-\Omega),\qquad
+ \Omega=F(c):=\frac{(b+1)c-\sqrt{c^2-b^2}}{b}.
+\]
+因 $F'(c)=[b+1-c/\sqrt{c^2-b^2}]/b$, 函数在 $c_*=b(b+1)/\sqrt{b(b+2)}$ 两侧先降后升. 三个端值是
+\[
+ F(b+)=b+1,\qquad F(c_*)=\sqrt{b(b+2)},\qquad F(+\infty)=+\infty .
+\]
+所以 $\sqrt{b(b+2)}<\Omega<b+1$ 时恰有两种轮转波形. 下端两支并合, 共同周期为 $2\pi\sqrt{b(b+2)}/b$. 向上端逼近时, 小 $c$ 支趋于 $b$, 周期发散. 大 $c$ 支仍在 $c_*$ 右侧, 周期保持有限.
+
+图~\ref{fig:11splay} 中, 取 $b=1$, 平方消去根号得 $3c^2-4\Omega c+1+\Omega^2=0$. 当 $\sqrt3<\Omega<2$ 时两根均满足 $2c-\Omega>0$, 可据此画出两个周期.
+\input{diagrams/ch11-splay}
+
+\Solution{ex:11homogeneous}
+令 $\theta_i=\Theta_i-\mu t$, $s=Kt$, 得 $\dd\theta_i/\dd s=r\sin(\psi-\theta_i)$. 因此 $z=0$ 的全部构型都是平衡. 当 $z\ne0$, 每个 $\theta_i$ 必取 $\psi$ 或 $\psi+\pi$ 模 $2\pi$, 其中前者人数多于后者. 反之, 任意这样的构型也满足所有方程. 命题~\ref{prop:kura-net} 已给出同相态的稳定性.
+
+若两个对径簇都有成员, 将各簇整体移动, 令两簇相差为 $\phi$. 簇内相位相同的关系由唯一性保持. 两簇相减时人数权重之和为 $1$, 故 $\dd\phi/\dd s=-\sin\phi$. 在 $\phi=\pi$ 的线性增长率为 $1$, 对径簇平衡不稳定.
+
+若 $z=0$, 在平衡处令 $c_j=\cos\theta_j$, $d_j=\sin\theta_j$. 对实向量 $u$ 扰动相位, 质心的一阶变化为 $\mathrm iN^{-1}\sum_j e^{\mathrm i\theta_j}u_j$. 将其代入平均场方程, 得
+\[
+ \frac{\dd u}{\dd s}=\frac1N(cc^{\mathsf T}+dd^{\mathsf T})u .
+\]
+该矩阵半正定, 迹为 $1$, 至少有一个正特征值. 两向量的分量和均为零, 所以正特征值方向与整体转动方向正交. 这给出零质心平衡的不稳定性.

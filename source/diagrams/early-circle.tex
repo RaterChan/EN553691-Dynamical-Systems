@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},x=1cm,y=1cm,font=\small,>=stealth]
+\begin{scope}
+\draw[->,gray] (-2.36,0)--(2.51,0) node[right] {$u$};
+\fill[teal!13] (-.52,0) rectangle (.52,1.40);
+\draw[->,gray] (0,-.09)--(0,1.80) node[above] {$\dot u$};
+\draw[gray,dashed,domain=-2.16:2.16,samples=45] plot (\x,{.30*\x*\x});
+\draw[blue!75!black,very thick,domain=-2.15:2.15,samples=45] plot (\x,{.42+.30*\x*\x});
+\draw[<->,thick] (1.03,.32)--(1.03,.74) node[right=3pt,midway] {$\delta$};
+\node at (0,-.46) {临界与超临界速度};
+\end{scope}
+\begin{scope}[xshift=7.7cm]
+\draw[->,gray] (-2.36,0)--(2.50,0) node[right] {$u$};
+\fill[teal!13] (-.52,0) rectangle (.52,1.55);
+\draw[->,gray] (0,-.08)--(0,1.87) node[above] {$\dd t/\dd u$};
+\draw[blue!75!black,very thick,domain=-2.18:2.18,samples=90] plot (\x,{.64/(.42+.30*\x*\x)});
+\draw[<->] (-.52,.2)--(.52,.2);
+\node at (0,-.46) {单位弧长的停留时间};
+\end{scope}
+\end{tikzpicture}
+\caption{鞍结瓶颈的局部模型 $\dot u=\delta+cu^2$, $c,\delta>0$. 左图蓝线从临界抛物线向上平移 $\delta$. 右图是蓝线纵坐标的倒数, 两图纵轴各自缩放. 阴影表示宽度为 $O(\sqrt{\delta/c})$ 的慢区.}
+\label{fig:early-circle}
+\end{figure}

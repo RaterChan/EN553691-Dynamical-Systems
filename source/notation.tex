@@ -1,0 +1,60 @@
+\BackChapter{符号表}
+以下记号按用途排列, 同一字母在不同模型中的含义随方程给出. 表内节名和公式可直接跳转.
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.26}
+\setlength{\LTpre}{3pt}
+\begin{longtable}{@{}p{.27\linewidth}p{.69\linewidth}@{}}
+\toprule 记号 & 含义与使用位置 \\ \midrule \endhead
+\multicolumn{2}{@{}l}{\textbf{空间与演化}}\\*
+$\R,\C,\Z;\ \mathbb S^1,\mathbb T^2$ & 实数域、复数域、整数环. $\mathbb S^1=\R/(2\pi\Z)$ 为角度圆, $\mathbb T^2=\mathbb S^1\times\mathbb S^1$ 为二维环面. \hyperref[ch:01]{前置知识}.\\
+$\|v\|,\ d(p,K)$ & 向量的范数、点到非空集合的距离. 欧氏空间中默认欧氏范数.\\
+$\overline U,\ \partial U,\ \operatorname{int}U$ & 集合的闭包、边界与内部.\\
+$\dot z=F(z),\ t,\ n$ & $F$ 为自治向量场. 在平面上可写成 $F=(f,g)$. 点表示时间导数, $t$ 表示连续时间, $n$ 表示离散步数.\\
+$\Phi_t(p)=\Phi(t,p),\ \omega(p)$ & 初值 $p$ 在时间 $t$ 的状态、正向轨道的极限集. \hyperref[ch:02]{流与相线}, \hyperref[ch:06]{极限集与返回}.\\
+$P,\ P^n,\ T$ & $P$ 为离散映射或截面的首次返回映射, $P^n$ 为它的 $n$ 次迭代, $T$ 为返回时间或周期. 返回时间依截面点而变, 周期沿周期轨道固定. \hyperref[app:sectionreturn]{平面返回映射}.\\
+\addlinespace[3pt]\multicolumn{2}{@{}l}{\textbf{微分、谱与稳定性}}\\*
+$h,\ D,\ E(h)$ & \hyperref[sec:scalar-methods]{数值积分}中 $h$ 是时间步长, $E(h)$ 是终点绝对误差. \hyperref[eg:cusp]{尖点模型}中 $h$ 是外场, $D$ 在\hyperref[eg:normal-gap]{落差构造}中表示速度曲线的极大值.\\
+$\nabla H,\ \nabla\!\cdot F,\ T_pM$ & 梯度、散度、流形在 $p$ 的切空间. \hyperref[sec:level]{正则水平集与横截}.\\
+$\dfrac{\partial F}{\partial z},\
+ \dfrac{\partial(f,g)}{\partial(x,y)}$ & Jacobi 矩阵. 行按输出分量排列, 列按输入坐标排列. 反复使用的同一矩阵可记 $J$.\\
+$\left.\dfrac{\partial F}{\partial z}\right|_p,\
+\left.\dfrac{du}{dt}\right|_{t=a}$ & 分别在状态 $p$、时刻 $a$ 取导数的值.\\
+$F(p),\ V(p)$ & 向量场、标量函数在 $p$ 处的值. 各模型以 $V$ 表示势能或 Lyapunov 函数.\\
+$A,\ I,\ A^{\mathsf T},\ A^{-1},\ |A|$ & 线性算子或其矩阵、恒等矩阵、转置、可逆矩阵的逆、行列式. $|A|$ 亦记为 $\det A$.\\
+$\tau,\ \Delta,\ D$ & 对二维矩阵 $A$, $\tau=\tr A$, $\Delta=|A|$, $D=\tau^2-4\Delta$. \hyperref[ch:04]{二维线性流与谱分类}.\\
+$\lambda,\ \operatorname{Re}\lambda,\ \operatorname{Im}\lambda$ & 特征值、实部、虚部. $\lambda_i$ 在 Lyapunov 谱中表示单位时间的对数伸长率. \hyperref[ch:09]{切向体积谱}.\\
+$u,\ v,\ y,\ \mu,\ q$ & \hyperref[sec:normal-recipe]{标准型归约}中 $u$ 是相对于临界点或平衡支的位移, $v=r-r_c$. $y$ 与 $\mu$ 是变换后的状态和参数, $q=\dd\tau/\dd t>0$ 为时钟速率.\\
+$f_x,\ f_{xr},\ \operatorname{sgn}(b)$ & $f$ 对状态的偏导数、状态和参数的混合偏导数以及实数 $b$ 的符号. \hyperref[thm:exact-normal]{精确归约}.\\
+$\mu,\ r,\ \theta$ & $\mu$ 常表示分岔参数. 极坐标 $(r,\theta)$ 表示半径与极角. 在 \hyperref[ch:08]{Lorenz 方程}中, $r$ 表示相对加热强度, $\sigma$ 与 $b$ 分别是 Prandtl 数和几何参数.\\
+$e^{tA},\ \ker A,\ \tr A$ & 齐次线性方程的\hyperref[eq:4prop]{传播矩阵}、线性算子的核与迹. $\ker A$ 是齐次系统的平衡集.\\
+$s_j,\ \|A\|,\ G$ & \hyperref[def:singular-values]{奇异值}、算子范数. 欧氏范数下最大奇异值等于 $\|A\|$. $G$ 在\hyperref[eq:4lyap]{衰减积分}中为定义二次型的正定矩阵.\\
+$\Sigma,\ \Gamma,\ Y(t)$ & \hyperref[def:c6section]{局部横截线}、周期轨道与初值为单位阵的变分方程基本矩阵. $Y(T)$ 是单周期矩阵.\\
+$W^s(p),\ W^u(p)$ & \hyperref[sec:5stablecurve]{稳定与不稳定流形}. 分别记录正向、反向趋于平衡 $p$ 的状态.\\
+\pagebreak
+\multicolumn{2}{@{}l}{\textbf{尺度与长期统计}}\\*
+$f=O(g),\ f=o(g),\ f\sim g$ & 在指定极限且 $g\ne0$ 的去心邻域, 对应 $f/g$ 有界、趋于零、趋于一.\\
+$S_i,\ a_i,\ S_w,\ a_w$ & \hyperref[app:selfsimilar]{相似压缩及其压缩比}. 字 $w$ 给出复合次序, $a_w$ 是各级压缩比之积.\\
+$\operatorname{diam}E,\ B(x,\delta)$ & 集合 $E$ 内两点间距离的上确界, 以及以 $x$ 为中心、$\delta$ 为半径的开球. \hyperref[sec:massbound]{小球质量估计}.\\
+$N_E(\varepsilon),\ d_{\mathrm B}(E)$ & 尺度 $\varepsilon$ 下集合 $E$ 的覆盖盒数、盒维数. 以上、下极限分别定义上、下盒维数. \hyperref[def:09dims]{盒维数}.\\
+$\mathcal H^s(E),\ \dim_{\mathrm H} E$ & $s$ 维 Hausdorff 测度、Hausdorff 维数. 覆盖族中各集合的直径可分别选取. \hyperref[def:09hausdorff]{定义}.\\
+$d_\mu(x),\ D_1,\ D_2$ & 测度在 $x$ 的\hyperref[eq:09local]{局部维数}、\hyperref[eq:09information]{信息维数}和\hyperref[eq:09corr]{相关维数}.\\
+$\mu,\ p_i,\ C(\varepsilon)$ & \hyperref[ch:09]{第九章}中 $\mu$ 表示概率测度, $p_i$ 为盒中质量. \hyperref[eq:09corr]{相关和（相关积分）} $C(\varepsilon)$ 是两个独立样本的距离至多为 $\varepsilon$ 的概率.\\
+$B_a,\ C_a,\ \overline Q$ & \hyperref[eq:10baker]{面包师映射}、竖直方向的 Cantor 集与\hyperref[eq:dec4]{闭单位方块}. $a$ 为每步竖向压缩比.\\
+$\Psi_m,\ h,\ T$ & \hyperref[eq:10delay]{延迟坐标}中 $h$ 为标量观测, $T$ 为采样映射. $\Psi_m$ 由沿轨道的连续 $m$ 次观测组成.\\
+$D_{\rm KY}$ & \hyperref[def:09ky]{Kaplan--Yorke 维数}, 由从大到小排列的 Lyapunov 指数的部分和确定.\\
+$f\asymp g$ & 比较正量时, 有与趋近变量无关的常数 $0<c\le C<\infty$ 使 $cg\le f\le Cg$.\\
+\addlinespace[3pt]\multicolumn{2}{@{}l}{\textbf{耦合振子与集体运动}}\\*
+$\Theta_i,\ \Omega_i,\ \mu$ & 第 $i$ 个振子的相位、固有频率与频率分布的对称中心. \hyperref[ch:11]{Kuramoto 模型}.\\
+$\theta_i,\ \omega_i,\ g$ & 以角速度 $\mu$ 旋转的坐标系中, 相位 $\theta_i=\Theta_i-\mu t$, 频差 $\omega_i=\Omega_i-\mu$, 连续体中频差的概率密度为 $g$.\\
+$Z=r e^{\mathrm i\Psi},\ z=r e^{\mathrm i\psi}$ & \hyperref[def:kura-order]{复序参量}在原坐标与旋转坐标下的表示. $r$ 为质心到原点的距离, $r>0$ 时 $\psi=\Psi-\mu t$ (模 $2\pi$).\\
+$K,\ K_c,\ a=Kr$ & 耦合强度、\hyperref[prop:kura-threshold]{相干支的临界耦合}、稳态锁定频带的半宽.\\
+$p(a),\ K_L$ & \hyperref[eq:kura-fraction]{锁定比例}与紧支撑频率分布的\hyperref[eq:kura-full]{完全锁定阈值}.\\
+$\rho(\theta,\omega,t),\ m_n$ & 给定频差的条件相位密度及其\hyperref[eq:oa-moment]{第 $n$ 阶复矩}.\\
+\addlinespace[4pt]\multicolumn{2}{@{}l}{\textbf{图中方向与线型}}\\*
+$\dot x>0,\ \dot x<0$ & 实线状态轴上, 正速度指向右, 负速度指向左. \hyperref[fig:line-trio]{实心与空心点}分别表示吸引与排斥平衡.\\
+$(r,x_*),\ (\mu,y_*)$ & \hyperref[fig:movingcross]{分支图}中横轴为参数, 纵轴为平衡状态. 实线和虚线通常分别表示吸引与排斥支, 半稳定点的吸引侧由截面箭头给出.\\
+$(\Delta,\tau),\ (\sigma,r)$ & \hyperref[fig:spectrum]{二维矩阵}与 \hyperref[fig:lorenzspec]{Lorenz 原点}谱面的底面参数. 高度轴表示实根, 判别式为零的曲线是两张实根曲面的交线.\\
+\bottomrule
+\end{longtable}
+\endgroup

@@ -1,0 +1,27 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}[x=2.84cm,y=2.84cm]
+  \draw[gray,->](-.16,0)--(1.31,0)node[right,ink]{$\operatorname{Re}$};
+  \draw[gray,->](0,-.07)--(0,1.15)node[above,ink]{$\operatorname{Im}$};
+  \draw[gray!80](1,0)arc(0:90:1);
+  \fill[ink](1,0)circle(2pt)node[below]{$1$};
+  \draw[bookteal,thick,->](1,0)--(1,1)node[right]{$\mathrm i$};
+  \draw[bookblue,very thick,->](0,0)--(.53,.59)node[above,ink,inner sep=2pt,xshift=-10pt]{$Ze^{-\mathrm i\Theta_i}$};
+  \draw[gray,densely dashed](.53,0)--(.53,.59)--(0,.59);
+  \draw[bookteal,very thick,->](0,0)--(0,.59)node[midway,left]{$r\sin\alpha$};
+  \draw[orange!85!black,->](.29,0)arc(0:48:.29);
+  \node[orange!85!black] at (23:.41){$\alpha$};
+ \end{scope}
+ \begin{scope}[xshift=8.38cm,yshift=1.37cm,x=.97cm,y=1.34cm]
+  \draw[gray,->](-3.45,0)--(3.58,0)node[right,ink]{$\alpha$};
+  \draw[gray,->](0,-1.16)--(0,1.32)node[above,ink]{$r\sin\alpha$};
+  \draw[densely dotted,gray](-1.5708,0)--(-1.5708,-1)--(0,-1)node[right,ink]{$-r$};
+  \draw[densely dotted,gray](1.5708,0)--(1.5708,1)--(0,1)node[left,ink]{$r$};
+  \draw[orange!85!black,very thick]plot[domain=-3.14159:0,samples=51](\x,{sin(\x r)});
+  \draw[bookteal,very thick]plot[domain=0:3.14159,samples=51](\x,{sin(\x r)});
+  \node[above]at(-3.1416,0){$-\pi$}; \node[below]at(3.1416,0){$\pi$};
+  \node[above]at(-1.5708,0){$-\pi/2$}; \node[below]at(1.5708,0){$\pi/2$};
+ \end{scope}
+\end{tikzpicture}
+\caption{把第 $i$ 个相量旋转到 $1$, 此时 $\alpha=\Psi-\Theta_i$. 左图的竖直分量是质心在单位切向量 $\mathrm i$ 上的投影. 右图取 $r,K>0$. 在 $0<\alpha<\pi$ 的青色段上角速度高于 $\Omega_i$, 在 $-\pi<\alpha<0$ 的橙色段上低于 $\Omega_i$. 当 $\sin\alpha=0$ 时角速度等于 $\Omega_i$.}\label{fig:11meanproj}
+\end{figure}

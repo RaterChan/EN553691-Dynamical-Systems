@@ -1,0 +1,124 @@
+\Solution{ex:08cubic}
+令 $s=\pm\sqrt{b(r-1)}$. 沿第一行展开两支共用的特征行列式, 有
+\[
+ \begin{aligned}
+ \begin{vmatrix}\lambda+\sigma&-\sigma&0\\-1&\lambda+1&s\\-s&-s&\lambda+b\end{vmatrix}
+ &=(\lambda+\sigma)\big[(\lambda+1)(\lambda+b)+s^2\big]
+   +\sigma\big[s^2-\lambda-b\big]\\
+ &=\lambda^3+(\sigma+b+1)\lambda^2+b(r+\sigma)\lambda+2\sigma b(r-1).
+ \end{aligned}
+\]
+按式~\eqref{eq:08cubic} 记三系数为 $A,B,C$. 纯虚根 $i\omega$ ($\omega>0$) 要求
+\[
+ 0=p(i\omega)=C-A\omega^2+i\omega(B-\omega^2)
+ \quad\Longleftrightarrow\quad \omega^2=B,\quad AB=C.
+\]
+从而 $\sigma>b+1$ 时 $r_H=\sigma(\sigma+b+3)/(\sigma-b-1)$, $\omega_H=\sqrt{b(\sigma+r_H)}$, 第三根由根之和得 $-A$. 例~\ref{eg:08hopf} 的判据 $AB-C>0$ 化为 $\sigma(\sigma+b+3)>(\sigma-b-1)r$. 全部根实部严格为负的区间为
+\[
+ \begin{cases}
+ 1<r<\infty,&0<\sigma\le b+1,\\
+ 1<r<r_H,&\sigma>b+1.
+ \end{cases}
+\]
+
+\Solution{ex:08ball}
+取
+\[
+ d=r+\sigma,\qquad c=\min(2\sigma,2,b),\qquad
+ W=\frac{x^2+y^2+(z-d)^2}{2}.
+\]
+完成平方后, 能量漂移由一个以 $(0,0,d/2)$ 为心的椭球控制,
+\[
+ \begin{aligned}
+ \dot W&=-\sigma x^2-y^2-b(z-d/2)^2+bd^2/4\\
+       &\le-cW+bd^2/2.
+ \end{aligned}
+\]
+设 $H=bd^2/(2c)$, 则 $W(0)\le M$ 给 $W(t)\le H+(M-H)e^{-ct}$. 任选 $K>H$, 取球 $W\le K$, 其中心为 $(0,0,d)$、半径为 $\sqrt{2K}$. 整个初值集合进入闭球所需时间可取
+\[
+ T=\begin{cases}
+ 0,&M\le K,\\[2pt]
+ \displaystyle \frac{1}{c}\log\frac{M-H}{K-H},&M>K.
+ \end{cases}
+\]
+球面上 $\dot W\le-c(K-H)<0$, 故各轨道自进入起就留在该闭球内. 图~\ref{fig:c8entry} 用 $U(t)=H+(M-H)e^{-ct}$ 读出时间界. 反过来, 若要求在给定时间 $T_0$ 内吸收整个初值集, 选 $K\ge U(T_0)$ 且 $K>H$ 即可.
+\input{diagrams/ch08-entry}
+
+
+\Solution{ex:08tent}
+折线顺序连接 $(0,0),(1/2,1),(1,0)$. 两支与对角线的交点为 $0,2/3$, 乘子分别为 $2$ (右导数) 及 $-2$. 按两次迭代的分支分段, 把 $f^2(x)$ 与对角线相交, 得
+\[
+ \begin{array}{c|cccc}
+ x\text{ 的范围}&[0,1/4]&[1/4,1/2]&[1/2,3/4]&[3/4,1]\\\hline
+ f^2(x)&4x&2-4x&4x-2&4-4x\\
+ f^2(x)=x&0&2/5&2/3&4/5
+ \end{array}
+\]
+其中 $2/5\mapsto4/5\mapsto2/5$ 是唯一的最小二周期, 两步乘子为 $-4$. 上述周期均排斥.
+
+在各光滑分支上绝对导数均为 $2$. 由两个逆分支 $y/2$ 与 $1-y/2$ 逐层拉回折点, 得
+\[
+ f^{-n}(\{1/2\})=\{(2j+1)/2^{n+1}:0\le j<2^n\},\quad n\ge0 .
+\]
+这些有限集合的并恰为 $(0,1)$ 中的二进有理数. 此类初值在到达折点后, 下一次求导会遇到左右异号的斜率. 其余初值逐次导数的平均对数为 $\log2$ (端点取单侧). 如改由绝对局部伸长率计算, 则 $f^n$ 的每个线性片的绝对斜率都等于 $2^n$, 相邻片在公共端点处给出相同的绝对变化率, 从而
+\[
+ \lim_{\substack{h\to0\\x+h\in[0,1]}}
+ \frac{|f^n(x+h)-f^n(x)|}{|h|}=2^n,\qquad
+ \lim_{n\to\infty}\frac{\log 2^n}{n}=\log2\quad (0\le x\le1).
+\]
+
+图~\ref{diag:08tent} 同时给出图解迭代与二次迭代的不动点.
+\input{diagrams/chaos-tent}
+
+
+
+\Solution{ex:08saturation}
+零是平衡点, 正初值的解保持在 $(0,A)$. 对两解的距离 $d$ 作代换 $w=A^2/d^2-1$, 由原方程得 $\dot w=-2\lambda w$. 因此
+\[
+ d(t;\delta)=\frac{A}{\sqrt{1+(A^2/\delta^2-1)e^{-2\lambda t}}}.
+\]
+固定 $t$, 当 $\delta\downarrow0$ 时 $d(t;\delta)/\delta\to e^{\lambda t}$, 与零解的变分方程 $\dot v=\lambda v$ 一致, 切向指数为 $\lambda$. 距离严格递增, 令 $d=h$ 得首次到达时刻
+\[
+ t_h=\frac1\lambda\log\frac h\delta+\frac1{2\lambda}\log\frac{1-\delta^2/A^2}{1-h^2/A^2}.
+\]
+当 $0<\delta<h$ 且 $h/A\to0$ 时, 第二项介于 $0$ 与 $-\log(1-h^2/A^2)/(2\lambda)$ 之间, 因而趋零. 固定 $\delta$ 时, $d(t;\delta)\to A$, 对数距离比趋于 $\log(A/\delta)$, 除以 $t$ 后趋零.
+
+图~\ref{fig:c8saturation} 将两种极限画在同一组尺度上. 记 $q=\delta/A$, $s=\lambda t$, 则
+\[
+ g_q(s)=\frac1s\log\frac{d(t;\delta)}{\delta}
+ =-\frac{\log\!\left[q^2+(1-q^2)e^{-2s}\right]}{2s}.
+\]
+固定 $s>0$ 令 $q\downarrow0$, 得 $g_q(s)\to1$. 固定 $q>0$ 令 $s\to\infty$, 得 $g_q(s)\to0$. 左图黑点由精确到达时刻给出, $s_h=\tfrac12\log133$, 指数近似则给 $\log10$.
+\input{diagrams/ch08-saturation}
+
+\Solution{ex:08observe}
+\emph{(a) 对称轨道.} 对于每条轨道, 先去掉长度 $100$ 的暂态, 将保留时刻重置为 $t=0$. 每行记录 $(t_j,x_j,y_j,z_j)$, 空间图按时间连接后三列的点, 时间图将后三列分别对第一列作图. 图~\ref{diag:08regimes} 上排显示两初值的 $z$ 同相, $x,y$ 反号. 由 $S$ 的等变性, 这三条关系对所有时刻成立.
+
+依式~\eqref{eq:08peakfit} 提取峰高, 一个重复段为
+\[
+ 144.4\longmapsto114.6\longmapsto123.5\longmapsto144.4 .
+\]
+相隔三次返回的高峰给出周期 $1.419-0.319\simeq1.10$. 以最高峰截取整段, 每周此类峰对应同一空间点. 两条记录在该峰处 $x,y$ 互为相反数, 且 $xy=bz>0$, 因而峰点相异, 分别位于两条由 $S$ 交换的周期轨道上.
+
+\emph{(b) 邻轨距离.} 先用同一轨道的暂态末点 $q$ 确定扰动的基点. 若两次自适应积分时刻分别为 $t_i,\tilde t_j$, 在共同时间区间上取一列等距时刻 $u_k$, 用连续输出或分量样条插值求两条轨道在 $u_k$ 的状态. 以同一行的差 $\Delta_k$ 求
+\[
+ d_1(u_k)=\sum_{i=1}^3|(\Delta_k)_i|,\qquad
+ d_2(u_k)=\sqrt{\sum_{i=1}^3(\Delta_k)_i^2}.
+\]
+在初始方向调整后、距离饱和前拟合 $\log d_p$ 对 $u_k$ 的斜率. 图~\ref{diag:08distance} 的单段记录给 $0.9575,0.9555$.
+
+另取经典四阶 Runge--Kutta 法, 步长 $0.0025$, 从 $(10,10,10)$ 积分 $20$ 个时间单位后, 沿基准解连续取 $100$ 段, 每段长 $15$. 各段起点另启一条轨道, 初始扰动为 $10^{-8}(1,2,-1)/\sqrt6$. 将每段的时钟重置后, 在 $2\le t\le12$ 以 $0.01$ 为间隔拟合, 得各段斜率 $c_{p,j}$. 按
+\[
+ \bar c_p=\frac1{100}\sum_{j=1}^{100}c_{p,j},
+ \qquad s_p^2=\frac1{99}\sum_{j=1}^{100}(c_{p,j}-\bar c_p)^2
+\]
+计算, 有 $(\bar c_1,s_1)\simeq(0.8812,0.1384)$ 与 $(\bar c_2,s_2)\simeq(0.8810,0.1389)$. 同一组窗中, 两个范数给出的均值相近, 各段的离散程度反映有限时间伸长随轨道位置的变化. 长时切向积分见表~\ref{tab:08qr}.
+
+\emph{(c) 间歇.} 舍去长度 $400$ 的暂态后按 (a) 作图. 图~\ref{diag:08regimes} 下排的密集部分对应轨道反复绕行的近周期段. 在 $4.4\le t\le8.6$, 每隔约 $0.57$ 有一个高峰. 另一段相邻峰的记录为
+\[
+ (t_j,M_j)\simeq(11.82,240.8),\quad(11.99,202.7),\quad(12.33,221.4).
+\]
+相邻间隔为 $0.17,0.34$, 跨两个峰的时间变为 $0.51$, 高峰的高度也发生变化. 时序中节律的中断对应空间图中离开密集轨道带的绕行.
+
+\input{synthesis/quiz09key}
+\input{synthesis/keys08}

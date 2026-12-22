@@ -1,0 +1,96 @@
+\Solution{ex:4ivp}
+对第一矩阵, 特征多项式和一对特征向量为
+\[
+ \det(\lambda I-A)=\lambda^2+4\lambda+13,\qquad
+ \lambda_\pm=-2\pm3i,\qquad
+ v_\pm=(1,1\mp i)^{\mathsf T}.
+\]
+第一行方程是 $(1-\lambda)x=3y$, 取 $x=1$ 就给出上述配对. 由式~\eqref{eq:4basis} 与~\eqref{eq:4complexmodes}, 取 $v_+$ 的实部和负虚部作两列, 得
+\[
+ P=\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad
+ P^{-1}AP=\begin{pmatrix}-2&-3\\3&-2\end{pmatrix},\qquad
+ \bm\xi_0=P^{-1}\bm z_0=\binom{x_0}{y_0-x_0}.
+\]
+两坐标先旋转 $3t$, 再缩放 $e^{-2t}$, 最后左乘 $P$. 也可直接用式~\eqref{eq:4prop} 中 $(A+2I)/3=\left(\begin{smallmatrix}1&-1\\2&-1\end{smallmatrix}\right)$. 对任意实初值得
+\[
+ \binom{x(t)}{y(t)}
+ =e^{-2t}\!\left[\binom{x_0}{y_0}\cos3t+
+                  \binom{x_0-y_0}{2x_0-y_0}\sin3t\right].
+\]
+给定初值在新基中为 $(3,1)^{\mathsf T}$, 对应的原坐标轨道是
+\[
+ \bm z(t)=e^{-2t}\binom{3\cos3t-\sin3t}{4\cos3t+2\sin3t}.
+\]
+ 初速度为 $(-9,-2)^{\mathsf T}$. 由式~\eqref{eq:4areaellipse}, 除去公因子 $3$ 后有
+\[
+ x(t)^2+(y(t)-x(t))^2=10e^{-4t},\quad
+ \bm z(2\pi/3)=e^{-4\pi/3}\bm z_0 .
+\]
+速度在 $x=3y$ 上竖直, 在 $6x=5y$ 上水平. 正 $x$ 半轴上的速度是 $(x,6x)$, 因此轨道逆时针旋入渐近稳定焦点.
+
+手绘时先去掉共同因子 $e^{-2t}$, 记 $(X,Y)^{\mathsf T}=e^{2t}\bm z(t)$, $(U,V)=(X,Y-X)$. 在图~\ref{fig:4quarter} 的圆上每转过一个直角, 都可用 $(U,V)\mapsto(-V,U)$ 标出下一个位置. 将四个点剪切回右图, 再按各自时刻恢复长度. 例如
+\[
+ \bm z(\pi/6)=e^{-\pi/3}(-1,2)^{\mathsf T},\qquad
+ \bm z(\pi/3)=e^{-2\pi/3}(-3,-4)^{\mathsf T}.
+\]
+\input{diagrams/ch04-quarter}
+\FloatBarrier
+
+第二矩阵的特征多项式为 $(\lambda-3)(\lambda+4)$. 第一行要求 $7y=-(11+\lambda)x$, 取 $x=-1$. 不稳定方向 $v_u=(-1,2)^{\mathsf T}$ 与稳定方向 $v_s=(-1,1)^{\mathsf T}$ 给出实通解. 指定初值要求
+\[
+ \bm z(t)=c e^{3t}v_u+d e^{-4t}v_s,\qquad
+ \begin{cases}-c-d=3,\\ 2c+d=4.\end{cases}
+ \quad\Longrightarrow\quad (c,d)=(7,-10).
+\]
+具体地, $P=[v_u,v_s]$ 的逆矩阵将初值映到两个谱系数,
+\[
+ P^{-1}=\begin{pmatrix}1&1\\-2&-1\end{pmatrix},\qquad
+ P^{-1}(3,4)^{\mathsf T}=(7,-10)^{\mathsf T}.
+\]
+代回原坐标得
+\[
+ \bm z(t)=\binom{-7e^{3t}+10e^{-4t}}{14e^{3t}-10e^{-4t}},\qquad
+ \bm z(0)=\binom34,\qquad \left.\frac{\dd \bm z}{\dd t}\right|_0=\binom{-61}{82}.
+\]
+在 $y=-x$ 上箭头朝向原点, 在 $y=-2x$ 上箭头背离原点. 用两个线性函数还可直接画出这两直线之间的轨道,
+\[
+ x+y=c e^{3t},\qquad 2x+y=-d e^{-4t},\qquad
+ (x+y)^4(2x+y)^3=c^4(-d)^3 .
+\]
+当 $t\to-\infty$ 和 $t\to+\infty$ 时, 轨道分别以稳定和不稳定特征线为渐近线. 给定初值所在的扇形满足 $x+y>0,\ 2x+y>0$, 从 $(3,4)$ 起步时向左上方行进. 令 $u=(x+y)/7$, $v=(2x+y)/10$, 则
+\[
+ (u,v)=(e^{3t},e^{-4t}),\qquad
+ \binom{x}{y}=7u\binom{-1}{2}+10v\binom{1}{-1}.
+\]
+图~\ref{fig:4saddle} 从曲线 $v=u^{-4/3}$ 还原给定轨道. 当 $t$ 增大时, $u$ 增大而 $v$ 减小, 于是 $x$ 持续减小, $y$ 持续增大. 两个算例起点附近的方向场见图~\ref{fig:linearapps}.
+\input{diagrams/ch04-saddle}
+\FloatBarrier
+
+\Solution{ex:4decay}
+(i) 取 $S=x+y,\ U=x-y$. 矩阵 $\left(\begin{smallmatrix}-1&1\\1&-1\end{smallmatrix}\right)$ 的零特征方向沿 $x=y$, 衰减方向与之垂直. 由 $\dot S=0,\ \dot U=-2U$ 得
+\[
+ (x(t),y(t))
+ =\tfrac12\bigl(S_0+e^{-2t}U_0,\,S_0-e^{-2t}U_0\bigr).
+\]
+速度 $(-U,U)$ 的长度为 $\sqrt2|U|$. 平衡线下方向左上、上方向右下, 每条轨道在 $x+y=S_0$ 上趋向 $(S_0/2,S_0/2)$. 对线上任一平衡 $p=(a,a)$,
+\[
+ \|\bm z(t)-p\|^2=\tfrac12\bigl[(S_0-2a)^2+e^{-4t}U_0^2\bigr]
+ \le \|\bm z(0)-p\|^2 .
+\]
+在原平面中, $\|\bm z(t)-p\|^2$ 的两项分别是沿平衡线和垂直于它的距离平方. 于是可取 $\delta=\varepsilon$ 证明 Lyapunov 稳定. 由极限为零的条件 $S_0=2a$ 得 $p$ 的吸引域是直线 $x+y=2a$, 其内部为空. 因而各点仅具 Lyapunov 稳定性.
+
+(ii) 仅有平衡 $(0,0)$. 把速度分解为径向的 $-(x,y)$ 与切向的 $(y,-x)$, 两者正交且长度都为 $r=\sqrt{x^2+y^2}$. 在 $r>0$ 处有
+\[
+ \|\dot{\bm z}\|=\sqrt2\,r,\quad \dot r=-r,\quad \dot\theta=-1,\qquad
+ r(t)=r_0e^{-t},\quad \theta(t)=\theta_0-t .
+\]
+每条非零轨道是顺时针向内的对数螺线. $r(t)\le r_0$ 给出 $\delta=\varepsilon$, 而 $r(t)\to0$ 对任意初值成立, 故原点全局渐近稳定. 图~\ref{diag:4decay} 中, 左侧的箭长反映到平衡直线的距离, 右侧的箭长反映到原点的距离.
+\input{diagrams/plane_new_decay}
+
+取系统 (i) 的 $\bm z_0=(2,0)$, 投影点 $q=(1,1)$, 另取平衡 $p=(1/2,1/2)$. 图~\ref{fig:4distances} 左图中, 把直角三角形的动点沿绿边移向 $q$, 蓝边一直保持原长. 勾股定理给出
+\[
+ \|\bm z(t)-p\|^2=\|q-p\|^2+\|\bm z(t)-q\|^2=\tfrac12+2e^{-4t}.
+\]
+因此到 $p$ 的距离趋于 $1/\sqrt2$, 到 $q$ 的距离为 $\sqrt2e^{-2t}$. 系统 (ii) 若从相同半径 $\sqrt2$ 出发, 到原点的距离为 $\sqrt2e^{-t}$, 两种收敛速度在右图中可以直接比较.
+\input{diagrams/ch04-distances}
+\FloatBarrier

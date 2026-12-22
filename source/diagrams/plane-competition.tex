@@ -1,0 +1,58 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=2.8cm,y=2.8cm,font=\small]
+\begin{scope}[xshift=0cm]
+ \draw[->,gray] (-.025,0)--(1.23,0) node[right] {$x$}; \draw[->,gray] (0,-.025)--(0,1.22) node[above] {$y$};
+ \foreach \u in {.5,1}{\draw (\u,.018)--(\u,-.018); \draw (.018,\u)--(-.018,\u);}
+ \draw[teal,semithick] plot coordinates {(0.09,0.36) (0.15,0.528) (0.185,0.604) (0.222,0.668) (0.26,0.717) (0.298,0.752) (0.335,0.775) (0.37,0.788) (0.402,0.793) (0.432,0.792) (0.484,0.782) (0.526,0.766) (0.584,0.734) (0.63,0.7) (0.666,0.668)};
+ \draw[->,teal,thick] (0.145,0.516)--(0.164,0.562);
+ \draw[teal,semithick] plot coordinates {(0.36,0.09) (0.528,0.15) (0.604,0.185) (0.668,0.222) (0.717,0.26) (0.752,0.298) (0.775,0.335) (0.788,0.37) (0.793,0.402) (0.792,0.432) (0.782,0.484) (0.766,0.526) (0.734,0.584) (0.7,0.63) (0.668,0.666)};
+ \draw[->,teal,thick] (0.516,0.145)--(0.562,0.164);
+ \draw[teal,semithick] plot coordinates {(1.1,0.86) (0.85,0.712) (0.762,0.667) (0.702,0.649) (0.679,0.655) (0.667,0.667)};
+ \draw[->,teal,thick] (0.860,0.717)--(0.824,0.698);
+ \draw[teal,semithick] plot coordinates {(0.86,1.1) (0.712,0.85) (0.667,0.762) (0.649,0.702) (0.655,0.679) (0.667,0.667)};
+ \draw[->,teal,thick] (0.717,0.860)--(0.698,0.824);
+ \draw[teal,semithick] plot coordinates {(0.14,0.14) (0.667,0.667)};
+ \draw[->,teal,thick] (0.235,0.235)--(0.269,0.269);
+ \fill (0,0) circle (1.1pt); \fill (1,0) circle (1.6pt); \fill (0,1) circle (1.6pt);
+ \fill (0.667,0.667) circle (1.7pt);
+ \node at (.52,-.20) {$k=\tfrac12$, 共存};
+\end{scope}
+\begin{scope}[xshift=4.67cm]
+ \draw[->,gray] (-.025,0)--(1.23,0) node[right] {$x$}; \draw[->,gray] (0,-.025)--(0,1.22) node[above] {$y$};
+ \foreach \u in {.5,1}{\draw (\u,.018)--(\u,-.018); \draw (.018,\u)--(-.018,\u);}
+ \draw[black,very thick] (0,1)--(1,0);
+ \draw[teal,semithick] plot coordinates {(0.09,0.36) (0.2,0.8)};
+ \draw[->,teal,thick] (0.125,0.501)--(0.135,0.541);
+ \draw[teal,semithick] plot coordinates {(0.36,0.09) (0.8,0.2)};
+ \draw[->,teal,thick] (0.501,0.125)--(0.541,0.135);
+ \draw[teal,semithick] plot coordinates {(1.1,0.86) (0.561,0.439)};
+ \draw[->,teal,thick] (0.738,0.577)--(0.695,0.543);
+ \draw[teal,semithick] plot coordinates {(0.86,1.1) (0.439,0.561)};
+ \draw[->,teal,thick] (0.577,0.738)--(0.543,0.695);
+ \draw[teal,semithick] plot coordinates {(0.14,0.14) (0.5,0.5)};
+ \draw[->,teal,thick] (0.221,0.221)--(0.249,0.249);
+ \fill (0,0) circle (1.1pt); \fill (1,0) circle (1.6pt); \fill (0,1) circle (1.6pt);
+ \node at (.52,-.20) {$k=1$, 平衡线段};
+\end{scope}
+\begin{scope}[xshift=9.34cm]
+ \draw[->,gray] (-.025,0)--(1.23,0) node[right] {$x$}; \draw[->,gray] (0,-.025)--(0,1.22) node[above] {$y$};
+ \foreach \u in {.5,1}{\draw (\u,.018)--(\u,-.018); \draw (.018,\u)--(-.018,\u);}
+ \draw[black,dashed] (0,0)--(1.13,1.13);
+ \draw[teal,semithick] plot coordinates {(0.09,0.36) (0.094,0.424) (0.09,0.545) (0.072,0.654) (0.009,0.932) (0,1)};
+ \draw[->,teal,thick] (0.095,0.477)--(0.093,0.512);
+ \draw[teal,semithick] plot coordinates {(0.36,0.09) (0.424,0.094) (0.545,0.09) (0.654,0.072) (0.932,0.009) (1,0)};
+ \draw[->,teal,thick] (0.477,0.095)--(0.512,0.093);
+ \draw[teal,semithick] plot coordinates {(1.1,0.86) (0.706,0.509) (0.58,0.387) (0.525,0.326) (0.501,0.287) (0.493,0.259) (0.495,0.237) (0.504,0.217) (0.519,0.199) (0.56,0.163) (0.648,0.11) (0.717,0.077) (0.82,0.039) (0.903,0.016) (1,0)};
+ \draw[->,teal,thick] (0.592,0.400)--(0.551,0.357);
+ \draw[teal,semithick] plot coordinates {(0.86,1.1) (0.509,0.706) (0.387,0.58) (0.326,0.525) (0.287,0.501) (0.259,0.493) (0.237,0.495) (0.217,0.504) (0.199,0.519) (0.163,0.56) (0.11,0.648) (0.077,0.717) (0.039,0.82) (0.016,0.903) (0,1)};
+ \draw[->,teal,thick] (0.400,0.592)--(0.357,0.551);
+ \draw[teal,semithick] plot coordinates {(0.14,0.14) (0.333,0.333)};
+ \draw[->,teal,thick] (0.199,0.199)--(0.216,0.216);
+ \fill (0,0) circle (1.1pt); \fill (1,0) circle (1.6pt); \fill (0,1) circle (1.6pt);
+ \fill (0.333,0.333) circle (1.7pt);
+ \node at (.52,-.20) {$k=2$, 双稳态};
+\end{scope}
+\end{tikzpicture}
+\caption{同一组正初值在对称竞争模型 $a=b=1,\ c=d=k$ 中的轨道. $k=1/2$ 时进入共存点. $k=1$ 时沿射线到达平衡线段. $k=2$ 时对角线是鞍点的稳定流形, 两侧的初值各自趋于相应的轴上平衡. 每个坐标轴的大端刻度为 $1$, 中间刻度为 $1/2$.}
+\label{diag:5compregimes}
+\end{figure}

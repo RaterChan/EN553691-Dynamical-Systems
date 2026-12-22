@@ -1,0 +1,160 @@
+\Solution{ex:c6radial}
+原点线性化为 $\left(\begin{smallmatrix}4&-2\\2&4\end{smallmatrix}\right)$, 是不稳定焦点. 半径在 $(0,1),(1,2),(2,\infty)$ 上的速度符号依次是 $+,-,+$. 画同心圆 $r=1$ (吸引) 及 $r=2$ (排斥), 根据 $\dot\theta$ 在 $r<\sqrt2$ 上为正, 在 $r>\sqrt2$ 上为负添箭头. 在 $r=\sqrt2$ 上速度径向向内. 两环分别以角速度 $1,-2$ 行进, 周期为 $2\pi,\pi$.
+
+令 $q=r^2$. 用式~\eqref{eq:c6polar} 把速度写回原坐标,
+\[
+ (\dot x,\dot y)=(1-q)(4-q)(x,y)+(2-q)(-y,x).
+\]
+在 $q=2$ 处第一项为 $-2(x,y)$, 因而图~\ref{fig:cycle-poly} 中轨道转向时仍在向内穿越. 两环的横向线性增长率分别为 $-6$ 和 $24$, 由一周时间得乘子 $e^{-12\pi}$ 与 $e^{24\pi}$.
+
+画出环间的弧线时用 $q$ 作自变量. 将两个速度相除并作部分分式分解,
+\[
+ \frac{\dd\theta}{\dd q}=\frac{2-q}{2q(1-q)(4-q)}
+ =\frac1{4q}+\frac1{6(1-q)}+\frac1{12(4-q)}.
+\]
+在 $0<q<1$, $1<q<4$, $q>4$ 上分别积分得
+\[
+ \theta=C+\tfrac14\log q-\tfrac16\log|1-q|-\tfrac1{12}\log|4-q|.
+\]
+固定 $C$ 后把 $\sqrt q(\cos\theta,\sin\theta)$ 描回原平面. 环间沿时间方向 $q$ 递减, 极角在 $q=2$ 处取得极小值.
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-poly.tex}
+\captionof{figure}{左图分解环上的转向与横向扰动的方向, 右图按解析式绘出代表轨道, 取 $C=0.86,0.86+\pi$. 在 $1<r<2$ 内沿正时间向内穿过虚圆 $r=\sqrt2$ 时, 角速度由负变正.}\label{fig:cycle-poly}
+\end{minipage}
+\end{center}
+
+
+\Solution{ex:c6circuit}
+图~\ref{fig:cycle-circuit} 中, 电流从电容正极流出, 故 $\dot q=-I$. 代入 $q=CV$ 及回路电压平衡, 得
+\[
+ C\dot V=-I,\qquad L\dot I=V-f(I).
+\]
+
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/cycle-circuit.tex}
+\captionof{figure}{电流 $I$ 的正方向从电容正极流出, $q=CV$ 取上极板电荷. 电阻压降与电感压降沿回路同向相加.}\label{fig:cycle-circuit}
+\end{minipage}
+\end{center}
+
+以焦耳 $\mathrm J$、库仑 $\mathrm C$ 和秒 $\mathrm s$ 表示各量的单位,
+\[
+ [I]=\frac{\mathrm C}{\mathrm s},\quad
+ [V]=[f]=\frac{\mathrm J}{\mathrm C},\quad
+ [C]=\frac{\mathrm C^2}{\mathrm J},\quad
+ [L]=\frac{\mathrm J\,\mathrm s^2}{\mathrm C^2}.
+\]
+因此 $\tau=t/\sqrt{LC}$ 无量纲, $x=\sqrt L\,I$ 与 $w=\sqrt C\,V$ 的单位相同, 均为 $\sqrt{\mathrm J}$.
+取无量纲常数 $\mu>0$, 定义 $\mu F(x)=\sqrt C\, f(x/\sqrt L)$. 关于 $\tau$ 的导数满足
+\[
+  w'=-x,\qquad x'=w-\mu F(x)
+ \quad\Longrightarrow\quad x''+\mu F'(x)x'+x=0.
+\]
+给定二阶方程的解, $w=x'+\mu F(x)$ 复原一阶系统. 选取幅度单位 $X_0$, 令 $u=x/X_0$. 取
+\[
+ f(I)=\frac{\mu X_0}{\sqrt C}\left[
+       \frac13\left(\frac{\sqrt L\,I}{X_0}\right)^3-\frac{\sqrt L\,I}{X_0}\right],
+\]
+便得 $u''+\mu(u^2-1)u'+u=0$. 对 $\mu>0$, 微分电阻和瞬时耗散功率分别为
+\[
+ \frac{\dd f}{\dd I}=\mu\sqrt{L/C}\,(u^2-1),\qquad
+ If(I)=\frac{\mu X_0^2}{\sqrt{LC}}\,u^2\left(\frac{u^2}{3}-1\right).
+\]
+前者在 $|u|=1$ 变号, 后者在 $|u|=\sqrt3$ 变号. 元件在 $0<|u|<\sqrt3$ 时向回路供能, 在 $|u|>\sqrt3$ 时耗能.
+无量纲周期 $T_\tau$ 对应物理周期 $\sqrt{LC}\,T_\tau$.
+图~\ref{fig:sol6power} 左图从切线斜率读出微分电阻的符号, 右图从曲线在横轴上、下的位置读出能量流向.
+\input{diagrams/sol6power}
+
+\Solution{ex:c6energy}
+从 $V=x^n+ay^m$ 出发, 对系统求方向导数,
+\[
+ \dot V=-nx^n-6nx^{n-1}y-amy^m-4amx^2y^m+4amx^3y^{m-1}.
+\]
+令两项符号可变的混合单项式相消, 即 $n-1=3$, $m-1=1$, $4am=6n$. 于是
+\[
+ V=x^4+3y^2,\qquad \dot V=-4x^4-6y^2-24x^2y^2\le-2V .
+\]
+由此 $V(t)\le e^{-2t}V(0)$, 子水平集紧, 所有轨道均趋于原点, 故全平面无周期轨.
+两个交叉偏导在原点分别为 $-6$ 和 $0$, 由混合偏导相等的必要条件可知原场不具有梯度表示.
+对 $h>0$, 由 $V=h$ 得到 $y=\pm\sqrt{(h-x^4)/3}$, 其中 $|x|\le h^{1/4}$. 箭头在每一层都由高值区穿入低值区, 如图~\ref{fig:sol6lyap}.
+\input{diagrams/sol6lyap}
+
+\Solution{ex:c6invariant}
+由 $y(x-2)=0$ 求得 $(-1,0),(1,0),(2,3)$. 对矩阵
+$\left(\begin{smallmatrix}2x&-1\\ y&x-2\end{smallmatrix}\right)$ 逐点求特征对, 得
+\[
+\begin{array}{c|cc|c}
+ &(\lambda_1,v_1)&(\lambda_2,v_2)&\text{类型}\\\hline
+ (-1,0)&(-2,(1,0))&(-3,(1,1))&\text{稳定结点}\\
+ (1,0)&(2,(1,0))&(-1,(1,3))&\text{鞍点}\\
+ (2,3)&(1,(1,3))&(3,(1,1))&\text{不稳定结点}
+\end{array}
+\]
+依次取 $H=y,y-3x+3,y-x-1$, 则沿流 $\dot H/H$ 在 $H\ne0$ 时依次为 $x-2,x+1,x-1$. 等价恒等式 $\dot H=aH$ 在整条直线上成立. 因而三条连线都不变. 三线切开的每个区域为凸集, 全部平衡都位于线上. 任何位于一个区域的简单闭轨, 连同其内部都在该区域中, 与闭轨内部须有平衡矛盾. 线上为一维自治流, 同样排除周期轨道. 作图时, 水平线段由 $(1,0)$ 指向 $(-1,0)$, 斜率 $3$ 线段由 $(2,3)$ 指向 $(1,0)$, 斜率 $1$ 线段由 $(2,3)$ 指向 $(-1,0)$. 各区内 $\dot x$ 在抛物线 $y=x^2-1$ 下方为正, $\dot y$ 的符号由 $y(x-2)$ 决定, 据此补全曲线方向.
+
+在三条直线之间还能显式追踪曲线. 置 $H=y-x-1$, 在 $H\ne0$ 的区域取
+\[
+ U=\frac{y}{H},\qquad W=\frac{y-3x+3}{H}.
+\]
+三条直线的对数变化率相减给出 $\dot U=-U$, $\dot W=2W$. 商法则将等式延续到 $U=0$ 或 $W=0$. 因而
+\[
+ U=U_0e^{-t},\qquad W=W_0e^{2t},\qquad U^2W=U_0^2W_0.
+\]
+解回原坐标得到
+\[
+ (x,y)=\frac{(4U-W-3,\,6U)}{W+2U-3}.
+\]
+例如 $(x_0,y_0)=(1/2,1/2)$ 给 $(U_0,W_0)=(-1/2,-2)$. 图~\ref{fig:cycle-invar-restored} 中的曲线从源点流向稳定结点, 三条直线上的箭头给出相应线段的正向运动.
+
+\begin{center}
+\begin{minipage}{.97\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,x=1.4cm,y=.86cm,font=\small]
+\draw[gray,->](-1.78,0)--(2.69,0) node[right]{$x$};
+\draw[gray,->](0,-.82)--(0,3.9) node[above]{$y$};
+\begin{scope}\clip(-1.6,-.73) rectangle (2.45,3.7);
+\draw[gray,thick](-1.7,0)--(2.6,0) (-1.75,-.75)--(2.7,3.7) (.65,-1.05)--(2.35,4.05);
+\foreach \a/\b/\c/\d in {.65/0/.33/0,1.55/0/1.87/0,-1.38/0/-1.15/0,.42/1.42/.17/1.17,2.22/3.22/2.40/3.40,1.5/1.5/1.35/1.05,.85/-.45/.93/-.21,2.1/3.3/2.22/3.66}{\draw[black,thick,->](\a,\b)--(\c,\d);}
+\draw[teal!65!black,very thick] plot[smooth] coordinates {(1.9990,2.9970) (1.9987,2.9961) (1.9983,2.9950) (1.9979,2.9936) (1.9973,2.9918) (1.9965,2.9895) (1.9955,2.9865) (1.9942,2.9827) (1.9926,2.9779) (1.9905,2.9716) (1.9879,2.9637) (1.9845,2.9535) (1.9802,2.9406) (1.9747,2.9241) (1.9677,2.9032) (1.9589,2.8769) (1.9479,2.8437) (1.9340,2.8022) (1.9168,2.7507) (1.8955,2.6871) (1.8694,2.6096) (1.8378,2.5161) (1.7999,2.4051) (1.7549,2.2752) (1.7017,2.1262) (1.6391,1.9585) (1.5649,1.7735) (1.4752,1.5735) (1.3635,1.3616) (1.2201,1.1416) (1.0329,0.9186) (0.7922,0.7007) (0.5000,0.5000) (0.1781,0.3302) (-0.1353,0.2012) (-0.4036,0.1140) (-0.6085,0.0608) (-0.7519,0.0311) (-0.8463,0.0154) (-0.9060,0.0075) (-0.9430,0.0036) (-0.9655,0.0017) (-0.9792,0.0008) (-0.9874,0.0004) (-0.9924,0.0002) (-0.9954,0.0001) (-0.9972,0) (-0.9983,0) (-0.9990,0) (-0.9994,0) (-0.9996,0) (-0.9998,0) (-0.9999,0) (-0.9999,0) (-0.9999,0) (-1.0000,0) (-1.0000,0) (-1.0000,0) (-1.0000,0) (-1.0000,0) (-1.0000,0)};
+\draw[teal!65!black,very thick,->] (1.7449,2.2470)--(1.7017,2.1262);
+\draw[teal!65!black,very thick,->] (0.3729,0.4276)--(0.1134,0.3009);
+\draw[teal!65!black,very thick,->] (-0.5344,0.0787)--(-0.6727,0.0467);
+\end{scope}
+\fill (-1,0) circle(1.6pt) node[below right]{$(-1,0)$};\fill (1,0) circle(1.6pt) node[below right]{$(1,0)$};
+\fill (2,3) circle(1.6pt) node[above left]{$(2,3)$};
+\end{tikzpicture}
+\captionof{figure}{三条不变直线与经过 $(1/2,1/2)$ 的轨道. 曲线用 $U_0=-1/2$, $W_0=-2$ 的解析参数式绘出.}\label{fig:cycle-invar-restored}
+\end{minipage}
+\end{center}
+
+\Solution{ex:cycle-three-tests}
+\begin{enumerate}
+\item 在 $r=1+\eta$ 附近, $\dot\eta=4\eta^2+O(\eta^3)$. 周期为 $2\pi$. 在这一固定时间内, $\eta(t)=\eta(0)+O(\eta(0)^2)$ 一致成立. 将右端沿一周积分, 得
+\[
+ P(1+\eta)=1+\eta+8\pi\eta^2+O(\eta^3).
+\]
+正半径处的径向速度在环两侧皆正, 单位圆从内侧吸引, 外侧排斥. 其横向乘子为 $1$.
+\item 第一系统满足 $F=-\nabla V$, 其中 $V=x^2-x^2y+y^2$, 故 $\dot V=-\|F\|^2$.
+解 $\nabla V=0$ 得 $(0,0)$, $(\pm\sqrt2,1)$. 原点为势的严格局部极小点, 另两点的 Hessian 行列式为 $-8$, 均为鞍.
+第二系统取 $E=(x^2+y^2)/2$, 沿解 $\dot E=-y^4$. 在 $y=0$ 上有 $\dot y=-x$, 故零导数集内的最大不变集为原点.
+能量的子水平集紧, 原点全局渐近稳定.
+\item 写 $s=\varepsilon t$, 以 $\langle\sin^2u\rangle=1/2,\ \langle\cos^2u\sin^2u\rangle=1/8,\ \langle\cos^4u\rangle=3/8$ 计算, 得
+\[
+ \frac{\mathrm dr}{\mathrm ds}=\frac{ar}{2}-\frac{r^3}{8},\qquad
+ \frac{\mathrm d\phi}{\mathrm ds}=\frac{3br^2}{8}.
+\]
+正零点 $r=2\sqrt a$ 的径向导数为 $-a$. 与第~\ref{ch:06}~章 van der Pol 振子的返回计算相同, 整周漂移除以 $2\pi\varepsilon$ 后趋于平均径向速度. 隐函数定理给出该点附近的吸引不动点, 乘子为 $1-2\pi a\varepsilon+O(\varepsilon^2)$.
+在闭轨上代回相位方程, 得原系统的振幅为 $2\sqrt a+O(\varepsilon)$, 角频率为 $1+3\varepsilon ab/2+O(\varepsilon^2)$.
+取 $a=0$ 后平均振幅满足 $r'=-r^3/8$, 故 $r(s)=r_0(1+r_0^2s/4)^{-1/2}$. 此时正根移至零, 径向导数也在此为零. 原方程可直接采用
+\[
+ E=\tfrac12(\dot x^2+x^2)+\tfrac14\varepsilon b x^4,\qquad
+ \dot E=-\varepsilon x^2\dot x^2.
+\]
+零导数集为两轴, 其中的完整轨道只可能停留在平衡点上. 故周期解均为常值.
+图~\ref{fig:sol6drift} 把第 1 问与本问的径向运动放在同一判据下比较. 两图的纵坐标为正时向外移动, 为负时向内移动.
+\end{enumerate}
+\input{diagrams/sol6drift}
+
+\input{synthesis/real2key}

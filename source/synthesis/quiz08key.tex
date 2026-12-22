@@ -1,0 +1,64 @@
+\Solution{ex:q08torus}
+(a) 连续提升满足 $\theta(t+T)=\theta(t)+2\pi$. 因而 $h(t)=\theta(t)-2\pi t/T$ 是连续周期函数, 有界性给出
+\[
+ \frac{\theta(t)}{t}=\frac{2\pi}{T}+\frac{h(t)}{t}\longrightarrow\frac{2\pi}{T}.
+\]
+一般地, 每周期的有向绕行次数为 $m$ 时, 平均角速度为 $2\pi m/T$.
+
+(b) 由式~\eqref{eq:sine-period}, 每个角的整周时间与平均速度为
+\[
+ T_i=\int_0^{2\pi}\frac{\dd u}{\gamma_i-\sin u}
+     =\frac{2\pi}{\sqrt{\gamma_i^2-1}},\qquad
+ \Omega_i=\frac{2\pi}{T_i}.
+\]
+对两个角同时除以 $t$ 再取比值得
+$\displaystyle W=\frac{\Omega_1}{\Omega_2}
+=\sqrt{\frac{\gamma_1^2-1}{\gamma_2^2-1}}$.
+
+(c) 用到达角度 $\theta_i$ 所需的时间作新相位,
+\[
+ \phi_i(\theta_i)=\Omega_i\int_0^{\theta_i}\frac{\dd u}{\gamma_i-\sin u}.
+\]
+其导数恒正, 每隔一周增加 $2\pi$, 故给出圆周上的光滑可逆坐标. 沿轨道 $\dot\phi_i=\Omega_i$, 可用命题~\ref{prop:c7torus} 分类.
+\begin{enumerate}[label=(\roman*)]
+\item $(3,\sqrt3)$ 给 $W=\sqrt8/\sqrt2=2$. 两角分别走两周和一周后首次同时返回, 最小周期为 $T_2=\sqrt2\,\pi$.
+\item $(3,\sqrt5)$ 给 $W=\sqrt8/2=\sqrt2$. 每条轨道拟周期且稠密. 新相位上的归一化面积在原坐标中对应概率测度
+\[
+ \dd\mu=\frac{\dd\theta_1\,\dd\theta_2}
+ {T_1T_2(\gamma_1-\sin\theta_1)(\gamma_2-\sin\theta_2)}.
+\]
+任意连续函数沿每条轨道的时间平均等于其对 $\mu$ 的积分. 对任一不变概率测度 $\nu$, 先将有限时间平均对 $\nu$ 积分, 由不变性得到原函数的 $\nu$ 积分. 再由有界收敛令时间趋于无穷, 即得 $\nu$ 与 $\mu$ 对所有连续函数积分相同, 故 $\nu=\mu$. 任意正测度不变集上的归一化限制也是不变概率, 由唯一性知该集测度为 $1$. 这就证明了遍历性.
+\end{enumerate}
+还可在 $\theta_2=0$ 取截面. 记 $\phi_i=H_i(\theta_i)$ 为上面定义的匀速相位, 则原角度的返回映射为
+\[
+ P(\theta_1)=H_1^{-1}\bigl(H_1(\theta_1)+2\pi W\bigr)\pmod{2\pi}.
+\]
+第一组参数下每个截面点一次返回即复原. 第二组参数下, 先在匀速相位圆上按 $2\pi\sqrt2$ 逐次旋转, 再用 $H_1^{-1}$ 将采样点标回原轴. 在正方形内描线时, 一角到达 $2\pi$ 即从其对边的 $0$ 处继续, 另一角保持连续. 图~\ref{fig:q08torus} 中的弯曲来自两个速度的变化.
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/qztorus}
+\captionof{figure}{从 $(0,0)$ 出发的非匀速环面流. 左图画一个公共周期, 右图画第二个角走完九周的轨段. 两图中首段加粗, 箭头指向时间增加的方向.}\label{fig:q08torus}
+\end{minipage}
+\end{center}
+
+\Solution{ex:q08fold}
+角速度恒正, 半径满足一维自治方程. 周期运动要求半径恒定, 所以周期轨道满足 $r>0$ 和 $a=(r-1)^2$. 令 $u=r-1$, 在 $u=0$ 附近以 $\dd\tau=(1+u)\dd t$ 换时, 得
+\[
+ \frac{\dd u}{\dd\tau}=a-u^2.
+\]
+这就是径向鞍结标准型. 此处的换时使相线归一化, 一周的飞行时间仍由原方程的角速度计算. 当 $a<0$ 时处处向内. 当 $a=0$ 时, $r=1$ 的圆从外侧吸引、从内侧排斥, 周期为 $\pi$. 当 $0<a<1$ 时,
+\[
+ r_\pm=1\pm\sqrt a,\qquad
+ T_\pm=\frac{2\pi}{1+r_\pm^2},\qquad
+ \left.\frac{\dd}{\dd r}\bigl(r[a-(r-1)^2]\bigr)\right|_{r_\pm}
+      =\mp2r_\pm\sqrt a .
+\]
+一周乘子分别为 $\exp(\mp2r_\pm\sqrt a\,T_\pm)$, 外环吸引, 内环排斥. 当 $a\downarrow0$ 时两乘子从两侧趋于 $1$, 两个周期均趋于 $\pi$. 因此 $a=0$ 发生\term{极限环鞍结分岔}{saddle-node bifurcation of limit cycles}. 在整个 $a<1$ 区间, 原点附近的径向线性项为 $(a-1)r$, 原点保持渐近稳定. 图~\ref{fig:q08fold} 将分支截面与半径方向的流向对应起来.
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\input{diagrams/qzfold}
+\captionof{figure}{左图画正半径周期轨道, 实线表示吸引, 虚线表示排斥. 右图取 $a=1/4$, 两圆半径为 $1/2$ 和 $3/2$. 弧形箭头给旋向, 横轴上的箭头给径向速度的符号.}\label{fig:q08fold}
+\end{minipage}
+\end{center}

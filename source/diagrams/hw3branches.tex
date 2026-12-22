@@ -1,0 +1,28 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1.63cm,y=1.15cm,font=\small,>=Stealth,
+ a/.style={very thick,bookteal},b/.style={very thick,dashed,orange!81!black}]
+\draw[gray,->] (-1.42,0)--(2.05,0) node[right] {$p$};
+\draw[gray,->] (-1,-1.59)--(-1,1.95) node[left] {$n$};
+\draw[a] (-1.36,0)--(0,0)--(1.72,1.72);
+\draw[b] (-1,-1)--(0,0)--(1.86,0);
+\draw[booknavy,fill=white,thick] (-1,-1) circle(2.4pt);
+\node[right] at (-.97,-1.18) {$(0,-1)$};
+\node[below right] at (0,0) {$p_c$};
+\node[above left] at (1.22,1.22) {$n=(p-p_c)/k$};
+\node[below right] at (-1,0) {$0$};
+\node[booknavy] at (.2,-2.03){激光阈值};
+\begin{scope}[shift={(5.55,0)}]
+\draw[gray,->] (-1.52,0)--(1.99,0) node[right] {$r$};
+\draw[gray,->] (-1,-2.06)--(-1,2.12) node[left] {$x$};
+\draw[a] (-1.42,0)--(0,0);
+\draw[b] (0,0)--(1.78,0);
+\draw[a,domain=-2:2,samples=83,variable=\u] plot ({sqrt(1+\u*\u)-1},\u);
+\node[below left] at (0,0) {$1$};
+\node[above right] at (.88,1.06) {$x_+$};
+\node[below right] at (.88,-1.06) {$x_-$};
+\node[below left] at (-1,0) {$0$};
+\node[booknavy] at (.25,-2.37){根式叉形};
+\end{scope}
+\end{tikzpicture}
+\caption{激光模型与根式方程的分支图. 左图取 $G=k=f=1$, 虚实线分别表示排斥与吸引, 斜虚线是 $0<p<1$ 时的负平衡延拓, 空圈标出约化场的奇点. 图中取 $n>-1$. 右图以 $x$ 为参数追踪 $r=\sqrt{1+x^2}$, 两条侧支都吸引.}\label{fig:hw3branches}
+\end{figure}

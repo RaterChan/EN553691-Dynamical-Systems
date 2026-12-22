@@ -1,0 +1,24 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.48cm,y=.74cm,font=\small]
+ \draw[gray,densely dashed] (-3.1416,-2.65)--(-3.1416,2.70) (3.1416,-2.65)--(3.1416,2.70);
+ \draw[->,gray] (-3.45,0)--(3.55,0) node[right] {$\theta$};
+ \draw[->,gray] (0,-2.75)--(0,2.80) node[above] {$v$};
+ \foreach \sgn in {-1,1} {
+  \draw[teal,thick,samples=181,domain=-90:90,variable=\x]
+    plot ({rad(\x)},{\sgn*sqrt(max(0,2*cos(\x)))});
+  \draw[black,thick,dashed,samples=100,domain=-3.1416:3.1416,variable=\x]
+    plot (\x,{\sgn*2*cos(deg(\x)/2)});
+  \draw[orange!75!black,thick,samples=100,domain=-3.1416:3.1416,variable=\x]
+    plot (\x,{\sgn*sqrt(2*(1.65+cos(deg(\x))))});
+  \draw[teal,thick,->] ({.62-.10*\sgn},{\sgn*sqrt(2*cos(deg(.62-.10*\sgn)))})--({.62+.10*\sgn},{\sgn*sqrt(2*cos(deg(.62+.10*\sgn)))});
+  \draw[thick,->] ({1.48-.11*\sgn},{\sgn*2*cos(deg(1.48-.11*\sgn)/2)})--({1.48+.11*\sgn},{\sgn*2*cos(deg(1.48+.11*\sgn)/2)});
+  \draw[orange!75!black,thick,->] ({2.30-.13*\sgn},{\sgn*sqrt(2*(1.65+cos(deg(2.30-.13*\sgn))))})--({2.30+.13*\sgn},{\sgn*sqrt(2*(1.65+cos(deg(2.30+.13*\sgn))))});}
+ \fill (0,0) circle (1.6pt);
+ \foreach \x/\lab in {-3.1416/{-\pi},3.1416/{\pi}} {
+  \fill[white] (\x,0) circle(1.9pt); \draw[thick] (\x,0) circle(1.9pt);
+  \node[below right] at (\x,-.03) {$\lab$};}
+\end{tikzpicture}
+\caption{无阻尼单摆的能级, 横轴取一个完整角度周期. 从内到外为 $h=0$ 的摆动闭轨、$h=1$ 的两条分离轨和 $h=1.65$ 的正负旋转轨. 左、右虚线上的同高度点在圆柱上是同一状态, 两个空心圆对应同一个倒立平衡. 上半平面的速度沿正角度, 下半平面沿负角度.}
+\label{diag:5pendstrip}
+\end{figure}

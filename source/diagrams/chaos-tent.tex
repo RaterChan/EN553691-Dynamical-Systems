@@ -1,0 +1,23 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[>=stealth,font=\small,x=3.25cm,y=2.9cm]
+ \foreach \off/\titletext in {0/{f},6.2/{f^2}}{
+ \begin{scope}[shift={(\off cm,0cm)}]
+  \draw[->,gray] (-.05,0)--(1.12,0) node[right]{$x$};
+  \draw[->,gray] (0,-.055)--(0,1.14) node[above]{$\titletext(x)$};
+  \draw[dashed,gray] (0,0)--(1,1);
+  \draw (1,.02)--(1,-.02) node[below]{$1$};
+  \draw (.015,1)--(-.015,1) node[left]{$1$};
+  \ifdim\off pt=0pt
+   \draw[teal,thick] (0,0)--(.5,1)--(1,0);
+   \draw[orange!80!black,thick,->] (.4,.4)--(.4,.8)--(.79,.8);
+   \draw[orange!80!black,thick,->] (.8,.8)--(.8,.4)--(.41,.4);
+   \node[below] at (.4,.01){$\tfrac25$};
+   \node[below] at (.8,.01){$\tfrac45$};
+  \else
+   \draw[teal,thick] (0,0)--(.25,1)--(.5,0)--(.75,1)--(1,0);
+   \foreach \u in {0,.4,.6666667,.8}{\fill[ink] (\u,\u) circle[radius=1.4pt];}
+  \fi
+ \end{scope}}
+\end{tikzpicture}
+\caption{帐篷映射及其二次迭代. 左图从 $2/5$ 出发, 在映射图与对角线之间往返作图, 得最小二周期 $\{2/5,4/5\}$. 右图的四个交点中, $0$ 和 $2/3$ 已经是 $f$ 的不动点.}\label{diag:08tent}
+\end{figure}

@@ -1,0 +1,77 @@
+
+\documentstyle[12pt,amssymb]{article}
+\addtolength{\topmargin}{-5pc}
+\addtolength{\textheight}{6pc}
+\addtolength{\oddsidemargin}{-3pc}
+\addtolength{\textwidth}{6pc}
+\setlength{\evensidemargin}{\oddsidemargin}
+\begin{document}
+\begin{center}
+{\large\bf Homework No.9, 553.491/691, Due December 5, 2025.}\\
+\vspace{.2 in}
+\end{center}
+
+\medskip
+
+\begin{description}
+\item   
+\hspace{.2 in}
+
+
+1. Strogatz, Problem 9.2.1.
+
+\vspace{.1 in}
+
+2. Strogatz, Problem 9.2.3. 
+
+\vspace{.1 in}
+
+3. Strogatz, Problem 9.3.5. Do not make a plot of $x$ vs. $z$,
+as Strogatz requests, but instead make 3D plots of $(x,y,z).$ 
+You may use the {\tt MATLAB} plotting option {\tt odephas3} 
+with integrators like {\tt ode45} or else use {\tt plot3} to plot output 
+data arrays. Also, plot the time series of all three variables $x(t), y(t)$ 
+and $z(t)$. 
+
+\vspace{.1 in}
+
+4. Strogatz, Problem 9.3.9.  You can use one of the standard integrators in {\tt MATLAB}
+such as {\tt ode45} to obtain a solution matrix ${\tt [t1,y1]}$ for the Lorenz model. Make 
+sure that your initial vector is on the attractor! Repeat with another nearby initial vector to 
+create a second solution matrix ${\tt [t2, y2]}.$ Since the {\tt MATLAB} integrators like ${\tt ode45}$ 
+do not use a uniform time-step, it requires a little bit of extra work to compare two nearby 
+trajectories. Even if one integrates over the same interval of time ${\tt [t0\,\,tf]},$ the solution 
+output vectors for two nearby initial conditions need not have the same length! To make 
+the comparison, it is necessary to interpolate the outputs on a uniform grid of times
+${\tt tt=t0:dt:tf}, $ 
+for example, by using spline interpolation in {\tt MATLAB} with the command
+$$ {\tt yy1=interp1(t1,y1,tt,\mbox{ `spline'}); \,\,\,\, yy2=interp1(t2,y2,tt,\mbox{`spline'}); } $$
+Then type
+$$ {\tt dyy=yy2-yy1}; $$
+to create the difference. The command
+$$ {\tt nn=sum(abs(dyy)');} $$
+will create a row vector of norms of the differences for all times.
+Then 
+$$ {\tt plot(tt,log(nn));} $$
+will plot the logarithm of the norm versus time, and
+$$ {\tt polyfit(tt,log(nn),1);} $$
+will give the slope and intercept of the best linear fit. 
+
+\vspace{.1 in}
+
+5. Strogatz, Problem 9.4.2.(a),(b),(c). Do not do StrogatzÕ part (d). Instead, cal- 
+culate analytically the exact value of the Lyapunov exponent $\lambda$ of the tent map 
+$x_{n+1} = f(x_n )$ for each point in the interval $[0, 1]$, using the deÞnition 
+$$ \lambda = \lim_{n\rightarrow\infty} \frac{1}{n}\sum^{n-1}_{k=0} \ln |f'(x_n )|.$$ 
+
+\vspace{.1 in}
+
+6. Strogatz, Problem 9.5.1. Same instructions as Problem 3 above. 
+
+\end{description}
+
+\end{document}             % End of document.
+
+\end
+
+

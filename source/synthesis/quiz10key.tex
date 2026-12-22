@@ -1,0 +1,30 @@
+\Solution{ex:q10gasket}
+(a) \term{谢尔宾斯基三角形}{Sierpiński gasket} $K$ 由三个相似比为 $1/2$ 的副本组成, 以初始三角形的内部作开集即满足开集条件. 按定义~\ref{def:09similar},
+\[
+ 3\cdot 2^{-d_{\rm S}}=1,\qquad d_{\rm S}=\frac{\log3}{\log2}\simeq1.585.
+\]
+
+(b) 第 $n$ 步有 $3^n$ 个边长 $\ell_n=2^{-n}$ 的三角形. 它们的内部两两不交, 因此
+\[
+ A_n=3^n\frac{\sqrt3}{4}\ell_n^2
+    =\frac{\sqrt3}{4}\left(\frac34\right)^n
+    \longrightarrow 0.
+\]
+
+(c) 把副本数写成 $3^n=2^{n d_{\rm S}}$, 每个三角形的面积因子则为 $2^{-2n}$, 故
+\[
+ A_n=\frac{\sqrt3}{4}\,2^{n(d_{\rm S}-2)}.
+\]
+
+(d) 同级的不同三角形至多共用一个顶点. 逐个计入三条边得到
+\[
+ L_n=3^n\cdot3\ell_n
+    =3\left(\frac32\right)^n
+    \longrightarrow+\infty.
+\]
+
+(e) 每个小三角形的周长因子为 $2^{-n}$. 因而
+\[
+ L_n=3\cdot2^{n d_{\rm S}}\cdot2^{-n}=3\cdot2^{n(d_{\rm S}-1)}.
+\]
+两条尺度律都来自 $3^n=\ell_n^{-d_{\rm S}}$. 每块贡献正比于 $\ell_n^k$ 的量时, 总量正比于 $\ell_n^{k-d_{\rm S}}$. 因为 $1<d_{\rm S}<2$, 面积与总周长随加细向相反方向变化.

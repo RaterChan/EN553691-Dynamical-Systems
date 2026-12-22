@@ -1,0 +1,29 @@
+% edition1213
+\Solution{ex:torusdegree}
+任取 $\Theta,\Delta$ 的实数代表, 得到一组原像 $a=(\Theta+\Delta)/2$, $b=(\Theta-\Delta)/2$. 改变代表元时有
+\[
+ (\Theta,\Delta)\mapsto(\Theta+2m\pi,\Delta+2n\pi)
+ \quad\Longrightarrow\quad
+ (a,b)\mapsto (a+(m+n)\pi,b+(m-n)\pi).
+\]
+整数 $m+n,m-n$ 同奇偶, 两种奇偶性分别由 $(m,n)=(0,0),(1,0)$ 取得. 因而给定点的原像恰为
+\[
+ \{([a],[b]),\,([a+\pi],[b+\pi])\}.
+\]
+直接代回第二组, 和角增加 $2\pi$, 差角保持不变. 例如 $(\Theta,\Delta)=([0],[0])$ 同时对应 $([0],[0])$ 和 $([\pi],[\pi])$. 若再指定 $\theta_1$ 所在的半圈, 则两组原像中恰有一组在指定的半开半圈上.
+
+原变量的平移 $(2\pi,0),(0,2\pi)$ 分别生成向量 $(2\pi,2\pi),(2\pi,-2\pi)$. 于是周期格为
+\[
+ \Lambda=\{(2\pi j,2\pi k):j,k\in\Z,\ j\equiv k\pmod 2\}.
+\]
+确实, 若 $j,k$ 同奇偶, 沿两条生成向量分别走 $(j+k)/2$ 和 $(j-k)/2$ 步即到达该点. 两向量对应的行列式为 $-8\pi^2$, 周期格的基本域面积为 $8\pi^2$. 将两个新角分别模 $2\pi$ 后, 基本方形面积是 $4\pi^2$, 与每点的两个原像相符. 
+
+取 $(\Theta,\Delta)=([\pi],[\pi/2])$. 在 $[0,2\pi)^2$ 中, 和角等值线满足 $\theta_1+\theta_2=\pi$ 或 $3\pi$, 差角等值线满足 $\theta_1-\theta_2=\pi/2$ 或 $-3\pi/2$. 图~\ref{fig:early-lattice} 的两个交点先映入周期格的菱形基本域,
+\[
+ \begin{aligned}
+ P&=(3\pi/4,\pi/4)   &\longmapsto\quad P'&=(\pi,\pi/2),\\
+ Q&=(7\pi/4,5\pi/4) &\longmapsto\quad Q'&=(3\pi,\pi/2).
+ \end{aligned}
+\]
+两点相差 $(2\pi,0)$, 对应奇偶性不同的 $j=1,k=0$. 在菱形基本域内它们代表两个不同的点, 将两个新角分别模 $2\pi$ 后则给出同一个角对.
+\input{diagrams/early-lattice}

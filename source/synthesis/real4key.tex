@@ -1,0 +1,45 @@
+\Solution{ex:dec4}
+\emph{(a) 用底边确定最少盒数.}
+由式~\eqref{eq:10iterates}, 在 $0\le x<1$ 上, $B_a^n(\overline Q)$ 有 $2^n$ 条水平带. 以最近的分支为首位, 把地址记为 $w=(\eta_0,\ldots,\eta_{n-1})$. 相应的高度区间为
+\[
+ I_w=[b_w,b_w+a^n],\qquad b_w=\frac12\sum_{j=0}^{n-1}a^j\eta_j.
+\]
+在 $w$ 后续零, 得 $b_w\in C_a$, 其中 $C_a$ 见命题~\ref{prop:10baker}. 任意 $x\in[0,1)$ 都可依次按 $x\mapsto(x+\eta_j)/2$ 回溯任意多步, 故整条底边 $[0,1)\times\{b_w\}$ 都在 $A$ 中. 首层区间 $[0,a]$ 和 $[1/2,1/2+a]$ 有正间隙, 逐级缩放后同层的 $I_w$ 仍两两分离. 因此两条底边的高度差大于 $a^n$, 每个盒至多接触一条底边.
+
+一条底边至少用 $\lceil a^{-n}\rceil$ 个盒, 横排同样多个盒即可盖住整条带的闭包. 按式~\eqref{eq:dec4}, 右边界的像落在最上方条带的闭包中. 相邻对数尺度之比为 $(n+1)/n\to1$, 由定义~\ref{def:09dims} 与命题~\ref{prop:09squeeze} 得
+\[
+ N_A(a^n)=2^n\lceil a^{-n}\rceil,\qquad
+ d_{\mathrm B}(A)=\lim_{n\to\infty}
+ \frac{n\log 2+\log\lceil a^{-n}\rceil}{n\log(1/a)}
+ =1+\frac{\log 2}{|\log a|}.
+\]
+图~\ref{fig:dec4} 中三次覆盖分别用 $2\cdot3=6$, $4\cdot9=36$, $8\cdot27=216$ 个盒.
+
+\emph{(b) 竖直截面.}
+固定 $0\le x<1$, 任一分支字都能到达 $x$, 故截面是 $C_a$. 若像点的横坐标为 $1$, 其原像横坐标也为 $1$. 于是这一侧每步都用 $y\mapsto ay+1/2$, 嵌套区间收缩到该映射的不动点 $M=1/[2(1-a)]$. 因此
+\[
+ A=\bigl([0,1)\times C_a\bigr)\cup\{(1,M)\},\qquad
+ \overline A=[0,1]\times C_a .
+\]
+横向线段贡献一维, 竖向每层的 $2^n$ 个区间由其左端点给出 $N_{C_a}(a^n)=2^n$, 贡献 $\log 2/|\log a|$ 维.
+
+\emph{(c) 切向伸缩.}
+两支的导数均为 $\diag(2,a)$, 外边界取单侧导数. 沿避开切口的轨道, $n$ 步导数的奇异值为 $2^n,a^n$. 在定义~\ref{def:08lyap} 中按迭代次数取对数平均, 得
+\[
+ (\lambda_1,\lambda_2)=(\log2,\log a),\qquad
+ L_1=\log2>0,\qquad L_2=\log(2a)<0 .
+\]
+
+\emph{(d) 谱维数与自然测度.}
+式~\eqref{eq:09ky} 取 $j=1$ 给出 $D_{\rm KY}=1+\log2/|\log a|=d_{\mathrm B}(A)$.
+取独立等概率的双向二进制数字. 未来数字给出均匀横坐标, 因而几乎处处的轨道避开切口及其可数多条逆像线. 过去数字赋予 $C_a$ 上每个 $n$ 位地址 $2^{-n}$ 的质量. 两坐标独立, 记联合分布为 $\mu$. 映射对应左移, 由命题~\ref{prop:10areamix} 证明中的柱集论证, $\mu$ 不变且遍历.
+
+对有理系数多项式逐一应用 Birkhoff 定理, 再用一致逼近, 得 $\mu$ 几乎处处的初值对所有连续观测都给出 $\mu$ 平均. 由 Fubini 定理, 对几乎每个横坐标都存在这样的初始高度. 同一横坐标上任意两个初值的距离经 $n$ 步缩为原来的 $a^n$ 倍, 故连续观测的时间平均相同. 于是面积几乎处处的初值都产生定义~\ref{def:09phys} 中的自然测度 $\mu$.
+
+取 $a^{n+1}<\varepsilon\le a^n$. 每个网格盒至多交两条第 $n$ 层带, 故质量 $p_i\le 2\varepsilon\,2^{-n}$. 由 $\mu(A)=1$ 且每个覆盖盒至多交九个网格盒, 正质量盒数至多为 $9N_A(\varepsilon)$. 等概率时熵最大, 故
+\[
+ n\log2+\log(1/\varepsilon)-\log2
+ \le -\sum_i p_i\log p_i
+ \le\log\bigl(9N_A(\varepsilon)\bigr).
+\]
+除以 $\log(1/\varepsilon)$ 取极限, 由式~\eqref{eq:09information} 得 $D_1(\mu)=1+\log2/|\log a|=D_{\rm KY}$, 验证了猜想.

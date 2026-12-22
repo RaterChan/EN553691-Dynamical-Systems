@@ -1,0 +1,66 @@
+\Solution{ex:10baker}
+先取左支再取右支, 两步后横坐标为 $4x-1$. 由 $4x-1=x$ 得 $x=1/3$, 一步后为 $2/3$. 设左点高度为 $y_L$, 右点高度为 $y_R$, 则 $y_R=ay_L,\ y_L=ay_R+1/2$. 消去 $y_R$ 得 $(1-a^2)y_L=1/2$, 于是
+\[
+ (x_L,y_L)=\left(\frac13,\frac1{2(1-a^2)}\right),\qquad
+ (x_R,y_R)=\left(\frac23,\frac{a}{2(1-a^2)}\right).
+\]
+ 在 $a=1/2$ 时两点为 $(1/3,2/3),(2/3,1/3)$, 两点相异. 两步导数为 $\operatorname{diag}(4,a^2)$, 故横向排斥, 纵向吸引.
+
+\Solution{ex:10henon}
+记交替横坐标为 $u\ne v$, 则两个状态是 $(u,bv)$ 和 $(v,bu)$. 代入得 $(1-b)v=1-au^2,\ (1-b)u=1-av^2$, 相减消去 $u-v$ 得 $a(u+v)=1-b$. 代回得
+\[
+ u,v=\frac{1-b\pm\sqrt{4a-3(1-b)^2}}{2a}.
+\]
+故二周期在 $a_1=3(1-b)^2/4$ 处汇入不动点, 在 $a>a_1$ 存在. 按迭代次序相乘, 用 $a^2uv=(1-b)^2-a$ 化简, 得
+\[
+ M=\begin{pmatrix}-2av&1\\ b&0\end{pmatrix}
+   \begin{pmatrix}-2au&1\\ b&0\end{pmatrix}
+ =\begin{pmatrix}4a^2uv+b&-2av\\ -2abu&b\end{pmatrix}.
+\]
+其迹为 $4(1-b)^2-4a+2b$, 行列式为 $b^2$. 代入命题~\ref{prop:10jury}, 三个条件分别化为
+\[
+ 4a>3(1-b)^2,\qquad 4a<5-6b+5b^2,\qquad 1-b^2>0 .
+\]
+ 所以两步乘子均在开单位圆内的条件为 $a_1<a<(5-6b+5b^2)/4$.
+
+\Solution{ex:10delay}
+写 $u=s(t),v=s(t+\tau),\phi=\omega\tau$. 由 $v=u\cos\phi-A\sin(\omega t)\sin\phi$ 消去相位,
+\[
+ u^2+v^2-2uv\cos\phi=A^2\sin^2\phi .
+\]
+$\sin\phi\ne0$ 时得到椭圆. $\phi=\pi/2+k\pi$ 时得到半径 $A$ 的圆. $\phi=k\pi$ 时 $v=(-1)^k u$, $|u|\le A$, 轨迹为线段. 沿两条对角线取正交坐标 $\xi=(u+v)/\sqrt2,\eta=(u-v)/\sqrt2$. 当 $\sin\phi\ne0$ 时,
+\[
+ \frac{\xi^2}{A^2(1+\cos\phi)}+\frac{\eta^2}{A^2(1-\cos\phi)}=1 .
+\]
+因此先画两条对角线, 分别标出半轴 $A\sqrt{1\pm\cos\phi}$, 最后在 $(A,A\cos\phi)$ 处依竖向速度 $-A\omega\sin\phi$ 标旋向.
+
+图~\ref{diag:10delay} 令 $A=1$, 用同一相位参数分别追踪三种延迟.
+\input{diagrams/chaos-delay}
+
+
+
+\Solution{ex:10mode}
+由 $k\cdot e=1$ 与 $|k|^2=2$, 得 $v=e-k/2=(1/2,-1/2,1)$, 故 $v\cdot k=0$, $|v|^2=3/2$. 场 $a(t)v\cos(k\cdot x)$ 散度为零, 且沿 $v$ 求方向导数时相位保持恒定, 所以 $(\bm u\cdot\nabla)\bm u=0$. 取 $p(x)=(g/2)\sin(k\cdot x)$, 则 $\bm f-\nabla p=g v\cos(k\cdot x)$. 黏性项为 $-2\nu a v\cos(k\cdot x)$, 原方程化为 $\dot a=g-2\nu a$. 解为
+\[
+ a(t)=\frac{g}{2\nu}+\left(a_0-\frac{g}{2\nu}\right)e^{-2\nu t}.
+\]
+记空间平均为 $\langle\cdot\rangle$. 相位的正弦平方与余弦平方的空间平均均为 $1/2$, 且 $e\cdot v=3/2$, 故
+\[
+ \tfrac12\langle|\bm u|^2\rangle=\tfrac38a^2,\qquad
+ \langle\bm f\cdot\bm u\rangle=\tfrac34ga,\qquad
+ \nu\langle|\nabla\bm u|^2\rangle=\tfrac32\nu a^2 .
+\]
+动能的导数 $3a\dot a/4$ 恰等于输入减耗散. 振幅趋于 $g/(2\nu)$, 此时单位体积外力功率与黏性耗散率同为 $3g^2/(8\nu)$.
+
+\Solution{ex:10inertial}
+由 $U=\sqrt{R(0)}=3$, $R(2)/R(0)=\exp[-(2/\ell)^2]=e^{-1}$ 得 $\ell=2$. 置 $u=s/\ell$, 积分给 $L=\ell\sqrt{\pi}/2=\sqrt{\pi}$. 缺失的正尾项带来相对低估
+\[
+ e_L=\frac{L-L_{\mathrm{obs}}}{L}
+    =\frac2{\sqrt{\pi}}\int_2^\infty e^{-u^2}\,\mathrm du
+    \le\frac{e^{-4}}{2\sqrt{\pi}}<0.00517 .
+\]
+按 $L_{\mathrm{obs}}$ 代入, $\mathrm{Re}$ 变为真实积分长度所给值的 $1-e_L$ 倍, 同一比例常数下活动自由度估计变为 $(1-e_L)^{9/4}$ 倍. 由 $1-(1-x)^{9/4}\le(9/4)x$（$0\le x\le1$）, 后者的相对低估小于 $1.17\%$.
+
+\input{synthesis/keys10}
+
+\input{synthesis/real4key}

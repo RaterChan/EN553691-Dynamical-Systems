@@ -1,0 +1,30 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}[x=5.9cm,y=.69cm]
+ \foreach \j in {0,1,2,3}{\node[left] at (0,-\j){$K_{\j}$};}
+ \draw[teal,very thick](0,0)--(1,0);
+ \foreach \a in {0,2,4}{
+   \draw[teal,very thick] ({\a/5},-1)--({(\a+1)/5},-1);
+   \foreach \b in {0,2,4}{
+     \draw[teal,very thick] ({\a/5+\b/25},-2)--({\a/5+(\b+1)/25},-2);
+     \foreach \c in {0,2,4}{
+       \draw[teal,very thick] ({\a/5+\b/25+\c/125},-3)--({\a/5+\b/25+(\c+1)/125},-3);
+     }}}
+ \draw[densely dashed,orange!80!black](.2,-1)--(.4,-1) (.6,-1)--(.8,-1);
+ \foreach \k/\l in {0/0,.2/{1/5},.4/{2/5},.6/{3/5},.8/{4/5},1/1}{\node[above,font=\scriptsize] at (\k,-1){$\l$};}
+ \draw[gray,->](-.02,-3.5)--(1.08,-3.5) node[right]{$x$};
+ \end{scope}
+ \begin{scope}[shift={(8,-2.2)},x=5cm,y=5cm]
+ \draw[gray,->](-.05,0)--(1.1,0)node[right]{$x$};
+ \draw[gray,->](0,-.03)--(0,.41)node[above]{$y$};
+ \draw[dashed,orange!80!black,thick] (0,0)--(.33333,0)--(.5,.288675)--(.66667,0)--(1,0);
+ \draw[teal,thick] (0,0)--(.111111,0)--(.166667,.096225)--(.222222,0)--(.333333,0)
+ --(.388889,.096225)--(.333333,.19245)--(.444444,.19245)--(.5,.288675)
+ --(.555556,.19245)--(.666667,.19245)--(.611111,.096225)--(.666667,0)
+ --(.777778,0)--(.833333,.096225)--(.888889,0)--(1,0);
+ \node[above,font=\scriptsize]at(.5,.288675){$(1/2,\sqrt3/6)$};
+ \foreach \k/\l in {0/0,.33333/{1/3},.66667/{2/3},1/1}{\node[below,font=\scriptsize]at(\k,0){$\l$};}
+ \end{scope}
+\end{tikzpicture}
+\caption{五分 Cantor 集和 Koch 曲线的构造. 左侧的 $K_n$ 有 $3^n$ 个长 $5^{-n}$ 的区间. 右侧虚线为首次替换, 实线为第二次替换. 依次转向 $60^\circ,-120^\circ,60^\circ$, 每个母段给出四个子段.}\label{diag:09koch}
+\end{figure}

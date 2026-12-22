@@ -1,0 +1,32 @@
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+   att/.style={bookteal,very thick},rep/.style={orange!85!black,thick,dashed},
+   source/.style={draw=orange!85!black,fill=white,thick}]
+\begin{scope}[x=1.36cm,y=1.7cm]
+\draw[gray,->](-3.18,-1.29)--(-3.18,1.32)node[above,ink]{$\theta$};
+\draw[gray,->](-3.18,-1.29)--(3.38,-1.29)node[right,ink]{$r$};
+\foreach \y/\a in {-1/{-\pi},0/0,1/{\pi}}{
+ \node[left]at(-3.18,\y){$\a$};}
+\foreach \x in {-2,0,2}{
+ \draw[gray!75,densely dotted](\x,1.10)--(\x,-1.29)node[below,black]{$\x$};}
+\foreach \y in {-1,1}{
+ \draw[rep](-3,\y)--(-2,\y);\draw[att](-2,\y)--(3,\y);
+ \draw[rep,domain=0:180,samples=91,variable=\t]plot({2*cos(\t)},{\y*\t/180});
+ \draw[source](-2,\y)circle[radius=2.2pt];}
+\draw[att](-3,0)--(2,0);\draw[rep](2,0)--(3,0);\draw[source](2,0)circle[radius=2.2pt];
+\node[font=\scriptsize,ink] at(1.65,.68){$r=2\cos\theta$};
+\end{scope}
+\begin{scope}[xshift=8.25cm,yshift=-.20cm]
+\draw[gray!60](-1.48,0)--(1.48,0) (0,-1.48)--(0,1.48);
+\draw[ink] (0,0)circle[radius=1.45cm];
+\foreach \start/\finish in {68/24,112/156,248/204,292/336}
+  \draw[->,ink,thick] (\start:1.45)arc[start angle=\start,end angle=\finish,radius=1.45cm];
+\foreach \a/\pos/\q in {0/right/0,180/left/\pi}{
+ \fill[bookteal](\a:1.45)circle[radius=2.5pt]node[\pos,black]{$\q$};}
+\foreach \a/\pos/\q in {90/above/{\pi/2},270/below/{-\pi/2}}{
+ \draw[source](\a:1.45)circle[radius=2.5pt]node[\pos,black]{$\q$};}
+\node[fill=white,text=ink] at (0,0){$r=0$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左图将圆沿 $\theta=\pi$ 切开, 上下两边代表同一条平衡支. 实线吸引, 虚线排斥, 空心点标出临界平衡. 右图取 $r=0$, 实心点 $0,\pi$ 吸引, 空心点 $\pm\pi/2$ 排斥.}\label{fig:dec1}
+\end{minipage}\par

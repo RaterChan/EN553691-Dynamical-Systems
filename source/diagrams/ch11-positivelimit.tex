@@ -1,0 +1,30 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,x=2.84cm,y=2.05cm]
+ \foreach \xpos/\txt in {0/{1/2},7.75/1}{
+   \begin{scope}[xshift=\xpos cm]
+    \draw[gray,->](0,0)--(2.19,0)node[right,ink]{$t$};
+    \draw[gray,->](0,0)--(0,1.86)node[above,ink]{$x$};
+    \node at (.74,1.60){$h=\txt$};
+    \draw[gray,densely dotted](0,1)node[left,ink]{$1$}--(2,1);
+    \draw[gray,densely dotted](2,1.66)--(2,0)node[below,ink]{$2$};
+    \node[below] at(0,0){$0$};
+   \end{scope}}
+ \foreach \val/\shade in {.0625/60,.015625/82,.00390625/100}{
+   \draw[bookblue!\shade,thick]plot[domain=0:2,samples=49](\x,{(sqrt(\val)+\x/2)^2});
+   \begin{scope}[xshift=7.75cm]
+    \draw[bookblue!\shade,thick]plot[domain=0:2,samples=49](\x,{\val*exp(\x)});
+   \end{scope}}
+ \draw[bookteal,very thick]plot[domain=0:2,samples=49](\x,{\x*\x/4});
+ \draw[orange!80!black,densely dashed,thick]plot[domain=0:2,samples=49](\x,{max(0,\x-1)^2/4});
+ \fill[bookteal](2,1)circle(2.4pt);
+ \node[bookteal]at(1.83,.55){$\tau=0$};
+ \node[orange!80!black,below]at(1,0){$\tau=1$};
+ \begin{scope}[xshift=7.75cm]
+  \draw[bookteal,very thick](0,0)--(2,0);
+  \fill[bookteal](2,0)circle(2.4pt);
+  \node at(1.15,.78){$x=x_0e^t$};
+ \end{scope}
+\end{tikzpicture}
+\caption{固定 $A=1$. 蓝线取 $x_0=4^{-2},4^{-3},4^{-4}$, 青线为正初值趋零选出的解. 在 $t=2$ 处, 左图极限为 $1$, 右图为 $0$. 左图橙色虚线为等待至 $t=1$ 的另一条零初值解.}\label{fig:11positivelimit}
+\end{figure}
+\FloatBarrier

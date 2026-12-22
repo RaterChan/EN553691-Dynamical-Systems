@@ -1,0 +1,52 @@
+\Solution{ex:synth-axis}
+\emph{(a) 轴上解与变分.} 置 $x=y=0$, 由 $\dot z=xy-z$ 得 $\dot z=-z$, 故所求轨道为 $(0,0,3e^{-t})$. 在该轨道上, 第三方向的一阶扰动满足 $\dot\zeta=-\zeta$, 因此 $\zeta=0$ 的水平扰动平面不变. 对前两个方程关于 $(x,y)$ 微分, 得
+\[
+ \frac{\dd}{\dd t}\binom{\xi}{\eta}=A(t)\binom{\xi}{\eta},\qquad
+ A(t)=\begin{pmatrix}-2&2\\3(1-e^{-t})&-1\end{pmatrix}.
+\]
+
+\emph{(b) 瞬时谱.} 迹为 $-3$, 行列式为 $6e^{-t}-4$, 判别式为 $25-24e^{-t}\ge1$. 因而两根均实, 具体为
+\[
+ \lambda_\pm(t)=\frac{-3\pm\sqrt{25-24e^{-t}}}{2}.
+\]
+在 $0\le t<\log(3/2)$ 时, 积正而和负, 两根均负. 在 $t=\log(3/2)$ 时两根为 $0,-3$. 此后积负, 两根一正一负.
+
+\emph{(c) 面积.} 以两个水平扰动为列组成矩阵 $M$. 由 $\dot M=A(t)M$ 和式~\eqref{eq:liouville},
+\[
+ S(t)=|\det M(0)|\exp\!\left(\int_0^t\operatorname{tr}A(s)\,\dd s\right)
+     =S_0e^{-3t}.
+\]
+
+图~\ref{fig:c8axis} 中, 较大瞬时特征值变正以后, 较小特征值的绝对值始终比它大 $3$. 两者的和给出面积的对数导数.
+\input{diagrams/ch08-axis}
+
+\Solution{ex:synth-clock}
+\emph{(a) 两次返回.} 折线依次经过 $(0,0),(1/3,1),(1,0)$. 设 $u,v$ 依次落在左、右支. 联立
+\[
+ v=3u,\qquad u=\frac32(1-v)
+ \qquad\Longrightarrow\qquad (u,v)=(3/11,9/11).
+\]
+两点确实落于指定分支且互异, 所以最小周期为 $2$ (图~\ref{fig:synth-clock-cycle}).
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=4.3cm,y=2.65cm,>=stealth,font=\small]
+\draw[->] (0,0)--(1.09,0) node[right] {$x$};
+\draw[->] (0,0)--(0,1.08) node[above] {$F(x)$};
+\draw[densely dashed] (0,0)--(1,1);
+\draw[blue!65!black,very thick] (0,0)--(.3333333,1)--(1,0);
+\draw[orange!85!black,->] (.272727,.272727)--(.272727,.818182);
+\draw[orange!85!black,->] (.272727,.818182)--(.818182,.818182);
+\draw[orange!85!black,->] (.818182,.818182)--(.818182,.272727);
+\draw[orange!85!black,->] (.818182,.272727)--(.272727,.272727);
+\fill (.272727,.818182) circle (1.4pt) (.818182,.272727) circle (1.4pt);
+\node[above] at (.3333333,1) {$(1/3,1)$};
+\foreach \x/\q in {0/0,.272727/{3/11},.818182/{9/11},1/1}{\draw (\x,0)--++(0,-.017) node[below] {$\q$};}
+\end{tikzpicture}
+\caption{峰值映射的左支与右支互换两个峰高. 以虚线 $F=x$ 将上一次输出移到下一次输入.}\label{fig:synth-clock-cycle}
+\end{figure}
+
+\emph{(b) 每次返回的指数.} 两支斜率分别为 $3,-3/2$, 两步乘子为 $m=-9/2$. 重复 $k$ 周, 线性微扰放大 $|m|^k$ 倍, 经历 $2k$ 次返回. 每次返回的平均对数伸长为 $\tfrac12\log(9/2)$.
+
+\emph{(c) 每单位物理时间的指数.} 一周飞行时间为 $\tau(u)+\tau(v)=2+12/11=34/11$. 将 $k$ 周总放大因子的自然对数除以实际历时, 得到
+\[
+ \frac{\log |m|^k}{k(34/11)}=\frac{11}{34}\log(9/2).
+\]

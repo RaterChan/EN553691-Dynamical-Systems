@@ -1,0 +1,39 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}[x=5.47cm,y=6cm]
+   \draw[->,gray](-.06,0)--(1.04,0)node[right,ink]{$c$};
+   \draw[->,gray](0,-.03)--(0,.64)node[above,ink]{$F(c)$};
+   \foreach \h/\v in {.13205/{\sqrt3},.25/{1.85},.4/2}
+    \draw[densely dotted,gray] (1.0,\h)--(0,\h)node[left,ink,xshift=-2pt]{$\v$};
+   \node[below] at(0,0){$1$};
+   \node[below] at(.667,0){$5/3$};
+   \draw[bookblue,very thick]plot[domain=0:.57735,samples=42] ({sqrt(1+\x*\x)-1},{2*sqrt(1+\x*\x)-\x-1.6});
+   \draw[bookteal,very thick]plot[domain=.57735:1.58,samples=80] ({sqrt(1+\x*\x)-1},{2*sqrt(1+\x*\x)-\x-1.6});
+   \draw[ink,fill=white,thick](0,.4)circle(2pt);
+   \foreach \a in {.01667,.45}{
+     \draw[gray,densely dashed](\a,0)--(\a,.25);
+     \fill[orange!80!black](\a,.25)circle(2.2pt);}
+   \fill[ink](.1547,.13205)circle(1.8pt);
+   \draw[ink,densely dotted](.1547,.13205)--(.1547,0)node[below]{$c_*$};
+   \fill[bookteal](.66667,.4)circle(1.9pt);
+ \end{scope}
+ \begin{scope}[xshift=7.84cm,x=17.0cm,y=.565cm]
+   \draw[->,gray](-.022,0)--(.331,0)node[right,ink]{$\Omega$};
+   \draw[->,gray](0,0)--(0,6.84)node[above,ink]{$T/(2\pi)$};
+   \draw[gray,densely dotted](.3,0)node[below,ink]{$2$}--(.3,6.6);
+   \draw[gray,densely dotted](0,1.732)node[left,ink]{$\sqrt3$}--(.03205,1.732)--(.03205,0)node[below,ink]{$\sqrt3$};
+   \draw[gray,densely dotted](0,.75)node[left,ink]{$3/4$}--(.30,.75);
+   \draw[bookblue,very thick]plot[domain=.156:.57735,samples=55] ({2*sqrt(1+\x*\x)-\x-1.7},{1/\x});
+   \draw[bookteal,very thick]plot[domain=.57735:1.33333,samples=60] ({2*sqrt(1+\x*\x)-\x-1.7},{1/\x});
+   \fill[ink](.03205,1.732)circle(1.8pt);
+   \fill[bookteal](.30,.75)circle(1.9pt);
+   \draw[gray,densely dashed](.15,0)node[below,ink]{$1.85$}--(.15,5.45455);
+   \fill[orange!80!black](.15,5.45455)circle(2.2pt);
+   \fill[orange!80!black](.15,.9524)circle(2.2pt);
+   \node[bookblue]at(.062,4.75){小 $c$ 支};
+   \node[bookteal]at(.228,2.46){大 $c$ 支};
+ \end{scope}
+\end{tikzpicture}
+\caption{取 $b=1$. 左图用水平线 $F(c)=1.85$ 找两支轮转, 右图把两根代入周期公式. 当 $\Omega\uparrow2$, 小根趋近空心端点, 小根的周期趋于无穷. 大根趋于 $5/3$, 周期趋于 $3\pi/2$.}\label{fig:11splay}
+\end{figure}
+\FloatBarrier

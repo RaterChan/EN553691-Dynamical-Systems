@@ -1,0 +1,26 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,x=.87cm,y=1cm]
+\draw[gray,->] (-6.6,0)--(6.9,0) node[right,text=black] {$x$};
+\draw[gray,->] (0,-1.28)--(0,1.37) node[above,text=black] {$V$};
+\draw[bookblue,very thick,samples=161,domain=-360:360,variable=\u] plot ({\u*pi/180},{-sin(\u)});
+\foreach \u/\l in {-6.28319/{-2\pi},-3.14159/{-\pi},3.14159/\pi,6.28319/{2\pi}}{
+ \node[below=3pt] at (\u,0) {$\l$};
+}
+\node[above right=3pt] at (0,0) {$0$};
+\foreach \u/\l in {-4.71239/{-3\pi/2},1.5708/{\pi/2}}{
+ \draw[gray,dashed] (\u,-1)--(\u,0);
+ \fill[bookteal] (\u,-1) circle(2.2pt) node[below,text=black] {$\l$};
+ \fill[bookteal] (\u,0) circle(2pt);
+}
+\foreach \u/\l in {-1.5708/{-\pi/2},4.71239/{3\pi/2}}{
+ \draw[gray,dashed] (\u,1)--(\u,0);
+ \draw[orange!85!black,thick,fill=white] (\u,1) circle(2.2pt) node[above,text=black] {$\l$};
+ \draw[orange!85!black,thick,fill=white] (\u,0) circle(2pt);
+}
+\foreach \x/\y in {-6.08/-5.18,-2.45/-3.85,-1.17/-.41,.41/1.17,3.85/2.45,5.18/6.08}{
+ \draw[bookblue,very thick,->] (\x,0)--(\y,0);
+}
+\end{tikzpicture}
+\caption{实线上的 $V(x)=-\sin x$ 与相线. 两个相邻周期中, 每个势谷对应吸引平衡, 每个势峰对应排斥平衡. 把相差 $2\pi$ 的点识别, 得到图~\ref{fig:early-circles-key} 右侧的圆相图.}
+\label{fig:ch03cospotential}
+\end{figure}

@@ -1,0 +1,27 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ ax/.style={gray,thin,->},orbit/.style={bookteal,very thick,postaction={decorate},
+ decoration={markings,mark=at position .21 with {\arrow{Stealth}},mark=at position .74 with {\arrow{Stealth}}}}]
+\begin{scope}[x=1.54cm,y=1.54cm]
+ \draw[ax] (-.1,0)--(3.64,0) node[right,text=black] {$u$};
+ \draw[ax] (0,-.1)--(0,3.04) node[above,text=black] {$v$};
+ \draw[gray,dotted] (1,0) node[below,text=black] {$1$}--(1,1)--(0,1) node[left,text=black] {$1$};
+ \draw[orbit,domain=-.25:.4,samples=90,variable=\s] plot ({exp(3*\s)},{exp(-4*\s)});
+ \fill[orange!85!black] (1,1) circle (2pt) node[above right,text=black] {$(1,1)$};
+ \node[bookteal] at (2.32,1.82) {$u^4v^3=1$};
+ \draw[bookblue,thick,->] (0,2.48)--(0,1.54);
+ \draw[orange!85!black,thick,->] (1.67,0)--(2.62,0);
+\end{scope}
+\begin{scope}[xshift=10.35cm,yshift=1.5cm,x=.069cm,y=.069cm]
+ \draw[ax] (-30,0)--(32,0) node[right,text=black] {$x$};
+ \draw[ax] (0,-24)--(0,49) node[above,text=black] {$y$};
+ \draw[bookblue,dashed] (-30,30) node[left] {$y=-x$}--(23,-23);
+ \draw[orange!85!black,dashed] (-23,46) node[left] {$y=-2x$}--(11.5,-23);
+ \draw[bookblue,thick,->] (17,-17)--(10,-10);
+ \draw[orange!85!black,thick,->] (-11,22)--(-16,32);
+ \draw[orbit,domain=-.25:.4,samples=90,variable=\s] plot ({-7*exp(3*\s)+10*exp(-4*\s)},{14*exp(3*\s)-10*exp(-4*\s)});
+ \fill[orange!85!black] (3,4) circle (2pt) node[above right,text=black] {$(3,4)$};
+\end{scope}
+\end{tikzpicture}
+\caption{鞍点轨道在两套坐标中的同一段, $-1/4\le t\le2/5$. 左图沿 $v$ 轴方向入、沿 $u$ 轴方向出. 右图的两条渐近线由坐标轴映得. 在橙点处, 速度 $(-61,82)$ 指向左上.}\label{fig:4saddle}
+\end{figure}

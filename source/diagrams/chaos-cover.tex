@@ -1,0 +1,20 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=.82cm,y=.82cm,font=\small,>=stealth]
+\foreach \shift/\titletext in {0/{等尺度网格},7.3/{变尺度覆盖}}{
+ \begin{scope}[shift={(\shift,0)}]
+ \node at (2.5,3.9){\titletext};
+ \ifdim\shift pt=0pt
+  \draw[step=.5,gray!40] (0,0) grid (5,3.45);
+  \foreach \xl/\yl in {0/0,0.5/0,1/0,1/0.5,1.5/0.5,1.5/1,2/1,2/1.5,2.5/1.5,3/1.5,3.5/1.5,3.5/1,4/1,4.5/1}{\fill[teal!20] (\xl,\yl) rectangle ++(.5,.5);
+  }
+  \draw[step=.5,gray!45] (0,0) grid (5,3.45);
+  \draw[<->] (0,-.27)--(.5,-.27) node[midway,below]{$\epsilon$};
+ \else
+  \foreach \x/\y/\r in {.68/.48/.55,1.43/.77/.43,1.97/1.24/.45,2.51/1.67/.37,3.08/1.80/.45,3.65/1.48/.38,4.30/1.12/.55}{
+   \draw[fill=teal!9,draw=teal] (\x,\y) circle[radius=\r];}
+ \fi
+ \draw[ink,very thick] plot coordinates {(.33,.33) (.66,.38) (1.12,.50) (1.42,.72) (1.74,.98) (1.98,1.23) (2.26,1.55) (2.48,1.72) (2.72,1.85) (2.95,1.88) (3.20,1.82) (3.45,1.65) (3.71,1.40) (4.0,1.18) (4.30,1.1) (4.65,1.12)};
+ \end{scope}}
+\end{tikzpicture}
+\caption{左图用同一边长 $\epsilon$ 的网格记录曲线占据的方格. 右图用直径可变的集合覆盖同一条曲线, 代价为各集合直径的 $s$ 次方之和. Hausdorff 构造对最大直径设上界 $\delta$, 再在所有允许的覆盖中取下确界.}\label{diag:09cover}
+\end{figure}

@@ -1,0 +1,22 @@
+\Solution{ex:dec1}
+把式~\eqref{eq:dec1} 的右端写成 $F(\theta,r)=\sin\theta\,(r-2\cos\theta)$. 图~\ref{fig:dec1} 左侧的水平线来自第一个因子, 弯曲的分支来自第二个因子.
+\begin{enumerate}
+\item[(a)] $0$ 与 $\pi$ 对每个 $r$ 都是平衡. 当 $-2<r<2$ 时另有两点
+\[
+ \theta_\pm=\pm\arccos(r/2).
+\]
+当 $r\downarrow-2$ 时两点在圆上汇入 $\pi\equiv-\pi$, 当 $r\uparrow2$ 时汇入 $0$.
+\item[(b)] 沿两类分支分别代入式~\eqref{eq:ch03branches}, 得
+\[
+ F_\theta(0,r)=r-2,\qquad F_\theta(\pi,r)=-r-2,\qquad
+ F_\theta(\theta_\pm,r)=2\sin^2\theta_\pm=2-r^2/2>0 .
+\]
+所以 $0$ 在 $r<2$ 时吸引, $r>2$ 时排斥. $\pi$ 在 $r>-2$ 时吸引, $r<-2$ 时排斥. 两条变动支均排斥.
+\item[(c)] 令 $x$ 为相对于交会点的角位移. 例~\ref{eg:ch03factor} 的坐标 $u=2\sin(x/2)$ 给出
+\[
+ \frac{\dd u}{\dd\tau}=\nu u+u^3,\qquad
+ \nu=\begin{cases}r-2,&x=\theta,\\-r-2,&x=\theta-\pi.\end{cases}
+\]
+当 $\nu=0$ 时, $u^3$ 在两侧都指向远离原点的方向, 因而两个临界平衡均排斥. 两条排斥支位于 $\nu<0$ 一侧, 两处都是次临界叉形分岔. 从双稳区向外走, 在 $r=2$ 处沿增参方向失去 $0$ 的稳定性, 在 $r=-2$ 处沿减参方向失去 $\pi$ 的稳定性.
+\end{enumerate}
+\input{diagrams/dec1}

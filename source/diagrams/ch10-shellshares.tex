@@ -1,0 +1,32 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=.91cm,y=4.4cm]
+ \draw[->,gray](-.02,0)--(6.47,0)node[right,ink]{$j$};
+ \draw[->,gray](0,0)--(0,.74)node[above,ink]{单带份额};
+ \foreach \v in {.2,.4,.6}{
+   \draw[gray!50,dotted](6.02,\v)--(0,\v)node[left,ink]{$\v$};}
+ \foreach \j in {0,...,5}{
+  \fill[bookblue] (\j+.18,0) rectangle (\j+.48,{(1-2^(-2/3))*2^(-2*\j/3)*16/15});
+  \fill[orange!80!black] (\j+.53,0) rectangle (\j+.83,{(2^(4/3)-1)*2^(4*\j/3)/255});
+  \node[below] at (\j+.5,0){$\j$};}
+ \node[bookblue] at (1.93,.50){能量};
+ \node[orange!80!black] at (4.05,.50){耗散};
+\end{scope}
+\begin{scope}[xshift=7.47cm,x=.91cm,y=2.87cm]
+ \draw[->,gray](0,0)--(6.54,0)node[right,ink]{$K/k_0$};
+ \draw[->,gray](0,0)--(0,1.14)node[above,ink]{累计份额};
+ \foreach \j/\tick in {0/1,1/2,2/4,3/8,4/16,5/32,6/64}
+   \draw[gray](\j,.025)--(\j,0)node[below,ink]{$\tick$};
+ \draw[gray,densely dotted] (0,.8)node[left,ink]{$4/5$}--(3,.8)--(3,0);
+ \draw[gray,densely dotted] (0,1)node[left,ink]{$1$}--(6,1)--(6,0);
+ \draw[bookblue,very thick]plot[domain=0:6,samples=61](\x,{16*(1-2^(-2*\x/3))/15});
+ \draw[orange!80!black,very thick]plot[domain=0:6,samples=61](\x,{(2^(4*\x/3)-1)/255});
+ \fill[bookblue](3,.8)circle(2pt);
+ \fill[orange!80!black](3,{1/17})circle(2pt)node[above left,ink]{$1/17$};
+ \draw[->,ink] (4.6,.55)node[left]{$90\%$}--(5.8866,.88);
+ \fill[orange!80!black](5.8866,.90)circle(1.8pt);
+\end{scope}
+\end{tikzpicture}
+\caption{左图比较 $[2^jk_0,2^{j+1}k_0]$ 各带的能量与耗散份额. 右图按对数横轴累计到 $K$. 在 $K=8k_0$ 处读出 $4/5$ 和 $1/17$, 各自的余量就是高波数段的份额.}\label{fig:10shellshares}
+\end{figure}
+\FloatBarrier

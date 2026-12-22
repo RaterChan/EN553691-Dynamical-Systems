@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},x=.80cm,y=.83cm,font=\small,>=stealth,
+attract/.style={very thick,blue!75!black},repel/.style={very thick,orange!85!black,dashed}]
+\foreach \d/\a/\b in {0/{鞍结}/{r-x^2},3.55/{跨临界}/{rx-x^2},7.10/{超临界叉形}/{rx-x^3},10.65/{次临界叉形}/{rx+x^3}} {
+ \begin{scope}[shift={(\d,0)}]
+ \draw[->,gray] (-1.30,0)--(1.41,0) node[right] {\scriptsize $r$};
+ \draw[->,gray] (0,-1.30)--(0,1.40) node[above] {\scriptsize $x$};
+ \node at (0,-1.62) {\a}; \node at (0,-2.05) {$\dot x=\b$};
+ \end{scope}}
+\draw[attract,domain=0:1.10,smooth,variable=\u] plot ({\u^2},{\u});
+\draw[repel,domain=-1.10:0,smooth,variable=\u] plot ({\u^2},{\u});
+\begin{scope}[shift={(3.55,0)}]
+\draw[attract] (-1.19,0)--(0,0)--(1.12,1.12);
+\draw[repel] (-1.12,-1.12)--(0,0)--(1.19,0);
+\end{scope}
+\begin{scope}[shift={(7.10,0)}]
+\draw[attract] (-1.19,0)--(0,0);
+\draw[repel] (0,0)--(1.19,0);
+\draw[attract,domain=-1.10:1.10,smooth,variable=\u] plot ({\u^2},{\u});
+\end{scope}
+\begin{scope}[shift={(10.65,0)}]
+\draw[attract] (-1.19,0)--(0,0);
+\draw[repel] (0,0)--(1.19,0);
+\draw[repel,domain=-1.10:1.10,smooth,variable=\u] plot ({-\u^2},{\u});
+\end{scope}
+\end{tikzpicture}
+\caption{单参数标准型的平衡集合. 横坐标均为参数, 纵坐标均为状态. 实线吸引、虚线排斥. 固定参数作竖直截线即可读出该截面的平衡数与局部稳定性.}
+\label{fig:early-forms}
+\end{figure}

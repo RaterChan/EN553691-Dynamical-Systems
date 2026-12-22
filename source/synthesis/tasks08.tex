@@ -1,0 +1,27 @@
+\Needspace{19\baselineskip}
+\begin{exercise}[对称轴上的横向伸缩]\label{ex:synth-axis}
+Lorenz 系统取
+\[
+ \dot x=2(y-x),\qquad \dot y=x(3-z)-y,\qquad \dot z=xy-z .
+\]
+\begin{enumerate}
+\item[(a)] 求从 $(0,0,3)$ 出发的正向轨道, 导出沿轨道的水平扰动 $(\xi,\eta)$ 所满足的变分方程.
+\item[(b)] 求每个 $t\ge0$ 时水平变分方程的系数矩阵 $A(t)$ 的两个特征值的符号, 并求符号改变的时刻.
+\item[(c)] 两个初始水平扰动张成面积 $S_0$ 的平行四边形. 求该面积在时刻 $t$ 的值.
+\end{enumerate}
+\end{exercise}
+
+\Needspace{11\baselineskip}
+\begin{exercise}[峰值返回与经过时间]\label{ex:synth-clock}
+连续两次峰高满足 $x_{n+1}=F(x_n)$. 从峰高 $x$ 到下一峰用时 $\tau(x)=1+x$, 其中
+\[
+ F(x)=\begin{cases}3x,&0\le x\le 1/3,\\[1pt]
+                 3(1-x)/2,&1/3<x\le1.
+       \end{cases}
+\]
+\begin{enumerate}
+\item[(a)] 画 $y=F(x)$, 找出先访问左支再访问右支的最小二周期, 在横轴上标出这两个峰高.
+\item[(b)] 求该轨道的两步乘子及按返回次数平均的 Lyapunov 指数.
+\item[(c)] 求完整一周所用的物理时间. 用峰值时刻的观测计算高度微扰每单位物理时间的增长指数.
+\end{enumerate}
+\end{exercise}

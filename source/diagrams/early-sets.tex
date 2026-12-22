@@ -1,0 +1,25 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},font=\small,>=stealth]
+\begin{scope}[scale=1.3]
+\draw[->,gray] (-1.35,0)--(1.68,0) node[right] {$x$};
+\draw[->,gray] (0,-1.15)--(0,1.3) node[above] {$y$};
+\draw[teal!75!black,very thick] (0,0) circle (.88);
+\draw[blue!70!black,thick,->,domain=0:760,samples=210,smooth,variable=\s]
+ plot ({(.88+.55*exp(-\s/245))*cos(\s)},{(.88+.55*exp(-\s/245))*sin(\s)});
+\fill (1.43,0) circle (1.3pt) node[above right] {$z(0)$};
+\draw[<->,thick] (.88,-.12)--(1.43,-.12);
+\node[anchor=north west] at (1.0,-.13) {$a$};
+\end{scope}
+\begin{scope}[xshift=6.1cm]
+\draw[->,gray] (-.13,0)--(3.58,0) node[right] {$t$};
+\draw[->,gray] (0,-.15)--(0,1.70) node[above] {$d(z(t),S^1)$};
+\draw[blue!75!black,very thick,domain=0:3.43,samples=65] plot (\x,{1.38*exp(-1.05*\x)});
+\draw[gray,dashed] (0,.32) node[left] {$\varepsilon$}--(3.43,.32);
+\draw[dotted] (1.393,0) node[below] {$t_\varepsilon$}--(1.393,.32);
+\fill (0,1.38) circle (1.6pt) node[left] {$a$};
+\end{scope}
+\end{tikzpicture}
+\caption{左图的振荡轨道绕行时逐渐贴近单位圆. 右图的径向偏差为 $a e^{-bt}$, 在 $t_\varepsilon=b^{-1}\log(a/\varepsilon)$ 后整段尾轨道均落入圆的 $\varepsilon$ 邻域, 其中 $0<\varepsilon<a$.}
+\label{fig:early-sets}
+\end{figure}

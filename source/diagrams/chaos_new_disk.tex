@@ -1,0 +1,23 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,x=1.05cm,y=1.05cm,>=Stealth]
+ \fill[teal!6] (0,0) circle[radius=1.6];
+ \fill[teal!18] (0,0) circle[radius=1.25224];
+ \fill[teal!29] (0,0) circle[radius=1];
+ \foreach \radius in {1,1.25224,1.6}{\draw[teal] (0,0) circle[radius=\radius];}
+ \draw[->,gray](-1.8,0)--(1.9,0)node[right]{$x$};
+ \draw[->,gray](0,-1.8)--(0,1.9)node[above]{$y$};
+ \fill[ink](0,0)circle[radius=1.3pt];
+ \node[below] at (0,-1.7){$\Phi_t(K)$};
+\begin{scope}[shift={(4.5,0)},x=1.64cm,y=1.91cm]
+ \draw[->,gray] (0,-.83)--(3.36,-.83)node[right]{$t$};
+ \draw[->,gray] (0,-.83)--(0,1.04)node[above]{$\rho(t)$};
+ \foreach \h/\lab in {-.83/0,-.53/0.3,.17/1,.77/1.6}{\draw[gray] (-.045,\h)--(0,\h)node[left=1pt]{$\lab$};}
+ \foreach \u in {1,2,3}{\draw[gray](\u,-.83)--(\u,-.87)node[below]{$\u$};}
+ \draw[densely dashed,ink] (0,.17)--(3.2,.17);
+ \draw[teal,thick,domain=0:3.2,samples=60] plot (\x,{1/sqrt(1-.609375*exp(-2*\x))-.83});
+ \draw[orange!80!black,thick,domain=0:3.2,samples=60] plot (\x,{1/sqrt(1+10.111111*exp(-2*\x))-.83});
+ \draw[ink,thick] (0,-.83)--(3.2,-.83);
+\end{scope}
+\end{tikzpicture}
+\caption{左侧由外向内依次为半径 $1.6$ 的初始圆盘 $K$、$t=0.26$ 时的像及极限圆盘. 右侧从半径 $1.6$ 和 $0.3$ 出发的解分别从外、内两侧趋向单位圆, 原点始终固定.}\label{diag:08disk}
+\end{figure}

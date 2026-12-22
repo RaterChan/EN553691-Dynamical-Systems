@@ -1,0 +1,28 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}[x=1.08cm]
+  \fill[bookteal!10,rounded corners=4pt](-.35,-.42)rectangle(2.37,.95);
+  \draw[ink,thick](0,0)--(5,0);
+  \draw[orange!80!black,line width=1.6pt](2,0)--(3,0);
+  \draw[orange!80!black,densely dashed](2.5,-.58)--(2.5,1.18)node[above]{$k=3$};
+  \foreach \i/\v in {0/5,1/3,2/1,3/{-1},4/{-3},5/{-5}}{
+   \pgfmathtruncatemacro{\j}{\i+1}
+   \node[circle,inner sep=2pt,minimum size=5.5mm,draw=bookblue,fill=white]at(\i,0){$\j$};
+   \node[bookblue]at(\i,.61){$\v$};}
+  \node at(2.5,-1.00){各点的 $(\Omega_i-\overline\Omega)/(b/9)$};
+ \end{scope}
+ \begin{scope}[xshift=7.55cm,yshift=1.25cm,x=.94cm,y=2.1cm]
+  \draw[->,gray](-.51,0)--(6.54,0)node[right,ink]{$k$};
+  \draw[->,gray](-.42,-1.23)--(-.42,.31)node[above,ink]{$s_k/b$};
+  \draw[gray!70,dotted](-.42,-1)node[left,ink]{$-1$}--(6,-1);
+  \foreach \k/\v in {0/0,1/5,2/8,3/9,4/8,5/5,6/0}{
+   \draw[bookblue,thick](\k,0)node[above,ink]{$\k$}--(\k,{-\v/9});
+   \fill[bookblue](\k,{-\v/9})circle(2pt);}
+  \draw[orange!80!black,very thick](3,0)--(3,-1);
+  \fill[orange!80!black](3,-1)circle(2.7pt);
+  \node[below,orange!80!black] at (3,-1.03){$\phi_4-\phi_3=-\pi/2$};
+ \end{scope}
+\end{tikzpicture}
+\caption{六点开链取 $\delta=2b/9$. 左图前三点相对共同频率的总偏差为 $b$, 由中间一条边抵消. 右图逐个移动切口, 纵坐标就是所需的相位差正弦.}\label{fig:11chain}
+\end{figure}
+\FloatBarrier

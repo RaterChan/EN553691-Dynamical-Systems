@@ -1,0 +1,32 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}
+  \draw[gray!70,dashed] (-145:2.6) arc (-145:-35:2.6);
+  \draw[thick,booknavy] (0,0)--(0,-2.6) node[midway,left] {$\ell$};
+  \draw[gray,thin] (-.55,0)--(.55,0);
+  \fill[booknavy] (0,0) circle(2.1pt);
+  \draw[very thick,bookteal,->] (0,-2.6)--(1.65,-2.6) node[right] {$+\ell v_0$};
+  \draw[very thick,bookblue,->] (0,-2.6)--(-1.65,-2.6) node[left] {$-\ell v_0$};
+  \fill[booknavy] (0,-2.6) circle(3.2pt);
+  \node[below] at (0,-2.70) {$\theta=0$};
+\end{scope}
+\begin{scope}[xshift=7cm,yshift=-1.65cm,x=1.83cm,y=1.16cm]
+  \draw[gray,->] (-1.46,0)--(1.52,0) node[right,text=black] {$\theta$};
+  \draw[gray,->] (0,-1.32)--(0,1.43) node[above,text=black] {$v$};
+  \draw[bookteal,very thick,samples=101,domain=-90:90,variable=\u]
+    plot ({rad(2*asin(.5*sin(\u)))},{cos(\u)});
+  \draw[bookblue,very thick,samples=101,domain=90:270,variable=\u]
+    plot ({rad(2*asin(.5*sin(\u)))},{cos(\u)});
+  \foreach \j/\col in {1/bookteal,-1/bookblue}{
+    \draw[\col,thick,->,samples=16,domain=8:36,variable=\u]
+    plot ({\j*rad(2*asin(.5*sin(\u)))},{\j*cos(\u)});
+    \fill[\col] (0,\j) circle(2.2pt);}
+  \node[bookteal,above left] at (0,1) {$p_+$};
+  \node[bookblue,below right] at (0,-1) {$p_-$};
+  \node[below left] at (-1.06,0) {$-\pi/3$};
+  \node[below right] at (1.06,0) {$\pi/3$};
+\end{scope}
+\end{tikzpicture}
+\caption{同一摆球在最低点的两次经过. 左图标出水平速度, 右图沿轨道的上下两段分别向右、向左运动. 取 $g/\ell=1$, $v_0=1$, 轨道方程为 $v^2/2+1-\cos\theta=1/2$.}
+\label{fig:ch01-state}
+\end{figure}

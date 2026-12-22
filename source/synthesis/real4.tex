@@ -1,0 +1,20 @@
+\Needspace{25\baselineskip}
+\begin{exercise}[闭方块上的面包师映射]\label{ex:dec4}
+取 $0<a<1/2$. 将式~\eqref{eq:10baker} 延拓到 $\overline Q=[0,1]^2$, 规定
+\begin{equation}\label{eq:dec4}
+ B_a(x,y)=
+ \begin{cases}
+ (2x,ay),&0\le x<1/2,\\
+ (2x-1,ay+1/2),&1/2\le x\le1,
+ \end{cases}
+ \qquad A=\bigcap_{n=1}^{\infty}B_a^n(\overline Q).
+\end{equation}
+图~\ref{fig:dec4} 给出前三次迭代. 用同一组水平条带研究几何覆盖与轨道统计.
+\begin{enumerate}[label=(\alph*)]
+\item 取盒边长 $\varepsilon_n=a^n$, 求 $N_A(\varepsilon_n)$ 和盒维数 $d_{\mathrm B}(A)$.
+\item 求 $A$ 在各横坐标处的竖直截面, 用 Cantor 梳的结构解释维数公式.
+\item 沿避开切口 $x=1/2$ 的轨道求 Lyapunov 谱.
+\item 比较谱维数与盒维数, 再用自然测度的信息维数检验 Kaplan--Yorke 猜想.
+\end{enumerate}
+\end{exercise}
+\input{diagrams/dec4}

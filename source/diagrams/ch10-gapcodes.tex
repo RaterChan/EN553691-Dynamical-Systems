@@ -1,0 +1,26 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,x=.302cm,y=1.05cm]
+ \foreach \x/\code in {0/0,27/1}{
+  \filldraw[fill=bookblue!16,draw=bookblue](\x,2)rectangle(\x+18,2.32);
+  \node at (\x+9,2.16){$\code$};}
+ \foreach \x/\code in {0/00,9/01,27/10,36/11}{
+  \draw[gray!60,densely dotted] (\x,2)--(\x,1.32) (\x+6,2)--(\x+6,1.32);
+  \filldraw[fill=bookblue!22,draw=bookblue](\x,1)rectangle(\x+6,1.32);
+  \node at (\x+3,1.16){$\code$};}
+ \foreach \x/\code in {0/000,3/001,9/010,12/011,27/100,30/101,36/110,39/111}{
+  \draw[gray!60,densely dotted] (\x,1)--(\x,.33) (\x+2,1)--(\x+2,.33);
+  \fill[bookteal!86!black](\x,0)rectangle(\x+2,.30);
+  \node[above,inner sep=1pt,font=\footnotesize,fill=white]at(\x+1,.31){$\code$};}
+ \foreach \h/\n in {2/1,1/2,0/3}\node[left]at(-.30,\h+.15){$n=\n$};
+ \foreach \l/\r/\k in {5/9/1,14/27/0}{
+   \draw[orange!80!black,thick](\l,-.16)--(\l,.04) (\r,-.16)--(\r,.04) (\l,-.06)--(\r,-.06);
+   \node[below,orange!80!black]at({(\l+\r)/2},-.08){$G_{3,\k}$};}
+ \draw[orange!80!black,thick](29,-.16)--(29,.04) (30,-.16)--(30,.04) (29,-.06)--(30,-.06);
+ \draw[orange!80!black](29.5,-.06)--(31,-.33)node[right]{$G_{3,2}$};
+ \draw[->,gray](0,-.82)--(45.95,-.82)node[right,ink]{$y$};
+ \foreach \x/\v in {0/0,9/{1/6},18/{1/3},27/{1/2},36/{2/3},45/{5/6}}
+  \draw[gray](\x,-.74)--(\x,-.82)node[below,ink]{$\v$};
+\end{tikzpicture}
+\caption{取 $a=1/3$, 把每条水平带的高度区间沿 $y$ 轴排开. 第三层中 $011$ 与 $100$ 的公共前缀为空, $001$ 与 $010$ 共享首位, $100$ 与 $101$ 共享前两位.}\label{fig:10gapcodes}
+\end{figure}
+\FloatBarrier

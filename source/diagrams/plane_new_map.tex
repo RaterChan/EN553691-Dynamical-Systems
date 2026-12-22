@@ -1,0 +1,26 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1.49cm,y=.71cm,font=\small]
+ \fill[black!5] (-1.65,-4) rectangle (0,4);
+ \fill[bookteal!9] (0,0) plot[domain=0:4,samples=40,variable=\t] ({\t*\t/4},\t)--(4.85,4)--(4.85,-4)--(4,-4) plot[domain=-4:0,samples=40,variable=\t] ({\t*\t/4},\t)--cycle;
+ \fill[bookblue!10] (0,0) plot[domain=0:4,samples=40,variable=\t] ({\t*\t/4},\t)--(0,4)--cycle;
+ \fill[bookblue!10] (0,0) plot[domain=0:-4,samples=40,variable=\t] ({\t*\t/4},\t)--(0,-4)--cycle;
+ \draw[booknavy,-{Stealth[length=2mm]}](-1.75,0)--(5.15,0)node[right]{$\Delta$};
+ \draw[booknavy,-{Stealth[length=2mm]}](0,-4.13)--(0,4.42)node[above]{$\tau$};
+ \draw[bookteal,thick] (0,0)--(4.85,0);
+ \draw[bookblue,thick,domain=-4:4,samples=64,variable=\t] plot ({\t*\t/4},\t);
+ \foreach \sign/\st in {1/源,-1/汇}{
+  \node at (1.02,{3.28*\sign}) {\st 结点};
+  \node at (3.28,{1.96*\sign}) {\st 焦点};}
+ \node at (-.86,.59) {鞍点};
+ \node[bookteal,above] at (3.3,0) {中心};
+ \node[anchor=east] at (-.23,2.75) {平衡线};
+ \draw[->] (-.26,2.75)--(-.015,2.75);
+ \node[anchor=east] at (-.23,-2.75) {平衡线};
+ \draw[->] (-.26,-2.75)--(-.015,-2.75);
+ \node[bookblue,anchor=west] at (3,4.36) {$D=0$};
+ \draw[bookblue,->] (3.05,4.20)--(2.88,3.395);
+ \fill[booknavy] (0,0) circle (1.5pt);
+ \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\caption{迹与行列式的分类图. 先用纵轴 $\Delta=0$ 分出鞍点区, 再用 $\tau=0$ 区分汇与源. 抛物线 $\Delta=\tau^2/4$ 上的非零点对应星形或退化结点. 在参数原点 $O$ 处, 矩阵的秩区分静止与剪切.}\label{diag:4map}
+\end{figure}

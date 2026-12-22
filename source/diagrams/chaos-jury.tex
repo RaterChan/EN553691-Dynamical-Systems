@@ -1,0 +1,18 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=stealth,x=2cm,y=1.30cm]
+ \fill[teal!15] (-2,1)--(2,1)--(0,-1)--cycle;
+ \draw[->,gray](-2.6,0)--(2.7,0) node[right]{$\tau$};
+ \draw[->,gray](0,-1.43)--(0,1.75) node[above]{$\Delta$};
+ \draw[ink,thick](-2,1)--(2,1)--(0,-1)--cycle;
+ \draw[teal,dashed,thick](-.7,-.30)--(.7,-.30);
+ \draw[thin,teal] (.7,-.30)--(1.10,-.65) node[right,font=\scriptsize] {$\Delta=-0.3$};
+ \node[above] at (-1.38,1){$|\lambda|=1$};
+ \node[right] at (1.60,.36){$\lambda=1$};
+ \node[left] at (-1.60,.36){$\lambda=-1$};
+ \node at (-.66,.54){稳定区};
+ \node[below] at (0,-1){$-1$};
+ \node[left] at (-2,1){$(-2,1)$};
+ \node[right] at (2,1){$(2,1)$};
+\end{tikzpicture}
+\caption{Jury 判据的迹--行列式平面. 阴影内部的两根均在开单位圆内. 三边分别由 $p(-1)=0$、$p(1)=0$、$\Delta=1$ 给出. 两顶点之间的上边有共轭单位根. 对 $b=0.3$ 的 Hénon 映射, 虚线截出的稳定区为 $-0.7<\tau<0.7$.}\label{diag:10jury}
+\end{figure}

@@ -1,0 +1,15 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},font=\small,>=stealth,x=1.55cm,y=.77cm]
+\draw[->,gray] (-.13,0)--(4.69,0) node[right] {$t$};
+\draw[->,gray] (0,-.08)--(0,3.35) node[above] {$x(t)$};
+\foreach \a in {0,.9,1.8} {
+\draw[blue!75!black,thick,domain=\a:{\a+2.70},samples=60] plot (\x,{(\x-\a)^2/4});
+\fill[teal!75!black] (\a,0) circle(1.6pt);}
+\draw[teal!75!black,very thick] (0,0)--(4.41,0);
+\foreach \a/\t in {0/0,.9/{0.9},1.8/{1.8}} {\node[below] at (\a,0) {$\t$};}
+\node[anchor=west] at (2.89,2.29) {$x=(t-a)^2/4$};
+\end{tikzpicture}
+\caption{在 $\dot x=\sqrt{x}$、$x(0)=0$ 中, 取等待时间 $a=0,0.9,1.8$ 得到三条抛物线. 每条曲线与零解相切后向正半轴离开, 恒零解允许任意长的等待.}
+\label{fig:early-wait}
+\end{figure}

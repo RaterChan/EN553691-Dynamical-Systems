@@ -1,0 +1,20 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},x=1cm,y=1cm,font=\small,>=stealth]
+\draw[->,gray] (-.25,0)--(5.9,0) node[right] {$t$};
+\draw[->,gray] (0,-.2)--(0,2.75) node[above] {$x$};
+\draw[gray,densely dotted] (1,0) node[below] {$t_n$}--(1,.65);
+\draw[gray,densely dotted] (4.6,0) node[below] {$t_n+h$}--(4.6,2.4);
+\draw[gray,thick,dashed] (1,.65)--(4.6,1.35);
+\draw[orange!80!black,thick,->] (3.8,.90)--(5.4,1.80);
+\draw[blue!70!black,very thick,->] (1,.65)--(4.6,2.0125);
+\fill (1,.65) circle(1.8pt) node[above left] {$x_n$};
+\draw[fill=white] (4.6,1.35) circle(1.9pt) node[right=4pt] {$x_n+h k_1$};
+\fill[blue!75!black] (4.6,2.0125) circle(1.8pt) node[right] {$x_{n+1}$};
+\node[align=left,anchor=west] at (7.0,1.9) {$k_1=f(t_n,x_n)$};
+\node[align=left,anchor=west] at (7.0,1.27) {$k_2=f(t_n+h,x_n+h k_1)$};
+\node[align=left,anchor=west] at (7.0,.64) {蓝线斜率 $(k_1+k_2)/2$};
+\end{tikzpicture}
+\caption{Heun 法的一个时间步. 虚线按初始斜率 $k_1$ 预测终点, 橙线给预测终点处的斜率 $k_2$, 两个斜率的平均值确定蓝色校正步.}
+\label{fig:early-heun}
+\end{figure}

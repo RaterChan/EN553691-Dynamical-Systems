@@ -1,0 +1,14 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=stealth,x=1.08cm,y=1.08cm]
+ \foreach \shift/\phase/\labeltext in {0/0/{0},3.8/45/{\pi/4},7.6/90/{\pi/2}}{
+  \begin{scope}[shift={(\shift,0)}]
+   \draw[->,gray] (-1.13,0)--(1.25,0) node[right]{$u$};
+   \draw[->,gray] (0,-1.12)--(0,1.18) node[above]{$v$};
+   \draw[teal,thick] plot[domain=0:360,samples=81] ({cos(\x)},{cos(\x+\phase)});
+   \draw[orange!80!black,very thick,->] plot[domain=30:52,samples=9] ({cos(\x)},{cos(\x+\phase)});
+   \fill[ink] (1,{cos(\phase)}) circle[radius=1.5pt];
+   \node at (0,-1.40){$\omega\tau=\labeltext$};
+  \end{scope}}
+\end{tikzpicture}
+\caption{单位振幅余弦信号的延迟坐标 $(u,v)=(\cos\theta,\cos(\theta+\omega\tau))$. 实点是 $\theta=0$, 箭头指向相位增加的方向. 零延迟使两个读数重合; 增加延迟后同一圆周状态分别给出椭圆和圆.}\label{diag:10delay}
+\end{figure}

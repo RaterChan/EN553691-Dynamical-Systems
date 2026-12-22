@@ -1,0 +1,27 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=1.35cm,y=6.2cm]
+ \draw[->,gray] (0,0)--(6.72,0) node[right,ink] {$\theta$};
+ \draw[->,gray] (0,0)--(0,.56) node[above,ink] {$\rho$};
+ \foreach \p/\txt in {0/0,1.5708/{\pi/2},3.1416/{\pi},4.7124/{3\pi/2},6.2832/{2\pi}} {
+   \draw[gray](\p,.009)--(\p,0)node[below,ink] {$\txt$};
+ }
+ \foreach \p/\txt in {.15915/{1/(2\pi)},.47746/{3/(2\pi)}} {
+   \draw[densely dotted,gray] (6.28,\p)--(0,\p) node[left,ink] {$\txt$};
+ }
+ \draw[very thick,bookteal]plot[domain=0:6.283185,samples=129] (\x,{.1193662/(1.25-sin(\x r))});
+ \draw[very thick,dashed,ink]plot[domain=0:6.283185,samples=129] (\x,{.1193662/(1.25+sin(\x r))});
+ \node[bookteal] at (2.62,.35) {$\omega=5/4$};
+ \node[ink] at (5.88,.35) {$\omega=-5/4$};
+\end{scope}
+\begin{scope}[xshift=11.92cm,yshift=1.55cm]
+ \draw[gray] (0,0) circle(1.55);
+ \draw[gray!80](-1.6,0)--(1.6,0) (0,-1.63)--(0,1.63);
+ \draw[->,very thick,bookteal](0,0)--(0,.775)node[right] {$\mathrm i/2$};
+ \draw[->,very thick,ink,dashed](0,0)--(0,-.775)node[right] {$-\mathrm i/2$};
+ \draw[->,bookteal,thick](45:1.55) arc(45:135:1.55);
+ \draw[->,ink,thick,dashed](-45:1.55) arc(-45:-135:1.55);
+\end{scope}
+\end{tikzpicture}
+\caption{固定 $a=1$, 两支漂移群的条件密度相差半圈. 实线对应正频差, 虚线对应负频差. 右图中弧箭头表示旋转方向, 从圆心出发的向量表示各群的条件质心.}\label{fig:kura-density}
+\end{figure}

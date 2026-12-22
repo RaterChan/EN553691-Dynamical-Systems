@@ -1,0 +1,23 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[>=stealth,font=\small,x=.95cm,y=.95cm]
+\begin{scope}
+ \draw[step=1,gray!25] (-.25,-.25) grid (3.45,3.45);
+ \draw[->,gray](-.3,0)--(3.65,0) node[right]{$k_1$};
+ \draw[->,gray](0,-.3)--(0,3.7) node[above]{$k_2$};
+ \draw[->,thick,teal](0,0)--(2,0) node[midway,below]{$p$};
+ \draw[->,thick,orange!75!black](2,0)--(2,2) node[pos=.32,right]{$q$};
+ \draw[->,very thick,ink](0,0)--(2,2) node[midway,above left]{$k$};
+ \draw[densely dashed,gray] (2.5,0) arc[start angle=0,end angle=90,radius=2.5];
+ \node[fill=white,inner sep=1.2pt] at (1.12,3.04){$|k|=K$};
+\end{scope}
+\begin{scope}[shift={(7.0,.25)}]
+ \draw[->,gray] (-.4,0)--(3.6,0) node[right]{$v_1$};
+ \draw[->,gray] (0,-.4)--(0,3.45) node[above]{$v_2$};
+ \draw[->,thick,ink](0,0)--(2.28,1.54) node[right]{$\bm f$};
+ \draw[->,gray,thick](0,0)--(2,2) node[above]{$k$};
+ \draw[->,very thick,teal](0,0)--(.37,-.37) node[right]{$P_{k}\bm f$};
+ \draw[orange!75!black,dashed] (.37,-.37)--(2.28,1.54);
+\end{scope}
+\end{tikzpicture}
+\caption{左图在 $k_3=0$ 的波数平面取 $p=(2,0,0)$、$q=(0,2,0)$、$k=(2,2,0)$, 圆弧半径 $K=2.5$. 两输入波数落在圆内, 和波数落在圆外. 右图把振幅 $\bm f=(2.28,1.54,0)$ 沿 $k$ 和垂直于 $k$ 两个方向分解. 青色向量为 $P_k\bm f=(0.37,-0.37,0)$.}\label{diag:10fourier}
+\end{figure}

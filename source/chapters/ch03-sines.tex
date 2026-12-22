@@ -1,0 +1,39 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,flow/.style={bookblue,very thick,->},chthreeout/.style={draw=orange!80!black,fill=white,line width=.85pt},inward/.style={draw=bookteal,fill=bookteal}]
+\foreach \dy/\n/\sg/\title in {0/1/-1/{-\sin\theta},-3.7/2/1/{\sin 2\theta}}{
+\begin{scope}[yshift=\dy cm]
+\draw[->,gray] (-.25,0)--(7.95,0) node[right,text=black] {$\theta$};
+\draw[->,gray] (0,-1.13)--(0,1.23) node[left,text=black] {$f$};
+\draw[thick,bookblue,samples=121,domain=0:360,variable=\u] plot ({\u/50},{.92*\sg*sin(\n*\u)});
+\foreach \j/\k in {0/0,1/{\pi/2},2/\pi,3/{3\pi/2},4/{2\pi}}{
+ \draw[gray,densely dotted] (1.8*\j,-1.03)--(1.8*\j,1.03);
+ \node at (1.8*\j,-1.31) {$\k$};
+}
+\node at (3.6,1.28) {$f(\theta)=\title$};
+\begin{scope}[shift={(10.9,0)}]
+\draw[gray] (0,0) circle(1.13);
+\foreach \u/\a/\l in {0/right/0,90/above/{\pi/2},180/left/\pi,270/below/{3\pi/2}}{
+ \node[\a] at (\u:1.17) {$\l$};
+}
+\end{scope}
+\pgfmathtruncatemacro{\imax}{2*\n-1}
+\foreach \j in {0,...,\imax}{
+ \pgfmathsetmacro{\u}{180*\j/\n}
+ \pgfmathsetmacro{\midang}{\u+90/\n}
+ \pgfmathtruncatemacro{\direction}{\sg*(-1)^(\j)}
+ \draw[flow] ({(\midang-17*\direction)/50},0)--({(\midang+17*\direction)/50},0);
+ \begin{scope}[shift={(10.9,0)}]
+ \draw[flow] ({\midang-19*\direction}:1.13) arc[start angle={\midang-19*\direction},end angle={\midang+19*\direction},radius=1.13];
+ \ifnum\direction>0 \draw[chthreeout] (\u:1.13) circle(2.3pt);
+ \else \draw[inward] (\u:1.13) circle(2.3pt);\fi
+ \end{scope}
+ \ifnum\direction>0 \draw[chthreeout] ({\u/50},0) circle(2.3pt);
+ \else \draw[inward] ({\u/50},0) circle(2.3pt);\fi
+}
+\ifnum\sg>0 \draw[chthreeout] (7.2,0) circle(2.3pt);
+\else \draw[inward] (7.2,0) circle(2.3pt);\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{左侧在横轴上标出各开弧的流向, 右侧将 $0$ 与 $2\pi$ 接合. 实心点吸引, 空心点排斥. 上排的两个半圆都流向右端, 下排四个象限分别流向上、下两端.}
+\label{fig:ch03sines}
+\end{figure}

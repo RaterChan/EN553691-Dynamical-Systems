@@ -1,0 +1,35 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},font=\small,>=stealth]
+\begin{scope}[shift={(0,0)}]
+\draw[gray] (0,0) circle (0.95);
+\draw[blue!75!black,very thick,->] (17:0.95) arc (17.000:43.000:0.95);
+\draw[blue!75!black,very thick,->] (82.5:0.95) arc (82.500:67.500:0.95);
+\draw[blue!75!black,very thick,->] (97.5:0.95) arc (97.500:112.500:0.95);
+\draw[blue!75!black,very thick,->] (163:0.95) arc (163.000:137.000:0.95);
+\draw[blue!75!black,very thick,->] (197:0.95) arc (197.000:223.000:0.95);
+\draw[blue!75!black,very thick,->] (262.5:0.95) arc (262.500:247.500:0.95);
+\draw[blue!75!black,very thick,->] (277.5:0.95) arc (277.500:292.500:0.95);
+\draw[blue!75!black,very thick,->] (343:0.95) arc (343.000:317.000:0.95);
+\draw[fill=white] (0:0.95) circle (2.15pt);
+\draw[fill=black] (60:0.95) circle (2.15pt);
+\draw[fill=white] (90:0.95) circle (2.15pt);
+\draw[fill=black] (120:0.95) circle (2.15pt);
+\draw[fill=white] (180:0.95) circle (2.15pt);
+\draw[fill=black] (240:0.95) circle (2.15pt);
+\draw[fill=white] (270:0.95) circle (2.15pt);
+\draw[fill=black] (300:0.95) circle (2.15pt);
+\node at (0,-1.33) {$\dot\theta=\cos\theta\sin(3\theta)$};
+\end{scope}
+\begin{scope}[shift={(5.6,0)}]
+\draw[gray] (0,0) circle (0.95);
+\draw[blue!75!black,very thick,->] (193:0.95) arc (193.000:167.000:0.95);
+\draw[blue!75!black,very thick,->] (347:0.95) arc (347.000:373.000:0.95);
+\draw[fill=black] (90:0.95) circle (2.15pt);
+\draw[fill=white] (270:0.95) circle (2.15pt);
+\node at (0,-1.33) {$\dot\theta=\cos\theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{两个圆相图均以圆的最右端为 $\theta=0$, 增角取逆时针. 实心点吸引, 空心点排斥. 左图在 $\pi/2$ 和 $3\pi/2$ 两侧各有一对间距 $\pi/6$ 的相邻根. 右图由实线上的一个 $2\pi$ 周期首尾接合得到.}
+\label{fig:early-circles-key}
+\end{figure}

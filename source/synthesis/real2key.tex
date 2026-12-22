@@ -1,0 +1,22 @@
+\Solution{ex:dec2}
+同一向量场可从两个方向考察. 梯度条件检验两个分量能否由同一势函数求导得到, 机械能则记录阻尼沿轨道做的功.
+\begin{enumerate}
+\item[(a)] 将式~\eqref{eq:dec2} 的两分量记为 $f,g$. 由
+\[
+ \frac{\partial f}{\partial y}=1,\qquad
+ \frac{\partial g}{\partial x}=-1-3x^2
+\]
+可知混合偏导相等的必要条件处处失效, 故该系统为非梯度系统.
+\item[(b)] 将回复力 $-x-x^3$ 取负后积分, 加上动能, 得正定函数
+\[
+ H(x,y)=\frac{x^2}{2}+\frac{x^4}{4}+\frac{y^2}{2},\qquad
+ \dot H=(x+x^3)y+y(-x-x^3-\gamma y)=-\gamma y^2 .
+\]
+因此 $\gamma=0$ 时 $H$ 守恒, $\gamma>0$ 时 $H$ 满足定义~\ref{def:c6lyap}. 图~\ref{fig:dec2} 给出一次从静止释放的运动.
+\item[(c)] 若解以 $T>0$ 为周期, 在式~\eqref{eq:dec-diss} 中取 $U(x)=x^2/2+x^4/4$, 得
+\[
+ 0=H(x(T),y(T))-H(x(0),y(0))=-\gamma\int_0^T y(t)^2\,\dd t .
+\]
+连续性给出 $y\equiv0$, 代回得 $x(1+x^2)=0$. 因此只有常值解 $(0,0)$ 满足周期条件, 周期轨道的集合为空. 每条正向轨道留在紧的初始能量子水平集内. 直线 $y=0$ 中的最大不变集恰为原点, 由定理~\ref{thm:invariance} 得所有解都趋于原点.
+\end{enumerate}
+\input{diagrams/dec2}

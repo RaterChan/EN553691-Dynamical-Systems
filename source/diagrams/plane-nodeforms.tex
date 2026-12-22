@@ -1,0 +1,36 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=.98cm,y=.98cm,font=\small]
+\begin{scope}
+ \draw[->,gray] (-1.8,0)--(1.8,0) node[right] {$u$};
+ \draw[->,gray] (0,-1.2)--(0,1.3) node[above] {$v$};
+ \foreach \u/\v in {1.55/.95,1.65/-.55,.65/1.15,-1.55/-.95,-1.65/.55,-.65/-1.15}{
+   \draw[teal,thick,->] (\u,\v)--({.48*\u},{.48*\v});
+   \draw[teal,thick] ({.48*\u},{.48*\v})--(0,0);}
+ \fill (0,0) circle (1.5pt);
+ \node at (0,-1.62) {标量阵 $-I$};
+\end{scope}
+\begin{scope}[xshift=4.7cm]
+ \draw[->,gray] (-1.8,0)--(1.8,0) node[right] {$u$};
+ \draw[->,gray] (0,-1.2)--(0,1.3) node[above] {$v$};
+ \foreach \a/\b in {-.65/1.16,-1.42/.72,.46/.86,.65/-1.16,1.42/-.72,-.46/-.86}{
+  \draw[teal,thick,samples=64,domain=0:6,variable=\t] plot ({exp(-\t)*(\a+\b*\t)},{\b*exp(-\t)});
+  \draw[teal,thick,->] ({exp(-.30)*(\a+.30*\b)},{\b*exp(-.30)})--({exp(-.47)*(\a+.47*\b)},{\b*exp(-.47)});}
+ \draw[teal,thick,->] (-1.65,0)--(-.97,0);
+ \draw[teal,thick,->] (1.65,0)--(.97,0);
+ \fill (0,0) circle (1.5pt);
+ \node at (0,-1.62) {Jordan 块 $-I+N$};
+\end{scope}
+\begin{scope}[xshift=9.4cm]
+ \draw[->,gray] (-1.8,0)--(1.8,0) node[right] {$u$};
+ \draw[->,gray] (0,-1.2)--(0,1.3) node[above] {$v$};
+ \draw[very thick] (-1.63,0)--(1.57,0);
+ \foreach \v in {.43,.88,-.43,-.88}{
+  \draw[teal,thick] (-1.6,\v)--(1.58,\v);
+  \draw[teal,thick,->] ({-0.36*sign(\v)},\v)--({0.36*sign(\v)},\v);}
+ \node at (0,-1.62) {幂零阵 $N$};
+\end{scope}
+\end{tikzpicture}
+\caption{三个具有重根的平面流. 左图过原点的每一条直线都是特征直线. 中图的弯曲轨道沿唯一特征直线 $v=0$ 入射原点. 右图的粗线由平衡点组成, 其余各水平线上速度的第一分量为 $v$. 箭头指向时间增加的一侧.}
+\label{diag:4nodeforms}
+\end{figure}

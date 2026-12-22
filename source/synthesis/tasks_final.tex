@@ -1,0 +1,101 @@
+\begin{exercise}[同时形成的两个圆周瓶颈]\label{ex:synth-circbott}
+在圆周 $\R/(2\pi\Z)$ 上考察 $\dot\theta=a+\sin^2\theta$, $a\in\R$.
+\begin{enumerate}
+\item[(a)] 在一周角度内画出平衡分支, 标记稳定性. 给出相邻平衡间的运动方向以及各临界参数下的圆周流.
+\item[(b)] 在每个碰撞点展开向量场. 将局部方程精确化为鞍结标准型, 标明原参数中平衡对出现的一侧.
+\item[(c)] 取 $a>0$, 求整周通过时间的精确值及 $a\downarrow0$ 时的首项. 两个慢通行区各贡献多少?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[非对称双阱中的阻尼运动]\label{ex:synth-well}
+考虑阻尼系统
+\[
+ \dot x=y,\qquad \dot y=-2y-x(x+2)(x-1).
+\]
+\begin{enumerate}
+\item[(a)] 求全部平衡并分类. 给出鞍点入、出分离轨的切线与各焦点附近的旋向.
+\item[(b)] 取 $V(0)=0$, 构造机械能 $E=y^2/2+V(x)$. 画出势函数并标出三个驻点的高度, 再在相平面标出 $E<0$ 的区域.
+\item[(c)] 证明每条正向轨道收敛到一个平衡. 对 $E(0)<0$ 的初值, 根据其初始位置判定最终归宿.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[调制振子的俘获与返回]\label{ex:synth-ann}
+在去心平面上用极坐标表示一个调制振子,
+\[
+ \dot r=r(2+\cos\theta-r^2),\qquad \dot\theta=1 .
+\]
+\begin{enumerate}
+\item[(a)] 证明 $1/2\le r\le2$ 为俘获环域, 用平面极限集定理证明存在周期轨道.
+\item[(b)] 在截面 $\theta=0\pmod{2\pi}$ 上取 $u=r^{-2}$. 求首次返回映射的斜率与截距. 截距可写成定积分. 由此求周期轨道条数及最小周期.
+\item[(c)] 求横向 Floquet 乘子和吸引域. 再以沿周期轨道的散度积分核对乘子. 用方程检验曲线 $r=\sqrt{2+\cos\theta}$ 的切线方向, 判明它与周期轨道的关系.
+\end{enumerate}
+\end{exercise}
+
+\par\medskip\noindent
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+习题 & 方法回查\\\midrule
+\ref{ex:synth-circbott} & \hyperref[sec:normal-recipe]{代换的系数匹配}\quad
+\hyperref[sec:ch03method]{圆周上的局部坐标}\quad
+\hyperref[eq:turn-period]{整周时间积分}\\
+\ref{ex:synth-well} & \hyperref[eq:4characteristic]{迹与行列式}\quad
+\hyperref[exm:5duff]{双阱势的能级}\quad
+\hyperref[thm:invariance]{LaSalle 不变性原理}\\
+\ref{ex:synth-ann} & \hyperref[thm:pb]{平面极限集定理}\quad
+\hyperref[eg:cycle-angular]{角向扰动与整周收缩}\quad
+\hyperref[eq:cycle-mult]{横向乘子}\\\bottomrule
+\end{tabularx}
+\Needspace{18\baselineskip}
+\begin{exercise}[交替剪切的连续时间谱]\label{ex:synth-shear}
+时钟 $s\in\R/(2\Z)$ 满足 $\dot s=1$. 令 $\gamma=(\log2)/2$, $z=(x,y)^{\mathsf T}$.
+在 $0\le s<1$ 与 $1\le s<2$ 两段分别取 $j=1,2$. 状态在两段交接处连续, 各段方程为
+\[
+ \dot z=(-\gamma I+N_j)z,\qquad
+ N_1=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ N_2=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+\begin{enumerate}
+\item[(a)] 从 $s(0)=0$ 出发, 求两个单位时段各自的演化矩阵与走完两个时段的返回矩阵 $M$.
+\item[(b)] 求两个横向乘子, 在截面上画出特征方向及流向, 并分类增广系统中的周期轨道 $z=0$.
+\item[(c)] 比较每段生成矩阵的特征值与交替演化的增长率. 求沿周期轨道的三个连续时间 Lyapunov 指数, 用截面面积变化率检验其和.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[耗散截止与稀疏级联]\label{ex:synth-cascade}
+在边长为 $L$ 的立方体内, 速度尺度为 $U$, 能量传输率 $\varepsilon=U^3/L$, 尺度 $\ell$ 上的速度增量为 $\delta u_\ell=(\varepsilon\ell)^{1/3}$. 给定 $p\in\{1,2\}$ 和 $\nu_p>0$, 令
+\[
+ t_{\rm tr}(\ell)=\frac{\ell}{\delta u_\ell},\qquad
+ t_{\rm dis}(\ell)=\frac{\ell^{2p}}{\nu_p},\qquad
+ R_p=\frac{UL^{2p-1}}{\nu_p}>1 .
+\]
+\begin{enumerate}
+\item[(a)] 由传输与耗散时间相等求截止长度 $\eta_p$, 检查 $\nu_p$ 的量纲, 再用 $R_p$ 写出 $L/\eta_p$.
+\item[(b)] 以整个立方体为第零层. 每轮把各活动块沿三轴等分成八个闭立方体, 按同一规则保留其中六个. 求极限集的盒维数 $D$, 说明相邻子块的公共面怎样影响覆盖数的估计.
+\item[(c)] 在子块边长首次小于或等于 $\eta_p$ 时停止. 用 $(L/\eta_p)^D$ 的显式常数倍夹住活动块数. 分别求 $p=1,2$ 时的 $R_p$ 幂次, 再与各层保留全部八个子块的结果比较.
+\end{enumerate}
+\end{exercise}
+
+\Needspace{10\baselineskip}
+\begin{exercise}[两个频率簇的锁定与横向谱]\label{ex:synth-pair}
+在式~\eqref{eq:kura-model} 中取 $N=2m$, $m\ge2$, $K>0$. 两组各有 $m$ 个振子, 固有频率分别为 $\Omega_0+\nu$ 和 $\Omega_0-\nu$, 其中 $\nu>0$. 以 $\Omega_0$ 为角速度旋转坐标.
+\begin{enumerate}
+\item[(a)] 各组内的振子初相相同. 证明组内始终同步. 设两组相位为 $\alpha,\beta$, 求相差 $\delta=\alpha-\beta$ 的方程及序参量的模 $r$.
+\item[(b)] 求锁相支、临界耦合和稳定支的 $r(K)$, 将临界点附近的相差方程化为标准型. 在漂移区, 分别求相差增加一周和旋转系内各相位复原的最短时间.
+\item[(c)] 允许同组各振子的初相发生独立微扰. 将线性化分成整体转动、两组相对平移以及组内离差, 求全部特征值并判断锁相支的稳定性.
+\item[(d)] 两组在漂移区保持组内同步. 沿完整构型的一个周期, 求共同转动、相差和组内离差各自的 Floquet 乘子.
+\end{enumerate}
+\end{exercise}
+
+\par\medskip\noindent
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+习题 & 方法回查\\\midrule
+\ref{ex:synth-shear} & \hyperref[eq:4jordanlaw]{重根矩阵的演化}\quad
+\hyperref[eq:liouville]{体积变化}\quad
+\hyperref[def:08lyap]{沿轨道的切向谱}\\
+\ref{ex:synth-cascade} & \hyperref[def:09dims]{覆盖数与盒维数}\quad
+\hyperref[prop:09squeeze]{相邻尺度的夹逼}\quad
+\hyperref[eg:10landau]{Landau 自由度估计}\\
+\ref{ex:synth-pair} & \hyperref[eq:sine-period]{非匀速振子}\quad
+\hyperref[eq:kura-order]{复序参量}\quad
+\hyperref[eq:kura-rot]{旋转坐标}\quad
+\hyperref[prop:c6return]{截面返回与乘子}\\\bottomrule
+\end{tabularx}

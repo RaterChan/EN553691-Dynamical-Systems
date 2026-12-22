@@ -1,0 +1,605 @@
+\chapter{Lorenz 系统与混沌}\label{ch:08}
+平面对周期运动的限制随相空间维数而变. 三个耦合模态已能产生持续的不规则振荡. 本章从平衡分支和全局约束确定运动范围, 再由切向增长与返回映射描述轨道的预测时限和长期结构.
+
+\section{对流模态、对称性与谱面}
+流体加热产生的对流速度与温差可以用少量空间模态的振幅表示. \term{Lorenz 系统}{Lorenz system}的状态 $(x,y,z)$ 分别度量环流强度, 横向温差及垂直温度剖面对线性剖面的偏差. 
+以层厚 $h$ 为长度单位, 取无量纲坐标 $(\xi,\zeta)$, 其中 $-1/2\le\zeta\le1/2$. 将模态的常数因子吸收进单位, 流函数和相对于导热态的温度扰动分别展开为
+\[
+ \begin{aligned}
+ \psi&\propto x(t)\cos(\pi\zeta)\sin(\pi\xi/\sqrt2),\\
+ T-T_{\rm cond}
+   &=c_1 y(t)\cos(\pi\zeta)\cos(\pi\xi/\sqrt2)+c_2 z(t)\sin(2\pi\zeta).
+ \end{aligned}
+\]
+这里 $c_1,c_2$ 由振幅的归一化决定. 水平平移 $\sqrt2$ 使前两个模态变号, 竖直温度模态保持原值. 这一空间对称性将在振幅方程中保留.
+
+设运动黏度与热扩散率分别为 $\nu,\kappa>0$. \term{Prandtl 数}{Prandtl number} $\sigma=\nu/\kappa$ 表示两种扩散速率之比. 以\term{Rayleigh 数}{Rayleigh number} $\mathrm{Ra}=g\alpha_T\Delta T\,h^3/(\nu\kappa)$ 与对流临界值 $\mathrm{Ra}_c$ 的比值 $r=\mathrm{Ra}/\mathrm{Ra}_c>0$ 度量加热强度. 这里 $g$ 为重力加速度, $\alpha_T$ 为热膨胀系数, $\Delta T$ 为层底与层顶的温差. 对水平、竖直波数比 $a$, 两个温度模态的扩散衰减率之比为 $b=(2\pi)^2/[\pi^2(1+a^2)]$. 环流模态取 $a=1/\sqrt2$ 给 $b=8/3$. 以 $b>0$ 为几何参数, 三个振幅满足
+\begin{equation}\label{eq:08lorenz}
+ \dot x=\sigma(y-x),\qquad \dot y=x(r-z)-y,\qquad \dot z=xy-bz .
+\end{equation}
+设 $q=(x,y,z)^{\mathsf T}$, 右端记为 $\bm F(q)$. 绕 $z$ 轴的半周旋转 $S(x,y,z)=(-x,-y,z)$ 满足 $\bm F(Sq)=S\bm F(q)$, 故解的唯一性给出 $\Phi_t(Sq)=S\Phi_t(q)$. 所以一条完整轨道在 $S$ 下的像或与原轨道重合, 或构成与之分离的对称伴轨. 一旦二者相交, 由唯一性它们就是同一轨道的时间平移. 对称变换的固定轴 $x=y=0$ 上有 $z(t)=z(0)e^{-bt}$. 投影到 $xy$ 平面后, 关于原点的角速度满足 
+\[
+ (x^2+y^2)\dot\theta=x\dot y-y\dot x=(r-z)x^2+(\sigma-1)xy-\sigma y^2.
+\]
+在 $x=0,\ y\ne0$ 处, $\dot\theta=-\sigma$, 轨道从上方看顺时针通过. 在 $y=0$ 且 $x\ne0$ 的射线上, 其符号取决于轨道高度相对 $r$ 的位置.
+
+\begin{proposition}[平衡分支与原点谱]\label{prop:08origin}
+原点 $O$ 对所有参数均为平衡. $r>1$ 时还有 $C_\pm=(s,s,r-1)$, 其中 $s=\pm\sqrt{b(r-1)}$. 原点的特征值为
+\begin{equation}\label{eq:08roots}
+ \lambda_\pm=\frac{-(\sigma+1)\pm\sqrt{(\sigma-1)^2+4\sigma r}}2,\qquad \lambda_z=-b .
+\end{equation}
+当 $0<r<1$ 时原点为汇. 当 $r>1$ 时, 它的一维不稳定方向位于 $xy$ 平面.
+\end{proposition}
+\begin{proof}
+式~\eqref{eq:08lorenz} 中第一与第三个平衡条件给 $y=x$, $bz=x^2$, 第二式即 $x(r-1-x^2/b)=0$. 在 $O$ 处,
+\[
+ \left.\frac{\partial\bm F}{\partial(x,y,z)}\right|_O
+ =\begin{pmatrix}-\sigma&\sigma&0\\ r&-1&0\\0&0&-b\end{pmatrix}.
+\]
+前两维块的迹为 $-(1+\sigma)$, 行列式为 $\sigma(1-r)$, 判别式 $(\sigma-1)^2+4\sigma r>0$. 所求实根在 $r<1$ 时同负, 在 $r>1$ 时异号. 对应的特征方向可取 $(1,1+\lambda_\pm/\sigma,0)$, 第三方向为 $z$ 轴. 对 $r>1$, $\lvert\lambda_-\rvert>\lambda_+$. 将 $b$ 代入二次多项式可得 $\lambda_+>b$ 当且仅当
+\[
+ b^2+(\sigma+1)b+\sigma(1-r)<0
+ \quad\Longleftrightarrow\quad r>1+\frac{b(\sigma+1+b)}{\sigma}.
+\]
+对 $\sigma=10,b=8/3$, 右端阈值为 $209/45\simeq4.64$. 在该阈值以上, 强收缩、扩张、弱收缩三种方向的速率按 $|\lambda_-|>\lambda_+>b$ 排列.
+\end{proof}
+\subsection{判别式的边界与固定参数截面}
+图~\ref{fig:lorenzspec} 以 $\sigma$ 为第一底轴, $r$ 为第二底轴, 高度为平面线性块的特征值. 在物理参数区 $\sigma>0,r>0$ 内判别式为正, 上、下两片实曲面分别给 $\lambda_+,\lambda_-$. 固定 $\sigma$ 后沿 $r$ 方向切开, $\lambda_+$ 在 $r=1$ 由负变正, $\lambda_-$ 始终为负. 第三个特征值在截面上给水平直线 $\lambda=-b$.
+
+手绘截线时可反解特征方程. 固定 $\sigma\ne0$, 以 $\lambda$ 为参数作曲线
+\[
+ r=1+\frac{\lambda(\lambda+\sigma+1)}{\sigma}
+  =\frac{1}{\sigma}\left(\lambda+\frac{\sigma+1}{2}\right)^2
+    -\frac{(\sigma-1)^2}{4\sigma}.
+\]
+对 $\sigma=2$ 先标顶点 $(r,\lambda)=(-1/8,-3/2)$, 接着标 $r=1$ 时的两点 $(1,0),(1,-3)$. 在 $r=3/2$ 上截到两根 $(-3\pm\sqrt{13})/2$. 连结各截线的顶点便得到谱面折叠处的曲线.
+
+将 $\sigma,r$ 延拓为实参数, 判别式为零的投影曲线满足
+\begin{equation}\label{eq:08disc}
+ r_{\mathrm d}(\sigma)=-\frac{(\sigma-1)^2}{4\sigma},
+ \qquad \sigma\ne0.
+\end{equation}
+在 $\sigma>0$ 半平面, 两实片位于 $r\ge r_{\mathrm d}$ 一侧. 在 $\sigma<0$ 半平面, 它们位于 $r\le r_{\mathrm d}$ 一侧. 交界处两根等于 $-(\sigma+1)/2$. 越过交界进入判别式为负的区域, 共轭根的实部都等于 $-(\sigma+1)/2$, 虚部为 $\pm\sqrt{-(\sigma-1)^2-4\sigma r}/2$. 在 $\sigma=0$ 上, 平面块的两根恒为 $0,-1$. 全平面上的零根轨迹由行列式 $\sigma(1-r)=0$ 给出. 在 $r=1$ 上, 第二根为 $-(\sigma+1)$, 因而 $(-1,1)$ 是双零根点.
+\BookFig{lorenzspec}
+
+图~\ref{diag:08roll} 在对流层中画出三个振幅所乘的形状. 手绘时先画出流函数的零等值线, 再在各格内画闭合等值线. 振幅 $x$ 变号时流线的流向反转. 水平温差模态在两条截线 $\xi=0$ 和 $\xi=\sqrt2$ 上取相反的值, 竖向模态则在 $\zeta=0$ 两侧异号.
+\input{diagrams/chaos-roll}
+
+
+\subsection{对流分支上的失稳}
+在 $r=1$ 处, $C_\pm$ 从原点分出. 计算这对平衡的谱可以同时判定叉形的方向和下一次失稳的类型.
+\Needspace{5\baselineskip}
+\begin{example}[对称分支的稳定性与 Hopf 阈值]\label{eg:08hopf}
+以 $s=\pm\sqrt{b(r-1)}$ 同时处理两支. 一次展开保留两处相同的平方项,
+\[
+ \begin{aligned}
+ p(\lambda)
+ &=\begin{vmatrix}\lambda+\sigma&-\sigma&0\\
+                   -1&\lambda+1&s\\ -s&-s&\lambda+b\end{vmatrix}\\
+ &=(\lambda+\sigma)\big[(\lambda+1)(\lambda+b)+s^2\big]
+         +\sigma\big[-(\lambda+b)+s^2\big].
+ \end{aligned}
+\]
+利用 $s^2=b(r-1)$, 得
+\begin{equation}\label{eq:08cubic}
+ \begin{aligned}
+ p(\lambda)&=\lambda^3+A\lambda^2+B\lambda+C,\\
+ A&=\sigma+b+1,\qquad B=b(\sigma+r),\qquad C=2\sigma b(r-1).
+ \end{aligned}
+\end{equation}
+当 $r>1$ 时三系数为正, 每个实根均为负. 若有三个实根 $-u,-v,-w$, 则 $AB-C=(u+v)(v+w)(w+u)>0$. 若实根为 $-a$, 另两根为 $u\pm iv$ 且 $v\ne0$, 比较系数得
+\[
+ AB-C=(a-2u)(u^2+v^2-2au)-a(u^2+v^2)
+     =-2u\big[(a-u)^2+v^2\big].
+\]
+这就证明了\term{Routh--Hurwitz 判据}{Routh--Hurwitz criterion}在正系数三次式中的形式,
+\[
+ \max_j\operatorname{Re}\lambda_j<0
+ \quad\Longleftrightarrow\quad
+ AB-C=b\big[\sigma(\sigma+b+3)-(\sigma-b-1)r\big]>0 .
+\]
+两支在 $r=1$ 右侧均为汇, 所以 $r=1$ 处为超临界叉形. 当 $\sigma\le b+1$ 时, 稳定性延续到所有 $r>1$. 当 $\sigma>b+1$ 时, 两支在 $1<r<r_H$ 为汇, 到达
+\begin{equation}\label{eq:08hopf}
+ r_H=\frac{\sigma(\sigma+b+3)}{\sigma-b-1},\qquad
+ p(\lambda)=(\lambda+A)(\lambda^2+B),\qquad
+ \omega_H=\sqrt{b(\sigma+r_H)}
+\end{equation}
+时出现纯虚根 $\pm i\omega_H$. 对 $p(\lambda(r))=0$ 微分, 代入 $\lambda=i\omega_H$ 得
+\[
+ \left.\frac{\dd\lambda}{\dd r}\right|_{r_H}
+ =-\frac{bi\omega_H+2\sigma b}{-2B+2Ai\omega_H},
+ \qquad
+ \left.\frac{\dd\operatorname{Re}\lambda}{\dd r}\right|_{r_H}
+ =\frac{b(\sigma-b-1)}{2(A^2+B)}>0.
+\]
+过阈值后共轭对进入右半平面, 实根保持为负. 图~\ref{diag:08branches} 给出标准 $\sigma,b$ 下的平衡分支.
+\end{example}
+\input{diagrams/chaos_new_branches}
+
+\begin{example}[由慢方向得到叉形标准型]\label{eg:08normal}
+置 $\mu=r-1$, 把 $\dot\mu=0$ 加入方程. 临界点处的慢方向为 $(1,1,0)$, 其余两方向的特征值为 $-(\sigma+1)$ 与 $-b$. 在局部中心流形上用 $x,\mu$ 作坐标, 写 $y=x+u(x,\mu)$, $z=v(x,\mu)$. 由半周对称性可取 $u$ 关于 $x$ 为奇函数, $v$ 为偶函数. 利用平衡支 $x=0$ 及临界切线写出
+\[
+ u=A\mu x+B x^3+O\bigl(|x|(|\mu|+x^2)^2\bigr),
+ \qquad v=C x^2+O\bigl(x^2(|\mu|+x^2)\bigr).
+\]
+系数由图像在流下保持不变这一条件确定. 把 $\dot x=\sigma u$ 代入 $\dot y,\dot z$ 的链式法则,
+\[
+ \begin{aligned}
+ (1+\partial_x u)\sigma u&=\mu x-u-xv,\\
+ (\partial_x v)\sigma u&=x(x+u)-bv .
+ \end{aligned}
+\]
+第二行的 $x^2$ 系数给 $bC=1$. 第一行的 $\mu x,x^3$ 系数分别给 $(1+\sigma)A=1$, $(1+\sigma)B=-C$. 取 $X=x/\sqrt b$, $\tau=\sigma t/(1+\sigma)$, 得
+\begin{equation}\label{eq:08normal}
+ \frac{\dd X}{\dd\tau}=\mu X-X^3+O\bigl(|X|(|\mu|+X^2)^2\bigr).
+\end{equation}
+主项的稳定支 $X=\pm\sqrt\mu$ 对应 $C_\pm$ 的横坐标 $x=\pm\sqrt{b\mu}$. 临界时 $\mu=0$, 三次项使慢方向趋向原点.
+\end{example}
+\FloatBarrier
+
+\begin{example}[判定标准参数的 Hopf 方向]\label{eg:08direction}
+取 $\sigma=10,b=8/3$, 则 $r_H=470/19$, $\omega_H^2=1760/19$. 由对称性只需计算 $C_+$ 一支. 平移该平衡至零点, 以 $J$ 记原向量场在此平衡处的 Jacobi 矩阵. 方程和二次项为
+\[
+ \dot u=Ju+\tfrac12\mathcal B(u,u),\quad
+ \mathcal B(u,v)=(0,-u_1v_3-u_3v_1,u_1v_2+u_2v_1)^{\mathsf T}.
+\]
+令 $\xi=i\omega_H$, 取列向量 $q$ 与行向量 $p$ 满足 $Jq=\xi q,\ pJ=\xi p$. 逐行代入可取
+\[
+ q=\begin{pmatrix}1\\1+\xi/10\\ [1-(1+\xi)(1+\xi/10)]/s\end{pmatrix},
+ \qquad
+ p=\left(\frac{(1+\xi)m-s}{10},\,m,\,1\right),\quad
+ m=-\frac{b+\xi}{s}.
+\]
+线性振荡中 $w$ 和 $\bar w$ 的频率互为相反数. 单项式 $w^j\bar w^k$ 的频率为 $(j-k)\omega_H$, 与 $w$ 同频要求 $j-k=1$. 二次项均可由坐标变换消去, 三次项中共振项恰为 $w^2\bar w$. 在中心流形上取复正规坐标 $w$, 写
+\[
+ u=wq+\bar w\bar q+h_{20}w^2+h_{11}w\bar w+\bar h_{20}\bar w^2+O(|w|^3),
+ \quad
+ \dot w=\xi w+c\,w^2\bar w+O(|w|^4).
+\]
+二次项 $w^2,w\bar w$ 对应频率 $2\omega_H,0$. 逐项比较得到
+\[
+ h_{20}=(2\xi I-J)^{-1}\mathcal B(q,q)/2,\qquad
+ h_{11}=-J^{-1}\mathcal B(q,\bar q).
+\]
+例如 $\mathcal B(q,\bar q)$ 的第三分量为 $2$, 解 $Jh_{11}=-\mathcal B(q,\bar q)$ 的第一行给出前两分量相等. 两个线性方程组解为
+\[
+ h_{11}\simeq\begin{pmatrix}-.17474\\-.17474\\-.29268\end{pmatrix},\qquad
+ h_{20}\simeq\begin{pmatrix}.06533-.02218 i\\.10802+.10357 i\\.09886-.10990 i\end{pmatrix}.
+\]
+在 $w^2\bar w$ 项中, 未知三次系数 $h_{21}$ 乘以 $\xi I-J$. 左乘 $p$ 消去这一项, 余下
+\[
+ c=\frac{p\big[\mathcal B(q,h_{11})+\mathcal B(\bar q,h_{20})\big]}{pq},
+ \qquad
+ \operatorname{Re}c=\frac{2887543848}{186684927761}\simeq0.01547>0 .
+\]
+记式~\eqref{eq:08hopf} 处共轭对实部的横截速度为 $\gamma>0$. 用 $w=\rho e^{i\theta}$ 分离实部得到
+\[
+ \dot\rho=\rho\{\gamma(r-r_H)+(\operatorname{Re}c)\rho^2
+               +o(|r-r_H|+\rho^2)\}.
+\]
+按定理~\ref{thm:c7hopf}, 分岔为次临界型. 周期支满足 $\rho^2\sim \gamma(r_H-r)/\operatorname{Re}c$, 位于阈值左侧. 主项在非零平衡半径的导数为 $2(\operatorname{Re}c)\rho^2>0$, 故小周期轨道沿径向扩张, 沿横截中心流形的方向收缩. 后一个方向的 Floquet 指数在 $r\uparrow r_H$ 时趋于 $-A$.
+\end{example}
+
+\section{整体约束、吸收区域与长期集合}
+局部谱决定平衡附近的方向, 整体函数控制相空间中任意有界初值集. 沿式~\eqref{eq:08lorenz} 的物质体 $U(t)=\Phi_t(U_0)$, 由 Liouville 公式~\eqref{eq:liouville}, 边界速度的法向通量等于体积的变化率, 故
+\begin{equation}\label{eq:08vol}
+ \frac{\mathrm d}{\mathrm dt}|U(t)|=\int_{U(t)}\nabla\cdot\bm F\,\mathrm dq
+ =-(\sigma+1+b)|U(t)|,\qquad |U(t)|=e^{-(\sigma+1+b)t}|U_0|.
+\end{equation}
+于是任何包围正体积, 分片光滑的闭曲面都有负总通量, 处处切向的不变环面与该通量公式矛盾. 在平衡处实部之和为负. 在 $T$ 周期轨道处, 沿流乘子为 $1$, 两个横向乘子的乘积为 $e^{-(\sigma+1+b)T}<1$. 因此双曲平衡和双曲周期轨道各自至少具有一个稳定方向.
+
+\subsection{用消项条件选择能量}
+为使三次项相消, 取 $y^2$ 与 $z^2$ 的系数相同. 设
+\[
+ W_{a,d}=\tfrac12\big[ax^2+y^2+(z-d)^2\big],\qquad a>0.
+\]
+将各方程分别乘以 $ax,y,z-d$ 后相加, 可得
+\begin{equation}\label{eq:08energyfamily}
+ \dot W_{a,d}=-a\sigma x^2-y^2-bz(z-d)+(a\sigma+r-d)xy.
+\end{equation}
+证明原点稳定时取 $d=0$, 使最低点位于原点. 估计大球外的流向时取 $d=a\sigma+r$, 消去剩余的 $xy$ 项. 再选 $a=1$ 得球, 选 $a=r/\sigma$ 得以 $z=2r$ 为中心的椭球.
+
+\begin{proposition}[原点的全局吸引与吸收球]\label{prop:08absorber}
+当 $0<r\le1$ 时原点全局渐近稳定. 对任意 $r>0$, 记 $d=r+\sigma$, $c=\min(2\sigma,2,b)$. 每个 $R^2>bd^2/c$ 给出一个以 $(0,0,d)$ 为心, 半径 $R$ 的\term{吸收球}{absorbing ball}. 任意有界初值集在有限时间后整体进入并留在球内.
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item \emph{原点的吸引性.}
+取径向无界的正定函数
+\[
+ V=\frac{x^2}{2\sigma}+\frac{y^2+z^2}{2}.
+\]
+沿轨道求导时, $xyz$ 两项相消. 对 $x,y$ 完成平方得
+\[
+ \dot V=-\left(x-\frac{r+1}{2}y\right)^2
+        -\frac{(1-r)(3+r)}4\,y^2-bz^2 .
+\]
+右端在 $-3<r<1$ 时负定, 其中包括物理参数区间 $0<r<1$. $r=1$ 时, $\dot V=0$ 的集合为 $\{x=y,\ z=0\}$. 在该集合上 $\dot z=x^2$, 保持在其中的轨道只有原点. Lyapunov 判据与 LaSalle 不变性原理分别给出两个参数情形下的全局渐近稳定.
+\item \emph{所有有界初值的统一估计.}
+设 $d=r+\sigma$, 以 $(0,0,d)$ 为心取平方距离的一半 $W$. 乘积项抵消, 再对 $z$ 完成平方,
+\[
+ \begin{aligned}
+ W&=\tfrac12\big[x^2+y^2+(z-d)^2\big],\\
+ \dot W&=-\sigma x^2-y^2-b(z-d/2)^2+\tfrac14bd^2\\
+       &\le-cW+\tfrac12bd^2,\qquad c=\min(2\sigma,2,b).
+ \end{aligned}
+\]
+最后一步用了 $(z-d/2)^2\ge(z-d)^2/2-d^2/4$. 积分后得到
+\begin{equation}\label{eq:08ballentry}
+ W(t)\le H+\big(W(0)-H\big)e^{-ct},
+ \qquad H=\frac{bd^2}{2c}.
+\end{equation}
+有界初值集上的 $W(0)$ 具有统一上界. 因 $H<R^2/2$, 式~\eqref{eq:08ballentry} 在有限时间后保证 $W(t)<R^2/2$. 球面上的严格不等式 $\dot W<0$ 给正不变性. 统一有界还保证解的正向延拓.\qedhere
+\end{enumerate}
+\end{proof}
+
+图~\ref{fig:absorber} 将 $\dot W=0$ 的椭球与吸收球放在同一坐标系中. 前者以 $z=d/2$ 为中心, 后者以 $z=d$ 为中心. 球面各点均处在 $\dot W<0$ 的区域, 所以轨线在球面上沿正时间从外向内横穿.
+\BookFig{absorber}
+
+按式~\eqref{eq:08energyfamily} 取 $V_E=2\sigma W_{r/\sigma,2r}=rx^2+\sigma y^2+\sigma(z-2r)^2$. 沿流有
+\[
+ \dot V_E=-2\sigma\{rx^2+y^2+b(z-r)^2-br^2\}
+ \le -cV_E+4\sigma br^2.
+\]
+最后一步使用 $(z-r)^2\ge(z-2r)^2/2-r^2$. 因此 $V_E>K$ 的解朝内穿过任何 $K>4\sigma br^2/c$ 的水平椭球, 给出另一族吸收域.
+
+\subsection{从吸收域得到不变集}
+把已经进入捕获区的点再向前演化, 得到一族不断缩小的集合. 它们的公共部分描述可以任意久地留在区内的完整轨道.
+\begin{proposition}[紧捕获区的极限]\label{prop:08trap}
+设连续流的非空紧区域 $K$ 满足 $\Phi_t(K)\subset\operatorname{int}K$ 对一切 $t>0$ 成立. 则
+\[
+ A=\bigcap_{t\ge0}\Phi_t(K)
+ \quad\text{满足}\quad
+ \Phi_s(A)=A\quad(s\ge0),\qquad \sup_{q\in K}d(\Phi_t(q),A)\xrightarrow[t\to\infty]{}0.
+\]
+称 $A$ 为该捕获区的\term{吸引集合}{attracting set}.
+\end{proposition}
+\begin{proof}
+半群律给 $\Phi_{t+s}(K)\subset\Phi_t(K)$ ($s\ge0$). 对整数时刻应用递降紧集引理~\ref{lem:nestedcompact}, 得非空紧交 $A$. 取 $A$ 的任一 $\varepsilon$ 邻域, 足够晚的像集都在其中, 即得一致吸引性. 对 $a\in A$ 与固定 $s>0$, 紧集 $\Phi_n(K)\cap\Phi_s^{-1}(\{a\})$ 逐级嵌套且非空, 因 $a\in\Phi_{n+s}(K)$. 取交就得到 $A$ 中映至 $a$ 的原像. 正向包含性直接由半群律得出.
+\end{proof}
+
+\begin{definition}[吸引子]\label{def:08attractor}
+非空紧不变集 $A$ 若吸引其某个开邻域中的每一点, 并在所有满足这两项条件的集合中按包含关系极小, 称为\term{吸引子}{attractor}. 其吸引域见定义~\ref{def:basin}.
+\end{definition}
+
+\begin{example}[圆盘、圆周与吸引域]\label{eg:08disk}
+取 $\dot\rho=\rho(1-\rho^2),\ \dot\theta=1$. 在 $\rho>0$ 上, 令 $v=\rho^{-2}-1$, 则 $\dot v=-2v$. 因此
+\[
+ \rho(t)=\big[1+(\rho(0)^{-2}-1)e^{-2t}\big]^{-1/2}
+ \longrightarrow1 .
+\]
+任取半径 $R>1$ 的闭圆盘, 其正向像均为以 $\rho(t;R)$ 为半径的圆盘, 交为闭单位圆盘. 其中的单位圆本身已经吸引整个去心平面, 每个圆上点的正轨道又遍历整圈, 故单位圆为吸引子. 图~\ref{diag:08disk} 分别画出集的演化和点的极限.
+\end{example}
+\input{diagrams/chaos_new_disk}
+
+\begin{example}[分隔两吸引域的鞍点]\label{eg:08interval}
+对 $\dot x=x(1-x^2),\ \dot y=-y$, 区间 $I=[-1,1]\times\{0\}$ 在流下保持不变. 两端和中点均固定, 其间两条轨道分别从中点通往一端. 由 $\dot y=-y$ 得 $y\to0$, 由 $x$ 的相线可得
+\[
+ \lim_{t\to\infty}x(t)=
+ \begin{cases}-1,&x(0)<0,\\ 0,&x(0)=0,\\1,&x(0)>0.\end{cases}
+\]
+所以 $I$ 吸引全平面. 其中的两个单点集 $\{(-1,0)\},\{(1,0)\}$ 分别吸引左、右开半平面, 它们就是极小的吸引子. $y$ 轴为两吸引域的公共边界.
+\end{example}
+
+\section{误差伸长、返回映射与参数演化}
+沿同一条轨道跟踪切向扰动, 可以量出误差的伸长率. 再把轨道与截面的同向交点依次记下, 连续演化便给出离散的返回映射.
+
+\subsection{变分方程与指数}
+沿轨道 $q(t)=\Phi_t(q_0)$, 令 $Y(t)$ 为流对初值的导数. 它将状态空间中一小团初始扰动变为时刻 $t$ 的切向椭球,
+\[
+ \dot Y(t)=\left.\frac{\partial\bm F}{\partial\bm q}\right|_{q(t)}Y(t),
+ \qquad Y(0)=I .
+\]
+设 $s_1(t)\ge\cdots\ge s_n(t)>0$ 为 $Y(t)$ 的奇异值. 
+\begin{definition}[沿轨道的切向谱]\label{def:08lyap}
+若以下极限存在, 则依次定义沿轨道的\term{Lyapunov 指数}{Lyapunov exponent},
+\[
+ \lambda_j=\lim_{t\to\infty}\frac{\log s_j(t)}{t},
+ \qquad 1\le j\le n .
+\]
+\end{definition}
+由奇异值的体积解释, $\sum_{j=1}^k\lambda_j$ 为最大 $k$ 维体积元的对数增长率. 对全部方向取积, 再用式~\eqref{eq:liouville}, 得
+\begin{equation}\label{eq:08sum}
+ \sum_{j=1}^n\lambda_j
+ =\lim_{t\to\infty}\frac{\log|\det Y(t)|}{t}
+ =\lim_{t\to\infty}\frac1t\int_0^t
+          (\nabla\cdot\bm F)(q(s))\,\dd s.
+\end{equation}
+若沿轨道的系数矩阵范数至多 $L$, 对单位向量 $v$ 有
+\[
+ \|Y(t)v\|\le1+\int_0^tL\|Y(s)v\|\,\dd s .
+\]
+Gronwall 不等式给 $\|Y(t)\|\le e^{Lt}$, 从而 $\lambda_1\le L$.
+ 
+固定 $v\ne0$. 若 $t^{-1}\log(\|Y(t)v\|/\|v\|)$ 收敛, 称其极限为方向 $v$ 的增长率. 在乘法遍历定理的正则点, 它是定义~\ref{def:08lyap} 中的一个指数. 对恒等式 $\Phi_t(\Phi_s(q_0))=\Phi_{t+s}(q_0)$ 关于 $s$ 求导, 在 $s=0$ 处得
+\[
+ Y(t)\bm F(q_0)=\bm F(\Phi_t(q_0)).
+\]
+因此在 $\bm F(q_0)\ne0$ 时, 流向增长率等于轨道速率的对数增长率. 例如沿轨道有 $0<m\le\|\bm F(q(t))\|\le M$, 则
+\[
+ \frac{1}{t}\log\frac{\|Y(t)\bm F(q_0)\|}{\|\bm F(q_0)\|}
+ =\frac{\log\|\bm F(q(t))\|-\log\|\bm F(q_0)\|}{t}\longrightarrow0.
+\]
+若存在 $t_j\to\infty$ 使 $q(t_j)\to q_0$, 则称该点为\term{回归点}{recurrent point}. 对非平衡回归点, 速率对数差 $\log\|\bm F(q(t_j))\|-\log\|\bm F(q_0)\|$ 趋于零. 因此一旦流向指数存在, 沿子列求极限即得指数为零. 这给出从体积变化与已知首指数补齐三维谱的方法, 见习题~\ref{ex:q09burke}.
+
+图~\ref{fig:stretch} 以三个主轴说明伸长和压缩.
+\BookFig{stretch}
+\FloatBarrier
+
+
+\begin{definition}[敏感依赖]\label{def:08sensitive}
+在不变集 $A$ 上, 若存在 $\delta>0$, 使任意 $q\in A$ 和任意 $\varepsilon>0$ 都有 $q'\in A$ 和 $t>0$ 满足
+\[
+ d(q,q')<\varepsilon,\qquad d(\Phi_t(q),\Phi_t(q'))\ge\delta,
+\]
+则称演化在 $A$ 上具有\term{初值敏感依赖}{sensitive dependence on initial conditions}.
+\end{definition}
+\begin{definition}[拓扑传递性]\label{def:08transitive}
+若对不变集 $A$ 内任意两个非空相对开集 $U,V$, 存在 $t>0$ 使 $\Phi_t(U)\cap V\ne\varnothing$, 则称流在 $A$ 上具有\term{拓扑传递性}{topological transitivity}.
+\end{definition}
+在例~\ref{eg:08disk} 的单位圆上, 从任一圆弧出发都能转到另一给定圆弧, 故流有传递性. 两点间距离始终为 $2|\sin(\Delta\theta/2)|$, 其中 $\Delta\theta$ 为初始角差. 给定分离尺度 $\delta$, 取初距小于 $\delta/2$, 这对轨道的距离就一直小于 $\delta/2$.
+
+在有界不变集上, 确定性演化、典型轨道的非周期性与敏感依赖共同刻画\term{混沌}{chaos}. 若吸引子同时呈现分层的分形几何与混沌运动, 称为\term{奇异吸引子}{strange attractor}. 第~\ref{ch:09}~章将用覆盖与访问频率度量这种几何.
+
+\begin{example}[标准参数的误差增长]\label{eg:08sensitive}
+取 $(\sigma,r,b)=(10,28,8/3)$. \href{https://doi.org/10.1007/s102080010018}{Tucker (2002, 主定理, 第 57 页)} 对这组经典参数的计算机辅助证明建立了稳健的奇异吸引子的存在性. 局部分析控制轨道在原点附近的通过方式, 区间算术控制离开该区域后到下一次返回的轨道与切向量. 吸引子具有统一收缩方向及面积扩张的中心不稳定平面. 体积公式~\eqref{eq:08vol} 与不变性给
+\[
+ |A|=e^{-41t/3}|A|\quad(t>0),\qquad |A|=0 .
+\]
+其唯一的\term{Sinai--Ruelle--Bowen 测度}{Sinai--Ruelle--Bowen measure}简称 SRB 测度, 支撑为整个吸引子. SRB 测度沿局部不稳定流形的条件测度相对于该流形的体积绝对连续. 在此模型中, 吸引域里 Lebesgue 几乎处处的初值都有相同的长期访问统计. 这一性质由定义~\ref{def:09phys} 表述.
+
+式~\eqref{eq:08sum} 给出
+\[
+ \lambda_1+\lambda_2+\lambda_3=-41/3,\qquad
+ (\lambda_1,\lambda_2,\lambda_3)\simeq(0.906,0,-14.572).
+\]
+右式为典型轨道的数值谱. 初距 $\delta_0$ 与容许误差 $a>\delta_0$ 均在指数增长的尺度内时,
+\begin{equation}\label{eq:08horizon}
+ \delta_0 e^{\lambda_1 t_H}\simeq a
+ \quad\Longrightarrow\quad
+ t_H\simeq \frac{\log(a/\delta_0)}{\lambda_1}.
+\end{equation}
+这里 $t_H$ 为\term{预测时限}{predictability horizon}. 要由数据估计 $\lambda_1$, 可取两条已经历暂态的邻近轨道, 在同一时间网格上记录对数距离, 选取初始方向调整之后、距离饱和之前的区间求斜率. 因为 $\|u\|_2\le\|u\|_1\le\sqrt3\,\|u\|_2$, 两种范数的对数比至多为 $\log\sqrt3$. 除以时间后其影响趋于零.
+\end{example}
+图~\ref{diag:08distance} 给出一次有限观测窗的测量. 取例~\ref{eg:08sensitive} 的参数, 从 $(10,10,10)$ 积分 $5$ 个时间单位后得到 $q_0$. 在重新起算的 $t=0$ 将第二条轨道置于 $q_0+(10^{-7},0,0)$. 两次 DOP853 积分以相对容差 $2\cdot10^{-13}$、绝对容差 $10^{-15}$、最大步长 $0.0125$ 计算, 用连续插值将两解取在相同网格 $t_j=0.01j$. 给定范数 $p=1,2$, 令 $y_j=\log d_p(t_j)$, 其中 $d_p(t)=\|q_2(t)-q_1(t)\|_p$. 对观测窗内的样本取平均 $\bar t,\bar y$, 直线 $y=ct+d$ 的最小二乘法给
+\[
+ \widehat c_p=\frac{\sum_j(t_j-\bar t)(y_j-\bar y)}
+                    {\sum_j(t_j-\bar t)^2}.
+\]
+在 $2\le t\le14$ 取 $1201$ 个样本, 得 $\widehat c_1=0.9575$, $\widehat c_2=0.9555$. 这一时间窗内的拟合斜率取决于轨道段和范数. 若沿例~\ref{eg:08sensitive} 的长期谱估算, 提高一位十进制初值精度可将同一误差阈值的预报时间延长约 $\log(10)/0.906\simeq2.54$ 个时间单位.
+\input{diagrams/chaos-history-distance}
+
+\subsection{从两条轨道到长时谱}
+固定初距给出一段可供拟合的观测窗. 要累计任意久的伸长, 可改为跟踪切向量, 每隔一段时间恢复其长度并记录被除掉的因子.
+固定时刻 $t$ 的切向伸长倍数由 $\lim_{h\to0}\|\Phi_t(q+hv)-\Phi_t(q)\|/|h|=\|Y(t)v\|$ 度量, 其中 $v$ 是单位初始方向. 有限初距的两条轨道若同留在直径 $D$ 的集合内, 其距离始终以 $D$ 为上界. 习题~\ref{ex:08saturation} 用一个可显式求解的流给出从指数增长到距离饱和的全过程.
+
+对 Lorenz 方程, 写出切向量 $v=(v_1,v_2,v_3)^{\mathsf T}$ 的三个分量,
+\[
+ \dot v_1=\sigma(v_2-v_1),\quad
+ \dot v_2=(r-z)v_1-v_2-xv_3,\quad
+ \dot v_3=yv_1+xv_2-bv_3.
+\]
+同一时刻的 $(x,y,z)$ 决定三个方向的系数. 因此数值积分时可把状态与三列切向量合成一个含 $12$ 个未知量的方程组, 在每个 Runge--Kutta 子步同时推进.
+
+取等长时段 $\Delta t>0$, 令 $Y_j$ 为第 $j$ 段从起点到终点的变分矩阵, $Q_0$ 为一组正交单位向量构成的矩阵. 每段作对角元为正的 QR 分解,
+\[
+ Y_jQ_{j-1}=Q_jR_j,\qquad
+ Y_n\cdots Y_1Q_0=Q_nR_n\cdots R_1 .
+\]
+因上三角矩阵之积在对角线上逐项相乘, 初始标架前 $k$ 列张成的体积元经过 $n$ 段后的对数伸长恰为 $\sum_{j=1}^n\sum_{i=1}^k\log (R_j)_{ii}$. 若这组标架各阶体积均达到相应的最大渐近增长率, 对相邻两阶相减就得到
+\[
+ \lambda_i=\lim_{n\to\infty}\frac1{n\Delta t}
+              \sum_{j=1}^n\log(R_j)_{ii}.
+\]
+例如取 $k=3$ 时, 每一段的三项和应等于 $-(\sigma+1+b)\Delta t$, 这给出了逐段的计算校验.
+
+\begin{example}[逐段正交化的数值谱]\label{eg:08qr}
+取 $\sigma=10,b=8/3$, 从 $(1,1,1)$ 和标准正交基出发, 每 $\Delta t=0.1$ 正交化一次. 第一列除以其长度, 第二列先减去沿第一单位向量的投影再归一化, 第三列先减去前两项投影再归一化. 记三次除去的正数为 $r_1,r_2,r_3$. 此时 $r_i=(R_j)_{ii}$, $\prod_i r_i$ 正是该段的体积比.
+
+用固定步长 $h$ 的经典四阶 Runge--Kutta 法积分. 前 $20$ 个时间单位只更新状态和正交基, 随后用 $8000$ 段分别累加 $\log r_i$, 将和除以 $800$. 表~\ref{tab:08qr} 同时列出各段体积校验的最大偏差 $e_V=\max_j|\sum_i\log (R_j)_{ii}+41\Delta t/3|$.
+\end{example}
+\begin{table}[!htbp]\centering\small
+\caption{两种加热强度下的有限时间切向增长率. 每一行从同一初值重新积分.}\label{tab:08qr}
+\begin{tabular}{rrrrrr}\toprule
+$r$&$h$&$\widehat\lambda_1$&$\widehat\lambda_2$&$\widehat\lambda_3$&$e_V$\\\midrule
+25&0.0050&0.81854&$-0.00242$&$-14.48278$&$2.48\cdot10^{-6}$\\
+25&0.0025&0.82202&$-0.00212$&$-14.48657$&$1.38\cdot10^{-7}$\\
+28&0.0050&0.90668&$-0.00124$&$-14.57210$&$2.79\cdot10^{-6}$\\
+28&0.0025&0.90612&$-0.00187$&$-14.57092$&$1.83\cdot10^{-7}$\\\bottomrule
+\end{tabular}
+\end{table}
+同一 $r$ 下, 将步长减半使局部体积偏差缩小约一个数量级. 改变 $r$ 后总体收缩率仍为 $-41/3$, 首指数与末指数却同时改变.
+\FloatBarrier
+
+\subsection{从有向截面到峰值返回}
+令 $M_n=z(t_n)$, 其中 $t_n$ 按时间次序列出 $z(t)$ 的非退化局部极大时刻. 函数 $g(x,y,z)=xy-bz=\dot z$ 给出截面和过截面的方向,
+\[
+ g(q)=0,\qquad \nabla g(q)\cdot\bm F(q)=\ddot z<0.
+\]
+记录每次穿越的完整状态便得到该截面的首次返回映射. 图~\ref{fig:lorenz} 取其高度坐标, 将相邻两次观测画为 $(M_n,M_{n+1})$, 得到一条尖顶状窄带, 即\term{峰值返回图}{peak-to-peak return plot}.
+
+\begin{proposition}[把切向量投回截面]\label{prop:08return}
+设 $g$ 与向量场均为 $C^1$, $p$ 从光滑截面出发, 在时间 $\tau$ 到达 $p'=P(p)$. 设邻近点有同一支返回, 且 $n=\nabla g(p')$ 满足 $n^{\mathsf T}\bm F(p')\ne0$. 给定截面上的切向量 $v$, 记 $\delta\tau$ 与 $\delta p'$ 为返回时间与落点沿 $v$ 的一阶变化量. 则
+\begin{equation}\label{eq:08projection}
+ \delta\tau=-\frac{n^{\mathsf T}Y(\tau)v}{n^{\mathsf T}\bm F(p')},
+ \qquad
+ \delta p'=Y(\tau)v+\bm F(p')\,\delta\tau .
+\end{equation}
+\end{proposition}
+\begin{proof}
+依定义~\ref{def:c6section}, 对每个出发点分别求解 $g(\Phi_{\tau(p)}(p))=0$. 对时间的偏导为 $n^{\mathsf T}\bm F(p')$, 由横截性和隐函数定理, $\tau$ 在这支上可微. 先对复合函数 $P(p)=\Phi_{\tau(p)}(p)$ 微分得到式~\eqref{eq:08projection} 中的落点变化量. 再将它代入约束 $n^{\mathsf T}\delta p'=0$, 解出返回时间的变化量 $\delta\tau$.
+\end{proof}
+在峰值截面上 $n=(y,x,-b)^{\mathsf T}$ 取在返回点. 分母为 $\sigma y(y-x)+x[x(r-z)-y]$, 是该峰的二阶时间导数. 同时记录 $x,y$ 可追踪换翼, 只取高度则由 $M_{n+1}=z(P(p_n))$ 得到图~\ref{fig:lorenz} 的投影. 若截面各点在同一高度上给出相同的下一峰高, 高度才给出封闭的一维映射. 实测窄带的中线可用作一维近似.
+\BookFig{lorenz}
+\FloatBarrier
+
+\begin{example}[由三个采样值定位极大点]\label{eg:08peakfit}
+在等距采样的三点 $t_j-h,t_j,t_j+h$ 上记观测为 $a,b_0,c$, 其中 $b_0>\max(a,c)$. 以 $u=(t-t_j)/h$ 为自变量, 插值抛物线为
+\[
+ P_2(u)=b_0+\tfrac12(c-a)u+\tfrac12(a-2b_0+c)u^2 .
+\]
+解顶点并回代即得
+\begin{equation}\label{eq:08peakfit}
+ u_*=\frac{a-c}{2(a-2b_0+c)},\qquad t_*=t_j+hu_*,
+ \qquad M=b_0+\tfrac14(c-a)u_* .
+\end{equation}
+取图~\ref{fig:lorenz} 的参数与初值, 以四阶 Runge--Kutta 法取 $h=0.005$. 将 $t=12$ 后的首个峰高记为 $M_0$. 在 $t_j=12.485$ 附近测得
+\[
+ (a,b_0,c)\simeq(36.72806,36.77332,36.77140)
+ \ \Longrightarrow\ (t_*,M)\simeq(12.48730,36.77830).
+\]
+图~\ref{fig:08peaks} 中, 随后两峰高约为 $38.8202,42.9825$, 故前两点分别为
+\[
+ (M_0,M_1)\simeq(36.7783,38.8202),\qquad
+ (M_1,M_2)\simeq(38.8202,42.9825).
+\]
+\end{example}
+\input{chapters/ch08peaks}
+\FloatBarrier
+
+\subsection{按返回次数和经过时间计算指数}
+对一维可微分支上的轨道 $x_{k+1}=f(x_k)$, 设
+$a_k=\left.\dfrac{\dd f}{\dd x}\right|_{x_k}$. 链式法则把每步伸长相乘. 约定 $\log0=-\infty$, 在右侧极限存在时定义按步计的指数,
+\[
+ \left.\frac{\mathrm d f^{\,n}}{\mathrm dx}\right|_{x_0}
+      =\prod_{k=0}^{n-1}a_k,\qquad
+ \lambda(x_0)=\lim_{n\to\infty}\frac{1}{n}
+            \sum_{k=0}^{n-1}\log|a_k| .
+\]
+当 $x_0$ 具有最小周期 $p$ 时, 一周的返回乘子为 $\prod_{k=0}^{p-1}a_k$. 若一条周期行程的每个分支满足 $|a_k|>1$, 则该乘子绝对值大于 $1$, 小偏差在每次回到 $x_0$ 附近时放大. 一般地, 记一周乘子为 $m$. 若 $|m|<1$, 可选 $|m|<c<1$, 在足够小的邻域内由可微性得 $|f^p(x)-x_0|\le c|x-x_0|$, 周期吸引. 若 $|m|>1$, 取 $1<c<|m|$ 得反向估计, 周期排斥. 这把峰值图的斜率与周期的稳定性联系起来. 习题~\ref{ex:08tent} 在两条精确线性分支上实现上述计算.
+
+
+
+若所有访问点都有 $|a_k|\ge\eta>1$, 则 $n$ 步绝对乘子至少为 $\eta^n$, 有限步平均对数伸长的下极限至少为 $\log\eta$. 设 $\lambda(x_0)$ 存在, 相邻返回的间隔为 $\tau_k$, 累计时间 $t_n=\sum_{k=0}^{n-1}\tau_k$, 且 $t_n/n\to\bar\tau\in(0,\infty)$. 同一观测量按每单位物理时间计算的指数为
+\begin{equation}\label{eq:08clock}
+ \lim_{n\to\infty}\frac{1}{t_n}\sum_{k=0}^{n-1}\log|a_k|
+ =\lim_{n\to\infty}\frac{n}{t_n}
+               \frac1n\sum_{k=0}^{n-1}\log|a_k|
+ =\frac{\lambda(x_0)}{\bar\tau}.
+\end{equation}
+例如最小周期为二的行程, 两步乘子为 $m$, 耗时 $\tau_0+\tau_1$. 两种指数依次为 $(\log|m|)/2$ 与 $(\log|m|)/(\tau_0+\tau_1)$, 见习题~\ref{ex:synth-clock}.
+
+\subsection{同宿轨道、周期窗与间歇}
+
+取 $\sigma=10,b=8/3$. 原点的两条不稳定分支由半周旋转 $S$ 相互对应. $r$ 增至约 $13.926$ 时两支分别回到原点, 形成一对对称同宿环. 正分支绕 $C_+$, 负分支绕 $C_-$, 两支的前向极限和后向极限均为 $O$. 在临界附近固定初值 $(0.001,0.001,0)$, 参数 $r=13.8$ 和 $14.1$ 的轨道先沿相近的展开方向离开, 随后从原点稳定流形的两侧经过, 后续绕翼顺序出现变化.
+
+图~\ref{diag:08hom} 取同一初值, 以 DOP853 法积分, 相对、绝对容差为 $2\cdot10^{-13},10^{-15}$, 最大步长 $0.0125$. 中图的参数由解标量方程 $x(3.5;r)=0$ 近似选取. 手绘时先标原点和 $C_\pm$, 由原点的不稳定特征方向画出第一圈. 在返回原点附近时, 分别让下一圈留在同翼、让轨道趋向原点、让下一圈绕到异翼.
+\input{diagrams/chaos_new_hom}
+
+\term{同宿爆发}{homoclinic explosion}后出现复杂的鞍型不变集, 附近轨道可长时间切换双翼, 再趋于 $C_\pm$, 称\term{暂态混沌}{transient chaos}. 约 $r=24.06$ 时出现混沌吸引子, 它与稳定的 $C_\pm$ 共存直至 $r_H$. 缓慢增大 $r$ 时, 靠近 $C_+$ 的轨道可随该稳定支继续上行. 从较高 $r$ 的混沌吸引子出发再减小 $r$, 则可在共存区保持双翼运动. 两次经过同一参数时, 所在吸引域决定观测到的状态.
+
+图~\ref{fig:08coexist} 取 $\sigma=10,b=8/3$, 用步长 $0.005$ 的经典四阶 Runge--Kutta 法比较两种情形. 上排 $r=22$, 在 $t\simeq56.19$ 后轨道留在左翼, 围绕平衡值 $-\sqrt{56}$ 作衰减振荡. 下排 $r=24.4$, 取相同参数和两组初值, 将 $x(t)$ 叠画便能同时看到近稳态运动与多次换翼.
+\input{chapters/ch08coexist}
+\FloatBarrier
+
+$r=28$ 时典型轨道在双翼间持续换向. $r=100$ 的对称初值 $(10,10,10)$ 与 $(-10,-10,10)$ 趋于两条由 $S$ 交换的周期轨道, 三分量时间图中的 $x,y$ 相反而 $z$ 相同. $r=166.3$ 时, 近周期层流段间穿插不规则爆发, 称\term{间歇}{intermittency}. 更大的 $r$ 还有周期窗口, 例如 $r=350$.
+
+图~\ref{diag:08regimes} 把对称性与峰值次序落实到同一份轨道记录. 对 $r=100$, 上排 $z(t)$ 依次出现的三种峰高约为 $144.4,114.6,123.5$. 从第一类峰到下一同类峰, 时间约从 $0.319$ 到 $1.419$, 周期估值为 $1.10$. 半周旋转保持 $z$ 坐标, 因而两支轨道的峰高和峰时相同. 区分两条空间轨道还需记录峰时的 $x,y$ 符号. 
+
+对 $r=166.3$, 在 $t=4.4$ 至 $8.6$ 间, $z(t)$ 的高峰大致每隔 $0.57$ 重现, 高低峰交替. 下排的 $z(t)$ 显示这一节律怎样中断. $t\simeq11.82,11.99,12.33$ 处的三个峰高分别约为 $240.8,202.7,221.4$. 数值取自相邻三个采样值的二次插值. 一个峰时刻、一个峰高、一个峰间隔各保留了返回运动的不同信息.
+\input{diagrams/chaos-history-regimes}
+\FloatBarrier
+
+\subsection{大驱动的守恒极限}
+先在 $\dot y$ 中合并两大项 $rx-xz=-x(z-r)$. 若 $z-r$ 与 $r$ 同阶, 设横、纵速度振幅分别为 $x=O(r^a)$、$y=O(r^c)$, 时间尺度为 $r^{-\gamma}$. 为使 $\dot x,\dot y,\dot z$ 与 $\sigma y,-x(z-r),xy$ 分别同阶, 解
+\[
+ a+\gamma=c,\qquad c+\gamma=a+1,\qquad 1+\gamma=a+c.
+\]
+得到 $\gamma=a=1/2,c=1$. 令 $\varepsilon=r^{-1/2}$, 再吸收系数 $\sigma$,
+\[
+ t=\varepsilon\tau,\qquad x=\frac{X}{\varepsilon},\qquad
+ y=\frac{Y}{\sigma\varepsilon^2},\qquad
+ z=\frac{1+Z/\sigma}{\varepsilon^2}.
+\]
+以撇号表 $\mathrm d/\mathrm d\tau$, 代回 Lorenz 方程得到
+\[
+ X'=Y-\sigma\varepsilon X,\qquad
+ Y'=-XZ-\varepsilon Y,\qquad
+ Z'=XY-b\varepsilon(Z+\sigma).
+\]
+在极限系统 $\varepsilon=0$ 中, 交叉项成对相消,
+\[
+ (Y^2+Z^2)'=2Y(-XZ)+2ZXY=0,\qquad
+ (Z-X^2/2)'=XY-XY=0 .
+\]
+因此轨道沿圆柱面和抛物柱面的交线运动. 令 $H=Z-X^2/2$, 消去 $Y,Z$ 得 $\frac{\dd^2 X}{\dd\tau^2}=-HX-X^3/2$. 此时三个方程的右端各自对本分量的偏导为零, 故极限系统保持体积. 右端在有界集上一致趋于极限向量场. 对固定初值和固定有限 $\tau$ 区间, 解连续依赖于 $\varepsilon$.
+
+
+\section{驱动与同步}
+在\term{驱动响应同步}{drive-response synchronization}中, 驱动器服从式~\eqref{eq:08lorenz}, 接收器读取其 $x(t)$, 并解
+\[
+ \dot X=\sigma(Y-X),\qquad
+ \dot Y=rx-Y-xZ,\qquad
+ \dot Z=xY-bZ.
+\]
+令 $e_1=x-X$, $e_2=y-Y$, $e_3=z-Z$. 相减后得到
+\[
+ \dot e_1=\sigma(e_2-e_1),\qquad
+ \dot e_2=-e_2-xe_3,\qquad
+ \dot e_3=xe_2-be_3.
+\]
+\begin{proposition}[同一驱动下的指数同步]\label{prop:08sync}
+取 $E=e_1^2/(2\sigma)+(e_2^2+e_3^2)/2$ 和 $\alpha=\min(\sigma,1,2b)$. 任意驱动器与接收器初值满足 $E(t)\le E(0)e^{-\alpha t}$.
+\end{proposition}
+\begin{proof}
+对 $E$ 求导后, 与 $x(t)$ 成正比的两项相消. 使用 $e_1e_2\le(e_1^2+e_2^2)/2$, 得
+\[
+ \dot E=e_1e_2-e_1^2-e_2^2-be_3^2
+ \le-\tfrac12 e_1^2-\tfrac12 e_2^2-be_3^2\le-\alpha E.
+\]
+将 $\dot E+\alpha E\le0$ 乘以 $e^{\alpha t}$ 后积分即得.
+\end{proof}
+\begin{example}[从电压的单位读出能量权重]\label{eg:08circuit}
+取 $u=x/10$, $v=y/10$, $w=z/20$. 接收端在同一单位下记作 $u_R,v_R,w_R$, 输入为 $u(t)$. 用这些电压写成
+\[
+ \dot u_R=\sigma(v_R-u_R),\quad
+ \dot v_R=ru-v_R-20uw_R,\quad
+ \dot w_R=5uv_R-bw_R .
+\]
+令 $e_u=u-u_R$, 另两项同理. 对 $e_v^2/2+k e_w^2/2$ 求导, 交叉项为 $(-20+5k)u e_v e_w$. 因而选 $k=4$, 得能量
+\[
+ E_{\rm volt}=\frac{e_u^2}{2\sigma}+\frac{e_v^2+4e_w^2}{2}=\frac{E}{100}.
+\]
+同步速率直接由命题~\ref{prop:08sync} 给出. 在横轴为 $u$、纵轴为 $u_R$ 的散点图中, 同一时刻的观测点到对角线的距离恰为 $|e_u|/\sqrt2$.
+
+取 $(\sigma,r,b)=(10,28,8/3)$, 驱动器从 $(10,10,10)$ 出发, 接收器从 $(-10,-10,10)$ 出发. 以步长 $0.0025$ 的四阶 Runge--Kutta 法同时推进六个分量. 此时 $\alpha=1$, $E(0)=220$, 故 $\log[E(t)/E(0)]\le-t$. 图~\ref{fig:c8sync} 显示同步过程中散点逐渐贴近对角线, 而误差能量在所有时刻都受同一直线约束.
+\end{example}
+\input{diagrams/ch08-sync}
+
+\subsection{遮蔽信号的恢复误差}
+若以遮蔽信号 $s=x+m$ 代替 $x$ 驱动接收器, 恢复量为 $s-X=m+e_1$. 此时 $w=(e_2,e_3)^{\mathsf T}$ 满足
+\[
+ \dot w=
+ \begin{pmatrix}-1&-s\\s&-b\end{pmatrix}w+
+ m\begin{pmatrix}z-r\\-y\end{pmatrix}.
+\]
+设驱动轨道上 $\sqrt{(z-r)^2+y^2}\le B$, 且 $|m|\le\delta$. 取 $\beta=\min(1,b)$. 标量能量不等式给 $\mathrm d\|w\|/\mathrm dt\le-\beta\|w\|+B\delta$ 于 $\|w\|>0$ 处, 并在零点以右上导数延续. 因此
+\[
+ \|w(t)\|\le e^{-\beta t}\|w(0)\|+
+          \frac{B\delta}{\beta}(1-e^{-\beta t}).
+\]
+首个误差方程是由 $e_2$ 驱动的一阶稳定方程, 由变常数公式,
+\[
+ e_1(t)=e^{-\sigma t}e_1(0)+\int_0^t\sigma e^{-\sigma(t-u)}e_2(u)\,\dd u .
+\]
+固定 $T>0$ 分开积分. 前 $T$ 个时间单位的贡献随 $t$ 指数衰减, 剩余部分的绝对值至多 $\sup_{u\ge T}|e_2(u)|$. 先令 $t\to\infty$ 再令 $T\to\infty$, 恢复偏差满足 $\limsup_{t\to\infty}|e_1(t)|\le B\delta/\beta$.
+
+
+\section{习题}
+局部特征多项式、全局能量和离散返回乘子分别控制平衡、吸收与周期. 习题~\ref{ex:08saturation} 用显式流追踪一对初值的误差.
+\begin{exercise}\label{ex:08cubic}在 $C_\pm$ 处展开特征行列式, 计算纯虚根的参数, 角频率和第三个特征值, 并求 $r>1$ 时全部特征根实部严格为负的参数区间. \end{exercise}
+\begin{exercise}\label{ex:08ball}在 Lorenz 系统中构造以 $(0,0,r+\sigma)$ 为心的吸收球. 若初始集合满足 $W(0)\le M$, 求保证进入所选球的时间. \end{exercise}
+\begin{exercise}\label{ex:08tent}设\term{帐篷映射}{tent map} $f(x)=1-|2x-1|$, $0\le x\le1$. 画其图, 求全部不动点, 最小二周期及其稳定性. 由逐次导数计算指数, 并对每个初值计算固定迭代步数后的绝对局部伸长率及其长期指数. \end{exercise}
+\begin{exercise}\label{ex:08saturation}设 $\dot u=\lambda u(1-u^2/A^2)$, $\lambda,A>0$. 两条解分别从 $0$ 与 $\delta\in(0,A)$ 出发. 求时刻 $t\ge0$ 的距离 $d(t;\delta)$、沿零解的切向指数, 以及距离首次达到 $h\in(\delta,A)$ 的时刻. 比较 $h/A\to0$ 时这一时刻与例~\ref{eg:08sensitive} 中的预测时限. 再求固定 $\delta$ 时 $d(t;\delta)$ 的长期极限及 $t^{-1}\log[d(t;\delta)/\delta]$ 的极限.\end{exercise}
+
+\begin{exercise}[从数值轨道提取周期、伸长率与间歇]\label{ex:08observe}
+固定 $\sigma=10,b=8/3$. 对以下三组实验, 说明暂态、采样时刻与记录量的选择, 并解释数值图上的主要特征.
+\begin{enumerate}[label=(\alph*)]
+\item $r=100$. 从 $(10,10,10)$ 及其绕 $z$ 轴旋转半周的像出发, 绘制两条三维轨道与三分量时序. 由连续峰高估计周期并判断两条空间轨道的关系.
+\item $r=28$. 在吸引子附近对一个初值作小扰动, 分别用 $\ell^1,\ell^2$ 距离的对数斜率估计首指数. 说明如何对齐两个自适应积分的输出, 并在多个时间窗上比较结果.
+\item $r=166.3$. 从 $(10,10,10)$ 出发, 绘制三维轨道与三分量时序, 用局部极大点的时间与高度描述近周期运动及其间歇.
+\end{enumerate}
+\end{exercise}
+
+\input{synthesis/quiz09}
+\input{synthesis/tasks08}

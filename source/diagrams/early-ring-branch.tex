@@ -1,0 +1,71 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},font=\small,>=stealth]
+\begin{scope}[x=2.35cm,y=.55cm,attract/.style={blue!75!black,very thick},repel/.style={orange!80!black,dashed,very thick}]
+\draw[->,gray] (-.45,0)--(1.42,0) node[right] {$\mu$};\draw[->,gray] (-.43,-.2)--(-.43,6.72) node[above] {$\theta$};
+\foreach \v/\t in {0/0,1.5708/{\pi/2},3.14159/{\pi},4.71239/{3\pi/2},6.28318/{2\pi}}{
+\draw (-.47,\v)--(-.40,\v);\node[left] at (-.46,\v) {$\t$};}
+\foreach \h in {0,6.28318}{\draw[attract] (-.38,\h)--(0,\h);\draw[repel] (0,\h)--(1.33,\h);}
+\draw[repel] (-.38,3.14159)--(0,3.14159);\draw[attract] (0,3.14159)--(1.33,3.14159);
+\foreach \a/\b/\sty in {0/90/attract,90/270/repel,270/360/attract}
+ {\draw[\sty,domain=\a:\b,samples=100,variable=\u] plot ({sin(\u)^2},{\u*pi/180});}
+\draw[gray,dotted] (1,-.14)--(1,6.43); \node[below] at (0,-.04) {$0$}; \node[below] at (1,-.04) {$1$};
+\end{scope}
+\begin{scope}[shift={(5.0,2.5)}]
+\begin{scope}[shift={(0,0)}]
+\draw[gray] (0,0) circle (0.55);
+\draw[blue!75!black,very thick,->] (103:0.55) arc (103.000:77.000:0.55);
+\draw[blue!75!black,very thick,->] (257:0.55) arc (257.000:283.000:0.55);
+\draw[fill=black] (0:0.55) circle (2.15pt);
+\draw[fill=white] (180:0.55) circle (2.15pt);
+\node at (0,-0.93) {$\mu<0$};
+\end{scope}
+\begin{scope}[shift={(1.88,0)}]
+\draw[gray] (0,0) circle (0.55);
+\draw[blue!75!black,very thick,->] (103:0.55) arc (103.000:77.000:0.55);
+\draw[blue!75!black,very thick,->] (257:0.55) arc (257.000:283.000:0.55);
+\draw[fill=black] (0:0.55) circle (2.15pt);
+\draw[fill=white] (180:0.55) circle (2.15pt);
+\node at (0,-0.93) {$\mu=0$};
+\end{scope}
+\begin{scope}[shift={(3.76,0)}]
+\draw[gray] (0,0) circle (0.55);
+\draw[blue!75!black,very thick,->] (11.25:0.55) arc (11.250:33.750:0.55);
+\draw[blue!75!black,very thick,->] (103:0.55) arc (103.000:77.000:0.55);
+\draw[blue!75!black,very thick,->] (146.25:0.55) arc (146.250:168.750:0.55);
+\draw[blue!75!black,very thick,->] (213.75:0.55) arc (213.750:191.250:0.55);
+\draw[blue!75!black,very thick,->] (257:0.55) arc (257.000:283.000:0.55);
+\draw[blue!75!black,very thick,->] (348.75:0.55) arc (348.750:326.250:0.55);
+\draw[fill=white] (0:0.55) circle (2.15pt);
+\draw[fill=black] (45:0.55) circle (2.15pt);
+\draw[fill=white] (135:0.55) circle (2.15pt);
+\draw[fill=black] (180:0.55) circle (2.15pt);
+\draw[fill=white] (225:0.55) circle (2.15pt);
+\draw[fill=black] (315:0.55) circle (2.15pt);
+\node at (0,-0.93) {$0<\mu<1$};
+\end{scope}
+\begin{scope}[shift={(0.94,-1.89)}]
+\draw[gray] (0,0) circle (0.55);
+\draw[blue!75!black,very thick,->] (32:0.55) arc (32.000:58.000:0.55);
+\draw[blue!75!black,very thick,->] (122:0.55) arc (122.000:148.000:0.55);
+\draw[blue!75!black,very thick,->] (238:0.55) arc (238.000:212.000:0.55);
+\draw[blue!75!black,very thick,->] (328:0.55) arc (328.000:302.000:0.55);
+\draw[fill=white] (0:0.55) circle (2.15pt);
+\begin{scope}[shift={(90:0.55)}]\fill[white] (0,0) circle (2.15pt);\fill[black] (0,0) -- (0,2.15pt) arc (90:-90:2.15pt) -- cycle;\draw (0,0) circle (2.15pt);\end{scope}
+\draw[fill=black] (180:0.55) circle (2.15pt);
+\begin{scope}[shift={(270:0.55)}]\fill[white] (0,0) circle (2.15pt);\fill[black] (0,0) -- (0,2.15pt) arc (90:-90:2.15pt) -- cycle;\draw (0,0) circle (2.15pt);\end{scope}
+\node at (0,-0.93) {$\mu=1$};
+\end{scope}
+\begin{scope}[shift={(2.82,-1.89)}]
+\draw[gray] (0,0) circle (0.55);
+\draw[blue!75!black,very thick,->] (77:0.55) arc (77.000:103.000:0.55);
+\draw[blue!75!black,very thick,->] (283:0.55) arc (283.000:257.000:0.55);
+\draw[fill=white] (0:0.55) circle (2.15pt);
+\draw[fill=black] (180:0.55) circle (2.15pt);
+\node at (0,-0.93) {$\mu>1$};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{圆周族 $\dot\theta=\sin\theta(\mu-\sin^2\theta)$. 左图纵向的 $0$ 与 $2\pi$ 表示同一条固定支. 实线吸引, 虚线排斥. 右图取 $\mu=-1/2,0,1/2,1,3/2$, 实心、空心、半实心依次表示吸引、排斥与半稳定.}
+\label{fig:early-ring-branch}
+\end{figure}

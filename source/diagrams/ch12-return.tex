@@ -1,0 +1,18 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,>=stealth,x=1cm,y=1cm]
+ \foreach \cx/\a/\b/\time in {0/30/-30/{0},4.5/210/150/{T},9/30/-30/{2T}}{
+ \begin{scope}[xshift=\cx cm]
+  \draw[booknavy!55](0,0)circle[radius=1.04cm];
+  \draw[booknavy!45,dotted](-1.06,0)--(1.06,0);
+  \draw[bookblue,very thick,->](0,0)--(\a:1.04);
+  \draw[bookteal,very thick,->](0,0)--(\b:1.04);
+  \fill[bookblue](\a:1.04)circle[radius=1.7pt]node[shift={(\a:.32)}]{$\alpha$};
+  \fill[bookteal](\b:1.04)circle[radius=1.7pt]node[shift={(\b:.32)}]{$\beta$};
+  \node[below]at(0,-1.16){$t=\time$};
+ \end{scope}}
+ \foreach \cx in {2.25,6.75}{
+  \draw[->,booknavy] (\cx-.66,0)--(\cx+.66,0)node[midway,above=2pt]{$\Delta\delta=2\pi$};
+ }
+\end{tikzpicture}
+\caption{两组在旋转坐标系中的相位. 取 $\alpha(0)=\pi/6,\ \beta(0)=-\pi/6$. 每经过 $T$, 两支向量同时反向, 相差在圆周上复原. 经过 $2T$, 两支向量各自回到初值.}\label{fig:12return}
+\end{figure}
